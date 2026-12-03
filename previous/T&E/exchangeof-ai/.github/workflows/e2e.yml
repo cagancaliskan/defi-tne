@@ -1,0 +1,104 @@
+# e2e AND ACCESSIBILITY, BY HAND (19 Oct 2026, FREE-STACK P4, decision F6; moved out of ci.yml, whose `e2e` job this is).
+# docs/runbooks/deploy.md says when to run it and how; this file is the job.
+#
+# Started from the Actions tab ("Run workflow", then the branch) or `gh workflow run e2e.yml --ref <branch>`. GitHub shows
+# the button only once this file is on the default branch (`main`). It runs the copy of this file on the branch you pick.
+# It is NOT a `workflow_run` trigger of anything, and .github/workflows/deploy.yml follows `ci` and not this workflow: a
+# green or red run here never starts or stops a deploy. Run it on the commit BEFORE it reaches `staging`, and push to
+# `staging` once it is green. Any branch can be picked: a push to a branch other than `main` or `staging` starts no ci run
+# (ci runs on those two and on pull requests), so a throwaway branch costs the e2e run and nothing else.
+#
+# THE MINUTES (GitHub Free, a private repository: 2,000 free minutes a month; a partial minute rounds up; failed and
+# re-run jobs count). The figures are researcher D's estimates of 18 Oct 2026, not measured; "mine" is arithmetic on them.
+#   · the old `ci` with e2e in it: about 145–200 billed minutes a push, so 10–13 pushes used the month.
+#   · the cheap lane (ci.yml) alone: about 45–60 a push.
+#   · this workflow alone: about 100–140 a run (mine: 145 − 45 and 200 − 60; the same as D's nightly figure of 3,000–4,200
+#     a month divided by 30).
+#   · so a run by hand before a meeting is affordable; a weekly run is 4–5 runs, about 400–700 a month (mine); a nightly run
+#     is 3,000–4,200 and does not fit. Add the cheap lane's pushes (10 pushes ≈ 450–600, mine) and a month with a weekly
+#     run still stays under 2,000 (about 850–1,300, mine). With no payment method on file, Actions STOP when the minutes are
+#     used up and nothing is billed (Settings → Billing shows the count).
+#
+# Every action is pinned by commit SHA — a tag is mutable (16 §10.5), the same pins as ci.yml. Resolved on 14 Sep 2026 with
+# `gh api repos/<o>/<r>/git/ref/tags/<tag>`:
+#   actions/checkout        v7.0.1  3d3c42e5aac5ba805825da76410c181273ba90b1
+#   pnpm/action-setup       v6.1.0  ea17c68df8912ef543352723c149a84f56e3d413
+#   actions/setup-node      v7.0.0  820762786026740c76f36085b0efc47a31fe5020
+#   actions/upload-artifact v7.0.1  043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+# No secrets here: the values below are CI-only fixtures.
+name: e2e
+
+# AN OPTIONAL WEEKLY RUN: not on. To turn it on, remove the leading `# ` of the two `schedule` lines below. A scheduled
+# run always uses the default branch (`main`), UTC only, and may start a few minutes late. Do it only after reading the sum above.
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: '17 5 * * 1' # Mondays, 05:17 UTC; not on the hour, when GitHub's queue is longest
+
+permissions:
+  contents: read
+
+# A second run on the same branch replaces the first one, so a double click does not spend the minutes twice.
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CI: '1'
+  # The typecheck and `next build` pass Node's default ~2 GB heap on this codebase (the first GitHub run, 19 Oct 2026,
+  # died out of memory in `tsc`). GitHub's runner for a private repository has 7 GB; 4 GB leaves room for the rest.
+  NODE_OPTIONS: --max-old-space-size=4096
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    # A hung run must not eat the month: the estimate above tops out at about 140 minutes.
+    timeout-minutes: 180
+    # No job-level `if: hashFiles(...)` here: GitHub allows hashFiles only inside steps, and the file it checked always exists.
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: exchangeof_ai
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d exchangeof_ai"
+          --health-interval 2s --health-timeout 3s --health-retries 30
+    env:
+      # As on the Mac and the hosted database: the superuser only creates the extensions and the roles; migrating and
+      # seeding run as app_migrator, whose search_path (db/roles.sql) resolves the schemas' types and tables.
+      DATABASE_SUPERUSER_URL: postgres://postgres:postgres@127.0.0.1:5432/exchangeof_ai?sslmode=disable
+      DATABASE_MIGRATOR_URL: postgres://app_migrator:app_migrator@127.0.0.1:5432/exchangeof_ai?sslmode=disable
+      DATABASE_URL: postgres://app_login:app_login@127.0.0.1:5432/exchangeof_ai?sslmode=disable
+      DATABASE_AUTH_URL: postgres://app_auth:app_auth@127.0.0.1:5432/exchangeof_ai?sslmode=disable
+      BETTER_AUTH_SECRET: ci-only-not-a-secret-0123456789abcdef
+      BETTER_AUTH_URL: http://127.0.0.1:3000
+      NEXT_PUBLIC_APP_URL: http://127.0.0.1:3000
+      REPORT_TOKEN_PEPPER: ci-only-not-a-secret-0123456789abcdef
+      CRON_SECRET: ci-only
+      # SECURITY-R1 (fix round): adding a beneficial owner keys its name hash on this; without it
+      # the e2e server (`next start`, not under vitest) throws on the KYB step. CI-only value,
+      # distinct from every other secret here.
+      UBO_NAME_KEY: ci-only-ubo-name-key-not-a-secret-0123456789
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: psql "$DATABASE_SUPERUSER_URL" -f db/init/00-extensions.sql -f db/roles.sql
+      - run: pnpm test:e2e
+      - run: pnpm test:a11y
+      - if: failure()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: playwright-traces
+          path: |
+            test-results/
+            playwright-report/
+          retention-days: 7

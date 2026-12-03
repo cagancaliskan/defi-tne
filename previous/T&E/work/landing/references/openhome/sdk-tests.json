@@ -1,0 +1,130 @@
+{
+ "canvasDoc": [
+  0,
+  5008.8,
+  1440,
+  1168
+ ],
+ "yMid": 5143,
+ "timeDriven": {
+  "description": "viewport PNG hashes at fixed scroll (yMid), 600ms apart; identical hashes => no ambient time-driven motion in view",
+  "hashes": [
+   {
+    "ms": 74,
+    "sha": "2555ae5161"
+   },
+   {
+    "ms": 775,
+    "sha": "b6102b1ecc"
+   },
+   {
+    "ms": 1447,
+    "sha": "062cdab272"
+   },
+   {
+    "ms": 2161,
+    "sha": "fc2eaae75f"
+   },
+   {
+    "ms": 2848,
+    "sha": "bfca90be66"
+   },
+   {
+    "ms": 3558,
+    "sha": "2270839b07"
+   },
+   {
+    "ms": 4226,
+    "sha": "a21226a85c"
+   },
+   {
+    "ms": 4931,
+    "sha": "4f2aad3c24"
+   }
+  ]
+ },
+ "scrollDeterminism": {
+  "description": "hash at yMid reached from above, then from below, then again from above; equal hashes => canvas state is a pure function of scroll position",
+  "fromAbove1": "71c18a0924",
+  "fromBelow": "c411ba6507",
+  "fromAbove2": "b012b19cec"
+ },
+ "scrollSweep": [
+  {
+   "y": 4743,
+   "sha": "a326baa022"
+  },
+  {
+   "y": 4943,
+   "sha": "f1ae54efc6"
+  },
+  {
+   "y": 5043,
+   "sha": "0b5f2776db"
+  },
+  {
+   "y": 5143,
+   "sha": "4db783c8fe"
+  },
+  {
+   "y": 5243,
+   "sha": "2e15f66063"
+  },
+  {
+   "y": 5343,
+   "sha": "c3390d70a6"
+  },
+  {
+   "y": 5543,
+   "sha": "d0e2e34be6"
+  }
+ ],
+ "latencyAfterJump": [
+  {
+   "msAfterJump": 2,
+   "sha": "14939c3ce9"
+  },
+  {
+   "msAfterJump": 172,
+   "sha": "959c520cb0"
+  },
+  {
+   "msAfterJump": 435,
+   "sha": "ca35e20aed"
+  },
+  {
+   "msAfterJump": 897,
+   "sha": "ed8b24385f"
+  },
+  {
+   "msAfterJump": 1692,
+   "sha": "f3c6f5112e"
+  },
+  {
+   "msAfterJump": 2963,
+   "sha": "908e772593"
+  }
+ ],
+ "pointerReaction": [
+  {
+   "at": "baseline",
+   "sha": "e922f09ec2"
+  },
+  {
+   "at": "300,300",
+   "sha": "989ef9966f"
+  },
+  {
+   "at": "720,450",
+   "sha": "f02bc396bc"
+  },
+  {
+   "at": "1100,600",
+   "sha": "d2df65f1a1"
+  },
+  {
+   "at": "200,700",
+   "sha": "21b50c9cf7"
+  }
+ ]
+}

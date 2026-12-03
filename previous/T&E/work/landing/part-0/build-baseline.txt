@@ -1,0 +1,133 @@
+$ pnpm gen && next build
+$ tsx scripts/merge-messages.ts && tsx scripts/gen-barrels.ts
+  merge-messages: en, tr — 7032 keys, 26 namespaces → .generated/messages/
+  gen-barrels: lib/db/schema/index.ts
+  gen-barrels: lib/nav/index.ts
+  gen-barrels: lib/actions/registry.ts
+▲ Next.js 16.3.6 (Turbopack)
+- Environments: .env
+✓ Running next.config.ts took 158ms
+- Experiments (use with caution):
+  · proxyClientMaxBodySize: "2mb"
+  · serverActions
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 53s
+  Running TypeScript ...
+✓ Finished writing to filesystem cache in 30.6s
+✓ Finished filesystem cache database compaction in 10.3s
+  Finished TypeScript in 61s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/4) ...
+  Generating static pages using 7 workers (1/4) 
+  Generating static pages using 7 workers (2/4) 
+  Generating static pages using 7 workers (3/4) 
+✓ Generating static pages using 7 workers (4/4) in 64ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /_not-found
+├ ƒ /[locale]
+├ ƒ /[locale]/[...rest]
+├ ƒ /[locale]/account/confirm
+├ ƒ /[locale]/account/security
+├ ƒ /[locale]/admin
+├ ƒ /[locale]/admin/audit
+├ ƒ /[locale]/admin/audit/export
+├ ƒ /[locale]/admin/orgs
+├ ƒ /[locale]/admin/orgs/find
+├ ƒ /[locale]/admin/rules
+├ ƒ /[locale]/admin/tools
+├ ƒ /[locale]/back/[purpose]
+├ ƒ /[locale]/compliance
+├ ƒ /[locale]/compliance/members
+├ ƒ /[locale]/compliance/members/find
+├ ƒ /[locale]/compliance/records
+├ ƒ /[locale]/compliance/records/export
+├ ƒ /[locale]/compliance/terms/[id]/order-form
+├ ƒ /[locale]/contact
+├ ƒ /[locale]/desk
+├ ƒ /[locale]/desk/authorities/[id]/evidence
+├ ƒ /[locale]/desk/deals
+├ ƒ /[locale]/desk/providers
+├ ƒ /[locale]/desk/rates
+├ ƒ /[locale]/desk/reports
+├ ƒ /[locale]/desk/transfers
+├ ƒ /[locale]/dev/components
+├ ƒ /[locale]/dev/mock-hosted/[purpose]
+├ ƒ /[locale]/dev/mock-hosted/[purpose]/complete
+├ ○ /[locale]/dev/reference
+├ ƒ /[locale]/forgot
+├ ƒ /[locale]/go/[purpose]
+├ ƒ /[locale]/index
+├ ƒ /[locale]/index/governance
+├ ƒ /[locale]/index/inputs
+├ ƒ /[locale]/index/rules
+├ ƒ /[locale]/index/series
+├ ƒ /[locale]/index/series/[id]
+├ ƒ /[locale]/invite/[token]
+├ ƒ /[locale]/legal/cookies
+├ ƒ /[locale]/legal/kvkk
+├ ƒ /[locale]/legal/privacy
+├ ƒ /[locale]/legal/terms
+├ ƒ /[locale]/login
+├ ƒ /[locale]/market
+├ ƒ /[locale]/market/documents/[id]
+├ ƒ /[locale]/market/evidence/[packId]
+├ ƒ /[locale]/market/evidence/[packId]/json
+├ ƒ /[locale]/market/export
+├ ƒ /[locale]/market/transfers/new
+├ ƒ /[locale]/method
+├ ƒ /[locale]/mfa
+├ ƒ /[locale]/provider
+├ ƒ /[locale]/provider/briefing
+├ ƒ /[locale]/provider/briefing/pdf
+├ ƒ /[locale]/provider/record
+├ ƒ /[locale]/register
+├ ƒ /[locale]/register/commitments
+├ ƒ /[locale]/register/commitments/[id]
+├ ƒ /[locale]/register/commitments/[id]/edit
+├ ƒ /[locale]/register/commitments/[id]/order-form
+├ ƒ /[locale]/register/commitments/export
+├ ƒ /[locale]/register/commitments/export/accounting
+├ ƒ /[locale]/register/commitments/new
+├ ƒ /[locale]/register/commitments/order-form
+├ ƒ /[locale]/register/reports
+├ ƒ /[locale]/register/spend
+├ ƒ /[locale]/register/usage-csv
+├ ƒ /[locale]/regulator
+├ ƒ /[locale]/reset
+├ ƒ /[locale]/reset/[token]
+├ ƒ /[locale]/series
+├ ƒ /[locale]/series/[id]
+├ ƒ /[locale]/settings
+├ ƒ /[locale]/settings/audit/export
+├ ƒ /[locale]/signup
+├ ƒ /[locale]/subscribe/[token]
+├ ƒ /[locale]/unsubscribe/[token]
+├ ƒ /[locale]/verify/[token]
+├ ƒ /[locale]/waitlist
+├ ƒ /api/auth/[...all]
+├ ƒ /api/errors/[digest]
+├ ƒ /api/health
+├ ƒ /api/jobs/[kind]
+├ ƒ /api/mail/unsubscribe/[token]
+├ ƒ /api/r/[id]/csv
+├ ƒ /api/r/[id]/json
+├ ƒ /api/r/[id]/pdf
+├ ƒ /api/regulator/[view]
+├ ƒ /api/uploads
+├ ƒ /api/uploads/[id]/parts/[n]
+├ ƒ /api/v1/index/[series]/[date]
+├ ƒ /api/v1/index/[series]/history
+├ ƒ /api/v1/index/restatements
+├ ƒ /api/v1/landing/beacon
+├ ƒ /api/webhooks/[provider]
+└ ƒ /r/[id]
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

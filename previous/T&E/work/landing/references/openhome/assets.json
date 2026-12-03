@@ -1,0 +1,1529 @@
+{
+ "imgs": [
+  {
+   "src": {
+    "domain": "openhome.com",
+    "path": "/icons/menu/code.svg"
+   },
+   "currentSrc": {
+    "domain": "openhome.com",
+    "path": "/icons/menu/code.svg"
+   },
+   "natural": "150x150",
+   "rendered": "0x0",
+   "alt": "",
+   "loading": "auto",
+   "inPicture": false,
+   "y": 0,
+   "hint": "a > div.list-icon.bg-aqua > img"
+  },
+  {
+   "src": {
+    "domain": "openhome.com",
+    "path": "/icons/menu/houses.svg"
+   },
+   "currentSrc": {
+    "domain": "openhome.com",
+    "path": "/icons/menu/houses.svg"
+   },
+   "natural": "58x59",
+   "rendered": "0x0",
+   "alt": "",
+   "loading": "auto",
+   "inPicture": false,
+   "y": 0,
+   "hint": "a > div.list-icon.bg-orange > img"
+  },
+  {
+   "src": {
+    "domain": "openhome.com",
+    "path": "/icons/menu/code.svg"
+   },
+   "currentSrc": {
+    "domain": "openhome.com",
+    "path": "/icons/menu/code.svg"
+   },
+   "natural": "150x150",
+   "rendered": "0x0",
+   "alt": "",
+   "loading": "auto",
+   "inPicture": false,
+   "y": 0,
+   "hint": "a > div.list-icon.bg-aqua > img"
+  },
+  {
+   "src": {
+    "domain": "openhome.com",
+    "path": "/icons/menu/houses.svg"
+   },
+   "currentSrc": {
+    "domain": "openhome.com",
+    "path": "/icons/menu/houses.svg"
+   },
+   "natural": "58x59",
+   "rendered": "0x0",
+   "alt": "",
+   "loading": "auto",
+   "inPicture": false,
+   "y": 0,
+   "hint": "a > div.list-icon.bg-orange > img"
+  },
+  {
+   "src": {
+    "domain": "",
+    "path": "image/svg+xml,%3csvg%20width='9'%20height='16'%20viewBox='0%200%209%2016'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3crect%20x='5.66211'%20y='6.58618'%20width='2.8317'%20height='3.07174'%20fill='%23fff'/%3e%3crect%20x='2.83203'%20y='3.5144'%20width='2.8317'%20height='3.07174'%20fill='%23fff'/%3e%3crect%20x='2.83203'%20y='12.7295'%20width='3.07174'%20height='2.8317'%20transform='rotate(90%202.83203%2012.7295)'%20fill='%23fff'/%3e%3crect%20y='0.442627'%20width='2.8317'%20height='3.07174'%20fill='%23fff'/%3e%3crect%20x='5.66211'%20y='9.65796'%20width='3.07174'%20height='2.8317'%20transform='rotate(90%205.66211%209.65796)'%20fill='%23fff'/%3e%3c/svg%3e"
+   },
+   "currentSrc": {
+    "domain": "",
+    "path": "image/svg+xml,%3csvg%20width='9'%20height='16'%20viewBox='0%200%209%2016'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3crect%20x='5.66211'%20y='6.58618'%20width='2.8317'%20height='3.07174'%20fill='%23fff'/%3e%3crect%20x='2.83203'%20y='3.5144'%20width='2.8317'%20height='3.07174'%20fill='%23fff'/%3e%3crect%20x='2.83203'%20y='12.7295'%20width='3.07174'%20height='2.8317'%20transform='rotate(90%202.83203%2012.7295)'%20fill='%23fff'/%3e%3crect%20y='0.442627'%20width='2.8317'%20height='3.07174'%20fill='%23fff'/%3e%3crect%20x='5.66211'%20y='9.65796'%20width='3.07174'%20height='2.8317'%20transform='rotate(90%205.66211%209.65796)'%20fill='%23fff'/%3e%3c/svg%3e"
+   },
+   "natural": "9x16",
+   "rendered": "0x0",
+   "alt": "",
+   "loading": "auto",
+   "inPicture": false,
+   "y": 0,
+   "hint": "a.ul.toplink > div.arrow > img"
+  },
+  {
+   "src": {
+    "domain": "openhome.com",
+    "path": "/icons/menu/code.svg"
+   },
+   "currentSrc": {
+    "domain": "openhome.com",
+    "path": "/icons/menu/code.svg"
+   },
+   "natural": "150x150",
+   "rendered": "0x0",
+   "alt": "",
+   "loading": "auto",
+   "inPicture": false,
+   "y": 0,
+   "hint": "a > div.list-icon.bg-aqua > img"
+  },
+  {
+   "src": {
+    "domain": "openhome.com",
+    "path": "/icons/menu/houses.svg"
+   },
+   "currentSrc": {
+    "domain": "openhome.com",
+    "path": "/icons/menu/houses.svg"
+   },
+   "natural": "58x59",
+   "rendered": "0x0",
+   "alt": "",
+   "loading": "auto",
+   "inPicture": false,
+   "y": 0,
+   "hint": "a > div.list-icon.bg-orange > img"
+  },
+  {
+   "src": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721068578-apple-music.svg"
+   },
+   "currentSrc": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721068578-apple-music.svg"
+   },
+   "natural": "156x35",
+   "rendered": "156x35",
+   "alt": "brand",
+   "loading": "auto",
+   "inPicture": false,
+   "y": 822,
+   "hint": "div.logo-group.flex-jst > div.logo-item > img"
+  },
+  {
+   "src": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721068583-g-nest.svg"
+   },
+   "currentSrc": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721068583-g-nest.svg"
+   },
+   "natural": "90x32",
+   "rendered": "90x32",
+   "alt": "brand",
+   "loading": "auto",
+   "inPicture": false,
+   "y": 823,
+   "hint": "div.logo-group.flex-jst > div.logo-item > img"
+  },
+  {
+   "src": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721068584-hue.svg"
+   },
+   "currentSrc": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721068584-hue.svg"
+   },
+   "natural": "62x32",
+   "rendered": "62x32",
+   "alt": "brand",
+   "loading": "auto",
+   "inPicture": false,
+   "y": 823,
+   "hint": "div.logo-group.flex-jst > div.logo-item > img"
+  },
+  {
+   "src": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721068580-chat-gpt.svg"
+   },
+   "currentSrc": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721068580-chat-gpt.svg"
+   },
+   "natural": "143x42",
+   "rendered": "143x42",
+   "alt": "brand",
+   "loading": "auto",
+   "inPicture": false,
+   "y": 818,
+   "hint": "div.logo-group.flex-jst > div.logo-item > img"
+  },
+  {
+   "src": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721068586-spotify.svg"
+   },
+   "currentSrc": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721068586-spotify.svg"
+   },
+   "natural": "118x38",
+   "rendered": "118x38",
+   "alt": "brand",
+   "loading": "auto",
+   "inPicture": false,
+   "y": 820,
+   "hint": "div.logo-group.flex-jst > div.logo-item > img"
+  },
+  {
+   "src": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721068588-uber.svg"
+   },
+   "currentSrc": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721068588-uber.svg"
+   },
+   "natural": "92x21",
+   "rendered": "92x21",
+   "alt": "brand",
+   "loading": "auto",
+   "inPicture": false,
+   "y": 829,
+   "hint": "div.logo-group.flex-jst > div.logo-item > img"
+  },
+  {
+   "src": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721068578-apple-music.svg"
+   },
+   "currentSrc": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721068578-apple-music.svg"
+   },
+   "natural": "156x35",
+   "rendered": "0x0",
+   "alt": "brand",
+   "loading": "auto",
+   "inPicture": false,
+   "y": 0,
+   "hint": "div.logo-group.flex-jst > div.logo-item > img"
+  },
+  {
+   "src": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721068583-g-nest.svg"
+   },
+   "currentSrc": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721068583-g-nest.svg"
+   },
+   "natural": "90x32",
+   "rendered": "0x0",
+   "alt": "brand",
+   "loading": "auto",
+   "inPicture": false,
+   "y": 0,
+   "hint": "div.logo-group.flex-jst > div.logo-item > img"
+  },
+  {
+   "src": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721068584-hue.svg"
+   },
+   "currentSrc": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721068584-hue.svg"
+   },
+   "natural": "62x32",
+   "rendered": "0x0",
+   "alt": "brand",
+   "loading": "auto",
+   "inPicture": false,
+   "y": 0,
+   "hint": "div.logo-group.flex-jst > div.logo-item > img"
+  },
+  {
+   "src": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721068580-chat-gpt.svg"
+   },
+   "currentSrc": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721068580-chat-gpt.svg"
+   },
+   "natural": "143x42",
+   "rendered": "0x0",
+   "alt": "brand",
+   "loading": "auto",
+   "inPicture": false,
+   "y": 0,
+   "hint": "div.logo-group.flex-jst > div.logo-item > img"
+  },
+  {
+   "src": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721068586-spotify.svg"
+   },
+   "currentSrc": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721068586-spotify.svg"
+   },
+   "natural": "118x38",
+   "rendered": "0x0",
+   "alt": "brand",
+   "loading": "auto",
+   "inPicture": false,
+   "y": 0,
+   "hint": "div.logo-group.flex-jst > div.logo-item > img"
+  },
+  {
+   "src": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721068588-uber.svg"
+   },
+   "currentSrc": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721068588-uber.svg"
+   },
+   "natural": "92x21",
+   "rendered": "0x0",
+   "alt": "brand",
+   "loading": "auto",
+   "inPicture": false,
+   "y": 0,
+   "hint": "div.logo-group.flex-jst > div.logo-item > img"
+  },
+  {
+   "src": {
+    "domain": "",
+    "path": "image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMTQiIGhlaWdodD0iMzE0Ij48L3N2Zz4="
+   },
+   "currentSrc": {
+    "domain": "",
+    "path": "image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMTQiIGhlaWdodD0iMzE0Ij48L3N2Zz4="
+   },
+   "natural": "314x314",
+   "rendered": "429x429",
+   "alt": "",
+   "loading": "auto",
+   "inPicture": false,
+   "y": 1965,
+   "hint": "div.slide-img.anim-part > div > img"
+  },
+  {
+   "src": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721075235-home-slide1-2x.jpg?auto=format&fit=max&w=315"
+   },
+   "currentSrc": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721075235-home-slide1-2x.jpg?auto=format&fit=max&w=315&dpr=4"
+   },
+   "natural": "721x721",
+   "rendered": "429x429",
+   "alt": "",
+   "loading": "auto",
+   "inPicture": true,
+   "y": 1965,
+   "hint": "div > picture > img"
+  },
+  {
+   "src": {
+    "domain": "",
+    "path": "image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMTQiIGhlaWdodD0iMzE0Ij48L3N2Zz4="
+   },
+   "currentSrc": {
+    "domain": "",
+    "path": "image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMTQiIGhlaWdodD0iMzE0Ij48L3N2Zz4="
+   },
+   "natural": "314x314",
+   "rendered": "429x429",
+   "alt": "",
+   "loading": "auto",
+   "inPicture": false,
+   "y": 1965,
+   "hint": "div.slide-img.anim-part > div > img"
+  },
+  {
+   "src": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721075242-home-slide2-2x.jpg?auto=format&fit=max&w=315"
+   },
+   "currentSrc": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721075242-home-slide2-2x.jpg?auto=format&fit=max&w=315&dpr=4"
+   },
+   "natural": "721x721",
+   "rendered": "429x429",
+   "alt": "",
+   "loading": "auto",
+   "inPicture": true,
+   "y": 1965,
+   "hint": "div > picture > img"
+  },
+  {
+   "src": {
+    "domain": "",
+    "path": "image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMTQiIGhlaWdodD0iMzE0Ij48L3N2Zz4="
+   },
+   "currentSrc": {
+    "domain": "",
+    "path": "image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMTQiIGhlaWdodD0iMzE0Ij48L3N2Zz4="
+   },
+   "natural": "314x314",
+   "rendered": "429x429",
+   "alt": "",
+   "loading": "auto",
+   "inPicture": false,
+   "y": 1965,
+   "hint": "div.slide-img.anim-part > div > img"
+  },
+  {
+   "src": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721075246-home-slide3-2x.jpg?auto=format&fit=max&w=315"
+   },
+   "currentSrc": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721075246-home-slide3-2x.jpg?auto=format&fit=max&w=315&dpr=4"
+   },
+   "natural": "721x721",
+   "rendered": "429x429",
+   "alt": "",
+   "loading": "auto",
+   "inPicture": true,
+   "y": 1965,
+   "hint": "div > picture > img"
+  },
+  {
+   "src": {
+    "domain": "",
+    "path": "image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMTQiIGhlaWdodD0iMzE0Ij48L3N2Zz4="
+   },
+   "currentSrc": {
+    "domain": "",
+    "path": "image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMTQiIGhlaWdodD0iMzE0Ij48L3N2Zz4="
+   },
+   "natural": "314x314",
+   "rendered": "429x429",
+   "alt": "",
+   "loading": "auto",
+   "inPicture": false,
+   "y": 1965,
+   "hint": "div.slide-img.anim-part > div > img"
+  },
+  {
+   "src": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721075252-home-slide4-2x.jpg?auto=format&fit=max&w=315"
+   },
+   "currentSrc": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721075252-home-slide4-2x.jpg?auto=format&fit=max&w=315&dpr=4"
+   },
+   "natural": "721x721",
+   "rendered": "429x429",
+   "alt": "",
+   "loading": "auto",
+   "inPicture": true,
+   "y": 1965,
+   "hint": "div > picture > img"
+  },
+  {
+   "src": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721067491-cap-instant.svg"
+   },
+   "currentSrc": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721067491-cap-instant.svg"
+   },
+   "natural": "59x59",
+   "rendered": "60x60",
+   "alt": "icon",
+   "loading": "auto",
+   "inPicture": false,
+   "y": 6294,
+   "hint": "div.icon-list-item.auto > div.list-icon > img"
+  },
+  {
+   "src": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721067540-cap-emotion.svg"
+   },
+   "currentSrc": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721067540-cap-emotion.svg"
+   },
+   "natural": "59x59",
+   "rendered": "60x60",
+   "alt": "icon",
+   "loading": "auto",
+   "inPicture": false,
+   "y": 6379,
+   "hint": "div.icon-list-item.auto > div.list-icon > img"
+  },
+  {
+   "src": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721068152-cap-calendar.svg"
+   },
+   "currentSrc": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721068152-cap-calendar.svg"
+   },
+   "natural": "150x150",
+   "rendered": "60x60",
+   "alt": "icon",
+   "loading": "auto",
+   "inPicture": false,
+   "y": 6464,
+   "hint": "div.icon-list-item.auto > div.list-icon > img"
+  },
+  {
+   "src": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721067980-cap-music.svg"
+   },
+   "currentSrc": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721067980-cap-music.svg"
+   },
+   "natural": "59x59",
+   "rendered": "60x60",
+   "alt": "icon",
+   "loading": "auto",
+   "inPicture": false,
+   "y": 6549,
+   "hint": "div.icon-list-item.auto > div.list-icon > img"
+  },
+  {
+   "src": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721068003-cap-natural.svg"
+   },
+   "currentSrc": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721068003-cap-natural.svg"
+   },
+   "natural": "59x59",
+   "rendered": "60x60",
+   "alt": "icon",
+   "loading": "auto",
+   "inPicture": false,
+   "y": 6634,
+   "hint": "div.icon-list-item.auto > div.list-icon > img"
+  },
+  {
+   "src": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721068053-cap-educational.svg"
+   },
+   "currentSrc": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721068053-cap-educational.svg"
+   },
+   "natural": "59x59",
+   "rendered": "60x60",
+   "alt": "icon",
+   "loading": "auto",
+   "inPicture": false,
+   "y": 6719,
+   "hint": "div.icon-list-item.auto > div.list-icon > img"
+  },
+  {
+   "src": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721068044-cap-personality.svg"
+   },
+   "currentSrc": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721068044-cap-personality.svg"
+   },
+   "natural": "59x59",
+   "rendered": "60x60",
+   "alt": "icon",
+   "loading": "auto",
+   "inPicture": false,
+   "y": 6804,
+   "hint": "div.icon-list-item.auto > div.list-icon > img"
+  },
+  {
+   "src": {
+    "domain": "",
+    "path": "image/svg+xml,%3csvg%20width='38'%20height='42'%20viewBox='0%200%2038%2042'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M37.9835%2041.0948C26.7551%2041.0948%2017.6504%2032.0183%2017.6504%2020.8197C17.6504%209.62114%2026.7551%200.546875%2037.9835%200.546875V41.0948Z'%20fill='%23060524'/%3e%3cpath%20d='M0.419922%200.546875C11.6483%200.546875%2020.7531%209.62337%2020.7531%2020.822C20.7531%2032.0206%2011.6506%2041.0971%200.419922%2041.0971V0.546875Z'%20fill='%23060524'/%3e%3c/svg%3e"
+   },
+   "currentSrc": {
+    "domain": "",
+    "path": "image/svg+xml,%3csvg%20width='38'%20height='42'%20viewBox='0%200%2038%2042'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M37.9835%2041.0948C26.7551%2041.0948%2017.6504%2032.0183%2017.6504%2020.8197C17.6504%209.62114%2026.7551%200.546875%2037.9835%200.546875V41.0948Z'%20fill='%23060524'/%3e%3cpath%20d='M0.419922%200.546875C11.6483%200.546875%2020.7531%209.62337%2020.7531%2020.822C20.7531%2032.0206%2011.6506%2041.0971%200.419922%2041.0971V0.546875Z'%20fill='%23060524'/%3e%3c/svg%3e"
+   },
+   "natural": "38x42",
+   "rendered": "40x44",
+   "alt": "",
+   "loading": "auto",
+   "inPicture": false,
+   "y": 7242,
+   "hint": "div.row.gridlines > div.side-ornament.rt > img"
+  },
+  {
+   "src": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1791907145-openhome-speaker-awareness.png?auto=format"
+   },
+   "currentSrc": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1791907145-openhome-speaker-awareness.png?auto=format"
+   },
+   "natural": "1440x720",
+   "rendered": "525x263",
+   "alt": "",
+   "loading": "auto",
+   "inPicture": true,
+   "y": 7431,
+   "hint": "div > picture > img"
+  },
+  {
+   "src": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1791820062-openhome-system-one.png?auto=format"
+   },
+   "currentSrc": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1791820062-openhome-system-one.png?auto=format"
+   },
+   "natural": "1440x720",
+   "rendered": "524x262",
+   "alt": "",
+   "loading": "auto",
+   "inPicture": true,
+   "y": 7431,
+   "hint": "div > picture > img"
+  },
+  {
+   "src": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721104859-twitter.svg"
+   },
+   "currentSrc": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721104859-twitter.svg"
+   },
+   "natural": "18x19",
+   "rendered": "18x19",
+   "alt": "",
+   "loading": "auto",
+   "inPicture": false,
+   "y": 9343,
+   "hint": "li.social-btn.h-md > div.hover-icon > img"
+  },
+  {
+   "src": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721104894-linkedin.svg"
+   },
+   "currentSrc": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721104894-linkedin.svg"
+   },
+   "natural": "20x21",
+   "rendered": "20x21",
+   "alt": "",
+   "loading": "auto",
+   "inPicture": false,
+   "y": 9406,
+   "hint": "li.social-btn.h-md > div.hover-icon > img"
+  },
+  {
+   "src": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721104922-discord.svg"
+   },
+   "currentSrc": {
+    "domain": "www.datocms-assets.com",
+    "path": "/136400/1721104922-discord.svg"
+   },
+   "natural": "25x19",
+   "rendered": "20x15",
+   "alt": "",
+   "loading": "auto",
+   "inPicture": false,
+   "y": 9473,
+   "hint": "li.social-btn.h-md > div.hover-icon > img"
+  }
+ ],
+ "pictureSources": [
+  {
+   "type": null,
+   "media": null,
+   "srcset": [
+    {
+     "domain": "www.datocms-assets.com",
+     "path": "/136400/1721075235-home-slide1-2x.jpg?auto=format&fit=max&w=315&dpr=0.25"
+    },
+    {
+     "domain": "www.datocms-assets.com",
+     "path": "/136400/1721075235-home-slide1-2x.jpg?auto=format&fit=max&w=315&dpr=0.5"
+    }
+   ]
+  },
+  {
+   "type": null,
+   "media": null,
+   "srcset": [
+    {
+     "domain": "www.datocms-assets.com",
+     "path": "/136400/1721075242-home-slide2-2x.jpg?auto=format&fit=max&w=315&dpr=0.25"
+    },
+    {
+     "domain": "www.datocms-assets.com",
+     "path": "/136400/1721075242-home-slide2-2x.jpg?auto=format&fit=max&w=315&dpr=0.5"
+    }
+   ]
+  },
+  {
+   "type": null,
+   "media": null,
+   "srcset": [
+    {
+     "domain": "www.datocms-assets.com",
+     "path": "/136400/1721075246-home-slide3-2x.jpg?auto=format&fit=max&w=315&dpr=0.25"
+    },
+    {
+     "domain": "www.datocms-assets.com",
+     "path": "/136400/1721075246-home-slide3-2x.jpg?auto=format&fit=max&w=315&dpr=0.5"
+    }
+   ]
+  },
+  {
+   "type": null,
+   "media": null,
+   "srcset": [
+    {
+     "domain": "www.datocms-assets.com",
+     "path": "/136400/1721075252-home-slide4-2x.jpg?auto=format&fit=max&w=315&dpr=0.25"
+    },
+    {
+     "domain": "www.datocms-assets.com",
+     "path": "/136400/1721075252-home-slide4-2x.jpg?auto=format&fit=max&w=315&dpr=0.5"
+    }
+   ]
+  },
+  {
+   "type": null,
+   "media": null,
+   "srcset": [
+    {
+     "domain": "www.datocms-assets.com",
+     "path": "/136400/1791907145-openhome-speaker-awareness.png?auto=format&dpr=0.25"
+    },
+    {
+     "domain": "www.datocms-assets.com",
+     "path": "/136400/1791907145-openhome-speaker-awareness.png?auto=format&dpr=0.5"
+    }
+   ]
+  },
+  {
+   "type": null,
+   "media": null,
+   "srcset": [
+    {
+     "domain": "www.datocms-assets.com",
+     "path": "/136400/1791820062-openhome-system-one.png?auto=format&dpr=0.25"
+    },
+    {
+     "domain": "www.datocms-assets.com",
+     "path": "/136400/1791820062-openhome-system-one.png?auto=format&dpr=0.5"
+    }
+   ]
+  }
+ ],
+ "backgroundImages": [],
+ "videos": [],
+ "canvases": [
+  {
+   "id": "rive-hero",
+   "class": "",
+   "attrSize": "1440x799",
+   "cssRect": [
+    0,
+    168.4,
+    1440,
+    799
+   ],
+   "contextsRequested": [],
+   "hint": "div.hero.section-wrapper > div.anim-wrap.grid-cn > canvas#rive-hero"
+  },
+  {
+   "id": "rive-intro",
+   "class": "",
+   "attrSize": "0x0",
+   "cssRect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "contextsRequested": [],
+   "hint": "div.content-wrapper.p-max > div.intro-wave.auto > canvas#rive-intro"
+  },
+  {
+   "id": "rive-eco",
+   "class": "",
+   "attrSize": "1440x1168",
+   "cssRect": [
+    0,
+    5008.8,
+    1440,
+    1168
+   ],
+   "contextsRequested": [],
+   "hint": "div.api.section-wrapper > div.anim-wrap.grid-cn > canvas#rive-eco"
+  },
+  {
+   "id": null,
+   "class": "rive-mouth1",
+   "attrSize": "555x308",
+   "cssRect": [
+    -1880.7,
+    8754.1,
+    555,
+    308
+   ],
+   "contextsRequested": [],
+   "hint": "div.scrolling-part > div.shape.circle > canvas.rive-mouth1"
+  },
+  {
+   "id": null,
+   "class": "rive-mouth2",
+   "attrSize": "555x308",
+   "cssRect": [
+    -1160.7,
+    8754.1,
+    555,
+    308
+   ],
+   "contextsRequested": [],
+   "hint": "div.scrolling-part > div.shape.circle > canvas.rive-mouth2"
+  },
+  {
+   "id": null,
+   "class": "rive-mouth3",
+   "attrSize": "555x308",
+   "cssRect": [
+    -440.7,
+    8754.1,
+    555,
+    308
+   ],
+   "contextsRequested": [],
+   "hint": "div.scrolling-part > div.shape.circle > canvas.rive-mouth3"
+  },
+  {
+   "id": null,
+   "class": "rive-mouth1",
+   "attrSize": "555x308",
+   "cssRect": [
+    279.3,
+    8754.1,
+    555,
+    308
+   ],
+   "contextsRequested": [],
+   "hint": "div.scrolling-part > div.shape.circle > canvas.rive-mouth1"
+  },
+  {
+   "id": null,
+   "class": "rive-mouth2",
+   "attrSize": "555x308",
+   "cssRect": [
+    999.3,
+    8754.1,
+    555,
+    308
+   ],
+   "contextsRequested": [],
+   "hint": "div.scrolling-part > div.shape.circle > canvas.rive-mouth2"
+  },
+  {
+   "id": null,
+   "class": "rive-mouth3",
+   "attrSize": "555x308",
+   "cssRect": [
+    1719.3,
+    8754.1,
+    555,
+    308
+   ],
+   "contextsRequested": [],
+   "hint": "div.scrolling-part > div.shape.circle > canvas.rive-mouth3"
+  }
+ ],
+ "webglProbe": {
+  "webgl": true,
+  "webgl2": true,
+  "2d": true
+ },
+ "svgInfo": {
+  "count": 5,
+  "withDasharray": 0,
+  "sample": [
+   {
+    "hint": "div#logo-main.logo-main.set-theme > div > svg.use-theme.vis",
+    "viewBox": "0 0 110 68",
+    "size": "110x68",
+    "dash": false,
+    "children": 9
+   },
+   {
+    "hint": "div.content-wrapper > div.logo-main.sticky > svg.use-theme",
+    "viewBox": "0 0 67.4506 36.96331",
+    "size": "0x0",
+    "dash": false,
+    "children": 1
+   },
+   {
+    "hint": "div.mobile-menu > div.menu-btn.set-theme > svg.start.use-theme",
+    "viewBox": "0 0 20 17.5",
+    "size": "0x0",
+    "dash": false,
+    "children": 9
+   },
+   {
+    "hint": "div.logo-main > div > svg.use-theme.vis",
+    "viewBox": "0 0 110 68",
+    "size": "0x0",
+    "dash": false,
+    "children": 9
+   },
+   {
+    "hint": "div.col.lt > div.logo-main.wide > svg.use-theme",
+    "viewBox": "0 0 221 39",
+    "size": "220x39",
+    "dash": false,
+    "children": 13
+   }
+  ]
+ },
+ "globals": {
+  "gsap": false,
+  "ScrollTrigger": false,
+  "Lenis": false,
+  "lenis": false,
+  "THREE": false,
+  "lottie": false,
+  "rive": false,
+  "Rive": false,
+  "Spline": false,
+  "Webflow": false,
+  "jQuery": false,
+  "$": false,
+  "framerMotion": false,
+  "Motion": false,
+  "LocomotiveScroll": false,
+  "ScrollSmoother": false,
+  "__NUXT__": true,
+  "__nuxt": true,
+  "dataLayer": true,
+  "fbq": true,
+  "PIXI": false,
+  "barba": false,
+  "Swiper": false,
+  "Splitting": false,
+  "SplitText": false
+ },
+ "extraGlobals": [
+  "scrollbars",
+  "scrollX",
+  "scrollY",
+  "onscroll",
+  "onscrollend",
+  "scroll",
+  "scrollBy",
+  "scrollTo",
+  "onscrollsnapchange",
+  "onscrollsnapchanging",
+  "gsapVersions",
+  "_gsap",
+  "_scrollTop",
+  "_scrollLeft"
+ ],
+ "htmlClass": "",
+ "scripts": [
+  "https://connect.facebook.net/signals/config/635493422814784?v=2.9.419&r=stable&domain=openhome.com&hme=7459fa3e38c2784db",
+  "https://connect.facebook.net/en_US/fbevents.js",
+  "https://openhome.com/_nuxt/DircbQ69.js",
+  "https://www.googletagmanager.com/gtag/js?id=G-CX4L74QK5F"
+ ],
+ "modulepreloads": [
+  {
+   "rel": "modulepreload",
+   "as": "script",
+   "href": "/_nuxt/DircbQ69.js"
+  },
+  {
+   "rel": "modulepreload",
+   "as": "script",
+   "href": "/_nuxt/Dup64bMk.js"
+  },
+  {
+   "rel": "modulepreload",
+   "as": "script",
+   "href": "/_nuxt/D3mNQeAM.js"
+  },
+  {
+   "rel": "modulepreload",
+   "as": "script",
+   "href": "/_nuxt/D8NO6e_r.js"
+  },
+  {
+   "rel": "modulepreload",
+   "as": "script",
+   "href": "/_nuxt/C5ox8N_I.js"
+  },
+  {
+   "rel": "modulepreload",
+   "as": "script",
+   "href": "/_nuxt/CF1yECaL.js"
+  },
+  {
+   "rel": "modulepreload",
+   "as": "script",
+   "href": "/_nuxt/DL2twIoi.js"
+  },
+  {
+   "rel": "modulepreload",
+   "as": "script",
+   "href": "/_nuxt/Dva9MBs8.js"
+  },
+  {
+   "rel": "modulepreload",
+   "as": "script",
+   "href": "/_nuxt/B-unwE9V.js"
+  },
+  {
+   "rel": "modulepreload",
+   "as": "script",
+   "href": "/_nuxt/BEn6DBdJ.js"
+  },
+  {
+   "rel": "preload",
+   "as": "fetch",
+   "href": "/_nuxt/builds/meta/5230ee29-6cfd-48e9-b254-c6b0bca74373.json"
+  },
+  {
+   "rel": "preload",
+   "as": "script",
+   "href": "https://www.googletagmanager.com/gtag/js?id=G-CX4L74QK5F"
+  },
+  {
+   "rel": "modulepreload",
+   "as": "script",
+   "href": "https://openhome.com/_nuxt/Dwr7xqRw.js"
+  },
+  {
+   "rel": "modulepreload",
+   "as": "script",
+   "href": "https://openhome.com/_nuxt/BNX3gPbp.js"
+  },
+  {
+   "rel": "modulepreload",
+   "as": "script",
+   "href": "https://openhome.com/_nuxt/DlV7GyVL.js"
+  },
+  {
+   "rel": "modulepreload",
+   "as": "script",
+   "href": "https://openhome.com/_nuxt/kOhXbgC4.js"
+  },
+  {
+   "rel": "modulepreload",
+   "as": "script",
+   "href": "https://openhome.com/_nuxt/B3JCRrbY.js"
+  },
+  {
+   "rel": "modulepreload",
+   "as": "script",
+   "href": "https://openhome.com/_nuxt/99bLTy2K.js"
+  }
+ ],
+ "contextLog": [
+  {
+   "type": "webgl2",
+   "ok": true,
+   "cls": "",
+   "id": "",
+   "w": 300,
+   "h": 150
+  },
+  {
+   "type": "2d",
+   "ok": true,
+   "cls": "",
+   "id": "rive-hero",
+   "w": 1800,
+   "h": 1000
+  },
+  {
+   "type": "2d",
+   "ok": true,
+   "cls": "",
+   "id": "rive-intro",
+   "w": 1800,
+   "h": 1000
+  },
+  {
+   "type": "2d",
+   "ok": true,
+   "cls": "",
+   "id": "rive-eco",
+   "w": 1800,
+   "h": 1460
+  },
+  {
+   "type": "2d",
+   "ok": true,
+   "cls": "rive-mouth1",
+   "id": "",
+   "w": 1800,
+   "h": 1000
+  },
+  {
+   "type": "2d",
+   "ok": true,
+   "cls": "rive-mouth2",
+   "id": "",
+   "w": 1800,
+   "h": 1000
+  },
+  {
+   "type": "2d",
+   "ok": true,
+   "cls": "rive-mouth3",
+   "id": "",
+   "w": 1800,
+   "h": 1000
+  },
+  {
+   "type": "2d",
+   "ok": true,
+   "cls": "rive-mouth1",
+   "id": "",
+   "w": 1800,
+   "h": 1000
+  },
+  {
+   "type": "2d",
+   "ok": true,
+   "cls": "rive-mouth2",
+   "id": "",
+   "w": 1800,
+   "h": 1000
+  },
+  {
+   "type": "2d",
+   "ok": true,
+   "cls": "rive-mouth3",
+   "id": "",
+   "w": 1800,
+   "h": 1000
+  },
+  {
+   "type": "webgl",
+   "ok": true,
+   "cls": "",
+   "id": "",
+   "w": 300,
+   "h": 150
+  },
+  {
+   "type": "webgl2",
+   "ok": true,
+   "cls": "",
+   "id": "",
+   "w": 300,
+   "h": 150
+  },
+  {
+   "type": "2d",
+   "ok": true,
+   "cls": "",
+   "id": "",
+   "w": 300,
+   "h": 150
+  }
+ ],
+ "network": {
+  "totalsByType": {
+   "document": {
+    "count": 1,
+    "bytes": 32940
+   },
+   "css": {
+    "count": 15,
+    "bytes": 18151
+   },
+   "scripts": {
+    "count": 19,
+    "bytes": 944008
+   },
+   "other(Other)": {
+    "count": 1,
+    "bytes": 1473
+   },
+   "images": {
+    "count": 63,
+    "bytes": 432568
+   },
+   "fonts": {
+    "count": 3,
+    "bytes": 88097
+   },
+   "other(Fetch)": {
+    "count": 4,
+    "bytes": 421116
+   },
+   "other(Ping)": {
+    "count": 2,
+    "bytes": 970
+   },
+   "rive": {
+    "count": 9,
+    "bytes": 220577
+   }
+  },
+  "requestCount": 117,
+  "riveFiles": [
+   {
+    "url": "https://openhome.com/riv/mouths.riv",
+    "bytes": 71511
+   },
+   {
+    "url": "https://openhome.com/riv/mouths.riv",
+    "bytes": 40
+   },
+   {
+    "url": "https://openhome.com/riv/500-api-scroll.riv",
+    "bytes": 148737
+   },
+   {
+    "url": "https://openhome.com/riv/mouths.riv",
+    "bytes": 63
+   },
+   {
+    "url": "https://openhome.com/riv/mouths.riv",
+    "bytes": 39
+   },
+   {
+    "url": "https://openhome.com/riv/mouths.riv",
+    "bytes": 40
+   },
+   {
+    "url": "https://openhome.com/riv/mouths.riv",
+    "bytes": 39
+   },
+   {
+    "url": "https://openhome.com/riv/mouths.riv",
+    "bytes": 68
+   },
+   {
+    "url": "https://openhome.com/riv/mouths.riv",
+    "bytes": 40
+   }
+  ],
+  "largest": [
+   {
+    "url": "https://unpkg.com/@rive-app/canvas@2.18.0/rive.wasm",
+    "type": "Fetch",
+    "mime": "application/wasm",
+    "bytes": 413695
+   },
+   {
+    "url": "https://openhome.com/_nuxt/kOhXbgC4.js",
+    "type": "Script",
+    "mime": "application/javascript",
+    "bytes": 295358
+   },
+   {
+    "url": "https://www.googletagmanager.com/gtag/js?id=G-CX4L74QK5F",
+    "type": "Script",
+    "mime": "application/javascript",
+    "bytes": 195532
+   },
+   {
+    "url": "https://openhome.com/riv/500-api-scroll.riv",
+    "type": "Fetch",
+    "mime": "application/octet-stream",
+    "bytes": 148737
+   },
+   {
+    "url": "https://openhome.com/_nuxt/DircbQ69.js",
+    "type": "Script",
+    "mime": "application/javascript",
+    "bytes": 142037
+   },
+   {
+    "url": "https://www.datocms-assets.com/136400/1791907145-openhome-speaker-awareness.png?auto=format",
+    "type": "Image",
+    "mime": "image/avif",
+    "bytes": 123893
+   },
+   {
+    "url": "https://connect.facebook.net/en_US/fbevents.js",
+    "type": "Script",
+    "mime": "application/x-javascript",
+    "bytes": 117086
+   },
+   {
+    "url": "https://www.datocms-assets.com/136400/1791820062-openhome-system-one.png?auto=format",
+    "type": "Image",
+    "mime": "image/avif",
+    "bytes": 110032
+   },
+   {
+    "url": "https://connect.facebook.net/signals/config/635493422814784?v=2.9.419&r=stable&domain=openhome.com&hme=7459fa3e38c2784dbaf309537bed5fa7e8560fab51fb61e",
+    "type": "Script",
+    "mime": "application/x-javascript",
+    "bytes": 107070
+   },
+   {
+    "url": "https://openhome.com/riv/mouths.riv",
+    "type": "Fetch",
+    "mime": "application/octet-stream",
+    "bytes": 71511
+   },
+   {
+    "url": "https://www.datocms-assets.com/136400/1721075246-home-slide3-2x.jpg?auto=format&fit=max&w=315&dpr=4",
+    "type": "Image",
+    "mime": "image/avif",
+    "bytes": 53059
+   },
+   {
+    "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+    "type": "Font",
+    "mime": "font/woff2",
+    "bytes": 48982
+   },
+   {
+    "url": "https://www.datocms-assets.com/136400/1721075242-home-slide2-2x.jpg?auto=format&fit=max&w=315&dpr=4",
+    "type": "Image",
+    "mime": "image/avif",
+    "bytes": 47827
+   },
+   {
+    "url": "https://www.datocms-assets.com/136400/1721075252-home-slide4-2x.jpg?auto=format&fit=max&w=315&dpr=4",
+    "type": "Image",
+    "mime": "image/avif",
+    "bytes": 35588
+   },
+   {
+    "url": "https://openhome.com/_nuxt/Dva9MBs8.js",
+    "type": "Script",
+    "mime": "application/javascript",
+    "bytes": 35345
+   }
+  ],
+  "imageFormats": [
+   [
+    "image/avif",
+    6
+   ],
+   [
+    "image/svg+xml",
+    18
+   ],
+   [
+    "image/gif",
+    1
+   ],
+   [
+    "image/png",
+    38
+   ]
+  ],
+  "domains": [
+   [
+    "unpkg.com",
+    1
+   ],
+   [
+    "openhome.com",
+    46
+   ],
+   [
+    "www.googletagmanager.com",
+    1
+   ],
+   [
+    "www.datocms-assets.com",
+    22
+   ],
+   [
+    "connect.facebook.net",
+    2
+   ],
+   [
+    "fonts.gstatic.com",
+    1
+   ],
+   [
+    "fonts.googleapis.com",
+    1
+   ],
+   [
+    "stats.g.doubleclick.net",
+    1
+   ],
+   [
+    "www.facebook.com",
+    1
+   ],
+   [
+    "www.google.com.tr",
+    1
+   ],
+   [
+    "analytics.google.com",
+    2
+   ],
+   [
+    "",
+    38
+   ]
+  ]
+ },
+ "bundleKeywordScan": [
+  {
+   "bundle": "DircbQ69.js",
+   "bytes": 387512,
+   "hits": {
+    "ScrollTrigger": 7,
+    "gsap": 86,
+    "pin-spacer": 2,
+    "splitText": 2
+   }
+  },
+  {
+   "bundle": "Dup64bMk.js",
+   "bytes": 12550,
+   "hits": {}
+  },
+  {
+   "bundle": "D3mNQeAM.js",
+   "bytes": 1032,
+   "hits": {}
+  },
+  {
+   "bundle": "D8NO6e_r.js",
+   "bytes": 512,
+   "hits": {}
+  },
+  {
+   "bundle": "C5ox8N_I.js",
+   "bytes": 17763,
+   "hits": {
+    "rive": 8
+   }
+  },
+  {
+   "bundle": "CF1yECaL.js",
+   "bytes": 1623,
+   "hits": {}
+  },
+  {
+   "bundle": "BEn6DBdJ.js",
+   "bytes": 3095,
+   "hits": {}
+  },
+  {
+   "bundle": "DL2twIoi.js",
+   "bytes": 1289,
+   "hits": {}
+  },
+  {
+   "bundle": "Dva9MBs8.js",
+   "bytes": 108471,
+   "hits": {
+    "rive": 42,
+    "webgl": 3,
+    "canvas2d": 1
+   }
+  },
+  {
+   "bundle": "B-unwE9V.js",
+   "bytes": 2004,
+   "hits": {}
+  },
+  {
+   "bundle": "5230ee29-6cfd-48e9-b254-c6b0bca74373.json",
+   "bytes": 3476,
+   "hits": {}
+  },
+  {
+   "bundle": "Dwr7xqRw.js",
+   "bytes": 11897,
+   "hits": {}
+  },
+  {
+   "bundle": "BNX3gPbp.js",
+   "bytes": 60038,
+   "hits": {
+    "gsap": 21,
+    "rive": 2
+   }
+  },
+  {
+   "bundle": "DlV7GyVL.js",
+   "bytes": 24500,
+   "hits": {
+    "rive": 4
+   }
+  },
+  {
+   "bundle": "B3JCRrbY.js",
+   "bytes": 1109,
+   "hits": {}
+  },
+  {
+   "bundle": "kOhXbgC4.js",
+   "bytes": 937921,
+   "hits": {
+    "spline": 26
+   }
+  },
+  {
+   "bundle": "99bLTy2K.js",
+   "bytes": 1334,
+   "hits": {}
+  }
+ ]
+}

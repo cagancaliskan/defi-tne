@@ -1,0 +1,24 @@
+-- 1017 · the invoice issue job (Round 4 · Part 3 · Stage A, lane L0 governance; plan "PART 3",
+-- Migrations: one job kind per file, all created by L0 so no lane races on enum order). Owner
+-- I-admin (the 10xx ops range: job kinds), written for L9.
+--
+-- WHAT THIS FILE DOES. One job-kind slot for `invoice_issue` (`lib/jobs/invoice-issue.ts`), so it
+-- is queued, recorded in ops.job_run and run by `pnpm clock advance` like every other job (ADR-17).
+-- Schedule in vercel.json: at :05, :20, :35 and :50 (`5,20,35,50 * * * *`). The job is the invoice
+-- issuer: invoices are issued after the commit that earned them, never inside it. It takes the
+-- `pending` rows of both invoice tables (0611) in key order `fee:<assessment>:<side>`, issues them
+-- through the invoicing adapter with an idempotency key, stores the PDF as a `core.document`, and
+-- marks the row `issued` or `failed`; a TR party without tax details leaves the row waiting as
+-- `tax_identity_missing`. Until L9 invoicing and tax fills it, the registry's stub returns a zero
+-- summary with `detail.pending`.
+--
+-- Appended, never inserted: it follows 1016's `kyb_poll` (tests/db/enums.test.ts compares label
+-- ORDER). ONE value per migration. The value is not used in this file, so the migration's own
+-- transaction is enough. No table or column is added; the Drizzle enum mirror
+-- (lib/db/schema/enums.ts) carries the new label. Idempotent.
+--
+-- FRESH vs LIVE: needs only 0003 (ops.job_kind) and 1016; on a live database it appends one label
+-- and touches no row. The tables the job reads arrive with 0114 (tenant tax identity) and 0611
+-- (invoice tax columns, status `pending|issued|failed`).
+
+ALTER TYPE ops.job_kind ADD VALUE IF NOT EXISTS 'invoice_issue';

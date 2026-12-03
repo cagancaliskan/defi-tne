@@ -1,0 +1,493 @@
+[WebServer] $ tsx scripts/ports.ts 3100
+[WebServer] $ pnpm gen && next build
+[WebServer] $ tsx scripts/merge-messages.ts && tsx scripts/gen-barrels.ts
+[WebServer] Turbopack build encountered 1 warning:
+[WebServer] ./lib/jobs/audit.ts:339:15
+[WebServer] Warning: Dynamic filesystem access causes tracing of the whole project
+[WebServer]   337 |   if (!isProductionEnv(env)) return { ok: true, dir: configured ?? '.data/audit-ship' }
+[WebServer]   338 |   if (configured === null) return { ok: false, reason: 'unset_in_production', dir: null }
+[WebServer] > 339 |   const abs = resolve(configured)
+[WebServer]       |               ^^^^^^^^^^^^^^^^^^^
+[WebServer]   340 |   const temporary = [resolve(tmp), '/tmp', '/var/tmp', '/dev/shm'].some((t) => abs === t ...
+[WebServer]   341 |   if (temporary) return { ok: false, reason: 'temporary_directory', dir: configured }
+[WebServer]   342 |   return { ok: true, dir: configured }
+[WebServer] 
+[WebServer] Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+[WebServer] This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+[WebServer] This can slow down deployments or lead to failures when size limits are exceeded.
+[WebServer] To resolve this, you can
+[WebServer] - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+[WebServer] - only use them in development, or
+[WebServer] - opt out by adding an ignore comment to the highlighted call: path.resolve(/*turbopackIgnore: true*/ ...), or
+[WebServer] - remove them.
+[WebServer] 
+[WebServer] Import traces:
+[WebServer]   App Route:
+[WebServer]     ./lib/jobs/audit.ts
+[WebServer]     ./lib/jobs/registry.ts
+[WebServer]     ./lib/jobs/runner.ts
+[WebServer]     ./app/api/jobs/[kind]/route.ts
+[WebServer] 
+[WebServer]   Server Component:
+[WebServer]     ./lib/jobs/audit.ts
+[WebServer]     ./lib/jobs/registry.ts
+[WebServer]     ./lib/queries/admin/jobs.ts
+[WebServer]     ./lib/queries/staff/admin.ts
+[WebServer]     ./lib/queries/staff/work-queue.ts
+[WebServer]     ./app/[locale]/(staff)/compliance/page.tsx
+[WebServer] 
+[WebServer] 
+[WebServer] $ next start -p 3100
+
+Running 273 tests using 1 worker
+
+  ✓    1 [tr] › e2e/journeys/budgets.spec.ts:125:7 › the measure is live › FIXTURE_HTML gives the pinned numbers, and a page with no name and no marker is air (390ms)
+  ✓    2 [tr] › e2e/journeys/budgets.spec.ts:146:7 › the measure is live › FIXTURE_DELTA_HTML: a mark inside [data-delta] is not a series hue, the series mark still is (74ms)
+  ✓    3 [tr] › e2e/journeys/budgets.spec.ts:153:7 › the measure is live › FIXTURE_CHROME_HTML: the shell chrome inside <main> is counted and found (73ms)
+
+BUDGETS · tr · 69 pages · 80 sheets · 366 measurements · 5 failing · 0 held as debt
+✗ S27d compliance.root#sheet:waitlist · HC · 1440 · controls before the first fold 15 > 8 · filled 2 > 1 · filled 2, not exactly 1 (and no [data-sheet-next] / [data-sheet-nothing] sentence)
+✗ S27d compliance.root#sheet:waitlist · HC · 390 · controls before the first fold 15 > 8 · filled 2 > 1 · filled 2, not exactly 1 (and no [data-sheet-next] / [data-sheet-nothing] sentence)
+✗ S27k compliance.root#sheet:terms · HC · 390 · fold action: 14 px past the viewport's bottom
+✗ S38 index.rules#sheet:propose · IA · 1440 · fold sticky: 328 px past the first screen · codes on screen: r_out
+✗ S38 index.rules#sheet:propose · IA · 390 · fold sticky: 350 px past the viewport's bottom · codes on screen: r_out
+
+  ✘    4 [tr] › e2e/journeys/budgets.spec.ts:180:7 › budgets › every page and sheet inside its budget, as the seats that act, at 1440 and 390 (9.2m)
+  ✓    5 [tr] › e2e/journeys/charts.spec.ts:212:7 › charts › 1 · Simple renders for a licensee: the line, the ring, one display figure, ranges with six days (2.6s)
+  ✓    6 [tr] › e2e/journeys/charts.spec.ts:259:7 › charts › 2 · the fold: the headline, its change and the plot are in the first screen; the tab budget (2.6s)
+  ✓    7 [tr] › e2e/journeys/charts.spec.ts:296:7 › charts › 3 · the slider steps through published days by keyboard, and nothing on the page moves (1.3s)
+  ✓    8 [tr] › e2e/journeys/charts.spec.ts:341:7 › charts › 4 · the mode link opens Technical and the device remembers the CLICK, never a shared URL (6.2s)
+  ✓    9 [tr] › e2e/journeys/charts.spec.ts:379:7 › charts › 5 · Technical owns the screen: the document does not scroll, the plot is tall (1.5s)
+  ✓   10 [tr] › e2e/journeys/charts.spec.ts:406:7 › charts › 6 · indicators name their period in the interval's unit; VWAP is not offered, and says why (1.8s)
+  ✓   11 [tr] › e2e/journeys/charts.spec.ts:436:7 › charts › 7 · candles need a week; Day on candles falls back to a line — each with its notice (2.0s)
+  ✓   12 [tr] › e2e/journeys/charts.spec.ts:462:7 › charts › 8 · keys typed into a note never reach the chart: "/" does not open Indicators, Backspace does not delete (1.5s)
+  ✓   13 [tr] › e2e/journeys/charts.spec.ts:495:7 › charts › 9 · full screen keeps the Indicators dialog visible and focused (2.0s)
+  ✓   14 [tr] › e2e/journeys/charts.spec.ts:530:7 › charts › 10 · refused readers get today's page and no chart point; nobody outside the index gets a percentile or a party (9.6s)
+  ✓   15 [tr] › e2e/journeys/charts.spec.ts:581:7 › charts › 11 · no third-party request anywhere on the chart's path — and /method names the software with a plain, referrer-free link (4.2s)
+  ✓   16 [tr] › e2e/journeys/charts.spec.ts:611:7 › charts › 12 · no console error or warning, and no page error, in either mode (2.4s)
+  ✓   17 [tr] › e2e/journeys/charts.spec.ts:629:7 › charts › 13 · EN and TR print the same numbers: the Simple table, the ticks, the Technical legend (4.3s)
+  ✓   18 [tr] › e2e/journeys/charts.spec.ts:650:7 › charts › 14 · the tables: one row per published day in range, column provenance, amber only on transacted (2.5s)
+  ✓   19 [tr] › e2e/journeys/charts.spec.ts:677:7 › charts › 15 · thin: two published days are a list and one sentence, with no mode link (2.1s)
+  ✓   20 [tr] › e2e/journeys/charts.spec.ts:696:7 › charts › 16 · the Index page: Simple with the band by default; Technical alone, with no market, list rate or image (3.8s)
+  ✓   21 [tr] › e2e/journeys/charts.spec.ts:740:7 › charts › 17 · phone: a readable Simple plot, reachable ranges; Technical reflows at 390 and 320 (3.8s)
+  ✓   22 [tr] › e2e/journeys/charts.spec.ts:782:7 › charts › 18 · the engine is only ever downloaded for Technical (2.4s)
+  ✓   23 [tr] › e2e/journeys/charts.spec.ts:804:7 › charts › 19 · Save and Copy image: a licensee has them; a verified customer, the regulator and the index admin do not (8.0s)
+  ✓   24 [tr] › e2e/journeys/charts.spec.ts:856:7 › charts › 20 · charts are two clicks from the menu: Prices → a row → the chart; a stranger is told who sees it (9.9s)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓   25 [tr] › e2e/journeys/passkey.spec.ts:66:7 › passkeys › two-step on → confirm it's you → add a passkey → sign in with it, no code step (5.2s)
+  ✓   26 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › home · / (1.9s)
+  ✓   27 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › contact · /contact (1.5s)
+  -   28 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › joinWaitlist · /contact?about=waitlist
+  -   29 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › forProviders · /contact?about=provider
+  ✓   30 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › auth.login · /login (1.5s)
+  ✓   31 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › auth.signup · /signup (1.5s)
+  ✓   32 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › auth.waitlist · /waitlist (1.6s)
+  ✓   33 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › auth.invite · /invite/:token (1.4s)
+  ✓   34 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › auth.forgot · /forgot (1.4s)
+  ✓   35 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › auth.reset · /reset/:token (1.4s)
+  ✓   36 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › auth.resetLegacy · /reset (1.4s)
+  ✓   37 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › auth.verifyEmail · /verify/:token (1.4s)
+  ✓   38 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › auth.mfa · /mfa (1.4s)
+  ✓   39 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › auth.subscribe · /subscribe/:token (1.4s)
+  ✓   40 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › auth.unsubscribe · /unsubscribe/:token (1.4s)
+  ✓   41 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › account.security · /account/security (14.5s)
+  ✓   42 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › account.confirm · /account/confirm (2.8s)
+  ✓   43 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › method · /method (1.5s)
+  ✓   44 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.root · /register (3.3s)
+  ✓   45 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.commitments · /register/commitments (3.4s)
+  ✓   46 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.commitmentNew · /register/commitments/new (2.6s)
+  ✓   47 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.commitment · /register/commitments/:id (3.2s)
+  ✓   48 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.commitmentEdit · /register/commitments/:id/edit (2.8s)
+  ✓   49 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.reports · /register/reports (3.3s)
+  -   50 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.commitmentTerm · /register/commitments/:id/edit?term=:term
+  -   51 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.verifyMode · /register/commitments/:id?verify=1
+  -   52 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.accounting · /register/commitments?view=accounting
+  ✓   53 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.spend · /register/spend (3.2s)
+  -   54 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.spendView · /register/spend?view=:v
+  -   55 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.spendBy · /register/spend?by=:by
+  -   56 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.spendGroup · /register/spend?by=:by&sheet=group&key=:key
+  -   57 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.spendRules · /register/spend?sheet=rules
+  -   58 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.report · /register/reports?sheet=report&id=:id
+  -   59 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.weeklySummary · /register/reports?sheet=weekly&week=:week
+  -   60 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.generate · /register/reports?sheet=generate&kind=:kind
+  -   61 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.orderFormUpload · /register/commitments/order-form
+  -   62 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.commitmentOrderForm · /register/commitments/:id/order-form
+  ✓   63 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.commitmentsExport · /register/commitments/export (224ms)
+  ✓   64 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.accountingExport · /register/commitments/export/accounting (461ms)
+  -   65 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.usageCsv · /register/usage-csv
+  ✓   66 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root · /settings (13.4s)
+  -   67 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.section · /settings?section=:s
+  ✓   68 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.auditExport · /settings/audit/export (198ms)
+  ✓   69 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.root · /market (3.1s)
+  ✓   70 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.transferNew · /market/transfers/new (2.7s)
+  ✓   71 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.evidence · /market/evidence/:packId (2.2s)
+  -   72 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.evidenceJson · /market/evidence/:packId/json
+  ✓   73 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.document · /market/documents/:id (2.4s)
+  ✓   74 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.export · /market/export (301ms)
+  -   75 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.sheet · /market?sheet=:kind&id=:id
+  -   76 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.view · /market?view=:v
+  -   77 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.buy · /market?sheet=buy&id=:listingId
+  -   78 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.ask · /market?i=:i&sheet=ask
+  -   79 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.instrument · /market?i=:i
+  -   80 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.follow · /market?sheet=follow
+  ✓   81 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.root · /desk (1.9s)
+  ✓   82 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.reports · /desk/reports (2.1s)
+  -   83 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.sheet · /desk?sheet=:kind&id=:id
+  ✓   84 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.deals · /desk/deals (2.3s)
+  -   85 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.authorityEvidence · /desk/authorities/:id/evidence
+  ✓   86 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.providers · /desk/providers (2.1s)
+  ✓   87 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.transfers · /desk/transfers (2.7s)
+  ✓   88 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.rates · /desk/rates (2.0s)
+  -   89 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.transfer · /desk/transfers?sheet=transfer&id=:id
+  -   90 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.deal · /desk/deals?sheet=deal&id=:id
+  -   91 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.lead · /desk/deals?view=:view&sheet=lead&id=:id
+  -   92 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.provider · /desk/providers?sheet=provider&id=:p
+  -   93 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.enquiry · /desk/deals?view=enquiries&sheet=enquiry&id=:id
+  ✓   94 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.root · /compliance (2.4s)
+  -   95 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.sheet · /compliance?sheet=:kind&id=:id
+  -   96 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.haltNew · /compliance/records?view=halts&sheet=halt-new
+  -   97 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.haltSheet · /compliance/records?view=halts&sheet=halt&id=:id
+  -   98 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.termsOrderForm · /compliance/terms/:id/order-form
+  ✓   99 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.members · /compliance/members (2.3s)
+  ✓  100 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.records · /compliance/records (2.1s)
+  ✓  101 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.recordsExport · /compliance/records/export (209ms)
+  -  102 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.member · /compliance/members?sheet=member&id=:id
+  -  103 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.membersFind · /compliance/members/find
+  ✓  104 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › index.root · /index (2.0s)
+  -  105 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › index.sheet · /index?sheet=:kind&id=:id
+  ✓  106 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › index.seriesList · /index/series (2.5s)
+  ✓  107 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › index.series · /index/series/:id (3.1s)
+  -  108 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › index.publication · /index/series/:series?sheet=day&date=:date
+  ✓  109 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › index.inputs · /index/inputs (2.4s)
+  ✓  110 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › index.rules · /index/rules (2.5s)
+  ✓  111 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › index.governance · /index/governance (2.2s)
+  ✓  112 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › series · /series/:id (1.8s)
+  ✓  113 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › prices · /series (2.2s)
+  ✓  114 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › provider.root · /provider (2.5s)
+  -  115 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › provider.sheet · /provider?sheet=:kind&id=:id
+  ✓  116 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › provider.record · /provider/record (12.8s)
+  ✓  117 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › provider.briefing · /provider/briefing (1.9s)
+  ✓  118 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.root · /admin (2.3s)
+  ✓  119 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.orgs · /admin/orgs (1.8s)
+  ✓  120 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.audit · /admin/audit (2.3s)
+  ✓  121 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.rules · /admin/rules (1.9s)
+  ✓  122 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.tools · /admin/tools (2.3s)
+  ✓  123 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.auditExport · /admin/audit/export (95ms)
+  -  124 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.org · /admin/orgs?sheet=org&id=:id
+  -  125 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.person · /admin/orgs?view=people&sheet=person&id=:id
+  -  126 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.rule · /admin/rules?sheet=rule&id=:id
+  ✓  127 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › regulator · /regulator (1.8s)
+  -  128 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › dev.components · /dev/components
+  -  129 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › dev.reference · /dev/reference
+  -  130 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › outside.report · /r/:id
+  -  131 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › outside.reportPdf · /api/r/:id/pdf
+  -  132 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › outside.reportCsv · /api/r/:id/csv
+  -  133 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › outside.reportJson · /api/r/:id/json
+  -  134 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › outside.indexPoint · /api/v1/index/:series/:date
+  -  135 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › outside.indexHistory · /api/v1/index/:series/history
+  -  136 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › outside.indexRestatements · /api/v1/index/restatements
+  -  137 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › outside.jobs · /api/jobs/:kind
+  -  138 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › outside.auth · /api/auth
+  -  139 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › outside.errorReference · /api/errors/:digest
+  -  140 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › outside.regulatorCsv · /api/regulator/:view
+  ✓  141 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.root#sheet:transfer · /market?sheet=transfer&id=:id (3.0s)
+  ✓  142 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.root#sheet:transfer:slice · /market?sheet=transfer&id=:id (3.0s)
+  ✓  143 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.root#sheet:request · /market?sheet=request&id=:id (2.7s)
+  ✓  144 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.root#sheet:transfer:bad-id · /market?sheet=transfer&id=bad-id (3.1s)
+  ✓  145 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.root#sheet:activity · /market?i=vertex_gsu&sheet=activity (3.2s)
+  ✓  146 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.root#sheet:ask · /market?i=openai_gc&sheet=ask (2.9s)
+  ✓  147 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.root#sheet:follow · /market?sheet=follow (2.9s)
+  ✓  148 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.root#sheet:buy · /market?sheet=buy&id=:listingId (2.9s)
+  ✓  149 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.root#sheet:buy:not-offered · /market?sheet=buy&id=:listingId (2.9s)
+  ✓  150 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.commitment#verify · /register/commitments/:id?verify=1 (3.1s)
+  ✓  151 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.commitments#view:accounting · /register/commitments?view=accounting (3.0s)
+  ✓  152 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.commitmentEdit#term · /register/commitments/:id/edit?term=committed_rate (2.5s)
+  ✓  153 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.spend#sheet:group · /register/spend?by=team&sheet=group&key=:key (2.8s)
+  ✓  154 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.spend#sheet:rules · /register/spend?sheet=rules (2.8s)
+  ✓  155 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.reports#sheet:report · /register/reports?sheet=report&id=:id (3.5s)
+  ✓  156 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.reports#sheet:weekly · /register/reports?sheet=weekly&week=:week (3.6s)
+  ✓  157 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.reports#sheet:generate · /register/reports?sheet=generate&kind=monthly (3.0s)
+  ✓  158 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#sheet:verify · /settings?section=company&sheet=verify (2.5s)
+  ✓  159 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#sheet:invite · /settings?section=people&sheet=invite (2.7s)
+  ✓  160 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#sheet:roles · /settings?section=people&sheet=roles (13.3s)
+  ✓  161 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#sheet:authority · /settings?section=people&sheet=authority (2.6s)
+  ✓  162 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#sheet:member:bad-id · /settings?section=people&sheet=member&id=bad-id (2.6s)
+  ✓  163 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#sheet:connect · /settings?section=connections&sheet=connect (2.8s)
+  ✓  164 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#sheet:upload · /settings?section=connections&sheet=upload (2.9s)
+  ✓  165 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#sheet:payout · /settings?section=payments&sheet=payout (2.4s)
+  ✓  166 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#sheet:payment-method · /settings?section=payments&sheet=payment-method (2.5s)
+  ✓  167 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#sheet:read:finality · /settings?section=agreements&sheet=read&id=finality (2.3s)
+  ✓  168 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#sheet:read:nda · /settings?section=agreements&sheet=read&id=nda (2.5s)
+  ✓  169 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#edit:details · /settings?section=company&edit=details (2.5s)
+  ✓  170 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#sheet:departments · /settings?section=people&sheet=departments (2.6s)
+  ✓  171 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#sheet:department · /settings?section=people&sheet=department&id=:id (2.6s)
+  ✓  172 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.root#sheet:transfer · /desk?sheet=transfer&id=:id (2.7s)
+  ✓  173 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.root#sheet:transfer:slice · /desk?sheet=transfer&id=:id (2.5s)
+  ✓  174 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.root#sheet:transfer:bad-id · /desk?sheet=transfer&id=bad-id (2.0s)
+  ✓  175 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.root#sheet:holds · /compliance?sheet=holds&id=:id (2.8s)
+  ✓  176 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.root#sheet:kyb · /compliance?sheet=kyb&id=:id (2.8s)
+  ✓  177 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.root#sheet:payouts · /compliance?sheet=payouts&id=:id (2.5s)
+  ✓  178 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › index.root#sheet:pack · /index?sheet=pack&id=:id (3.0s)
+  ✓  179 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › provider.root#sheet:request · /provider?sheet=request&id=:id (3.2s)
+  ✓  180 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › provider.root#sheet:request:slice · /provider?sheet=request&id=:id (3.3s)
+  ✓  181 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › provider.root#sheet:request:carve-out · /provider?sheet=request&id=:id (3.2s)
+  ✓  182 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.transfers#sheet:transfer · /desk/transfers?sheet=transfer&id=:id (2.9s)
+  ✓  183 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.transfers#sheet:transfer:consent · /desk/transfers?sheet=transfer&id=:id (2.7s)
+  ✓  184 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.deals#sheet:lead · /desk/deals?view=sellers&sheet=lead&id=:id (2.4s)
+  ✓  185 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.members#sheet:member · /compliance/members?sheet=member&id=:id (2.6s)
+  ✓  186 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.orgs#sheet:person · /admin/orgs?view=people&sheet=person&id=:id (1.9s)
+  ✓  187 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.deals#sheet:enquiry · /desk/deals?view=enquiries&sheet=enquiry&id=:id (2.9s)
+  ✓  188 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.orgs#sheet:new-org · /admin/orgs?sheet=new-org (2.0s)
+  ✓  189 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.rules#sheet:new-rule · /admin/rules?sheet=new-rule (2.1s)
+  ✓  190 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › index.seriesList#sheet:new-series · /index/series?sheet=new-series (2.5s)
+  ✓  191 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › contact#about:waitlist · /contact?about=waitlist (1.5s)
+  ✓  192 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › contact#about:provider · /contact?about=provider (1.5s)
+  ✓  193 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.deals#sheet:deal · /desk/deals?sheet=deal&id=:id (2.4s)
+  ✓  194 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.providers#sheet:provider · /desk/providers?sheet=provider&id=azure_foundry (2.1s)
+  ✓  195 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.providers#sheet:provider:bad-id · /desk/providers?sheet=provider&id=no-such-provider (2.0s)
+  ✓  196 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.records#sheet:halt-new · /compliance/records?view=halts&sheet=halt-new (2.5s)
+  ✓  197 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.records#sheet:halt · /compliance/records?view=halts&sheet=halt&id=:id (3.0s)
+  ✓  198 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.orgs#sheet:org · /admin/orgs?sheet=org&id=:id (2.8s)
+  ✓  199 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › index.series#sheet:day · /index/series/:series?sheet=day&date=:date (3.2s)
+  ✓  200 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.rules#sheet:rule · /admin/rules?sheet=rule&id=:id (2.0s)
+  ✓  201 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.reports#sheet:statement · /desk/reports?sheet=statement (2.0s)
+  ✓  202 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.rates#sheet:add · /desk/rates?sheet=add (1.9s)
+  ✓  203 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.providers#sheet:new-person · /desk/providers?view=people&sheet=new-person (2.4s)
+  ✓  204 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.records#sheet:rule-change · /compliance/records?view=rules&sheet=rule-change (2.3s)
+  ✓  205 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.root#sheet:waitlist · /compliance?sheet=waitlist&id=:id (2.5s)
+  ✓  206 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.root#sheet:sanctions · /compliance?sheet=sanctions&id=:id (2.8s)
+  ✓  207 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.root#sheet:provenance · /compliance?sheet=provenance&id=:id (2.5s)
+  ✓  208 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.root#sheet:tm · /compliance?sheet=tm&id=:id (2.5s)
+  ✓  209 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.root#sheet:appeals · /compliance?sheet=appeals&id=:id (2.5s)
+  ✓  210 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.root#sheet:ladder · /compliance?sheet=ladder&id=:id (2.5s)
+  ✓  211 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.root#sheet:lift · /compliance?sheet=lift&id=:id (2.7s)
+  ✓  212 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.root#sheet:terms · /compliance?sheet=terms&id=:id (2.7s)
+  ✓  213 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#sheet:source · /settings?section=connections&sheet=source&id=:id (3.7s)
+  ✓  214 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#sheet:provider-account · /settings?section=connections&sheet=provider-account (2.8s)
+  ✓  215 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › index.inputs#sheet:intake · /index/inputs?sheet=intake&id=:id (3.0s)
+  ✓  216 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › index.rules#sheet:proposal · /index/rules?sheet=proposal&id=:id (2.5s)
+  ✓  217 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › index.rules#sheet:propose · /index/rules?sheet=propose (2.5s)
+  ✓  218 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › index.governance#sheet:entity · /index/governance?sheet=entity (2.3s)
+  ✓  219 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › index.governance#sheet:attestation · /index/governance?sheet=attestation (2.3s)
+  ✓  220 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › index.governance#sheet:conflict · /index/governance?sheet=conflict (13.0s)
+  ✓  221 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › index.governance#sheet:barrier-test · /index/governance?sheet=barrier-test (2.3s)
+  ✓  222 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › index.governance#sheet:licence · /index/governance?sheet=licence (2.5s)
+  ✓  223 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › index.governance#sheet:fallback · /index/governance?sheet=fallback (2.2s)
+  ✓  224 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › index.governance#sheet:cessation · /index/governance?sheet=cessation (2.2s)
+  ✓  225 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.root#tab:open · /market?view=open (3.2s)
+  ✓  226 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.root#tab:history · /market?view=history (2.5s)
+  ✓  227 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.root#tab:money · /market?view=money (2.4s)
+  ✓  228 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.spend#tab:spend · /register/spend?view=spend (3.1s)
+  ✓  229 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.spend#tab:price · /register/spend?view=price (3.1s)
+  ✓  230 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#tab:company · /settings?section=company (2.8s)
+  ✓  231 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#tab:people · /settings?section=people (2.9s)
+  ✓  232 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#tab:connections · /settings?section=connections (3.1s)
+  ✓  233 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#tab:payments · /settings?section=payments (2.7s)
+  ✓  234 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#tab:agreements · /settings?section=agreements (2.5s)
+  ✓  235 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#tab:security · /settings?section=security (3.0s)
+  ✓  236 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.transfers#tab:open · /desk/transfers?view=open (13.2s)
+  ✓  237 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.transfers#tab:ended · /desk/transfers?view=ended (2.0s)
+  ✓  238 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.deals#tab:deals · /desk/deals?view=deals (2.3s)
+  ✓  239 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.deals#tab:sellers · /desk/deals?view=sellers (2.3s)
+  ✓  240 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.deals#tab:buyers · /desk/deals?view=buyers (2.3s)
+  ✓  241 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.deals#tab:enquiries · /desk/deals?view=enquiries (2.3s)
+  ✓  242 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.providers#tab:providers · /desk/providers?view=providers (2.0s)
+  ✓  243 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.providers#tab:people · /desk/providers?view=people (2.5s)
+  ✓  244 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.rates#tab:list · /desk/rates?view=list (1.9s)
+  ✓  245 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.rates#tab:models · /desk/rates?view=models (1.9s)
+  ✓  246 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.rates#tab:fx · /desk/rates?view=fx (1.9s)
+  ✓  247 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.reports#tab:weekly · /desk/reports?view=weekly (2.1s)
+  ✓  248 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.reports#tab:reconciliation · /desk/reports?view=reconciliation (2.4s)
+  ✓  249 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.reports#tab:renewals · /desk/reports?view=renewals (1.9s)
+  ✓  250 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.reports#tab:registers · /desk/reports?view=registers (2.0s)
+  ✓  251 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.records#tab:screening · /compliance/records?view=screening (1.9s)
+  ✓  252 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.records#tab:decisions · /compliance/records?view=decisions (1.9s)
+  ✓  253 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.records#tab:penalties · /compliance/records?view=penalties (1.9s)
+  ✓  254 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.records#tab:halts · /compliance/records?view=halts (2.5s)
+  ✓  255 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.records#tab:limits · /compliance/records?view=limits (1.9s)
+  ✓  256 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.records#tab:rules · /compliance/records?view=rules (2.3s)
+  ✓  257 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.root#tab:needs · /admin?view=needs (2.3s)
+  ✓  258 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.root#tab:jobs · /admin?view=jobs (1.9s)
+  ✓  259 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.orgs#tab:orgs · /admin/orgs?view=orgs (1.8s)
+  ✓  260 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.orgs#tab:people · /admin/orgs?view=people (1.8s)
+  ✓  261 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.rules#tab:instruments · /admin/rules?view=instruments (1.9s)
+  ✓  262 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.rules#tab:features · /admin/rules?view=features (1.9s)
+  ✓  263 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.rules#tab:roles · /admin/rules?view=roles (1.9s)
+  ✓  264 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.audit#tab:chains · /admin/audit?view=chains (2.3s)
+  ✓  265 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.audit#tab:barrier · /admin/audit?view=barrier (1.8s)
+  ✓  266 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.audit#tab:acting · /admin/audit?view=acting (1.9s)
+  ✓  267 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › index.inputs#tab:intake · /index/inputs?view=intake (2.4s)
+  ✓  268 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › index.inputs#tab:reference · /index/inputs?view=reference (2.5s)
+  ✓  269 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › regulator#tab:activity · /regulator?view=activity (1.8s)
+  ✓  270 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › regulator#tab:transfers · /regulator?view=transfers (2.2s)
+  ✓  271 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › regulator#tab:participants · /regulator?view=participants (2.2s)
+  ✓  272 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › regulator#tab:index · /regulator?view=index (2.2s)
+  ✓  273 [tr] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › regulator#tab:halts · /regulator?view=halts (2.1s)
+
+
+  1) [tr] › e2e/journeys/budgets.spec.ts:180:7 › budgets › every page and sheet inside its budget, as the seats that act, at 1440 and 390 
+
+    Error: S27d compliance.root#sheet:waitlist · HC · 1440 · tr
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Array []
+    + Array [
+    +   "controls before the first fold 15 > 8",
+    +   "filled 2 > 1",
+    +   "filled 2, not exactly 1 (and no [data-sheet-next] / [data-sheet-nothing] sentence)",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: S27d compliance.root#sheet:waitlist · HC · 390 · tr
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Array []
+    + Array [
+    +   "controls before the first fold 15 > 8",
+    +   "filled 2 > 1",
+    +   "filled 2, not exactly 1 (and no [data-sheet-next] / [data-sheet-nothing] sentence)",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: S27k compliance.root#sheet:terms · HC · 390 · tr
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "fold action: 14 px past the viewport's bottom",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: S38 index.rules#sheet:propose · IA · 1440 · tr
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "fold sticky: 328 px past the first screen",
+    +   "codes on screen: r_out",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: S38 index.rules#sheet:propose · IA · 390 · tr
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "fold sticky: 350 px past the viewport's bottom",
+    +   "codes on screen: r_out",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error Context: test-results/journeys-budgets-budgets-e-87ef3-ts-that-act-at-1440-and-390-tr/error-context.md
+
+    Error Context: test-results/journeys-budgets-budgets-e-87ef3-ts-that-act-at-1440-and-390-tr/error-context.md
+
+    Error Context: test-results/journeys-budgets-budgets-e-87ef3-ts-that-act-at-1440-and-390-tr/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journeys-budgets-budgets-e-87ef3-ts-that-act-at-1440-and-390-tr/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journeys-budgets-budgets-e-87ef3-ts-that-act-at-1440-and-390-tr/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Slow test file: [tr] › e2e/journeys/budgets.spec.ts (9.2m)
+  Slow test file: [tr] › e2e/journeys/smoke.spec.ts (8.7m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 failed
+    [tr] › e2e/journeys/budgets.spec.ts:180:7 › budgets › every page and sheet inside its budget, as the seats that act, at 1440 and 390 
+  55 skipped
+  217 passed (21.0m)

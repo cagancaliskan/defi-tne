@@ -1,0 +1,117 @@
+{
+ "description": "Jump from scrollY a to b in one step, then screenshots at increasing delays: if the destination state is already final at ~0-80ms the state is a function of scroll position; if it evolves over ~1s it is a time-based tween (or smoothed).",
+ "frames": [
+  {
+   "file": "sdk-jump-up-0000.jpg",
+   "tag": "up",
+   "from": 4700,
+   "to": 5360,
+   "msAfterJump": 0
+  },
+  {
+   "file": "sdk-jump-up-0081.jpg",
+   "tag": "up",
+   "from": 4700,
+   "to": 5360,
+   "msAfterJump": 81
+  },
+  {
+   "file": "sdk-jump-up-0164.jpg",
+   "tag": "up",
+   "from": 4700,
+   "to": 5360,
+   "msAfterJump": 164
+  },
+  {
+   "file": "sdk-jump-up-0303.jpg",
+   "tag": "up",
+   "from": 4700,
+   "to": 5360,
+   "msAfterJump": 303
+  },
+  {
+   "file": "sdk-jump-up-0503.jpg",
+   "tag": "up",
+   "from": 4700,
+   "to": 5360,
+   "msAfterJump": 503
+  },
+  {
+   "file": "sdk-jump-up-0803.jpg",
+   "tag": "up",
+   "from": 4700,
+   "to": 5360,
+   "msAfterJump": 803
+  },
+  {
+   "file": "sdk-jump-up-1202.jpg",
+   "tag": "up",
+   "from": 4700,
+   "to": 5360,
+   "msAfterJump": 1202
+  },
+  {
+   "file": "sdk-jump-up-1800.jpg",
+   "tag": "up",
+   "from": 4700,
+   "to": 5360,
+   "msAfterJump": 1800
+  },
+  {
+   "file": "sdk-jump-down-0000.jpg",
+   "tag": "down",
+   "from": 5360,
+   "to": 4700,
+   "msAfterJump": 0
+  },
+  {
+   "file": "sdk-jump-down-0083.jpg",
+   "tag": "down",
+   "from": 5360,
+   "to": 4700,
+   "msAfterJump": 83
+  },
+  {
+   "file": "sdk-jump-down-0161.jpg",
+   "tag": "down",
+   "from": 5360,
+   "to": 4700,
+   "msAfterJump": 161
+  },
+  {
+   "file": "sdk-jump-down-0303.jpg",
+   "tag": "down",
+   "from": 5360,
+   "to": 4700,
+   "msAfterJump": 303
+  },
+  {
+   "file": "sdk-jump-down-0503.jpg",
+   "tag": "down",
+   "from": 5360,
+   "to": 4700,
+   "msAfterJump": 503
+  },
+  {
+   "file": "sdk-jump-down-0803.jpg",
+   "tag": "down",
+   "from": 5360,
+   "to": 4700,
+   "msAfterJump": 803
+  },
+  {
+   "file": "sdk-jump-down-1201.jpg",
+   "tag": "down",
+   "from": 5360,
+   "to": 4700,
+   "msAfterJump": 1201
+  },
+  {
+   "file": "sdk-jump-down-1803.jpg",
+   "tag": "down",
+   "from": 5360,
+   "to": 4700,
+   "msAfterJump": 1803
+  }
+ ]
+}

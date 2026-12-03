@@ -1,0 +1,40 @@
+-- 0904 · compliance — the applicant's own session cannot read its screening (08 §2.1; tipping
+-- off). Owner P5-H. Wave 0, 24 Sep 2026 (the adversarial verifier's finding #3).
+--
+-- THE DEFECT. 0012 granted app_tenant SELECT on every compliance table, and 0013 put the
+-- own-tenant policy (`tenant_rw`, a SELECT policy since 0023) on each one that carries a
+-- tenant_id. So a customer session could run
+--     SELECT result FROM compliance.sanctions_screen
+-- and read `hit` for its own beneficial owner — the one thing the screen exists to keep from
+-- the person screened. No application page reads it today (tests/perimeter/tipping-off.test.ts
+-- holds the pages), but the database allowed it, and the next page to reach for "the
+-- organisation's own rows" would have printed it.
+--
+-- WHO READS THESE TABLES, checked before revoking (every reader, and the session it runs as):
+--   compliance.sanctions_screen
+--     lib/queries/compliance/{sanctions,waitlist,reverification,overview}.ts   asCompliance → app_staff
+--     lib/queries/compliance/kyb.ts                                           asCompliance → app_staff
+--     lib/queries/auth/onboarding.ts#kybChecksOf (staff flagged count)        asStaff → app_staff
+--     lib/actions/onboarding/kyb.ts (the UBO screen insert)                    asStaff → app_staff
+--     lib/actions/compliance/sanctions.ts (disposition)                       asCompliance → app_staff
+--     lib/jobs/compliance.ts (the sanctions jobs)                            asComplianceJob → app_staff
+--   compliance.kyb_ubo
+--     lib/queries/auth/onboarding.ts (the applicant's owner COUNT on /onboarding/kyb and
+--       /settings/org — `kybChecksForApplicant` — and the staff flagged count) asStaff → app_staff
+--     lib/queries/compliance/kyb.ts                                           asCompliance → app_staff
+--     lib/actions/transfers/core/match.ts#uboOverlap (createMatch, and the desk's candidate list
+--       in lib/queries/desk/matching.ts)                                      systemCtx / asDesk → app_staff
+--     lib/actions/onboarding/kyb.ts (the UBO insert)                          asStaff → app_staff
+-- No reader runs as app_tenant, and no view, policy or invoker function a tenant session
+-- evaluates reads either table. The applicant's own UBO list is a COUNT fetched as staff with
+-- no screening field in it, so nothing column-level is needed: the whole table goes.
+--
+-- WHAT STAYS. app_staff and app_regulator keep their SELECT. The `tenant_rw` SELECT policy on
+-- both tables is left in place (Invariant 14 names it on every tenant_id table,
+-- tests/db/invariants.test.ts), and it admits nothing without the privilege. 0023's write
+-- perimeter already holds these as class S (no tenant write); its re-apply trigger touches
+-- only INSERT/UPDATE privileges, so it cannot hand SELECT back.
+-- tests/db/screening-perimeter.test.ts pins this; tests/db/tenant-read-perimeter.test.ts lists
+-- both relations as staff-only.
+
+REVOKE ALL ON compliance.sanctions_screen, compliance.kyb_ubo FROM app_tenant;

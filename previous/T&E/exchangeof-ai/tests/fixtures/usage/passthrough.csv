@@ -1,0 +1,5 @@
+occurred_on,provider,account_ref,project_ref,model,billing_class,quantity,unit,cost,currency
+2026-08-14,anthropic,org_01abc,platform-api,claude-sonnet-5-20260722,input_uncached,48213904,token,144.64,USD
+2026-08-14,anthropic,org_01abc,platform-api,claude-sonnet-5-20260722,input_cache_read,201884430,token,60.57,USD
+2026-08-14,anthropic,org_01abc,platform-api,claude-sonnet-5-20260722,input_cache_write_5m,3910228,token,14.66,USD
+2026-08-14,anthropic,org_01abc,platform-api,claude-sonnet-5-20260722,output_visible,9944012,token,149.16,USD

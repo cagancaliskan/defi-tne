@@ -1,0 +1,2 @@
+$ tsx scripts/lint-enums.ts
+  lint:enums: clean — 1668 files

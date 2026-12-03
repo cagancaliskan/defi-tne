@@ -1,0 +1,349 @@
+{
+  "waitlist": {
+    "received": {
+      "subject": "Talebinizi aldık, {name}",
+      "body": "Merhaba {name},\n\n{company} adına Exchange of AI kullanım talebinizi aldık. Her talebi bir kişi inceler ve onaydan önce talebi kimin yaptığını doğrular. Sonuç ne olursa olsun size e-postayla döneceğiz.\n\nÖnce bu bağlantıyla e-posta adresinizi doğrulayın. Bağlantı yalnızca bir kez ve bir gün boyunca çalışır.\n{verifyUrl}\n\nBunu siz istemediyseniz bu iletiyi dikkate almayın ve bağlantıyı kullanmayın.\n\nExchange of AI"
+    },
+    "approved": {
+      "subject": "Erişiminiz onaylandı",
+      "body": "Merhaba {name},\n\nErişiminiz onaylandı. Giriş yapıp kuruluşunuzu buradan açın:\n{inviteUrl}\n\nExchange of AI"
+    },
+    "declined": {
+      "subject": "Erişim talebiniz hakkında",
+      "body": "Merhaba {name},\n\nTalebinizi şu anda onaylayamıyoruz. Gerekçe: {reason}\n\nBu iletiyi ek bilgiyle yanıtlarsanız yeniden değerlendiririz.\n\nExchange of AI"
+    },
+    "declineReason": {
+      "incomplete": "Talepte ihtiyaç duyduğumuz bazı bilgiler eksik.",
+      "not_eligible": "Talep, platformun kabul kurallarını karşılamıyor.",
+      "cannot_confirm": "Talebi kimin yaptığını doğrulayamadık."
+    }
+  },
+  "lead": {
+    "received": {
+      "subject": "Mesajınızı aldık, {name}",
+      "body": "Merhaba {name},\n\n{kind} için teşekkür ederiz. Exchange of AI ekibinden biri her birini okur ve size e-postayla dönüş yaparız.\n\nŞimdilik yapmanız gereken başka bir şey yok. Bize yazmadıysanız bu iletiyi dikkate almayın.\n\nExchange of AI"
+    },
+    "invite": {
+      "subject": "Exchange of AI için erişim isteyin",
+      "body": "Merhaba {name},\n\nBizimle iletişime geçtiğiniz için teşekkür ederiz. Hazır olduğunuzda erişimi buradan isteyin:\n{signupUrl}\n\nHer talebi inceleriz; sonuç ne olursa olsun size e-postayla haber veririz.\n\nExchange of AI"
+    }
+  },
+  "invitation": {
+    "sent": {
+      "subject": "{inviterName} sizi {orgName} kuruluşuna davet etti",
+      "body": "{inviterName}, sizi Exchange of AI üzerinde {orgName} kuruluşuna {role} olarak katılmaya davet etti.\n\nDaveti kabul edin:\n{inviteUrl}\n\nDavet iki gün geçerlidir. Süresi dolduysa {inviterName} adlı kişiden yeni bir davet isteyin.\n\nExchange of AI e-postayla asla parolanızı istemez. Bu iletiyi beklemiyorsanız dikkate almayabilirsiniz."
+    }
+  },
+  "password": {
+    "reset": {
+      "subject": "Parolanızı sıfırlayın",
+      "body": "Merhaba {name},\n\nYeni parola belirlemek için bu bağlantıyı kullanın. Bağlantı yalnızca bir kez çalışır ve bu ileti gönderildikten bir saat sonra geçersiz olur.\n{resetUrl}\n\nBunu siz istemediyseniz bu iletiyi dikkate almayın; parolanız değişmedi.\n\nExchange of AI e-postayla asla parolanızı istemez."
+    }
+  },
+  "kyb": {
+    "decision": {
+      "subject": "{orgName} için doğrulama kararı",
+      "body": "{orgName} için doğrulama incelemesi tamamlandı.\n\nSeviye: {tier}\nSonuç: {outcome}\nSonraki adım: {nextStep}"
+    }
+  },
+  "credential": {
+    "rotation_due": {
+      "subject": "{accountName} için {provider} kimlik bilgisini yenileyin",
+      "body": "{accountName} ({provider}) için salt okunur kimlik bilgisi en son {rotatedAt} tarihinde yenilendi. Politikamız belirli aralıklarla yenilemeyi öngörür. Sağlayıcı konsolunda yeni bir salt okunur anahtar oluşturun, gizli anahtar deponuzda güncelleyin ve eskisini iptal edin. Anahtarın kendisini hiçbir zaman biz tutmayız."
+    }
+  },
+  "alert": {
+    "strand_risk_opened": {
+      "subject": "Kapasite büyük olasılıkla kullanılmayacak: {commitment}",
+      "body": "{commitment} için bitişte {value} kullanılmadan kalabilir. Gözlem: {observedAt}.\n\nBu erken bir tahmindir. Aralığı ve işlem yapabileceğiniz son günü görmek için taahhüdü açın."
+    },
+    "strand_risk_critical": {
+      "subject": "Kapasite çok büyük olasılıkla kullanılmayacak: {commitment}",
+      "body": "{commitment} bitişe yakın ve kısmen kullanılmadan kalma olasılığı yüksek. Öngörülen kullanılmayan değer: {value}. İşlem yapabileceğiniz son gün: {lockDate}.\n\nBu ileti finans rolüne de gönderildi."
+    },
+    "strand_lock_imminent": {
+      "subject": "İşlem yapabileceğiniz son gün yaklaşıyor: {commitment}",
+      "body": "{lockDate} tarihinden sonra tüketimi artırmak, {commitment} için öngörülen kullanılmayan değeri ({value}) artık geri kazandıramaz.\n\nBu uyarı bir kez gönderilir; haftalık özet durumu takipte tutar."
+    },
+    "commitment_expiring": {
+      "subject": "{commitment} — {bucket}",
+      "body": "{commitment} {endsOn} tarihinde sona eriyor ({bucket}). Kalan değer: {value}.\n\nKova Azure reservation exchange politika tarihini gösteriyorsa, bu sürenin sonu değil, o politika tarihidir."
+    },
+    "run_rate_break": {
+      "subject": "Çalışma hızı tahmin bandının dışında: {workload}",
+      "body": "{workload} için yedi günlük çalışma hızı {value}; tahmin bandının dışında (gözlem {observedAt}). Tahmin bir sonraki gece çalışmasında yeniden hesaplanacak."
+    },
+    "price_change_detected": {
+      "subject": "Liste fiyatı değişikliği: {model}",
+      "body": "{model} için yayımlanmış liste oranı {effectiveFrom} itibarıyla {oldValue} değerinden {newValue} değerine geçiyor. Kendi karışımınıza etkisini, taahhütlü ve isteğe bağlı ayrı olarak görmek için fiyat sayfasını açın."
+    },
+    "ingest_stale": {
+      "subject": "{provider} için başarılı veri çalışması yok",
+      "body": "{provider} kaynağında {lastSuccessAt} tarihinden beri başarılı çalışma yok. Ona bağlı rakamlar güncel değil. Operasyon ekibimize haber verildi."
+    },
+    "substitution_signal": {
+      "subject": "Olası ikame: {model}",
+      "body": "{model} olarak faturalanan kullanımda, başka bir model ya da sağlayıcının hizmet veriyor olabileceğine dair bir işaret var (hizmet veren {servedProvider}; sapma {value}). Bu bir bulgu değil, kontrol edilmesi gereken bir işarettir."
+    }
+  },
+  "digest": {
+    "weekly": {
+      "subject": "Haftalık özet",
+      "body": "{periodStart} – {periodEnd} haftası için yapay zekâ taahhütleriniz.\n\n{headline}\n\nPanel konumu: {decile}\n\nTam özet ve haftanın tek önerilen işi Raporlar bölümünde."
+    }
+  },
+  "recon": {
+    "blocked_month": {
+      "subject": "{month} için mutabakat engellendi",
+      "body": "{month} kullanımı beyan edilen fatura toplamından {value} farklı; {band} eşiğinin ötesinde. Fark açıklanana ya da veri düzeltilene kadar bu veriyle rapor üretimi engellendi."
+    }
+  },
+  "consent": {
+    "request": {
+      "subject": "Onay talebi: devir {sliceRef}",
+      "body": "{sellerName}, {instrument} kapsamındaki {units} tutarın {buyerName} tarafına devri için sağlayıcının yazılı onayını istiyor (referans {sliceRef}).\n\nDilim çizelgesi talebe eklidir. Sicilinizdeki yetkilinin onayı olmadan hiçbir şey devredilmez."
+    },
+    "schedule_attached": {
+      "subject": "{sliceRef} için dilim çizelgesi",
+      "body": "{sliceRef} devri için {documentName} dilim çizelgesi onay talebine eklendi."
+    },
+    "received": {
+      "subject": "Onay alındı: {sliceRef}",
+      "body": "{providerName}, {sliceRef} devrine {consentedAt} tarihinde onay verdi. Alıcıdan tahsilat şimdi yapılır; uygulama bunu izler."
+    },
+    "refused": {
+      "subject": "Onay reddedildi: {sliceRef}",
+      "body": "{providerName}, {sliceRef} devri için onayı reddetti. Bildirilen gerekçe: {reason}. Hiçbir tahsilat yapılmadı."
+    },
+    "recorded_by_carve_out": {
+      "subject": "Onay istisna kapsamında kaydedildi: devir {sliceRef}",
+      "body": "{sliceRef} devrine onay ({instrument} kapsamında {units}) kaydedildi. {providerName} tarafından {signedOn} tarihinde imzalanan kalıcı istisna kapsamındadır. Yanıt gerekmiyor.\n\nBu devir istisnanın dışındaysa T&E'ye bildirin."
+    }
+  },
+  "quote": {
+    "revealed": {
+      "subject": "Teklifler açıldı: {rfqRef}",
+      "body": "{rfqRef} talebinin son tarihi geçti ve kapalı teklifler açıldı. {validUntil} tarihine kadar bağlayıcıdır."
+    }
+  },
+  "funds": {
+    "collected": {
+      "subject": "Tahsilat yapıldı: {sliceRef}",
+      "body": "{sliceRef} devri için {value} tutarı {collectedAt} tarihinde tahsil edildi."
+    }
+  },
+  "payout": {
+    "sent": {
+      "subject": "Ödeme gönderildi: {sliceRef}",
+      "body": "{sliceRef} devri için {value} tutarı {paidAt} tarihinde ödendi. Ücretimiz ayrıca faturalanır ve hiçbir zaman ödemeden düşülmez."
+    },
+    "refunded": {
+      "subject": "İade yapıldı: {sliceRef}",
+      "body": "{sliceRef} devri için {value} tutarı iade edildi. Gerekçe: {reason}."
+    }
+  },
+  "fee": {
+    "invoice_issued": {
+      "subject": "Fatura {invoiceNumber}",
+      "body": "{value} ({currency}) tutarındaki {invoiceNumber} numaralı fatura düzenlendi; son ödeme {dueAt}."
+    }
+  },
+  "execution": {
+    "failed": {
+      "subject": "Uygulama başarısız: {sliceRef}",
+      "body": "{providerName}, {sliceRef} devrinin uygulanamadığını bildirdi. Gerekçe: {reason}. Alıcının parası iade edilir."
+    }
+  },
+  "four_eyes": {
+    "requested": {
+      "subject": "İkinci onay gerekiyor: {kind}",
+      "body": "{requestedBy}, {subjectRef} üzerindeki {kind} işlemi için ikinci onay istiyor. Talep eden kişi onaylayamaz."
+    },
+    "approved": {
+      "subject": "İkinci kişi onayladı: {kind}",
+      "body": "{approvedBy}, {subjectRef} üzerindeki {kind} işlemini onayladı."
+    }
+  },
+  "halt": {
+    "notice": {
+      "subject": "Bildirim: {scope} duraklatıldı",
+      "body": "{haltedAt} tarihinde {scope} için duraklatma uygulandı.\n\n{whatItMeans}\n\nDuraklatma, iki çalışanımız kaldırana kadar sürer."
+    }
+  },
+  "report": {
+    "link_issued": {
+      "subject": "Rapor bağlantısı: {reportName}",
+      "body": "{reportName} için özel bir bağlantı oluşturuldu. Bağlantıya sahip olan herkes raporu {expiresAt} tarihine kadar açabilir.\n{url}"
+    },
+    "link_revoked": {
+      "subject": "Rapor bağlantısı iptal edildi: {reportName}",
+      "body": "{reportName} bağlantısı {revokedAt} tarihinde iptal edildi ve artık raporu açmıyor."
+    }
+  },
+  "security": {
+    "new_sign_in": {
+      "subject": "Exchange of AI hesabınızda yeni giriş",
+      "body": "Merhaba {name},\n\nHesabınıza {time} tarihinde {device} üzerinden giriş yapıldı.\n\nBu siz değilseniz Exchange of AI'yı kendiniz açın ve Hesap, ardından Güvenlik bölümüne gidin.\n\nExchange of AI e-postayla asla parolanızı istemez."
+    },
+    "password_changed": {
+      "subject": "Exchange of AI parolanız değiştirildi",
+      "body": "Merhaba {name},\n\nHesabınızın parolası {time} tarihinde değiştirildi.\n\nBu siz değilseniz Exchange of AI'yı kendiniz açın ve giriş sayfasından parolanızı sıfırlayın.\n\nExchange of AI e-postayla asla parolanızı istemez."
+    },
+    "sessions_ended": {
+      "subject": "Exchange of AI hesabınızdaki oturumlar sonlandırıldı",
+      "body": "Merhaba {name},\n\n{time} tarihinde hesabınızın bir ya da daha fazla tarayıcı veya cihazdaki oturumu kapatıldı.\n\nBu siz değilseniz Exchange of AI'yı kendiniz açın ve Hesap, ardından Güvenlik bölümüne gidin.\n\nExchange of AI e-postayla asla parolanızı istemez."
+    },
+    "two_step_changed": {
+      "subject": "Hesabınızda iki adımlı giriş değişti",
+      "body": "Merhaba {name},\n\nHesabınızın iki adımlı giriş ayarları {time} tarihinde değiştirildi.\n\nBu siz değilseniz Exchange of AI'yı kendiniz açın ve Hesap, ardından Güvenlik bölümüne gidin.\n\nExchange of AI e-postayla asla parolanızı istemez."
+    },
+    "password_attempts": {
+      "subject": "Hesabınızda yanlış parola girildi",
+      "body": "Merhaba {name},\n\nHesabınızda hassas bir adımı onaylarken birkaç kez yanlış parola ya da kod girildi; en son {time} tarihinde. Birkaç dakika boyunca yeniden onaylama yapılamaz.\n\nBu siz değilseniz Exchange of AI'yı kendiniz açın ve Hesap, ardından Güvenlik bölümüne gidin.\n\nExchange of AI e-postayla asla parolanızı istemez."
+    },
+    "account_suspended": {
+      "subject": "Exchange of AI hesabınız askıya alındı",
+      "body": "Merhaba {name},\n\nHesabınız {time} tarihinde askıya alındı ve hesaptaki tüm oturumlar kapatıldı.\n\nBunun bir hata olduğunu düşünüyorsanız kuruluşunuzun hesap sahibine ya da Exchange of AI destek ekibine başvurun.\n\nExchange of AI e-postayla asla parolanızı istemez."
+    },
+    "member_invited": {
+      "subject": "{orgName} için yeni davet",
+      "body": "Merhaba {name},\n\n{actorName}, {time} tarihinde {memberEmail} adresini {orgName} kuruluşuna davet etti.\n\nBunu tanımıyorsanız Exchange of AI'yı kendiniz açın ve {orgName} üyelerini kontrol edin.\n\nExchange of AI e-postayla asla parolanızı istemez."
+    },
+    "member_joined": {
+      "subject": "{memberName}, {orgName} kuruluşuna katıldı",
+      "body": "Merhaba {name},\n\n{memberName}, {time} tarihinde bir daveti kabul ederek {orgName} kuruluşuna katıldı.\n\nBunu tanımıyorsanız Exchange of AI'yı kendiniz açın ve {orgName} üyelerini kontrol edin.\n\nExchange of AI e-postayla asla parolanızı istemez."
+    },
+    "member_removed": {
+      "subject": "{memberName}, {orgName} kuruluşundan çıkarıldı",
+      "body": "Merhaba {name},\n\n{actorName}, {time} tarihinde {memberName} kişisini {orgName} kuruluşundan çıkardı.\n\nBunu tanımıyorsanız Exchange of AI'yı kendiniz açın ve {orgName} üyelerini kontrol edin.\n\nExchange of AI e-postayla asla parolanızı istemez."
+    },
+    "member_role_changed": {
+      "subject": "{orgName} kuruluşunda bir rol değişti",
+      "body": "Merhaba {name},\n\n{actorName}, {time} tarihinde {orgName} kuruluşunda {memberName} kişisinin rolünü değiştirdi.\n\nBunu tanımıyorsanız Exchange of AI'yı kendiniz açın ve {orgName} üyelerini kontrol edin.\n\nExchange of AI e-postayla asla parolanızı istemez."
+    },
+    "owner_changed": {
+      "subject": "{orgName} kuruluşunun sahipleri değişti",
+      "body": "Merhaba {name},\n\n{actorName}, {time} tarihinde {memberName} kişisinin {orgName} kuruluşundaki sahiplik durumunu değiştirdi.\n\nBunu tanımıyorsanız Exchange of AI'yı kendiniz açın ve {orgName} üyelerini kontrol edin.\n\nExchange of AI e-postayla asla parolanızı istemez."
+    },
+    "payout_change_requested": {
+      "subject": "{orgName} için ödeme hesabı değişikliği istendi",
+      "body": "Merhaba {name},\n\n{actorName}, {time} tarihinde {orgName} kuruluşunun ödeme aldığı hesabın değiştirilmesini istedi. Değişiklik ancak ikinci bir kişi onayladıktan sonra geçerli olur.\n\nBunu tanımıyorsanız Exchange of AI'yı kendiniz açın ve Hesap, ardından Güvenlik bölümüne gidin.\n\nExchange of AI e-postayla asla parolanızı istemez."
+    },
+    "payout_change_applied": {
+      "subject": "{orgName} için ödeme hesabı değişti",
+      "body": "Merhaba {name},\n\n{orgName} kuruluşunun ödeme aldığı hesap {time} tarihinde değiştirildi.\n\nBunu tanımıyorsanız Exchange of AI'yı kendiniz açın ve Hesap, ardından Güvenlik bölümüne gidin.\n\nExchange of AI e-postayla asla parolanızı istemez."
+    },
+    "org_identity_changed": {
+      "subject": "{orgName} kuruluşunun şirket bilgileri değişti",
+      "body": "Merhaba {name},\n\n{actorName}, {time} tarihinde {orgName} kuruluşunun şirket bilgilerini değiştirdi.\n\nBunu tanımıyorsanız Exchange of AI'yı kendiniz açın ve Hesap, ardından Güvenlik bölümüne gidin.\n\nExchange of AI e-postayla asla parolanızı istemez."
+    },
+    "impersonation_started": {
+      "subject": "Exchange of AI destek ekibi {orgName} kuruluşunda bir hesabı açtı",
+      "body": "Merhaba {name},\n\n{time} tarihinde Exchange of AI destek ekibi, {orgName} kuruluşundaki {memberName} hesabını incelemek için açtı. Destek ekibi yalnızca görüntüleyebilir; hiçbir şeyi değiştiremez, imzalayamaz ya da onaylayamaz. Belirtilen gerekçe: {supportReason}\n\nBunu beklemiyorsanız Exchange of AI'yı kendiniz açın ve Hesap, ardından Güvenlik bölümüne gidin.\n\nExchange of AI e-postayla asla parolanızı istemez."
+    },
+    "buyer_confirmation_changed": {
+      "subject": "{orgName} için fiyat onayı kuralı değişti",
+      "body": "Merhaba {name},\n\n{actorName}, {time} tarihinde masanın sağlayıcıya başvurmadan önce {orgName} adına fiyat ve miktar onayını bekleyip beklemeyeceğini değiştirdi.\n\nBunu tanımıyorsanız Exchange of AI'yı kendiniz açın ve Ayarlar, ardından Kişiler bölümünü kontrol edin.\n\nExchange of AI e-postayla asla parolanızı istemez."
+    }
+  },
+  "audit": {
+    "anchor": {
+      "subject": "Exchange of AI denetim kaydı: kayıtlarınız için parmak izi",
+      "body": "Merhaba,\n\n{time} itibarıyla Exchange of AI denetim kaydında {chains} zincir vardı. Bu zincirlerin en son kayıtlarının parmak izi şudur:\n\n{digest}\n\nBu parmak izinin kapsadığı, her zincirin en son kaydı:\n\n{heads}\n\nBu iletiyi saklayın. Bu ileti sayesinde herkes, bu andan önce yazılmış hiçbir kaydın sonradan değiştirilmediğini ya da silinmediğini doğrulayabilir.\n\nBu iletiyi, bir uyum rolünüz olduğu ya da denetçi olarak belirlendiğiniz için alıyorsunuz. Exchange of AI e-postayla asla parolanızı istemez."
+    }
+  },
+  "authority": {
+    "granted": {
+      "subject": "{orgName} kuruluşunda yetki verildi",
+      "body": "{byName}, {orgName} kuruluşunda {memberName} kişisine şu yetkiyi verdi: {authority}.\n\nKişinin bir sonraki sayfasında geçerli olur. Bunu beklemiyorsanız oturum açıp Ayarlar › Üyeler bölümünü kontrol edin."
+    },
+    "revoked": {
+      "subject": "{orgName} kuruluşunda yetki geri alındı",
+      "body": "{byName}, {orgName} kuruluşunda {memberName} kişisinden şu yetkiyi geri aldı: {authority}.\n\nÖnceden imzalanmış teklifler, fiyatlar ve belgeler geçerli kalır."
+    }
+  },
+  "terms_check": {
+    "confirmed": {
+      "subject": "Koşullar kontrol edildi: {commitment}",
+      "body": "{commitment} koşullarını Sipariş Formuyla karşılaştırdık. Uyuşuyor."
+    },
+    "returned": {
+      "subject": "Koşullar doğrulanmadı: {commitment}",
+      "body": "{commitment} koşullarını doğrulayamadık. Nedenini görmek için oturum açın."
+    }
+  },
+  "transfer": {
+    "matched": {
+      "subject": "Masa {instrument} için bir satıcı buldu",
+      "body": "Merhaba {name}. Masa, {audience, select, personal {sizin için} other {şirketiniz için}} {instrument} satıcısı buldu. Sıradaki adımda sağlayıcıya başvurur; sağlayıcı onayladığında toplam tutar tahsil edilir. Devri Exchange of AI'da görebilirsiniz."
+    },
+    "confirm_requested": {
+      "subject": "{instrument} için fiyatı ve miktarı onaylayın",
+      "body": "Merhaba {name}. Masa {instrument} için bir satıcı buldu. Exchange of AI'yı kendiniz açın ve fiyatı ve miktarı {dueAt} tarihine kadar onaylayın. O zamana kadar {audience, select, personal {onaylamazsanız} other {kimse onaylamazsa}} devir sona erer ve hiçbir ücret alınmaz."
+    },
+    "confirm_due": {
+      "subject": "{instrument} için onay süresi yakında bitiyor",
+      "body": "Merhaba {name}. {instrument} için fiyat ve miktar onay süresi {dueAt} tarihinde bitiyor. {audience, select, personal {Onaylamazsanız} other {Kimse onaylamazsa}} devir sona erer ve hiçbir ücret alınmaz."
+    },
+    "confirm_lapsed": {
+      "subject": "{instrument} devri sona erdi",
+      "body": "Merhaba {name}. {audience, select, personal {{instrument} için fiyat ve miktarı zamanında siz onaylamadınız} other {{instrument} için fiyat ve miktar zamanında onaylanmadı}}, bu yüzden devir sona erdi. Hiçbir ücret alınmadı."
+    },
+    "ended_before_consent": {
+      "subject": "{instrument} devri sona erdi",
+      "body": "Merhaba {name}. Alıcı {instrument} devrine devam etmedi; devir, sağlayıcıya başvurulmadan sona erdi. Birimleriniz yeniden teklifte."
+    }
+  },
+  "auth": {
+    "verify_email": {
+      "subject": "E-posta adresinizi doğrulayın",
+      "body": "Merhaba {name},\n\nBu bağlantıyla e-posta adresinizi doğrulayın. Bağlantı yalnızca bir kez ve bir gün boyunca çalışır.\n{verifyUrl}\n\nBunu siz istemediyseniz bu iletiyi dikkate almayın.\n\nExchange of AI"
+    }
+  },
+  "want": {
+    "offered": {
+      "subject": "{instrument} satışta",
+      "body": "Merhaba {name},\n\nExchange of AI'da {instrument} satışa çıktı. Size haber vermemizi istemiştiniz.\n\nBuradan görün:\n{url}\n\nBu e-postaları durdurmak için Piyasa'da \"Satışa çıkınca bana haber ver\" ayarını kapatın.\n\nExchange of AI"
+    },
+    "asked": {
+      "subject": "{instrument} için fiyat istendi",
+      "body": "Merhaba {name},\n\nExchange of AI'da bir alıcı {instrument} için fiyat istedi. Size haber vermemizi istemiştiniz.\n\nBuradan görün:\n{url}\n\nBu e-postaları durdurmak için Piyasa'daki \"Takip ettiğiniz kapasiteler\" bölümünden kapatın.\n\nExchange of AI"
+    }
+  },
+  "prices": {
+    "confirm": {
+      "subject": "Haftalık fiyat e-postanızı onaylayın",
+      "body": "Merhaba,\n\nYayımlanan Exchange of AI fiyatlarını yeni fiyat yayımlanan pazartesi günleri e-postayla almak istediniz. Bu bağlantıyla onaylayın. Bağlantı bir kez ve iki gün boyunca çalışır.\n{confirmUrl}\n\nBunu siz istemediyseniz bu iletiyi yok sayın. Başka bir şey almayacaksınız.\n\nExchange of AI"
+    },
+    "weekly": {
+      "subject": "Exchange of AI fiyatları: {weekOf} haftası",
+      "body": "{weekOf} haftasının yayımlanmış fiyatları.\n\n{seriesLines}\n\nTüm fiyatları ve her birinin nasıl oluşturulduğunu görün:\n{url}\n\nBu e-postayı istediğiniz için alıyorsunuz. Durdurmak için bu bağlantıyı kullanın:\n{unsubscribeUrl}\n\nExchange of AI"
+    }
+  },
+  "two_step": {
+    "recovery_started": {
+      "subject": "Hesabınızda iki adımlı giriş kurtarması başlatıldı",
+      "body": "Merhaba {name},\n\nHesabınızda {time} tarihinde iki adımlı giriş kurtarması başlatıldı. İki adımlı giriş {doneAt} tarihinde kapanır.\n\nBunu siz yaptıysanız yapmanız gereken bir şey yok. Siz yapmadıysanız bu bağlantıyla iptal edin:\n{cancelUrl}\n\nExchange of AI e-postayla asla parolanızı istemez."
+    },
+    "recovery_done": {
+      "subject": "Hesabınızda iki adımlı giriş kapatıldı",
+      "body": "Merhaba {name},\n\nBaşlattığınız kurtarmanın ardından hesabınızda iki adımlı giriş {time} tarihinde kapatıldı.\n\nParolanızla giriş yapın, sonra iki adımlı girişi yeniden açın. Bu siz değilseniz Exchange of AI'yı kendiniz açın ve Hesap, ardından Güvenlik bölümüne gidin.\n\nExchange of AI e-postayla asla parolanızı istemez."
+    },
+    "recovery_cancelled": {
+      "subject": "Hesabınızdaki iki adımlı giriş kurtarması iptal edildi",
+      "body": "Merhaba {name},\n\nHesabınızdaki iki adımlı giriş kurtarması {time} tarihinde iptal edildi. İki adımlı giriş açık kalır.\n\nBu siz değilseniz Exchange of AI'yı kendiniz açın ve Hesap, ardından Güvenlik bölümüne gidin.\n\nExchange of AI e-postayla asla parolanızı istemez."
+    }
+  },
+  "payment": {
+    "action_required": {
+      "subject": "{instrument} için ödemeyi onaylayın",
+      "body": "Merhaba {name}. Bankanız, {instrument} için ödemenin tahsil edilmeden önce onaylanmasını istiyor. Exchange of AI'yı kendiniz açın ve ödemeyi bankanızla onaylayın; başka bir ücret alınmaz.\n{url}"
+    }
+  },
+  "identity": {
+    "liveness_link": {
+      "subject": "Video kontrolü bağlantınız",
+      "body": "Merhaba {name}. Video kontrolünü yapmak için bu bağlantıyı telefonunuzda açın. İstendiğinde oturum açın: bağlantı başka kimse için hiçbir şey açmaz.\n{url}"
+    }
+  }
+}

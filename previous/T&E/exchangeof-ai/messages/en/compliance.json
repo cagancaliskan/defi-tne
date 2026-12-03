@@ -1,0 +1,767 @@
+{
+  "nav": {
+    "todo": "To do",
+    "members": "Members",
+    "records": "Records"
+  },
+  "guard": {
+    "signInRequired": "Sign in with a compliance role to open this area.",
+    "signIn": "Sign in",
+    "permissionDenied": "Your role does not include compliance. The attempt is recorded."
+  },
+  "shared": {
+    "submitting": "Submitting…",
+    "genericError": "Something did not complete. Try again, or ask for the audit reference below.",
+    "cancel": "Cancel",
+    "openQueueAgain": "Open the queue again",
+    "refused": {
+      "permission_denied": "Your role does not allow this. Someone whose role does must do it.",
+      "already_decided": "This was already decided while the page was open.",
+      "kyb_t2_bank_mismatch": "The bank account is not in the company's own name and country.",
+      "distress_attestation_required": "Release needs the seller's signed statement of why the price is low.",
+      "four_eyes_required": "A second person must approve this first.",
+      "four_eyes_same_person": "You asked for this, so a second person must approve it.",
+      "four_eyes_revenue_owner": "You own the revenue on this line, so another person must approve it.",
+      "four_eyes_not_requested": "Nobody has asked for this yet. It must be requested first.",
+      "four_eyes_already_executed": "This approval has already been used. A new request is needed.",
+      "payout_request_stale": "A newer request replaced this one, or the account has changed.",
+      "ladder_step_out_of_sequence": "Penalties move one step at a time, and this is not the next step.",
+      "appeal_already_decided": "This appeal was already decided. It cannot be decided twice.",
+      "tm_alert_already_disposed": "This alert was already closed.",
+      "not_found": "This item changed or no longer exists.",
+      "impersonation_refused": "You are acting as another person, so this was refused. Only they can do it, in their own session.",
+      "org_creation_refused": "This application was already decided, or it no longer exists.",
+      "waitlist_application_incomplete": "The application names no organisation or no country. The applicant must complete it.",
+      "domain_unproven": "The applicant has not yet proved control of the company's domain.",
+      "email_unverified": "The applicant has not yet confirmed their email address.",
+      "domain_already_tenant": "An organisation with this domain is already on the venue. Invite the applicant from it instead.",
+      "step_up_required": "Confirm it's you to continue.",
+      "attestation_from_seller": "The seller has to sign the distress statement.",
+      "mfa_required": "Your role needs two-step sign-in. Turn it on from your account page to continue.",
+      "trading_prohibition_stale": "Sign the trading prohibition on your account page to continue.",
+      "registration_already_tenant": "A company with this registration number is already on the venue. Invite the applicant from it instead.",
+      "representative_unverified": "The applicant's registry and identity check is not complete.",
+      "duplicate_identity": "This person already has an account here. Decline this check.",
+      "sole_member_unconfirmed": "Confirm that the signing-authority evidence names the person who acts for this company.",
+      "authority_unconfirmed": "Confirm that the signing-authority evidence names everyone who can sell or buy.",
+      "request_not_open": "This check is no longer open. Open the list again.",
+      "terms_changed": "The customer changed the terms. This check has ended.",
+      "committed_rate_not_positive": "The rate is zero or below. Return it as a rate mismatch.",
+      "attested_rate_implausible": "The rate is not a price per unit. Return it as a rate mismatch.",
+      "fallback": "This was refused. The rule is under Details.",
+      "identity_changed_since_submission": "This person's details changed after the check opened. Ask them to submit again.",
+      "registry_name_mismatch": "The registry names this company differently. Approve only with a note saying why.",
+      "registration_override_refused": "On the registry path, the registration number is the one the registry checked.",
+      "representative_identity_unmatched": "The registry names this person, but their identity did not match. It stays under review.",
+      "authority_changed": "Who can sign or buy changed while this file was open. Open it again.",
+      "order_form_not_opened": "Open the Order Form first, then confirm.",
+      "party_changed": "The company's name changed after it asked. It has to ask again.",
+      "terms_not_entered": "Its committed rate, or whether it is model-locked, is not entered yet.",
+      "refund_not_due": "This collection is no longer waiting for a refund. It was paid out, refunded, or is not yet past the refund deadline.",
+      "dispute_not_open": "This dispute is no longer open, or its payout has already gone."
+    },
+    "confirmIt": "Confirm it's you",
+    "openSecurity": "Open Account security"
+  },
+  "states": {
+    "kybStatus": {
+      "pending": "waiting on a compliance decision",
+      "cleared": "the tier is granted",
+      "failed": "the tier was refused",
+      "expired": "past its yearly re-check"
+    },
+    "sanctionStep": {
+      "observation": "watched, nothing restricted yet",
+      "warning": "told once, still able to list",
+      "provisional": "restricted while the case is open",
+      "deranked": "still listed, shown last",
+      "suspended": "cannot list or transact",
+      "delisted": "off the venue",
+      "clawback": "fees already collected are reclaimed"
+    },
+    "screenResult": {
+      "clear": "no listed name matched",
+      "near_miss": "a close name matched — an analyst decides",
+      "hit": "a listed name matched"
+    },
+    "tmRule": {
+      "TM1": "structuring — three or more listings inside seven days, each just under the low-price cap.",
+      "TM2": "Reserved; not evaluated yet.",
+      "TM3": "a new entity's first listing above its attested rate or above the new-entity size limit.",
+      "TM4": "a payout account whose holder or jurisdiction does not match the entity on file, or a change close to a large settlement.",
+      "TM5": "one buyer taking a disproportionate share of one seller's trailing volume.",
+      "TM6": "a dispute or notice on an attested upstream commitment.",
+      "TM7": "a red screening rejection, auto-linked to this alert.",
+      "TM8": "two or more fuzzy sanctions near-misses across connected parties.",
+      "TM9": "identity reuse across connected accounts.",
+      "TM10": "Reserved; not evaluated yet."
+    }
+  },
+  "overview": {
+    "title": "Compliance queues",
+    "queues": {
+      "provenance": "Provenance manual review"
+    }
+  },
+  "waitlist": {
+    "title": "Waitlist",
+    "lede": "Pending signups: domain proof, the pre-tenant sanctions screen, and the decision.",
+    "empty": "No pending waitlist entries.",
+    "approve": "Approve",
+    "decline": "Decline",
+    "verifyDomain": "Check domain proof",
+    "domainProof": "Domain proof",
+    "proven": "the applicant controls the domain",
+    "unproven": "the domain is not proven yet",
+    "notScreened": "not screened yet",
+    "approvedNotice": "Approved. The applicant is now a tenant, with an invitation on the way.",
+    "declinedNotice": "Declined.",
+    "field": {
+      "displayName": "Organisation name",
+      "jurisdiction": "Jurisdiction",
+      "taxResidency": "Tax residency",
+      "addressLine1": "Address",
+      "addressCity": "City",
+      "addressPostalCode": "Postal code",
+      "addressCountry": "Country",
+      "reason": "Internal note, never shown to the applicant",
+      "overrideNote": "Why the name differs from the registry",
+      "reasonCode": "What the applicant is told"
+    },
+    "confirm": {
+      "declineTitle": "Decline this application",
+      "declineConsequence": "The applicant is told and the entry closes. A declined entry cannot be decided a second time — the applicant would have to apply again."
+    },
+    "domainChecked": "Checked. The domain-proof line above is up to date.",
+    "email": "Email",
+    "applicant": "Applicant",
+    "emailConfirmed": "the applicant confirmed their email address",
+    "emailUnconfirmed": "the applicant has not confirmed their email address yet",
+    "noAccount": "the applicant has no account yet",
+    "basis": {
+      "domain_proof": "Company email domain proved",
+      "representative_check": "The registry names the applicant",
+      "personal_email": "Personal account, email confirmed"
+    },
+    "declaredActs": "Declares they can act for the company.",
+    "declaredBusinessUse": "Declares business use, not consumer use.",
+    "representativeDone": "Registry and identity check passed.",
+    "representativePending": "Registry and identity check not complete.",
+    "registryName": "Registry name",
+    "identityMatched": "Identity matched to the registry",
+    "identityNotMatched": "Identity not matched",
+    "reasonCode": {
+      "incomplete": "Information missing",
+      "not_eligible": "Not eligible",
+      "cannot_confirm": "Could not confirm who is asking"
+    }
+  },
+  "kyb": {
+    "title": "Business checks",
+    "history": "History",
+    "ubos": "Beneficial owners",
+    "pep": "a politically exposed person",
+    "decide": "Decide",
+    "approve": "Approve",
+    "defer": "Defer",
+    "reject": "Reject",
+    "approvedNotice": "Approved. The tier is granted.",
+    "deferredNotice": "Deferred. The conditions are on file; the check stays open.",
+    "rejectedNotice": "Rejected.",
+    "yes": "yes",
+    "no": "no",
+    "field": {
+      "jurisdiction": "Jurisdiction",
+      "taxResidency": "Tax residency",
+      "tierRequested": "Tier requested",
+      "tierGranted": "Tier granted",
+      "currentTier": "Current tier",
+      "status": "Status",
+      "collateral": "Collateral",
+      "corporateDomain": "Corporate domain",
+      "createdAt": "Opened",
+      "bankOwnName": "Bank account in the applicant's own name",
+      "bankJurisdiction": "Bank jurisdiction",
+      "conditions": "Conditions",
+      "reason": "Reason",
+      "sharePct": "Share",
+      "pep": "PEP",
+      "sanctions": "Sanctions",
+      "owner": "Owner",
+      "orgType": "Organisation type"
+    },
+    "confirm": {
+      "rejectTitle": "Reject this KYB check",
+      "rejectConsequence": "The check fails, the tier is refused, and the applicant cannot list anything until a new check is opened. A KYB decision is made once and cannot be taken back."
+    },
+    "collateralGloss": "this seller must post collateral before listing",
+    "kpi": {
+      "uboFlagged": "Owners flagged by screening",
+      "uboCount": "Owners on file",
+      "incorporationAge": "Incorporation age"
+    },
+    "ownerOrdinal": "Owner {n}",
+    "bankFactsFromApplicant": "The bank details are the ones the applicant submitted. They are checked here, not typed.",
+    "person": {
+      "title": "Person",
+      "legalName": "Legal name",
+      "dob": "Date of birth",
+      "nationality": "Nationality",
+      "residence": "Country of residence",
+      "taxId": "Tax number",
+      "ownAccount": "Own-account statement signed",
+      "duplicate": "Same identity as another account."
+    },
+    "grantHolders": "Can sell or buy for the company",
+    "grantBasis": {
+      "sole_member": "on their own sign-up declaration",
+      "owner": "granted by an owner",
+      "officer": "as a seller or a buyer"
+    },
+    "authorityConfirmed": "The signing-authority evidence names these people."
+  },
+  "reverification": {
+    "title": "Re-verification",
+    "eventTrigger": "Trigger",
+    "trigger": {
+      "payout_destination_change": "a payout destination changed",
+      "unknown": "an event re-opened the check",
+      "legal_name_change": "the legal name changed",
+      "registration_change": "the registration number changed",
+      "jurisdiction_change": "the country of registration or residence changed",
+      "address_change": "the registered address changed",
+      "domain_change": "the corporate domain changed",
+      "authority_change": "someone new can sign or buy"
+    }
+  },
+  "sanctions": {
+    "title": "Sanctions",
+    "hits": "Hits",
+    "nearMisses": "Near misses",
+    "open": "Open dispositions",
+    "dispose": "Record disposition",
+    "disposedNotice": "Recorded. Nothing is stopped.",
+    "hitWarning": "A hit stops nothing by itself. A confirmed match halts payouts to this organisation.",
+    "disposedBy": "Disposed by",
+    "score": "score",
+    "field": {
+      "note": "Analyst's note"
+    },
+    "outcomeLabel": "Finding",
+    "outcomeConfirmed": "Confirmed match. Payouts to this organisation stop until two officers lift the halt.",
+    "outcomeFalsePositive": "False positive. This is not the listed party, and nothing is stopped.",
+    "disposedHalted": "Recorded. Payouts to this organisation are halted until two officers lift the halt."
+  },
+  "provenance": {
+    "title": "Provenance",
+    "manualReview": "Manual review",
+    "clear": "Clear",
+    "reject": "Reject",
+    "clearedNotice": "Cleared.",
+    "rejectedNotice": "Rejected.",
+    "signedAt": "Signed",
+    "flag": {
+      "promotional": "promotional/trial credits",
+      "granted": "grant funds",
+      "thirdParty": "third-party acquired"
+    },
+    "field": {
+      "note": "Note"
+    },
+    "confirm": {
+      "rejectTitle": "Reject this declaration",
+      "rejectConsequence": "The credit behind this declaration is refused and the record is kept for the retention period shown above. The decision is written once and cannot be taken back."
+    }
+  },
+  "holds": {
+    "title": "Low-price holds",
+    "open": "Open",
+    "decided": "Decided",
+    "release": "Release",
+    "reject": "Reject",
+    "releasedNotice": "Released. Labelled distressed.",
+    "rejectedNotice": "Rejected.",
+    "attested": "signed and on file",
+    "notAttested": "not signed yet",
+    "field": {
+      "ratio": "P / I ratio",
+      "hoursLeft": "Business hours left",
+      "collateral": "Collateral note",
+      "capUsage": "Low-price cap usage",
+      "distressAttested": "Why the price is low (signed)",
+      "openedAt": "Opened"
+    },
+    "confirm": {
+      "rejectTitle": "Reject this low-price hold",
+      "rejectConsequence": "The listing comes off the venue and the review closes. The outcome is written once and cannot be taken back."
+    }
+  },
+  "tm": {
+    "title": "Unusual activity",
+    "open": "Open",
+    "triagedNotice": "Recorded.",
+    "triageDue": "Triage due",
+    "field": {
+      "rule": "Rule",
+      "disposition": "Disposition",
+      "falsePositive": "False positive",
+      "caseRef": "Case reference"
+    },
+    "tuning": {
+      "newEntry": "New tuning entry",
+      "before": "Before",
+      "after": "After",
+      "rationale": "Rationale",
+      "submit": "Record tuning entry",
+      "tunedNotice": "Recorded.",
+      "at": "Changed"
+    },
+    "openedAt": "Opened",
+    "ruleShort": {
+      "TM1": "structuring",
+      "TM2": "reserved",
+      "TM3": "new-entity size",
+      "TM4": "payout holder or jurisdiction mismatch",
+      "TM5": "buyer concentration",
+      "TM6": "upstream dispute",
+      "TM7": "red screening rejection",
+      "TM8": "repeat near-misses",
+      "TM9": "identity reuse",
+      "TM10": "reserved"
+    }
+  },
+  "ladder": {
+    "title": "Penalties",
+    "members": "Members",
+    "clean": "no ladder step in force",
+    "redCounter": "red screens (trailing window)",
+    "step": "Apply step",
+    "steppedNotice": "Applied.",
+    "requestLift": "Request lift",
+    "requestedNotice": "Requested.",
+    "approveLift": "Approve as second signer",
+    "approvedNotice": "Approved.",
+    "applyLift": "Apply the lift",
+    "liftedNotice": "Lifted.",
+    "history": "History",
+    "field": {
+      "trigger": "Trigger",
+      "publicFlag": "Publish this flag",
+      "authority": "Authority",
+      "at": "At"
+    },
+    "confirm": {
+      "stepTitle": "Apply this ladder step",
+      "stepConsequence": "The member is restricted from the moment this is written, and told. Taking it back needs a lift asked for by one officer and approved by a second."
+    }
+  },
+  "appeals": {
+    "title": "Appeals",
+    "open": "Open",
+    "decided": "Decided",
+    "filedAt": "Filed",
+    "dueAt": "Due",
+    "upheldNotice": "Upheld.",
+    "overturnedNotice": "Overturned. Restored retroactively.",
+    "requestLift": "Request the sanction lift",
+    "liftRequestedNotice": "Requested.",
+    "approveLift": "Approve as second signer",
+    "liftApprovedNotice": "Approved.",
+    "liftReady": "Lift approved — ready to overturn.",
+    "field": {
+      "feeCreditAmount": "Fee credit amount",
+      "feeCreditCurrency": "Currency",
+      "note": "Decision note"
+    },
+    "confirm": {
+      "upholdTitle": "Uphold — the sanction stands",
+      "upholdConsequence": "The appeal is refused, the ladder step stays in place, and the decision is published. An appeal is decided once and cannot be reopened.",
+      "overturnTitle": "Overturn — the sanction is lifted",
+      "overturnConsequence": "The ladder step is lifted retroactively, any fee credit is issued, and the decision is published. An appeal is decided once and cannot be reopened."
+    },
+    "overturnNeedsLift": "Overturning needs an approved lift first — ask for it above, then a second officer approves it."
+  },
+  "concentration": {
+    "title": "Concentration",
+    "empty": "No concentration snapshot yet — the concentration job has not run.",
+    "cardCap": "Buyer card cap",
+    "field": {
+      "scope": "Scope",
+      "subject": "Subject"
+    }
+  },
+  "payouts": {
+    "title": "Payout changes",
+    "trustedAccounts": "Trusted accounts",
+    "empty": "No trusted payout accounts on file.",
+    "active": "payouts go to this account",
+    "inactive": "no longer used for payouts",
+    "from": "Now",
+    "superseded": "A newer request for this account replaces this one, or the account has changed since it was made. It cannot be applied.",
+    "field": {
+      "note": "Note",
+      "accountHolder": "Account holder",
+      "bankJurisdiction": "Bank jurisdiction",
+      "addedAt": "Added",
+      "holdUntil": "Hold until",
+      "state": "State"
+    },
+    "confirm": {
+      "title": "Approve and apply this change",
+      "consequence": "Payouts to this organisation go to the new account from now on, and the old one is no longer used. The first payout to it waits {hours} hours, and the organisation’s verification opens again.",
+      "cancel": "Cancel"
+    }
+  },
+  "refund": {
+    "requestTitle": "Ask to refund this collection?",
+    "requestConsequence": "A second person approves. The payer then gets the full amount back; the halt stays in force.",
+    "requestedNotice": "Refund requested. A second person now approves.",
+    "heldByHalt": "Held by a halt past the refund deadline",
+    "unpaid": "Not paid out by the refund deadline",
+    "now": "Refunded in full to",
+    "consequence": "The payer gets the full amount back. The halt stays in force and the payee is not paid.",
+    "withheld": "A compliance seat holding payout approval asks for the refund.",
+    "field": {
+      "amount": "Amount",
+      "payer": "Payer",
+      "payee": "Payee",
+      "collectedOn": "Collected on"
+    }
+  },
+  "dispute": {
+    "open": "Disputed",
+    "sub": "Disputed at the payment processor",
+    "won": "Settled: won",
+    "lost": "Settled: lost",
+    "wonTitle": "Record the dispute as won?",
+    "wonConsequence": "The payout is no longer held for the dispute. The next settlement run pays it.",
+    "lostTitle": "Record the dispute as lost?",
+    "lostConsequence": "The payer's bank took the money back. The payout stays held and the desk settles the transfer by hand.",
+    "settledWon": "Recorded as won. The payout is no longer held for the dispute.",
+    "settledLost": "Recorded as lost. The payout stays held; the desk is told.",
+    "withheld": "A compliance seat holding payout approval records how the dispute closed.",
+    "field": {
+      "amount": "Amount",
+      "payer": "Payer",
+      "payee": "Payee",
+      "openedOn": "Disputed on",
+      "disputeRef": "Dispute at the processor"
+    }
+  },
+  "halts": {
+    "title": "Halts",
+    "new": "New halt",
+    "cb1to3Note": "Some circuit breakers are not active yet.",
+    "halt": "Halt",
+    "haltedNotice": "Halted.",
+    "open": "Open",
+    "empty": "No open halts.",
+    "haltedBy": "Halted by",
+    "requestRestore": "Request restore",
+    "requestedNotice": "Requested.",
+    "approveRestore": "Approve as second signer",
+    "approvedNotice": "Approved.",
+    "applyRestore": "Restore",
+    "restoredNotice": "Restored.",
+    "restored": "Restored",
+    "emptyRestored": "No restored halts yet.",
+    "restoredAt": "Restored",
+    "field": {
+      "scope": "Scope",
+      "scopeRef": "Scope reference",
+      "trigger": "Trigger"
+    },
+    "awaitingOther": "Requested by {name} — a second person must approve it.",
+    "scopeGloss": {
+      "seller": "payouts to one seller stop",
+      "settlement_run": "every payout stops, or only one organisation's payouts when the halt names it",
+      "index_publication": "no new index point is published",
+      "provider_listings": "recorded only — listings stay open",
+      "instrument_listings": "recorded only — listings stay open",
+      "secret_reads": "stored credentials cannot be read, so ingest stops",
+      "all": "payouts, index publication and credential reads stop"
+    },
+    "confirm": {
+      "title": "Call this halt",
+      "consequence": "Only what the chosen scope says stops — nothing else — from the moment this is written. Undoing it needs a restore asked for by one officer and approved by a second."
+    },
+    "withheld": "Not shown to your role",
+    "pastNoticeWindow": "Past the member notice window",
+    "pastNoticeWindowHint": "The member notice window for this halt has ended."
+  },
+  "terms": {
+    "title": "Terms checks",
+    "empty": "No terms are waiting to be checked.",
+    "row": "{commitment} for {org}",
+    "sentence": "Compare the committed rate, and whether it is model-locked, with the Order Form.",
+    "description": "One commitment and its Order Form, to compare.",
+    "party": "Party",
+    "openOrderForm": "Open the Order Form",
+    "confirm": "Confirm the terms",
+    "return": "Return…",
+    "returnTitle": "Return these terms?",
+    "returnConsequence": "The customer is told they were not confirmed, and sees the reason.",
+    "returnSubmit": "Return",
+    "cancel": "Keep it open",
+    "reason": "Why",
+    "reasons": {
+      "rate_mismatch": "The rate differs",
+      "amount_mismatch": "The amount differs",
+      "dates_mismatch": "The dates differ",
+      "structure_mismatch": "How it is paid differs",
+      "party_mismatch": "It names someone else",
+      "order_form_unreadable": "The Order Form cannot be read",
+      "other": "Something else"
+    },
+    "confirmed": "Confirmed. The commitment is verified.",
+    "returned": "Returned to the customer.",
+    "notOpen": "This check is no longer open.",
+    "returnedBefore": "Returned earlier: {reason}, {when}."
+  },
+  "todo": {
+    "title": "To do",
+    "team": "With the compliance team",
+    "countOpen": "{n} open",
+    "countOpenLate": "{n} open · {m} late",
+    "kind": {
+      "halt": "Halt",
+      "restore": "Restore",
+      "waitlist": "Sign-up",
+      "kyb": "Business check",
+      "sanctions": "Name match",
+      "provenance": "Source declaration",
+      "holds": "Low-price hold",
+      "tm": "Unusual activity",
+      "appeals": "Appeal",
+      "ladder": "Penalty",
+      "lift": "Lift a penalty",
+      "payouts": "Payout account change",
+      "terms": "Terms check",
+      "authority": "Person who can consent",
+      "refund": "Refund now",
+      "dispute": "Dispute"
+    },
+    "plural": {
+      "waitlist": "Sign-ups",
+      "kyb": "Business checks",
+      "sanctions": "Name matches",
+      "provenance": "Source declarations",
+      "holds": "Low-price holds",
+      "tm": "Unusual activity",
+      "appeals": "Appeals",
+      "payouts": "Payout account changes",
+      "terms": "Terms checks"
+    },
+    "row": {
+      "halt": "{target}",
+      "haltRecordedOnly": "Recorded only. Offers stay open.",
+      "restoreAsked": "{name} asked to restore it.",
+      "restoreYou": "{name} asked to restore it. You can approve.",
+      "waitlist": "Applied on {date}. Check the domain, then decide.",
+      "waitlistRegistry": "Registry and identity check passed. Decide.",
+      "kyb": "{tier} requested.",
+      "sanctions": "{lists}.",
+      "provenance": "Check the declared source before it lists.",
+      "holdsSigned": "{ratio} × the index. The seller signed why.",
+      "holdsUnsigned": "{ratio} × the index. The seller has not signed why.",
+      "tm": "{rule}.",
+      "appeals": "Against {measure}.",
+      "ladder": "Next step: {step}.",
+      "lift": "{name} asked to lift {measure}.",
+      "payouts": "Asked by {name} on {date}.",
+      "authority": "Added by {name}. Confirm it.",
+      "refundDue": "Collected on {date}. The refund deadline passed under a halt; it must be refunded.",
+      "refundAsked": "{name} asked to refund it.",
+      "refundYou": "{name} asked to refund it. You can approve.",
+      "dispute": "Disputed on {date}. Record how the processor closed it."
+    },
+    "info": {
+      "concentrationOne": "One buyer is over its concentration cap. New matches for it are refused.",
+      "concentration": "{n} buyers are over their concentration cap. New matches for them are refused.",
+      "reverificationOne": "One verification expires within {days} days.",
+      "reverification": "{n} verifications expire within {days} days."
+    },
+    "sheet": {
+      "description": "One item, and what decides it."
+    },
+    "next": {
+      "waitlist": "Check the domain record, then approve or decline.",
+      "waitlistChecked": "Domain record seen. Approve to open the account.",
+      "kyb": "Check the documents, then decide.",
+      "sanctions": "Compare the names, then record your decision.",
+      "provenance": "Read the declaration, then clear or reject it.",
+      "holds": "Read the seller's statement, then release or reject.",
+      "holdsWaiting": "Release needs the seller's signed statement.",
+      "tm": "Record whether this activity is a concern.",
+      "appeals": "Decide the appeal. Lifting the measure then needs a second person.",
+      "ladder": "The rules give this next step. You may choose another measure.",
+      "fourEyes": "Check the change, then approve and apply.",
+      "halt": "{scope} stays stopped until one person asks and a second approves.",
+      "authority": "Check the person against the provider's register, then confirm.",
+      "refund": "A halt stops this payout. The payer's money cannot be held longer. Ask for the refund; a second person approves.",
+      "dispute": "The payer disputed this payment at the processor. Read how it closed there, then record it here."
+    },
+    "outcome": {
+      "approve": "Approve",
+      "decline": "Decline…",
+      "checkDomain": "Check domain",
+      "reject": "Reject…",
+      "defer": "Defer…",
+      "confirmMatch": "Confirm the match…",
+      "notMatch": "Not a match…",
+      "clear": "Clear",
+      "release": "Release",
+      "triage": "Record triage",
+      "uphold": "Uphold…",
+      "overturn": "Overturn…",
+      "nextStep": "Take the next step",
+      "otherMeasures": "Other measures",
+      "askRestore": "Ask to restore…",
+      "confirmPerson": "Confirm",
+      "askRefund": "Ask to refund…"
+    },
+    "fold": {
+      "application": "Application",
+      "change": "Change",
+      "screening": "Name screening",
+      "priceCheck": "Price check",
+      "sellerRecord": "Seller's record",
+      "whyHalted": "Why halted",
+      "deferOrReject": "Defer or reject",
+      "particulars": "Account details",
+      "decline": "Decline the application"
+    }
+  },
+  "members": {
+    "title": "Members",
+    "col": {
+      "member": "Member",
+      "kind": "Kind",
+      "verified": "Verified to",
+      "standing": "Standing",
+      "lastCheck": "Last check"
+    },
+    "kind": {
+      "company": "Company",
+      "personal": "Personal"
+    },
+    "tier": {
+      "T0": "Read",
+      "T1": "Buy",
+      "T2": "Sell"
+    },
+    "standing": {
+      "active": "Active",
+      "review": "In review",
+      "penalty": "Penalty in force",
+      "suspended": "Suspended"
+    },
+    "sheet": {
+      "nothing": "Nothing waits for compliance.",
+      "waiting": "{what} waits for a decision.",
+      "decide": "Decide it in To do"
+    },
+    "parts": {
+      "summary": "Summary",
+      "checks": "Checks",
+      "payouts": "Payouts",
+      "history": "History"
+    },
+    "payouts": {
+      "waitingInTodo": "Waiting in To do",
+      "ending": "ending {last}"
+    },
+    "cardUse": "{used} of {cap} this month",
+    "empty": "No member matches.",
+    "summary": {
+      "joined": "Joined",
+      "people": "People"
+    },
+    "checks": {
+      "identity": "Identity check"
+    },
+    "search": {
+      "label": "Search by name or organisation",
+      "hint": "Never by email address.",
+      "submit": "Search",
+      "clear": "Clear the search",
+      "empty": "No member matches that name.",
+      "limited": "Too many searches. Wait a moment and try again."
+    }
+  },
+  "records": {
+    "title": "Records",
+    "views": {
+      "screening": "Screening",
+      "decisions": "Decisions",
+      "penalties": "Penalties and appeals",
+      "halts": "Halts",
+      "limits": "Limits",
+      "rules": "Rule changes"
+    },
+    "csv": "Download CSV (this view)",
+    "recordRuleChange": "Record a rule change",
+    "zero": {
+      "screening": "No screening has run yet.",
+      "decisions": "No decision is recorded yet.",
+      "penalties": "No penalty or appeal is recorded.",
+      "halts": "No halt has been ordered.",
+      "limits": "No limit has been measured yet.",
+      "rules": "No rule has changed."
+    },
+    "measure": {
+      "observation": "Observation",
+      "warning": "Warning",
+      "provisional": "Provisional",
+      "deranked": "Ranked lower",
+      "suspended": "Suspended",
+      "delisted": "Delisted",
+      "clawback": "Clawback"
+    },
+    "col": {
+      "when": "When",
+      "checked": "Checked",
+      "what": "What",
+      "member": "Member",
+      "outcome": "Outcome",
+      "by": "By",
+      "measure": "Measure",
+      "public": "Public",
+      "appeal": "Appeal",
+      "scope": "Scope",
+      "inForce": "In force",
+      "since": "Since",
+      "until": "Until",
+      "reason": "Reason",
+      "limit": "Limit",
+      "subject": "Subject",
+      "share": "Share",
+      "cap": "Cap",
+      "breached": "Breached",
+      "rule": "Rule",
+      "was": "Was",
+      "now": "Now"
+    },
+    "yes": "Yes",
+    "no": "No",
+    "more": "More",
+    "outcome": {
+      "approved": "Approved",
+      "declined": "Declined",
+      "cleared": "Cleared",
+      "refused": "Refused",
+      "confirmed": "Confirmed match",
+      "notMatch": "Not a match",
+      "released": "Released",
+      "rejected": "Rejected",
+      "upheld": "Upheld",
+      "overturned": "Overturned",
+      "verified": "Verified",
+      "returned": "Returned"
+    },
+    "limit": {
+      "buyer_instrument_quarter": "One buyer's share of a capacity type this quarter",
+      "pair": "One buyer and seller pair's share"
+    }
+  }
+}

@@ -1,0 +1,605 @@
+=== waitlist.received
+Subject: Talebinizi aldık, Ada
+
+Merhaba Ada,
+
+Northwind Systems Inc adına Exchange of AI kullanım talebinizi aldık. Her talebi bir kişi inceler ve onaydan önce talebi kimin yaptığını doğrular. Sonuç ne olursa olsun size e-postayla döneceğiz.
+
+Önce bu bağlantıyla e-posta adresinizi doğrulayın. Bağlantı yalnızca bir kez ve bir gün boyunca çalışır.
+https://app.local/verify/x
+
+Bunu siz istemediyseniz bu iletiyi dikkate almayın ve bağlantıyı kullanmayın.
+
+Exchange of AI
+
+=== auth.verify_email
+Subject: E-posta adresinizi doğrulayın
+
+Merhaba Ada,
+
+Bu bağlantıyla e-posta adresinizi doğrulayın. Bağlantı yalnızca bir kez ve bir gün boyunca çalışır.
+https://app.local/verify/x
+
+Bunu siz istemediyseniz bu iletiyi dikkate almayın.
+
+Exchange of AI
+
+=== waitlist.approved
+Subject: Erişiminiz onaylandı
+
+Merhaba Ada,
+
+Erişiminiz onaylandı. Giriş yapıp kuruluşunuzu buradan açın:
+https://app.local/invite/x
+
+Exchange of AI
+
+=== waitlist.declined
+Subject: Erişim talebiniz hakkında
+
+Merhaba Ada,
+
+Talebinizi şu anda onaylayamıyoruz. Gerekçe: domain not verified
+
+Bu iletiyi ek bilgiyle yanıtlarsanız yeniden değerlendiririz.
+
+Exchange of AI
+
+=== lead.received
+Subject: Mesajınızı aldık, Ada
+
+Merhaba Ada,
+
+Mesajınız için teşekkür ederiz. Exchange of AI ekibinden biri her birini okur ve size e-postayla dönüş yaparız.
+
+Şimdilik yapmanız gereken başka bir şey yok. Bize yazmadıysanız bu iletiyi dikkate almayın.
+
+Exchange of AI
+
+=== lead.invite
+Subject: Exchange of AI için erişim isteyin
+
+Merhaba Ada,
+
+Bizimle iletişime geçtiğiniz için teşekkür ederiz. Hazır olduğunuzda erişimi buradan isteyin:
+https://app.local/signup
+
+Her talebi inceleriz; sonuç ne olursa olsun size e-postayla haber veririz.
+
+Exchange of AI
+
+=== invitation.sent
+Subject: Grace sizi Northwind Systems Inc kuruluşuna davet etti
+
+Grace, sizi Exchange of AI üzerinde Northwind Systems Inc kuruluşuna finops olarak katılmaya davet etti.
+
+Daveti kabul edin:
+https://app.local/invite/x
+
+Davet iki gün geçerlidir. Süresi dolduysa Grace adlı kişiden yeni bir davet isteyin.
+
+Exchange of AI e-postayla asla parolanızı istemez. Bu iletiyi beklemiyorsanız dikkate almayabilirsiniz.
+
+=== password.reset
+Subject: Parolanızı sıfırlayın
+
+Merhaba Ada,
+
+Yeni parola belirlemek için bu bağlantıyı kullanın. Bağlantı yalnızca bir kez çalışır ve bu ileti gönderildikten bir saat sonra geçersiz olur.
+https://app.local/reset/x
+
+Bunu siz istemediyseniz bu iletiyi dikkate almayın; parolanız değişmedi.
+
+Exchange of AI e-postayla asla parolanızı istemez.
+
+=== kyb.decision
+Subject: Northwind Systems Inc için doğrulama kararı
+
+Northwind Systems Inc için doğrulama incelemesi tamamlandı.
+
+Seviye: T2
+Sonuç: approved
+Sonraki adım: none
+
+=== credential.rotation_due
+Subject: Anthropic — Northwind org için anthropic kimlik bilgisini yenileyin
+
+Anthropic — Northwind org (anthropic) için salt okunur kimlik bilgisi en son 1 Mar 2026 09:00 UTC tarihinde yenilendi. Politikamız belirli aralıklarla yenilemeyi öngörür. Sağlayıcı konsolunda yeni bir salt okunur anahtar oluşturun, gizli anahtar deponuzda güncelleyin ve eskisini iptal edin. Anahtarın kendisini hiçbir zaman biz tutmayız.
+
+=== alert.strand_risk_opened
+Subject: Kapasite büyük olasılıkla kullanılmayacak: Azure OpenAI PTU reservation
+
+Azure OpenAI PTU reservation için bitişte $22,510 kullanılmadan kalabilir. Gözlem: 14 Sep 2026 09:00 UTC.
+
+Bu erken bir tahmindir. Aralığı ve işlem yapabileceğiniz son günü görmek için taahhüdü açın.
+
+=== alert.strand_risk_critical
+Subject: Kapasite çok büyük olasılıkla kullanılmayacak: Azure OpenAI PTU reservation
+
+Azure OpenAI PTU reservation bitişe yakın ve kısmen kullanılmadan kalma olasılığı yüksek. Öngörülen kullanılmayan değer: $22,510. İşlem yapabileceğiniz son gün: 17 Sep 2026.
+
+Bu ileti finans rolüne de gönderildi.
+
+=== alert.strand_lock_imminent
+Subject: İşlem yapabileceğiniz son gün yaklaşıyor: Azure OpenAI PTU reservation
+
+17 Sep 2026 tarihinden sonra tüketimi artırmak, Azure OpenAI PTU reservation için öngörülen kullanılmayan değeri ($22,510) artık geri kazandıramaz.
+
+Bu uyarı bir kez gönderilir; haftalık özet durumu takipte tutar.
+
+=== alert.commitment_expiring
+Subject: Azure OpenAI PTU reservation — cliff-90
+
+Azure OpenAI PTU reservation 31 Jan 2027 tarihinde sona eriyor (cliff-90). Kalan değer: $22,510.
+
+Kova Azure reservation exchange politika tarihini gösteriyorsa, bu sürenin sonu değil, o politika tarihidir.
+
+=== alert.run_rate_break
+Subject: Çalışma hızı tahmin bandının dışında: Azure OpenAI PTU reservation
+
+Azure OpenAI PTU reservation için yedi günlük çalışma hızı $22,510; tahmin bandının dışında (gözlem 14 Sep 2026 09:00 UTC). Tahmin bir sonraki gece çalışmasında yeniden hesaplanacak.
+
+=== alert.price_change_detected
+Subject: Liste fiyatı değişikliği: claude-sonnet-4-5
+
+claude-sonnet-4-5 için yayımlanmış liste oranı 1 Sep 2026 itibarıyla $2.00/M değerinden $3.00/M değerine geçiyor. Kendi karışımınıza etkisini, taahhütlü ve isteğe bağlı ayrı olarak görmek için fiyat sayfasını açın.
+
+=== alert.ingest_stale
+Subject: anthropic için başarılı veri çalışması yok
+
+anthropic kaynağında 12 Sep 2026 09:00 UTC tarihinden beri başarılı çalışma yok. Ona bağlı rakamlar güncel değil. Operasyon ekibimize haber verildi.
+
+=== alert.substitution_signal
+Subject: Olası ikame: claude-sonnet-4-5
+
+claude-sonnet-4-5 olarak faturalanan kullanımda, başka bir model ya da sağlayıcının hizmet veriyor olabileceğine dair bir işaret var (hizmet veren openrouter; sapma $22,510). Bu bir bulgu değil, kontrol edilmesi gereken bir işarettir.
+
+=== digest.weekly
+Subject: Haftalık özet
+
+7 Sep 2026 – 13 Sep 2026 haftası için yapay zekâ taahhütleriniz.
+
+$1,650,000
+
+Panel konumu: —
+
+Tam özet ve haftanın tek önerilen işi Raporlar bölümünde.
+
+=== recon.blocked_month
+Subject: 2026-08 için mutabakat engellendi
+
+2026-08 kullanımı beyan edilen fatura toplamından $22,510 farklı; 2.0% eşiğinin ötesinde. Fark açıklanana ya da veri düzeltilene kadar bu veriyle rapor üretimi engellendi.
+
+=== consent.request
+Subject: Onay talebi: devir SL-1
+
+Northwind Systems Inc, azure_ptu kapsamındaki 40 PTU tutarın Lakeshore Analytics tarafına devri için sağlayıcının yazılı onayını istiyor (referans SL-1).
+
+Dilim çizelgesi talebe eklidir. Sicilinizdeki yetkilinin onayı olmadan hiçbir şey devredilmez.
+
+=== consent.schedule_attached
+Subject: SL-1 için dilim çizelgesi
+
+SL-1 devri için schedule.pdf dilim çizelgesi onay talebine eklendi.
+
+=== consent.received
+Subject: Onay alındı: SL-1
+
+Microsoft Azure, SL-1 devrine 15 Sep 2026 09:00 UTC tarihinde onay verdi. Alıcıdan tahsilat şimdi yapılır; uygulama bunu izler.
+
+=== consent.refused
+Subject: Onay reddedildi: SL-1
+
+Microsoft Azure, SL-1 devri için onayı reddetti. Bildirilen gerekçe: domain not verified. Hiçbir tahsilat yapılmadı.
+
+=== quote.revealed
+Subject: Teklifler açıldı: RFQ-1
+
+RFQ-1 talebinin son tarihi geçti ve kapalı teklifler açıldı. 17 Sep 2026 09:00 UTC tarihine kadar bağlayıcıdır.
+
+=== funds.collected
+Subject: Tahsilat yapıldı: SL-1
+
+SL-1 devri için $22,510 tutarı 15 Sep 2026 09:00 UTC tarihinde tahsil edildi.
+
+=== payout.sent
+Subject: Ödeme gönderildi: SL-1
+
+SL-1 devri için $22,510 tutarı 16 Sep 2026 09:00 UTC tarihinde ödendi. Ücretimiz ayrıca faturalanır ve hiçbir zaman ödemeden düşülmez.
+
+=== payout.refunded
+Subject: İade yapıldı: SL-1
+
+SL-1 devri için $22,510 tutarı iade edildi. Gerekçe: domain not verified.
+
+=== fee.invoice_issued
+Subject: Fatura TE-US-100001
+
+$22,510 (USD) tutarındaki TE-US-100001 numaralı fatura düzenlendi; son ödeme 30 Sep 2026.
+
+=== execution.failed
+Subject: Uygulama başarısız: SL-1
+
+Microsoft Azure, SL-1 devrinin uygulanamadığını bildirdi. Gerekçe: domain not verified. Alıcının parası iade edilir.
+
+=== four_eyes.requested
+Subject: İkinci onay gerekiyor: payout_account_change
+
+officer-ceo, tenant:x üzerindeki payout_account_change işlemi için ikinci onay istiyor. Talep eden kişi onaylayamaz.
+
+=== four_eyes.approved
+Subject: İkinci kişi onayladı: payout_account_change
+
+officer-fin, tenant:x üzerindeki payout_account_change işlemini onayladı.
+
+=== halt.notice
+Subject: Bildirim: settlement_run duraklatıldı
+
+14 Sep 2026 09:00 UTC tarihinde settlement_run için duraklatma uygulandı.
+
+No settlement runs until the halt is lifted.
+
+Duraklatma, iki çalışanımız kaldırana kadar sürer.
+
+=== report.link_issued
+Subject: Rapor bağlantısı: Monthly report
+
+Monthly report için özel bir bağlantı oluşturuldu. Bağlantıya sahip olan herkes raporu 28 Sep 2026 09:00 UTC tarihine kadar açabilir.
+https://app.local/r/x
+
+=== report.link_revoked
+Subject: Rapor bağlantısı iptal edildi: Monthly report
+
+Monthly report bağlantısı 15 Sep 2026 09:00 UTC tarihinde iptal edildi ve artık raporu açmıyor.
+
+=== security.new_sign_in
+Subject: Exchange of AI hesabınızda yeni giriş
+
+Merhaba Ada,
+
+Hesabınıza 24 Sep 2026 09:00 UTC tarihinde Chrome, macOS üzerinden giriş yapıldı.
+
+Bu siz değilseniz Exchange of AI'yı kendiniz açın ve Hesap, ardından Güvenlik bölümüne gidin.
+
+Exchange of AI e-postayla asla parolanızı istemez.
+
+=== security.password_changed
+Subject: Exchange of AI parolanız değiştirildi
+
+Merhaba Ada,
+
+Hesabınızın parolası 24 Sep 2026 09:00 UTC tarihinde değiştirildi.
+
+Bu siz değilseniz Exchange of AI'yı kendiniz açın ve giriş sayfasından parolanızı sıfırlayın.
+
+Exchange of AI e-postayla asla parolanızı istemez.
+
+=== security.sessions_ended
+Subject: Exchange of AI hesabınızdaki oturumlar sonlandırıldı
+
+Merhaba Ada,
+
+24 Sep 2026 09:00 UTC tarihinde hesabınızın bir ya da daha fazla tarayıcı veya cihazdaki oturumu kapatıldı.
+
+Bu siz değilseniz Exchange of AI'yı kendiniz açın ve Hesap, ardından Güvenlik bölümüne gidin.
+
+Exchange of AI e-postayla asla parolanızı istemez.
+
+=== security.two_step_changed
+Subject: Hesabınızda iki adımlı giriş değişti
+
+Merhaba Ada,
+
+Hesabınızın iki adımlı giriş ayarları 24 Sep 2026 09:00 UTC tarihinde değiştirildi.
+
+Bu siz değilseniz Exchange of AI'yı kendiniz açın ve Hesap, ardından Güvenlik bölümüne gidin.
+
+Exchange of AI e-postayla asla parolanızı istemez.
+
+=== security.password_attempts
+Subject: Hesabınızda yanlış parola girildi
+
+Merhaba Ada,
+
+Hesabınızda hassas bir adımı onaylarken birkaç kez yanlış parola ya da kod girildi; en son 24 Sep 2026 09:00 UTC tarihinde. Birkaç dakika boyunca yeniden onaylama yapılamaz.
+
+Bu siz değilseniz Exchange of AI'yı kendiniz açın ve Hesap, ardından Güvenlik bölümüne gidin.
+
+Exchange of AI e-postayla asla parolanızı istemez.
+
+=== security.account_suspended
+Subject: Exchange of AI hesabınız askıya alındı
+
+Merhaba Ada,
+
+Hesabınız 24 Sep 2026 09:00 UTC tarihinde askıya alındı ve hesaptaki tüm oturumlar kapatıldı.
+
+Bunun bir hata olduğunu düşünüyorsanız kuruluşunuzun hesap sahibine ya da Exchange of AI destek ekibine başvurun.
+
+Exchange of AI e-postayla asla parolanızı istemez.
+
+=== security.member_invited
+Subject: Northwind Systems Inc için yeni davet
+
+Merhaba Ada,
+
+Lin Chen, 24 Sep 2026 09:00 UTC tarihinde grace@northwind.example adresini Northwind Systems Inc kuruluşuna davet etti.
+
+Bunu tanımıyorsanız Exchange of AI'yı kendiniz açın ve Northwind Systems Inc üyelerini kontrol edin.
+
+Exchange of AI e-postayla asla parolanızı istemez.
+
+=== security.member_joined
+Subject: Grace Hopper, Northwind Systems Inc kuruluşuna katıldı
+
+Merhaba Ada,
+
+Grace Hopper, 24 Sep 2026 09:00 UTC tarihinde bir daveti kabul ederek Northwind Systems Inc kuruluşuna katıldı.
+
+Bunu tanımıyorsanız Exchange of AI'yı kendiniz açın ve Northwind Systems Inc üyelerini kontrol edin.
+
+Exchange of AI e-postayla asla parolanızı istemez.
+
+=== security.member_removed
+Subject: Grace Hopper, Northwind Systems Inc kuruluşundan çıkarıldı
+
+Merhaba Ada,
+
+Lin Chen, 24 Sep 2026 09:00 UTC tarihinde Grace Hopper kişisini Northwind Systems Inc kuruluşundan çıkardı.
+
+Bunu tanımıyorsanız Exchange of AI'yı kendiniz açın ve Northwind Systems Inc üyelerini kontrol edin.
+
+Exchange of AI e-postayla asla parolanızı istemez.
+
+=== security.member_role_changed
+Subject: Northwind Systems Inc kuruluşunda bir rol değişti
+
+Merhaba Ada,
+
+Lin Chen, 24 Sep 2026 09:00 UTC tarihinde Northwind Systems Inc kuruluşunda Grace Hopper kişisinin rolünü değiştirdi.
+
+Bunu tanımıyorsanız Exchange of AI'yı kendiniz açın ve Northwind Systems Inc üyelerini kontrol edin.
+
+Exchange of AI e-postayla asla parolanızı istemez.
+
+=== security.owner_changed
+Subject: Northwind Systems Inc kuruluşunun sahipleri değişti
+
+Merhaba Ada,
+
+Lin Chen, 24 Sep 2026 09:00 UTC tarihinde Grace Hopper kişisinin Northwind Systems Inc kuruluşundaki sahiplik durumunu değiştirdi.
+
+Bunu tanımıyorsanız Exchange of AI'yı kendiniz açın ve Northwind Systems Inc üyelerini kontrol edin.
+
+Exchange of AI e-postayla asla parolanızı istemez.
+
+=== security.payout_change_requested
+Subject: Northwind Systems Inc için ödeme hesabı değişikliği istendi
+
+Merhaba Ada,
+
+Lin Chen, 24 Sep 2026 09:00 UTC tarihinde Northwind Systems Inc kuruluşunun ödeme aldığı hesabın değiştirilmesini istedi. Değişiklik ancak ikinci bir kişi onayladıktan sonra geçerli olur.
+
+Bunu tanımıyorsanız Exchange of AI'yı kendiniz açın ve Hesap, ardından Güvenlik bölümüne gidin.
+
+Exchange of AI e-postayla asla parolanızı istemez.
+
+=== security.payout_change_applied
+Subject: Northwind Systems Inc için ödeme hesabı değişti
+
+Merhaba Ada,
+
+Northwind Systems Inc kuruluşunun ödeme aldığı hesap 24 Sep 2026 09:00 UTC tarihinde değiştirildi.
+
+Bunu tanımıyorsanız Exchange of AI'yı kendiniz açın ve Hesap, ardından Güvenlik bölümüne gidin.
+
+Exchange of AI e-postayla asla parolanızı istemez.
+
+=== security.org_identity_changed
+Subject: Northwind Systems Inc kuruluşunun şirket bilgileri değişti
+
+Merhaba Ada,
+
+Lin Chen, 24 Sep 2026 09:00 UTC tarihinde Northwind Systems Inc kuruluşunun şirket bilgilerini değiştirdi.
+
+Bunu tanımıyorsanız Exchange of AI'yı kendiniz açın ve Hesap, ardından Güvenlik bölümüne gidin.
+
+Exchange of AI e-postayla asla parolanızı istemez.
+
+=== security.impersonation_started
+Subject: Exchange of AI destek ekibi Northwind Systems Inc kuruluşunda bir hesabı açtı
+
+Merhaba Ada,
+
+24 Sep 2026 09:00 UTC tarihinde Exchange of AI destek ekibi, Northwind Systems Inc kuruluşundaki Grace Hopper hesabını incelemek için açtı. Destek ekibi yalnızca görüntüleyebilir; hiçbir şeyi değiştiremez, imzalayamaz ya da onaylayamaz. Belirtilen gerekçe: Support ticket about the payout page
+
+Bunu beklemiyorsanız Exchange of AI'yı kendiniz açın ve Hesap, ardından Güvenlik bölümüne gidin.
+
+Exchange of AI e-postayla asla parolanızı istemez.
+
+=== audit.anchor
+Subject: Exchange of AI denetim kaydı: kayıtlarınız için parmak izi
+
+Merhaba,
+
+24 Sep 2026 09:00 UTC itibarıyla Exchange of AI denetim kaydında 31 zincir vardı. Bu zincirlerin en son kayıtlarının parmak izi şudur:
+
+9f2c4e7a1b3d5f60718293a4b5c6d7e8f9012a3b4c5d6e7f8091a2b3c4d5e6f7
+
+Bu parmak izinin kapsadığı, her zincirin en son kaydı:
+
+00000000-0000-0000-0000-000000000000 412 3b1f0c9d8e7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f9a8b7c6d5e4f3a2b1c
+0f1e2d3c-4b5a-4968-8776-655443322110 97 7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f9a8b7c6d
+
+Bu iletiyi saklayın. Bu ileti sayesinde herkes, bu andan önce yazılmış hiçbir kaydın sonradan değiştirilmediğini ya da silinmediğini doğrulayabilir.
+
+Bu iletiyi, bir uyum rolünüz olduğu ya da denetçi olarak belirlendiğiniz için alıyorsunuz. Exchange of AI e-postayla asla parolanızı istemez.
+
+=== authority.granted
+Subject: Northwind Systems Inc kuruluşunda yetki verildi
+
+Dana Whitfield, Northwind Systems Inc kuruluşunda Grace Hopper kişisine şu yetkiyi verdi: Can sign for the company.
+
+Kişinin bir sonraki sayfasında geçerli olur. Bunu beklemiyorsanız oturum açıp Ayarlar › Üyeler bölümünü kontrol edin.
+
+=== authority.revoked
+Subject: Northwind Systems Inc kuruluşunda yetki geri alındı
+
+Dana Whitfield, Northwind Systems Inc kuruluşunda Grace Hopper kişisinden şu yetkiyi geri aldı: Can sign for the company.
+
+Önceden imzalanmış teklifler, fiyatlar ve belgeler geçerli kalır.
+
+=== terms_check.confirmed
+Subject: Koşullar kontrol edildi: Azure OpenAI PTU reservation
+
+Azure OpenAI PTU reservation koşullarını Sipariş Formuyla karşılaştırdık. Uyuşuyor.
+
+=== terms_check.returned
+Subject: Koşullar doğrulanmadı: Azure OpenAI PTU reservation
+
+Azure OpenAI PTU reservation koşullarını doğrulayamadık. Nedenini görmek için oturum açın.
+
+=== transfer.matched
+Subject: Masa azure_ptu için bir satıcı buldu
+
+Merhaba Ada. Masa, şirketiniz için azure_ptu satıcısı buldu. Sıradaki adımda sağlayıcıya başvurur; sağlayıcı onayladığında toplam tutar tahsil edilir. Devri Exchange of AI'da görebilirsiniz.
+
+=== transfer.confirm_requested
+Subject: azure_ptu için fiyatı ve miktarı onaylayın
+
+Merhaba Ada. Masa azure_ptu için bir satıcı buldu. Exchange of AI'yı kendiniz açın ve fiyatı ve miktarı 30 Sep 2026 tarihine kadar onaylayın. O zamana kadar kimse onaylamazsa devir sona erer ve hiçbir ücret alınmaz.
+
+=== transfer.confirm_due
+Subject: azure_ptu için onay süresi yakında bitiyor
+
+Merhaba Ada. azure_ptu için fiyat ve miktar onay süresi 30 Sep 2026 tarihinde bitiyor. Kimse onaylamazsa devir sona erer ve hiçbir ücret alınmaz.
+
+=== transfer.confirm_lapsed
+Subject: azure_ptu devri sona erdi
+
+Merhaba Ada. azure_ptu için fiyat ve miktar zamanında onaylanmadı, bu yüzden devir sona erdi. Hiçbir ücret alınmadı.
+
+=== transfer.ended_before_consent
+Subject: azure_ptu devri sona erdi
+
+Merhaba Ada. Alıcı azure_ptu devrine devam etmedi; devir, sağlayıcıya başvurulmadan sona erdi. Birimleriniz yeniden teklifte.
+
+=== security.buyer_confirmation_changed
+Subject: Northwind Systems Inc için fiyat onayı kuralı değişti
+
+Merhaba Ada,
+
+Lin Chen, 24 Sep 2026 09:00 UTC tarihinde masanın sağlayıcıya başvurmadan önce Northwind Systems Inc adına fiyat ve miktar onayını bekleyip beklemeyeceğini değiştirdi.
+
+Bunu tanımıyorsanız Exchange of AI'yı kendiniz açın ve Ayarlar, ardından Kişiler bölümünü kontrol edin.
+
+Exchange of AI e-postayla asla parolanızı istemez.
+
+=== want.offered
+Subject: azure_ptu satışta
+
+Merhaba Ada,
+
+Exchange of AI'da azure_ptu satışa çıktı. Size haber vermemizi istemiştiniz.
+
+Buradan görün:
+https://app.local/r/x
+
+Bu e-postaları durdurmak için Piyasa'da "Satışa çıkınca bana haber ver" ayarını kapatın.
+
+Exchange of AI
+
+=== want.asked
+Subject: azure_ptu için fiyat istendi
+
+Merhaba Ada,
+
+Exchange of AI'da bir alıcı azure_ptu için fiyat istedi. Size haber vermemizi istemiştiniz.
+
+Buradan görün:
+https://app.local/r/x
+
+Bu e-postaları durdurmak için Piyasa'daki "Takip ettiğiniz kapasiteler" bölümünden kapatın.
+
+Exchange of AI
+
+=== prices.confirm
+Subject: Haftalık fiyat e-postanızı onaylayın
+
+Merhaba,
+
+Yayımlanan Exchange of AI fiyatlarını yeni fiyat yayımlanan pazartesi günleri e-postayla almak istediniz. Bu bağlantıyla onaylayın. Bağlantı bir kez ve iki gün boyunca çalışır.
+https://app.local/subscribe/x
+
+Bunu siz istemediyseniz bu iletiyi yok sayın. Başka bir şey almayacaksınız.
+
+Exchange of AI
+
+=== prices.weekly
+Subject: Exchange of AI fiyatları: 5 Eki 2026 haftası
+
+5 Eki 2026 haftasının yayımlanmış fiyatları.
+
+Hesaplama, üç aya kadar · milyon belirteç başına $2.14 · gerçekleşmiş · 3 Eki 2026 UTC
+Hesaplama, on iki aydan uzun · milyon belirteç başına $1.87 · değerlendirme · 3 Eki 2026 UTC
+
+Tüm fiyatları ve her birinin nasıl oluşturulduğunu görün:
+https://app.local/series
+
+Bu e-postayı istediğiniz için alıyorsunuz. Durdurmak için bu bağlantıyı kullanın:
+https://app.local/unsubscribe/x
+
+Exchange of AI
+
+=== two_step.recovery_started
+Subject: Hesabınızda iki adımlı giriş kurtarması başlatıldı
+
+Merhaba Ada,
+
+Hesabınızda 24 Sep 2026 09:00 UTC tarihinde iki adımlı giriş kurtarması başlatıldı. İki adımlı giriş 27 Sep 2026 09:00 UTC tarihinde kapanır.
+
+Bunu siz yaptıysanız yapmanız gereken bir şey yok. Siz yapmadıysanız bu bağlantıyla iptal edin:
+https://app.local/mfa/cancel/x
+
+Exchange of AI e-postayla asla parolanızı istemez.
+
+=== two_step.recovery_done
+Subject: Hesabınızda iki adımlı giriş kapatıldı
+
+Merhaba Ada,
+
+Başlattığınız kurtarmanın ardından hesabınızda iki adımlı giriş 24 Sep 2026 09:00 UTC tarihinde kapatıldı.
+
+Parolanızla giriş yapın, sonra iki adımlı girişi yeniden açın. Bu siz değilseniz Exchange of AI'yı kendiniz açın ve Hesap, ardından Güvenlik bölümüne gidin.
+
+Exchange of AI e-postayla asla parolanızı istemez.
+
+=== two_step.recovery_cancelled
+Subject: Hesabınızdaki iki adımlı giriş kurtarması iptal edildi
+
+Merhaba Ada,
+
+Hesabınızdaki iki adımlı giriş kurtarması 24 Sep 2026 09:00 UTC tarihinde iptal edildi. İki adımlı giriş açık kalır.
+
+Bu siz değilseniz Exchange of AI'yı kendiniz açın ve Hesap, ardından Güvenlik bölümüne gidin.
+
+Exchange of AI e-postayla asla parolanızı istemez.
+
+=== consent.recorded_by_carve_out
+Subject: Onay istisna kapsamında kaydedildi: devir SL-1
+
+SL-1 devrine onay (azure_ptu kapsamında 40 PTU) kaydedildi. Microsoft Azure tarafından 2 Sep 2026 tarihinde imzalanan kalıcı istisna kapsamındadır. Yanıt gerekmiyor.
+
+Bu devir istisnanın dışındaysa T&E'ye bildirin.
+
+=== payment.action_required
+Subject: azure_ptu için ödemeyi onaylayın
+
+Merhaba Ada. Bankanız, azure_ptu için ödemenin tahsil edilmeden önce onaylanmasını istiyor. Exchange of AI'yı kendiniz açın ve ödemeyi bankanızla onaylayın; başka bir ücret alınmaz.
+https://app.local/r/x
+
+=== identity.liveness_link
+Subject: Video kontrolü bağlantınız
+
+Merhaba Ada. Video kontrolünü yapmak için bu bağlantıyı telefonunuzda açın. İstendiğinde oturum açın: bağlantı başka kimse için hiçbir şey açmaz.
+https://app.local/r/x

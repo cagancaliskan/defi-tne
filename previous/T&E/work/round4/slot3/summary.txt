@@ -1,0 +1,7 @@
+00:46:44 tsc exit 0
+00:46:44 db:e2e:create exit 0
+00:46:44 EN specs: e2e/journeys/budgets.spec.ts e2e/journeys/a11y.spec.ts e2e/journeys/smoke.spec.ts e2e/journeys/full-lifecycle.spec.ts e2e/journeys/index.spec.ts e2e/journeys/market-happy.spec.ts e2e/journeys/charts.spec.ts e2e/journeys/viewport.spec.ts e2e/journeys/workspace.spec.ts e2e/journeys/provider.spec.ts e2e/journeys/spend.spec.ts e2e/journeys/register.spec.ts e2e/journeys/landing.spec.ts e2e/journeys/auth.spec.ts e2e/journeys/home.spec.ts e2e/journeys/settings.spec.ts
+01:16:29 EN exit 1
+01:34:42 TR exit 0
+01:34:42 3100 free
+01:34:42 done

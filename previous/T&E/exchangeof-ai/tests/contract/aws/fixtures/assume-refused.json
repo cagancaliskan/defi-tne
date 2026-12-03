@@ -1,0 +1,27 @@
+{
+  "vendor": "aws",
+  "scenario": "assume-refused",
+  "recordedOn": "2026-10-12",
+  "apiVersion": null,
+  "source": "SYNTHETIC: hand-written by lane L10 (12 Oct 2026) from the vendor's public API reference, never recorded. Stage H (F24) replaces it with a sandbox recording via scripts/record-vendor.ts.",
+  "interactions": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "https://sts.amazonaws.com/",
+        "headers": {
+          "authorization": "[SCRUBBED]"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "text/xml",
+          "x-amzn-requestid": "req-contract-sts"
+        },
+        "body": "<ErrorResponse><Error><Type>Sender</Type><Code>AccessDenied</Code><Message>not authorized to perform: sts:AssumeRole</Message></Error></ErrorResponse>"
+      }
+    }
+  ]
+}

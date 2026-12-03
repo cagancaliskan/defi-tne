@@ -1,0 +1,28 @@
+{
+  "vendor": "anthropic",
+  "scenario": "unauthorised",
+  "recordedOn": "2026-10-12",
+  "apiVersion": "2023-06-01",
+  "source": "SYNTHETIC: hand-written by lane L10 (12 Oct 2026) from the vendor's public API reference, never recorded. Stage H (F24) replaces it with a sandbox recording via scripts/record-vendor.ts.",
+  "interactions": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.anthropic.com/v1/organizations/usage_report/messages?starting_at=2026-10-01T00%3A00%3A00Z&ending_at=2026-10-02T00%3A00%3A00Z&bucket_width=1d&limit=31&group_by%5B%5D=model&group_by%5B%5D=workspace_id",
+        "headers": {
+          "x-api-key": "[SCRUBBED]",
+          "anthropic-version": "2023-06-01"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_contract"
+        },
+        "body": "{\"type\": \"error\", \"error\": {\"type\": \"authentication_error\", \"message\": \"invalid x-api-key\"}}"
+      }
+    }
+  ]
+}

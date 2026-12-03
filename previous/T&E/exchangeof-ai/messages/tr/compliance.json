@@ -1,0 +1,767 @@
+{
+  "nav": {
+    "todo": "Yapılacaklar",
+    "members": "Üyeler",
+    "records": "Kayıtlar"
+  },
+  "guard": {
+    "signInRequired": "Bu alanı açmak için uyum rolüyle oturum açın.",
+    "signIn": "Oturum aç",
+    "permissionDenied": "Rolünüz uyum yetkisi içermiyor. Deneme kaydedildi."
+  },
+  "shared": {
+    "submitting": "Gönderiliyor…",
+    "genericError": "Bir şey tamamlanmadı. Tekrar deneyin veya aşağıdaki denetim referansını isteyin.",
+    "cancel": "Vazgeç",
+    "openQueueAgain": "Kuyruğu yeniden aç",
+    "refused": {
+      "permission_denied": "Rolünüz buna izin vermiyor. Bunu, rolü izin veren biri yapmalı.",
+      "already_decided": "Bu, sayfa açıkken zaten karara bağlandı.",
+      "kyb_t2_bank_mismatch": "Banka hesabı şirketin kendi adına ve kendi ülkesinde değil.",
+      "distress_attestation_required": "Serbest bırakmak için satıcının, fiyatın neden düşük olduğuna dair imzalı açıklaması gerekir.",
+      "four_eyes_required": "Önce ikinci bir kişinin bunu onaylaması gerekir.",
+      "four_eyes_same_person": "Bunu siz istediniz; onayı ikinci bir kişi vermeli.",
+      "four_eyes_revenue_owner": "Bu kalemin gelir sahibi sizsiniz; onayı başka bir kişi vermeli.",
+      "four_eyes_not_requested": "Bunu henüz kimse istemedi. Önce talep edilmesi gerekir.",
+      "four_eyes_already_executed": "Bu onay zaten kullanıldı. Yeni bir talep gerekir.",
+      "payout_request_stale": "Daha yeni bir talep bunun yerini aldı ya da hesap değişti.",
+      "ladder_step_out_of_sequence": "Yaptırımlar adım adım ilerler ve bu, sıradaki adım değil.",
+      "appeal_already_decided": "Bu itiraz zaten karara bağlandı; iki kez karara bağlanamaz.",
+      "tm_alert_already_disposed": "Bu uyarı zaten kapatıldı.",
+      "not_found": "Bu kayıt değişti ya da artık yok.",
+      "impersonation_refused": "Başka birinin yerine geçmiş durumdasınız, bu yüzden reddedildi. Bunu yalnızca o kişi, kendi oturumunda yapabilir.",
+      "org_creation_refused": "Bu başvuru zaten karara bağlandı ya da artık yok.",
+      "waitlist_application_incomplete": "Başvuruda kuruluş adı ya da ülke yok. Başvuranın tamamlaması gerekir.",
+      "domain_unproven": "Başvuru sahibi şirketin alan adının kendisine ait olduğunu henüz kanıtlamadı.",
+      "email_unverified": "Başvuru sahibi e-posta adresini henüz doğrulamadı.",
+      "domain_already_tenant": "Bu alan adına sahip bir kuruluş zaten platformda. Başvuru sahibini o kuruluştan davet edin.",
+      "step_up_required": "Devam etmek için kimliğinizi doğrulayın.",
+      "attestation_from_seller": "Zor durum beyanını satıcının imzalaması gerekir.",
+      "mfa_required": "Rolünüz iki adımlı giriş gerektiriyor. Devam etmek için hesap sayfanızdan açın.",
+      "trading_prohibition_stale": "Devam etmek için hesap sayfanızdaki alım satım yasağı beyanını imzalayın.",
+      "registration_already_tenant": "Bu sicil numarasına sahip bir kuruluş zaten platformda. Başvuru sahibini o kuruluştan davet edin.",
+      "representative_unverified": "Başvuranın sicil ve kimlik kontrolü tamamlanmadı.",
+      "duplicate_identity": "Bu kişinin burada zaten bir hesabı var. Bu kontrolü reddedin.",
+      "sole_member_unconfirmed": "İmza yetkisi belgesinin bu şirket adına işlem yapan kişiyi gösterdiğini onaylayın.",
+      "authority_unconfirmed": "İmza yetkisi belgesinin satış ya da alım yapabilen herkesi gösterdiğini onaylayın.",
+      "request_not_open": "Bu kontrol artık açık değil. Listeyi yeniden açın.",
+      "terms_changed": "Müşteri koşulları değiştirdi. Bu kontrol sona erdi.",
+      "committed_rate_not_positive": "Fiyat sıfır ya da altında. Fiyat uyuşmazlığı olarak geri gönderin.",
+      "attested_rate_implausible": "Fiyat birim fiyatı değil. Fiyat uyuşmazlığı olarak geri gönderin.",
+      "fallback": "Bu reddedildi. Kural, Ayrıntılar altında.",
+      "identity_changed_since_submission": "Bu kişinin bilgileri kontrol açıldıktan sonra değişti. Yeniden göndermesini isteyin.",
+      "registry_name_mismatch": "Sicil bu şirketi farklı bir adla gösteriyor. Yalnızca nedenini açıklayan bir notla onaylayın.",
+      "registration_override_refused": "Sicil yolunda sicil numarası, sicilin kontrol ettiği numaradır.",
+      "representative_identity_unmatched": "Sicil bu kişiyi gösteriyor ancak kimliği eşleşmedi. Başvuru incelemede kalıyor.",
+      "authority_changed": "Bu dosya açıkken imza ya da alım yetkisi olan kişiler değişti. Dosyayı yeniden açın.",
+      "order_form_not_opened": "Önce Sipariş Formunu açın, sonra onaylayın.",
+      "party_changed": "Şirketin adı talepten sonra değişti. Yeniden talepte bulunması gerekiyor.",
+      "terms_not_entered": "Taahhüt oranı ya da modele kilitli olup olmadığı henüz girilmedi.",
+      "refund_not_due": "Bu tahsilat artık iade beklemiyor. Ödendi, iade edildi ya da iade süresi henüz dolmadı.",
+      "dispute_not_open": "Bu itiraz artık açık değil ya da ödemesi zaten yapıldı."
+    },
+    "confirmIt": "Kimliğinizi doğrulayın",
+    "openSecurity": "Hesap güvenliğini aç"
+  },
+  "states": {
+    "kybStatus": {
+      "pending": "uyum kararı bekliyor",
+      "cleared": "kademe verildi",
+      "failed": "kademe reddedildi",
+      "expired": "yıllık yeniden kontrol tarihi geçti"
+    },
+    "sanctionStep": {
+      "observation": "izleniyor, henüz kısıtlama yok",
+      "warning": "bir kez uyarıldı, hâlâ ilan verebilir",
+      "provisional": "dosya açıkken kısıtlı",
+      "deranked": "ilanda kalır, en sonda gösterilir",
+      "suspended": "ilan veremez, işlem yapamaz",
+      "delisted": "işlem yerinden çıkarıldı",
+      "clawback": "tahsil edilmiş ücretler geri alınır"
+    },
+    "screenResult": {
+      "clear": "listeli hiçbir ad eşleşmedi",
+      "near_miss": "yakın bir ad eşleşti — analist karar verir",
+      "hit": "listeli bir ad eşleşti"
+    },
+    "tmRule": {
+      "TM1": "yapılandırma — yedi gün içinde üç veya daha fazla listeleme, her biri düşük fiyat sınırının hemen altında.",
+      "TM2": "Ayrıldı; henüz değerlendirilmiyor.",
+      "TM3": "yeni bir kuruluşun ilk listelemesi, kendi beyan ettiği orandan veya yeni kuruluş boyut sınırından yüksek.",
+      "TM4": "sahibi ya da ülkesi kayıtlı kuruluşla uyuşmayan bir ödeme hesabı veya büyük bir mutabakata yakın bir değişiklik.",
+      "TM5": "bir alıcının bir satıcının geriye dönük hacminden orantısız pay alması.",
+      "TM6": "beyan edilmiş bir üst akış taahhüdünde anlaşmazlık veya bildirim.",
+      "TM7": "bu uyarıyla otomatik bağlantılı kırmızı bir tarama reddi.",
+      "TM8": "bağlantılı taraflar arasında iki veya daha fazla belirsiz yaptırım yakın eşleşmesi.",
+      "TM9": "bağlantılı hesaplar arasında kimlik tekrar kullanımı.",
+      "TM10": "Ayrıldı; henüz değerlendirilmiyor."
+    }
+  },
+  "overview": {
+    "title": "Uyum kuyrukları",
+    "queues": {
+      "provenance": "Köken manuel inceleme"
+    }
+  },
+  "waitlist": {
+    "title": "Bekleme listesi",
+    "lede": "Bekleyen kayıtlar: alan adı kanıtı, kiracı öncesi yaptırım taraması ve karar.",
+    "empty": "Bekleyen bekleme listesi kaydı yok.",
+    "approve": "Onayla",
+    "decline": "Reddet",
+    "verifyDomain": "Alan adı kanıtını kontrol et",
+    "domainProof": "Alan adı kanıtı",
+    "proven": "başvuran alan adının denetimini elinde tutuyor",
+    "unproven": "alan adı henüz kanıtlanmadı",
+    "notScreened": "henüz taranmadı",
+    "approvedNotice": "Onaylandı. Başvuran artık bir kiracı ve davetiye yolda.",
+    "declinedNotice": "Reddedildi.",
+    "field": {
+      "displayName": "Kuruluş adı",
+      "jurisdiction": "Tescil ülkesi",
+      "taxResidency": "Vergi mukimliği",
+      "addressLine1": "Adres",
+      "addressCity": "Şehir",
+      "addressPostalCode": "Posta kodu",
+      "addressCountry": "Ülke",
+      "reason": "İç not, başvuru sahibine gösterilmez",
+      "overrideNote": "Adın sicildekinden neden farklı olduğu",
+      "reasonCode": "Başvuru sahibine iletilecek gerekçe"
+    },
+    "confirm": {
+      "declineTitle": "Bu başvuruyu reddet",
+      "declineConsequence": "Başvurana bildirilir ve kayıt kapanır. Reddedilen bir kayıt ikinci kez karara bağlanamaz — başvuranın yeniden başvurması gerekir."
+    },
+    "domainChecked": "Kontrol edildi. Yukarıdaki alan adı kanıtı satırı güncel.",
+    "email": "E-posta",
+    "applicant": "Başvuran",
+    "emailConfirmed": "başvuran e-posta adresini doğruladı",
+    "emailUnconfirmed": "başvuran e-posta adresini henüz doğrulamadı",
+    "noAccount": "başvuranın henüz bir hesabı yok",
+    "basis": {
+      "domain_proof": "Şirket e-posta alan adı kanıtlandı",
+      "representative_check": "Sicil kaydı başvuranı gösteriyor",
+      "personal_email": "Kişisel hesap, e-posta doğrulandı"
+    },
+    "declaredActs": "Şirket adına işlem yapmaya yetkili olduğunu beyan ediyor.",
+    "declaredBusinessUse": "Tüketici olarak değil, iş için kullandığını beyan ediyor.",
+    "representativeDone": "Sicil ve kimlik kontrolü geçti.",
+    "representativePending": "Sicil ve kimlik kontrolü tamamlanmadı.",
+    "registryName": "Sicildeki ad",
+    "identityMatched": "Kimlik sicille eşleşti",
+    "identityNotMatched": "Kimlik eşleşmedi",
+    "reasonCode": {
+      "incomplete": "Eksik bilgi",
+      "not_eligible": "Uygun değil",
+      "cannot_confirm": "Başvuranın kimliği doğrulanamadı"
+    }
+  },
+  "kyb": {
+    "title": "Şirket kontrolleri",
+    "history": "Geçmiş",
+    "ubos": "Gerçek faydalanıcılar",
+    "pep": "siyasi nüfuz sahibi kişi",
+    "decide": "Karar ver",
+    "approve": "Onayla",
+    "defer": "Ertele",
+    "reject": "Reddet",
+    "approvedNotice": "Onaylandı. Kademe verildi.",
+    "deferredNotice": "Ertelendi. Koşullar kayıtlı; kontrol açık kalıyor.",
+    "rejectedNotice": "Reddedildi.",
+    "yes": "evet",
+    "no": "hayır",
+    "field": {
+      "jurisdiction": "Tescil ülkesi",
+      "taxResidency": "Vergi mukimliği",
+      "tierRequested": "İstenen kademe",
+      "tierGranted": "Verilen kademe",
+      "currentTier": "Mevcut kademe",
+      "status": "Durum",
+      "collateral": "Teminat",
+      "corporateDomain": "Kurumsal alan adı",
+      "createdAt": "Açıldı",
+      "bankOwnName": "Banka hesabı başvuranın kendi adına",
+      "bankJurisdiction": "Banka ülkesi",
+      "conditions": "Koşullar",
+      "reason": "Neden",
+      "sharePct": "Pay",
+      "pep": "PEP",
+      "sanctions": "Yaptırımlar",
+      "owner": "Sahip",
+      "orgType": "Kuruluş türü"
+    },
+    "confirm": {
+      "rejectTitle": "Bu KYB kontrolünü reddet",
+      "rejectConsequence": "Kontrol başarısız olur, kademe verilmez ve yeni bir kontrol açılana kadar başvuran hiçbir şey ilan edemez. KYB kararı bir kez verilir ve geri alınamaz."
+    },
+    "collateralGloss": "bu satıcı ilan vermeden önce teminat yatırmalı",
+    "kpi": {
+      "uboFlagged": "Taramada işaretlenen sahipler",
+      "uboCount": "Kayıtlı sahipler",
+      "incorporationAge": "Kuruluş yaşı"
+    },
+    "ownerOrdinal": "Sahip {n}",
+    "bankFactsFromApplicant": "Banka bilgileri, başvuru sahibinin gönderdiği bilgilerdir. Burada girilmez, yalnızca denetlenir.",
+    "person": {
+      "title": "Kişi",
+      "legalName": "Yasal ad",
+      "dob": "Doğum tarihi",
+      "nationality": "Uyruk",
+      "residence": "İkamet ülkesi",
+      "taxId": "Vergi numarası",
+      "ownAccount": "Kendi adına işlem beyanı imzalandı",
+      "duplicate": "Başka bir hesapla aynı kimlik."
+    },
+    "grantHolders": "Şirket adına satış ya da alım yapabilir",
+    "grantBasis": {
+      "sole_member": "kendi başvuru beyanıyla",
+      "owner": "bir hesap sahibi tarafından verildi",
+      "officer": "satıcı ya da alıcı olarak"
+    },
+    "authorityConfirmed": "İmza yetkisi belgesi bu kişileri gösteriyor."
+  },
+  "reverification": {
+    "title": "Yeniden doğrulama",
+    "eventTrigger": "Tetikleyici",
+    "trigger": {
+      "payout_destination_change": "bir ödeme hedefi değişti",
+      "unknown": "bir olay kontrolü yeniden açtı",
+      "legal_name_change": "yasal unvan değişti",
+      "registration_change": "sicil numarası değişti",
+      "jurisdiction_change": "kayıt ya da yerleşim ülkesi değişti",
+      "address_change": "kayıtlı adres değişti",
+      "domain_change": "kurumsal alan adı değişti",
+      "authority_change": "yeni bir kişi imza ya da alım yetkisi aldı"
+    }
+  },
+  "sanctions": {
+    "title": "Yaptırımlar",
+    "hits": "Eşleşmeler",
+    "nearMisses": "Yakın eşleşmeler",
+    "open": "Açık sonuçlar",
+    "dispose": "Sonucu kaydet",
+    "disposedNotice": "Kaydedildi. Hiçbir şey durmadı.",
+    "hitWarning": "Eşleşme tek başına hiçbir şeyi etkilemez. Doğrulanmış bir eşleşme, bu kuruluşa yapılan ödemeleri duraklatır.",
+    "disposedBy": "Sonuçlandıran",
+    "score": "puan",
+    "field": {
+      "note": "Analist notu"
+    },
+    "outcomeLabel": "Bulgu",
+    "outcomeConfirmed": "Eşleşme doğrulandı. Bu kuruluşa yapılan ödemeler, iki yetkili duraklatmayı kaldırana kadar durur.",
+    "outcomeFalsePositive": "Yanlış eşleşme. Bu, listedeki taraf değil; hiçbir şey durmaz.",
+    "disposedHalted": "Kaydedildi. Bu kuruluşa yapılan ödemeler, iki yetkili duraklatmayı kaldırana kadar duraklatıldı."
+  },
+  "provenance": {
+    "title": "Köken",
+    "manualReview": "Manuel inceleme",
+    "clear": "Temizle",
+    "reject": "Reddet",
+    "clearedNotice": "Temizlendi.",
+    "rejectedNotice": "Reddedildi.",
+    "signedAt": "İmzalandı",
+    "flag": {
+      "promotional": "promosyon/deneme kredisi",
+      "granted": "hibe fonu",
+      "thirdParty": "üçüncü taraftan edinildi"
+    },
+    "field": {
+      "note": "Not"
+    },
+    "confirm": {
+      "rejectTitle": "Bu beyanı reddet",
+      "rejectConsequence": "Bu beyanın arkasındaki kredi reddedilir ve kayıt yukarıda gösterilen saklama süresi boyunca tutulur. Karar bir kez yazılır ve geri alınamaz."
+    }
+  },
+  "holds": {
+    "title": "Düşük fiyat beklemeleri",
+    "open": "Açık",
+    "decided": "Karara bağlandı",
+    "release": "Serbest bırak",
+    "reject": "Reddet",
+    "releasedNotice": "Serbest bırakıldı. Sıkıntılı olarak etiketlendi.",
+    "rejectedNotice": "Reddedildi.",
+    "attested": "imzalı ve dosyada",
+    "notAttested": "henüz imzalanmadı",
+    "field": {
+      "ratio": "P / I oranı",
+      "hoursLeft": "Kalan iş saati",
+      "collateral": "Teminat notu",
+      "capUsage": "Düşük fiyat sınırı kullanımı",
+      "distressAttested": "Fiyatın neden düşük olduğu (imzalı)",
+      "openedAt": "Açıldı"
+    },
+    "confirm": {
+      "rejectTitle": "Bu düşük fiyat beklemesini reddet",
+      "rejectConsequence": "İlan işlem yerinden kalkar ve inceleme kapanır. Sonuç bir kez yazılır ve geri alınamaz."
+    }
+  },
+  "tm": {
+    "title": "Olağandışı işlem",
+    "open": "Açık",
+    "triagedNotice": "Kaydedildi.",
+    "triageDue": "Triyaj son tarihi",
+    "field": {
+      "rule": "Kural",
+      "disposition": "Sonuç",
+      "falsePositive": "Yanlış pozitif",
+      "caseRef": "Vaka referansı"
+    },
+    "tuning": {
+      "newEntry": "Yeni ayar kaydı",
+      "before": "Önce",
+      "after": "Sonra",
+      "rationale": "Gerekçe",
+      "submit": "Ayar kaydını kaydet",
+      "tunedNotice": "Kaydedildi.",
+      "at": "Değiştirildi"
+    },
+    "openedAt": "Açıldı",
+    "ruleShort": {
+      "TM1": "yapılandırma",
+      "TM2": "ayrılmış",
+      "TM3": "yeni kuruluş boyutu",
+      "TM4": "ödeme hesabı sahibi ya da ülkesi uyuşmuyor",
+      "TM5": "alıcı yoğunlaşması",
+      "TM6": "üst akış anlaşmazlığı",
+      "TM7": "kırmızı tarama reddi",
+      "TM8": "tekrarlayan yakın eşleşmeler",
+      "TM9": "kimlik tekrar kullanımı",
+      "TM10": "ayrılmış"
+    }
+  },
+  "ladder": {
+    "title": "Yaptırımlar",
+    "members": "Üyeler",
+    "clean": "yürürlükte merdiven adımı yok",
+    "redCounter": "kırmızı taramalar (geriye dönük pencere)",
+    "step": "Adımı uygula",
+    "steppedNotice": "Uygulandı.",
+    "requestLift": "Kaldırma talep et",
+    "requestedNotice": "Talep edildi.",
+    "approveLift": "İkinci imzacı olarak onayla",
+    "approvedNotice": "Onaylandı.",
+    "applyLift": "Kaldırmayı uygula",
+    "liftedNotice": "Kaldırıldı.",
+    "history": "Geçmiş",
+    "field": {
+      "trigger": "Tetikleyici",
+      "publicFlag": "Bu bayrağı yayınla",
+      "authority": "Yetkili",
+      "at": "Zaman"
+    },
+    "confirm": {
+      "stepTitle": "Bu merdiven adımını uygula",
+      "stepConsequence": "Üye bu yazıldığı andan itibaren kısıtlanır ve kendisine bildirilir. Kaldırmak için bir yetkilinin talebi ve ikinci bir yetkilinin onayı gerekir."
+    }
+  },
+  "appeals": {
+    "title": "İtirazlar",
+    "open": "Açık",
+    "decided": "Karara bağlandı",
+    "filedAt": "Başvuruldu",
+    "dueAt": "Son tarih",
+    "upheldNotice": "Onaylandı.",
+    "overturnedNotice": "Bozuldu. Yaptırım geriye dönük olarak kaldırıldı.",
+    "requestLift": "Yaptırımın kaldırılmasını talep et",
+    "liftRequestedNotice": "Talep edildi.",
+    "approveLift": "İkinci imzacı olarak onayla",
+    "liftApprovedNotice": "Onaylandı.",
+    "liftReady": "Kaldırma onaylandı — bozmaya hazır.",
+    "field": {
+      "feeCreditAmount": "Ücret iadesi tutarı",
+      "feeCreditCurrency": "Para birimi",
+      "note": "Karar notu"
+    },
+    "confirm": {
+      "upholdTitle": "Onayla — yaptırım yerinde kalır",
+      "upholdConsequence": "İtiraz reddedilir, merdiven adımı yerinde kalır ve karar yayınlanır. Bir itiraz bir kez karara bağlanır ve yeniden açılamaz.",
+      "overturnTitle": "Boz — yaptırım kaldırılır",
+      "overturnConsequence": "Merdiven adımı geriye dönük olarak kaldırılır, varsa ücret iadesi yapılır ve karar yayınlanır. Bir itiraz bir kez karara bağlanır ve yeniden açılamaz."
+    },
+    "overturnNeedsLift": "Bozmak için önce onaylanmış bir kaldırma gerekir — yukarıdan talep edin, ikinci bir yetkili onaylasın."
+  },
+  "concentration": {
+    "title": "Yoğunlaşma",
+    "empty": "Henüz yoğunlaşma anlık görüntüsü yok — yoğunlaşma işi çalışmadı.",
+    "cardCap": "Alıcı kart sınırı",
+    "field": {
+      "scope": "Kapsam",
+      "subject": "Konu"
+    }
+  },
+  "payouts": {
+    "title": "Ödeme değişiklikleri",
+    "trustedAccounts": "Güvenilir hesaplar",
+    "empty": "Kayıtlı güvenilir ödeme hesabı yok.",
+    "active": "ödemeler bu hesaba gider",
+    "inactive": "ödemeler için artık kullanılmıyor",
+    "from": "Şu an",
+    "superseded": "Bu hesap için daha yeni bir talep bunun yerini aldı ya da hesap, talep yapıldıktan sonra değişti. Uygulanamaz.",
+    "field": {
+      "note": "Not",
+      "accountHolder": "Hesap sahibi",
+      "bankJurisdiction": "Banka ülkesi",
+      "addedAt": "Eklendi",
+      "holdUntil": "Bekletme bitişi",
+      "state": "Durum"
+    },
+    "confirm": {
+      "title": "Bu değişikliği onayla ve uygula",
+      "consequence": "Bu kuruluşa yapılan ödemeler bundan sonra yeni hesaba gider ve eski hesap artık kullanılmaz. Yeni hesaba ilk ödeme {hours} saat bekler ve kuruluşun doğrulaması yeniden açılır.",
+      "cancel": "Vazgeç"
+    }
+  },
+  "refund": {
+    "requestTitle": "Bu tahsilatın iadesi istensin mi?",
+    "requestConsequence": "İkinci bir kişi onaylar. Ödeyen tutarın tamamını geri alır; duraklatma yürürlükte kalır.",
+    "requestedNotice": "İade istendi. Şimdi ikinci bir kişi onaylar.",
+    "heldByHalt": "İade süresi doldu; bir duraklatma altında tutuluyor",
+    "unpaid": "İade süresi dolana kadar ödenmedi",
+    "now": "Tamamı iade edilir:",
+    "consequence": "Ödeyen tutarın tamamını geri alır. Duraklatma yürürlükte kalır ve alacaklıya ödeme yapılmaz.",
+    "withheld": "İadeyi, ödeme onayı yetkisi olan bir uyum koltuğu ister.",
+    "field": {
+      "amount": "Tutar",
+      "payer": "Ödeyen",
+      "payee": "Alacaklı",
+      "collectedOn": "Tahsil tarihi"
+    }
+  },
+  "dispute": {
+    "open": "İtiraz edildi",
+    "sub": "Ödeme kuruluşu nezdinde itiraz edildi",
+    "won": "Sonuçlandı: kazanıldı",
+    "lost": "Sonuçlandı: kaybedildi",
+    "wonTitle": "İtiraz kazanıldı olarak kaydedilsin mi?",
+    "wonConsequence": "Ödeme artık itiraz için bekletilmez. Bir sonraki hesaplaşma çalışması ödemeyi yapar.",
+    "lostTitle": "İtiraz kaybedildi olarak kaydedilsin mi?",
+    "lostConsequence": "Ödeyenin bankası parayı geri aldı. Ödeme bekletilmeye devam eder ve masa devri elle sonuçlandırır.",
+    "settledWon": "Kazanıldı olarak kaydedildi. Ödeme artık itiraz için bekletilmiyor.",
+    "settledLost": "Kaybedildi olarak kaydedildi. Ödeme bekletiliyor; masaya bildirildi.",
+    "withheld": "İtirazın nasıl kapandığını, ödeme onayı yetkisi olan bir uyum koltuğu kaydeder.",
+    "field": {
+      "amount": "Tutar",
+      "payer": "Ödeyen",
+      "payee": "Alacaklı",
+      "openedOn": "İtiraz tarihi",
+      "disputeRef": "Ödeme kuruluşundaki itiraz"
+    }
+  },
+  "halts": {
+    "title": "Duraklatmalar",
+    "new": "Yeni duraklatma",
+    "cb1to3Note": "Bazı devre kesiciler henüz etkin değil.",
+    "halt": "Duraklat",
+    "haltedNotice": "Duraklatıldı.",
+    "open": "Açık",
+    "empty": "Açık duraklatma yok.",
+    "haltedBy": "Duraklatan",
+    "requestRestore": "Kaldırma talep et",
+    "requestedNotice": "Talep edildi.",
+    "approveRestore": "İkinci imzacı olarak onayla",
+    "approvedNotice": "Onaylandı.",
+    "applyRestore": "Kaldırmayı uygula",
+    "restoredNotice": "Kaldırıldı.",
+    "restored": "Kaldırılanlar",
+    "emptyRestored": "Henüz kaldırılmış duraklatma yok.",
+    "restoredAt": "Kaldırıldı",
+    "field": {
+      "scope": "Kapsam",
+      "scopeRef": "Kapsam referansı",
+      "trigger": "Tetikleyici"
+    },
+    "awaitingOther": "{name} talep etti — onayı ikinci bir kişi vermeli.",
+    "scopeGloss": {
+      "seller": "tek bir satıcıya yapılan ödemeler durur",
+      "settlement_run": "tüm ödemeler durur; duraklatma bir kuruluşu adlandırıyorsa yalnızca o kuruluşun ödemeleri durur",
+      "index_publication": "yeni endeks noktası yayımlanmaz",
+      "provider_listings": "yalnızca kaydedilir — ilanlar açık kalır",
+      "instrument_listings": "yalnızca kaydedilir — ilanlar açık kalır",
+      "secret_reads": "saklanan kimlik bilgileri okunamaz, bu yüzden veri alımı durur",
+      "all": "ödemeler, endeks yayını ve kimlik bilgisi okumaları durur"
+    },
+    "confirm": {
+      "title": "Bu duraklatmayı başlat",
+      "consequence": "Yazıldığı andan itibaren yalnızca seçilen kapsamın yanında yazanlar durur, başka hiçbir şey durmaz. Kaldırmak için bir yetkilinin talebi ve ikinci bir yetkilinin onayı gerekir."
+    },
+    "withheld": "Rolünüze gösterilmiyor",
+    "pastNoticeWindow": "Üye bildirim süresi geçti",
+    "pastNoticeWindowHint": "Bu duraklatma için üye bildirim süresi doldu."
+  },
+  "terms": {
+    "title": "Koşul kontrolleri",
+    "empty": "Kontrol bekleyen koşul yok.",
+    "row": "{org} için {commitment}",
+    "sentence": "Taahhüt oranını ve modele kilitli olup olmadığını Sipariş Formuyla karşılaştırın.",
+    "description": "Karşılaştırılacak bir taahhüt ve Sipariş Formu.",
+    "party": "Taraf",
+    "openOrderForm": "Sipariş Formunu aç",
+    "confirm": "Koşulları onayla",
+    "return": "Geri gönder…",
+    "returnTitle": "Bu koşullar geri gönderilsin mi?",
+    "returnConsequence": "Müşteriye koşulların doğrulanmadığı bildirilir ve nedeni gösterilir.",
+    "returnSubmit": "Geri gönder",
+    "cancel": "Açık kalsın",
+    "reason": "Neden",
+    "reasons": {
+      "rate_mismatch": "Fiyat farklı",
+      "amount_mismatch": "Tutar farklı",
+      "dates_mismatch": "Tarihler farklı",
+      "structure_mismatch": "Ödeme şekli farklı",
+      "party_mismatch": "Başka birinin adına",
+      "order_form_unreadable": "Sipariş Formu okunamıyor",
+      "other": "Başka bir neden"
+    },
+    "confirmed": "Onaylandı. Taahhüt doğrulandı.",
+    "returned": "Müşteriye geri gönderildi.",
+    "notOpen": "Bu kontrol artık açık değil.",
+    "returnedBefore": "Daha önce geri gönderildi: {reason}, {when}."
+  },
+  "todo": {
+    "title": "Yapılacaklar",
+    "team": "Uyum ekibinde",
+    "countOpen": "{n} açık",
+    "countOpenLate": "{n} açık · {m} gecikmiş",
+    "kind": {
+      "halt": "Duraklatma",
+      "restore": "Kaldırma",
+      "waitlist": "Kayıt başvurusu",
+      "kyb": "İşletme kontrolü",
+      "sanctions": "İsim eşleşmesi",
+      "provenance": "Kaynak beyanı",
+      "holds": "Düşük fiyat beklemesi",
+      "tm": "Olağandışı işlem",
+      "appeals": "İtiraz",
+      "ladder": "Yaptırım",
+      "lift": "Yaptırımı kaldır",
+      "payouts": "Ödeme hesabı değişikliği",
+      "terms": "Şart kontrolü",
+      "authority": "Onay verebilecek kişi",
+      "refund": "Şimdi iade",
+      "dispute": "İtiraz"
+    },
+    "plural": {
+      "waitlist": "Kayıt başvuruları",
+      "kyb": "İşletme kontrolleri",
+      "sanctions": "İsim eşleşmeleri",
+      "provenance": "Kaynak beyanları",
+      "holds": "Düşük fiyat beklemeleri",
+      "tm": "Olağandışı işlemler",
+      "appeals": "İtirazlar",
+      "payouts": "Ödeme hesabı değişiklikleri",
+      "terms": "Şart kontrolleri"
+    },
+    "row": {
+      "halt": "{target}",
+      "haltRecordedOnly": "Yalnızca kayıt. Teklifler açık kalır.",
+      "restoreAsked": "{name} kaldırılmasını istedi.",
+      "restoreYou": "{name} kaldırılmasını istedi. Onaylayabilirsiniz.",
+      "waitlist": "{date} tarihinde başvurdu. Alan adını kontrol edip karar verin.",
+      "waitlistRegistry": "Sicil ve kimlik kontrolü geçti. Karar verin.",
+      "kyb": "{tier} talep edildi.",
+      "sanctions": "{lists}.",
+      "provenance": "Listelenmeden önce beyan edilen kaynağı kontrol edin.",
+      "holdsSigned": "Endeksin {ratio} katı. Satıcı nedenini imzaladı.",
+      "holdsUnsigned": "Endeksin {ratio} katı. Satıcı nedenini imzalamadı.",
+      "tm": "{rule}.",
+      "appeals": "{measure} kararına karşı.",
+      "ladder": "Sıradaki adım: {step}.",
+      "lift": "{name}, {measure} kararının kaldırılmasını istedi.",
+      "payouts": "{name}, {date} tarihinde istedi.",
+      "authority": "{name} ekledi. Onaylayın.",
+      "refundDue": "{date} tarihinde tahsil edildi. İade süresi bir duraklatma altında doldu; iade edilmesi gerekir.",
+      "refundAsked": "{name} iade edilmesini istedi.",
+      "refundYou": "{name} iade edilmesini istedi. Onaylayabilirsiniz.",
+      "dispute": "{date} tarihinde itiraz edildi. Ödeme kuruluşunun itirazı nasıl kapattığını kaydedin."
+    },
+    "info": {
+      "concentrationOne": "Bir alıcı yoğunlaşma sınırını aşıyor. Onun için yeni eşleşmeler reddedilir.",
+      "concentration": "{n} alıcı yoğunlaşma sınırını aşıyor. Onlar için yeni eşleşmeler reddedilir.",
+      "reverificationOne": "Bir doğrulamanın süresi {days} gün içinde doluyor.",
+      "reverification": "{n} doğrulamanın süresi {days} gün içinde doluyor."
+    },
+    "sheet": {
+      "description": "Bir iş ve onu belirleyen bilgiler."
+    },
+    "next": {
+      "waitlist": "Alan adı kaydını kontrol edin, sonra onaylayın ya da reddedin.",
+      "waitlistChecked": "Alan adı kaydı görüldü. Hesabı açmak için onaylayın.",
+      "kyb": "Belgeleri kontrol edin, sonra karar verin.",
+      "sanctions": "İsimleri karşılaştırın, sonra kararınızı kaydedin.",
+      "provenance": "Beyanı okuyun, sonra temize çıkarın ya da reddedin.",
+      "holds": "Satıcının açıklamasını okuyun, sonra serbest bırakın ya da reddedin.",
+      "holdsWaiting": "Serbest bırakmak için satıcının imzalı açıklaması gerekir.",
+      "tm": "Bu işlemin endişe verici olup olmadığını kaydedin.",
+      "appeals": "İtirazı karara bağlayın. Önlemi kaldırmak için ikinci bir kişi gerekir.",
+      "ladder": "Kurallar bu adımı öngörür. Başka bir önlem seçebilirsiniz.",
+      "fourEyes": "Değişikliği kontrol edin, sonra onaylayıp uygulayın.",
+      "halt": "{scope}, biri isteyip ikinci bir kişi onaylayana kadar durur.",
+      "authority": "Kişiyi sağlayıcının kaydıyla karşılaştırın, sonra onaylayın.",
+      "refund": "Bir duraklatma bu ödemeyi durduruyor. Ödeyenin parası daha fazla tutulamaz. İadeyi isteyin; ikinci bir kişi onaylar.",
+      "dispute": "Ödeyen bu ödemeye ödeme kuruluşu nezdinde itiraz etti. Orada nasıl kapandığına bakın, sonra burada kaydedin."
+    },
+    "outcome": {
+      "approve": "Onayla",
+      "decline": "Reddet…",
+      "checkDomain": "Alan adını kontrol et",
+      "reject": "Reddet…",
+      "defer": "Ertele…",
+      "confirmMatch": "Eşleşmeyi doğrula…",
+      "notMatch": "Eşleşme değil…",
+      "clear": "Temize çıkar",
+      "release": "Serbest bırak",
+      "triage": "Değerlendirmeyi kaydet",
+      "uphold": "Kararı koru…",
+      "overturn": "Kararı boz…",
+      "nextStep": "Sonraki adımı at",
+      "otherMeasures": "Diğer önlemler",
+      "askRestore": "Kaldırılmasını iste…",
+      "confirmPerson": "Onayla",
+      "askRefund": "İade iste…"
+    },
+    "fold": {
+      "application": "Başvuru",
+      "change": "Değiştir",
+      "screening": "İsim taraması",
+      "priceCheck": "Fiyat kontrolü",
+      "sellerRecord": "Satıcının geçmişi",
+      "whyHalted": "Duraklatma nedeni",
+      "deferOrReject": "Ertele ya da reddet",
+      "particulars": "Hesap bilgileri",
+      "decline": "Başvuruyu reddet"
+    }
+  },
+  "members": {
+    "title": "Üyeler",
+    "col": {
+      "member": "Üye",
+      "kind": "Tür",
+      "verified": "Doğrulama",
+      "standing": "Durum",
+      "lastCheck": "Son kontrol"
+    },
+    "kind": {
+      "company": "Şirket",
+      "personal": "Kişisel"
+    },
+    "tier": {
+      "T0": "Okuma",
+      "T1": "Alım",
+      "T2": "Satış"
+    },
+    "standing": {
+      "active": "Etkin",
+      "review": "İncelemede",
+      "penalty": "Yaptırım yürürlükte",
+      "suspended": "Askıda"
+    },
+    "sheet": {
+      "nothing": "Uyum ekibini bekleyen bir şey yok.",
+      "waiting": "{what} karar bekliyor.",
+      "decide": "Yapılacaklar'da karar ver"
+    },
+    "parts": {
+      "summary": "Özet",
+      "checks": "Kontroller",
+      "payouts": "Ödemeler",
+      "history": "Geçmiş"
+    },
+    "payouts": {
+      "waitingInTodo": "Yapılacaklar'da bekliyor",
+      "ending": "sonu {last}"
+    },
+    "cardUse": "Bu ay {cap} içinden {used}",
+    "empty": "Eşleşen üye yok.",
+    "summary": {
+      "joined": "Katılım tarihi",
+      "people": "Kişiler"
+    },
+    "checks": {
+      "identity": "Kimlik kontrolü"
+    },
+    "search": {
+      "label": "Ada ya da kuruluşa göre ara",
+      "hint": "E-posta adresiyle arama yapılamaz.",
+      "submit": "Ara",
+      "clear": "Aramayı temizle",
+      "empty": "Bu ada uyan üye yok.",
+      "limited": "Çok fazla arama yapıldı. Biraz bekleyip yeniden deneyin."
+    }
+  },
+  "records": {
+    "title": "Kayıtlar",
+    "views": {
+      "screening": "Tarama",
+      "decisions": "Kararlar",
+      "penalties": "Yaptırımlar ve itirazlar",
+      "halts": "Duraklatmalar",
+      "limits": "Limitler",
+      "rules": "Kural değişiklikleri"
+    },
+    "csv": "CSV indir (bu görünüm)",
+    "recordRuleChange": "Kural değişikliği kaydet",
+    "zero": {
+      "screening": "Henüz tarama yapılmadı.",
+      "decisions": "Henüz kayıtlı karar yok.",
+      "penalties": "Kayıtlı yaptırım veya itiraz yok.",
+      "halts": "Hiç duraklatma yapılmadı.",
+      "limits": "Henüz limit ölçülmedi.",
+      "rules": "Hiçbir kural değişmedi."
+    },
+    "measure": {
+      "observation": "Gözlem",
+      "warning": "Uyarı",
+      "provisional": "Geçici",
+      "deranked": "Sıralaması düşürüldü",
+      "suspended": "Askıda",
+      "delisted": "Listeden çıkarıldı",
+      "clawback": "Geri alım"
+    },
+    "col": {
+      "when": "Ne zaman",
+      "checked": "Kontrol edilen",
+      "what": "Ne",
+      "member": "Üye",
+      "outcome": "Sonuç",
+      "by": "Karar veren",
+      "measure": "Önlem",
+      "public": "Kamuya açık",
+      "appeal": "İtiraz",
+      "scope": "Kapsam",
+      "inForce": "Yürürlükte",
+      "since": "Başlangıç",
+      "until": "Bitiş",
+      "reason": "Gerekçe",
+      "limit": "Limit",
+      "subject": "Konu",
+      "share": "Pay",
+      "cap": "Tavan",
+      "breached": "Aşıldı",
+      "rule": "Kural",
+      "was": "Önceki",
+      "now": "Şimdi"
+    },
+    "yes": "Evet",
+    "no": "Hayır",
+    "more": "Diğer",
+    "outcome": {
+      "approved": "Onaylandı",
+      "declined": "Geri çevrildi",
+      "cleared": "Temizlendi",
+      "refused": "Kabul edilmedi",
+      "confirmed": "Eşleşme doğrulandı",
+      "notMatch": "Eşleşme değil",
+      "released": "Serbest bırakıldı",
+      "rejected": "Reddedildi",
+      "upheld": "Yaptırım korundu",
+      "overturned": "Bozuldu",
+      "verified": "Doğrulandı",
+      "returned": "Geri gönderildi"
+    },
+    "limit": {
+      "buyer_instrument_quarter": "Bir alıcının bu çeyrekte bir kapasite türündeki payı",
+      "pair": "Bir alıcı ile satıcı çiftinin payı"
+    }
+  }
+}

@@ -1,0 +1,179 @@
+# THE DEPLOY (Round 4 · Part 3 · Stage A, lane L8; ADR-0017 §3 decision 13; CONNECT LIST rows 1 and 2; go-live phase 1,
+# 18 Oct 2026: smoke BEFORE promote. docs/runbooks/deploy.md is the procedure, docs/runbooks/go-live.md the founder's
+# first-day order, docs/runbooks/rollback.md the way back).
+#
+#   ci passes on the branch  →  (production only) the `production` GitHub Environment's required reviewer approves
+#   →  expand-then-contract (scripts/migration-lint.ts --pending)
+#   →  `vercel pull` (the project's Production variables)  →  `pnpm env:check --tier` (names only)  →  `vercel build --prod`
+#   →  `pnpm db:migrate` on the DIRECT url
+#   →  `vercel deploy --prebuilt --prod --skip-domain`  (a STAGED production deployment: built, running, serving no domain)
+#   →  scripts/smoke.ts against the staged deployment's own URL
+#   →  `vercel promote <that url>`  (the domains move to the deployment that passed)
+#   →  scripts/smoke.ts against the public origin.
+#
+#   WHY THIS ORDER.
+#     · Everything that has no side effect comes first (lint, pull, env check, build): a missing variable or a failing
+#       build stops the run before the database or the domain is touched.
+#     · The migration runs before the deploy because the smoke compares the database's migration head with this checkout.
+#       It is safe while the previous deployment still serves: every migration is an EXPAND (migration-lint), so the old
+#       code runs on the new schema. If the smoke then fails, the domain never moved, and the database is simply ahead.
+#     · The deploy is a STAGED PRODUCTION deployment (`--prod --skip-domain`, documented on vercel.com/docs under "Staging and
+#       promoting a production deployment") and not a preview deployment, for one reason: a preview reads the Preview
+#       environment's variables, a production deployment reads the Production ones. The smoke must test the variables
+#       the promoted deployment will serve on, so it smokes the same deployment `vercel promote` then points the domain at
+#       (no rebuild, nothing to drift). `--skip-domain` overrides the project's "Auto-assign Custom Production Domains".
+#     · Deployment Protection closes a staged deployment's own *.vercel.app URL to strangers, so the smoke sends the
+#       project's Protection Bypass for Automation secret as the `x-vercel-protection-bypass` header
+#       (VERCEL_AUTOMATION_BYPASS_SECRET, an optional GitHub Environment secret; go-live.md says where it is made).
+#       Without it the smoke answers 401 and says why. The final smoke on the public origin needs none and gets none.
+#     · The public smoke after the promote proves the domain, the certificate and the alias, not the code: if only that
+#       one fails the new deployment is already live, and docs/runbooks/rollback.md is the way back.
+#
+#   main     → the production Vercel project and Neon project, behind the `production` environment (the founder is its
+#              reviewer, F11). PHASE 1 HAS NO PRODUCTION: this job does not start for `main` until the repository variable
+#              DEPLOY_PRODUCTION is `1` (go-live.md, phase 2), and if it ever starts without the environment's secrets it
+#              stops at "the environment has what the deploy needs" below, before anything is touched.
+#   staging  → the phase-1 target. The one Vercel project (the staging tier on the public domain; its production branch is
+#              `staging`, deviation 6) and Neon project, through the `staging` environment, which has no reviewer: it
+#              deploys by itself. APP_TIER is `staging`, so the smoke expects `/api/health` to say `staging`.
+#   The Vercel project is NOT connected to the repository through Vercel's own Git integration: this workflow is the only
+#   thing that deploys, because only it migrates first and smokes before it promotes (go-live.md, "The Vercel project").
+#   A `workflow_run` workflow runs the copy of THIS file on the repository's default branch (main), whatever branch ci ran
+#   on: a change to this file reaches a `staging` deploy only once it is on `main` (go-live.md, "The repository").
+#
+# Every secret lives in the GitHub Environment it belongs to (never in this file, never in a log): VERCEL_TOKEN,
+# VERCEL_ORG_ID, VERCEL_PROJECT_ID (each project's own), DATABASE_MIGRATOR_URL and DATABASE_ADMIN_URL (the DIRECT
+# endpoint; lib/db/urls.ts adds sslmode=verify-full), DB_PASSWORD_APP_{LOGIN,AUTH,MIGRATOR} (applyRoles refuses a weak one
+# off loopback), and optionally VERCEL_AUTOMATION_BYPASS_SECRET (the smoke's way past Deployment Protection). The
+# environment VARIABLE BETTER_AUTH_URL is the app's public https origin, which the final smoke checks.
+# The runtime's own variables (DATABASE_URL, the app secrets, the adapter switches) live on the Vercel project and are
+# pulled by `vercel pull`; `pnpm env:check --tier <tier>` judges that pulled file before the build, as Config values:
+# `vercel pull` cannot read a Secret-type variable (the CLI writes a placeholder), so a runtime variable saved as a Secret
+# is reported as missing or weak. go-live.md says which type to choose.
+#
+# A database is bootstrapped ONCE before its first deploy (scripts/db-bootstrap.ts --tier …: extensions, roles, app.env, and
+# in production no mock schema) — by hand, from docs/runbooks/go-live.md, never from here.
+#
+# Every action is pinned by commit SHA (16 §10.5), the same pins as ci.yml. The Vercel CLI is pinned by VERSION below
+# and the job refuses to run while the pin is empty: the founder's stage B (F12) sets it with `npm view vercel version`
+# on the day the Vercel team exists, so no version is invented here.
+name: deploy
+
+on:
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+    branches: [main, staging]
+
+permissions:
+  contents: read
+
+# One deploy per branch at a time, and never cancelled half-way (a migration may be running).
+concurrency:
+  group: deploy-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: false
+
+env:
+  CI: '1'
+  # `npm view vercel version` on 12 Oct 2026 (stage A, L8). Re-pin on the first deploy day (docs/runbooks/deploy.md step 6).
+  VERCEL_CLI_VERSION: '63.1.2'
+
+jobs:
+  deploy:
+    # Only a ci run that passed, on a push to THIS repository (never a pull request's head, never a fork), on staging, or on
+    # main once the repository variable DEPLOY_PRODUCTION is 1 (phase 2: until then a push to main deploys nothing and asks
+    # the production reviewer for nothing).
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      (github.event.workflow_run.head_branch == 'staging' ||
+       (github.event.workflow_run.head_branch == 'main' && vars.DEPLOY_PRODUCTION == '1'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment:
+      name: ${{ github.event.workflow_run.head_branch == 'main' && 'production' || 'staging' }}
+      url: ${{ vars.BETTER_AUTH_URL }}
+    env:
+      APP_TIER: ${{ github.event.workflow_run.head_branch == 'main' && 'production' || 'staging' }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      DATABASE_MIGRATOR_URL: ${{ secrets.DATABASE_MIGRATOR_URL }}
+      DATABASE_ADMIN_URL: ${{ secrets.DATABASE_ADMIN_URL }}
+      DB_PASSWORD_APP_LOGIN: ${{ secrets.DB_PASSWORD_APP_LOGIN }}
+      DB_PASSWORD_APP_AUTH: ${{ secrets.DB_PASSWORD_APP_AUTH }}
+      DB_PASSWORD_APP_MIGRATOR: ${{ secrets.DB_PASSWORD_APP_MIGRATOR }}
+      BETTER_AUTH_URL: ${{ vars.BETTER_AUTH_URL }}
+    steps:
+      - name: the Vercel CLI is pinned
+        run: |
+          if [ -z "$VERCEL_CLI_VERSION" ]; then
+            echo "VERCEL_CLI_VERSION is empty: pin the Vercel CLI in .github/workflows/deploy.yml first (docs/runbooks/deploy.md step 6, F12)."
+            exit 1
+          fi
+      - name: the environment has what the deploy needs (names only)
+        run: |
+          missing=""
+          for n in VERCEL_TOKEN VERCEL_ORG_ID VERCEL_PROJECT_ID DATABASE_MIGRATOR_URL DATABASE_ADMIN_URL \
+                   DB_PASSWORD_APP_LOGIN DB_PASSWORD_APP_AUTH DB_PASSWORD_APP_MIGRATOR BETTER_AUTH_URL; do
+            if [ -z "${!n}" ]; then missing="$missing $n"; fi
+          done
+          if [ -n "$missing" ]; then echo "missing in the $APP_TIER environment:$missing"; exit 1; fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: expand, then contract (the pending migrations only)
+        run: pnpm exec tsx scripts/migration-lint.ts --pending
+      - name: vercel pull (the project's Production variables)
+        run: pnpm dlx "vercel@${VERCEL_CLI_VERSION}" pull --yes --environment=production --token="$VERCEL_TOKEN"
+      - name: the project's runtime variables are complete for the tier (names only)
+        env:
+          # The pulled file is read by dotenv, which never overrides a name the job already holds.
+          DOTENV_CONFIG_PATH: .vercel/.env.production.local
+          DOTENV_CONFIG_QUIET: 'true'
+        run: |
+          if ! pnpm env:check --tier "$APP_TIER"; then
+            echo "env:check failed for the $APP_TIER tier: the names above are missing, weak or invalid on the Vercel project's Production environment."
+            echo "A name you did set is reported when it was saved as a Secret: vercel pull cannot read one. Save the runtime variables as Config (docs/runbooks/go-live.md)."
+            exit 1
+          fi
+      - name: vercel build
+        run: pnpm dlx "vercel@${VERCEL_CLI_VERSION}" build --prod --token="$VERCEL_TOKEN"
+      - name: migrate (the direct endpoint, as app_migrator; roles and passwords as the admin)
+        run: pnpm db:migrate
+      - name: vercel deploy --prebuilt --prod --skip-domain (staged, so no domain moves yet)
+        id: stage
+        run: |
+          set -euo pipefail
+          out="$(pnpm dlx "vercel@${VERCEL_CLI_VERSION}" deploy --prebuilt --prod --skip-domain --token="$VERCEL_TOKEN" | tail -n 1 | tr -d '\r')"
+          case "$out" in
+            https://*.vercel.app) ;;
+            *) echo "could not read the staged deployment's URL from the Vercel CLI output"; exit 1 ;;
+          esac
+          echo "url=$out" >> "$GITHUB_OUTPUT"
+          echo "staged: $out"
+      - name: smoke the staged deployment (before any domain moves)
+        env:
+          STAGED_URL: ${{ steps.stage.outputs.url }}
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+        run: pnpm exec tsx scripts/smoke.ts "$STAGED_URL" --tier "$APP_TIER"
+      - name: vercel promote (the domains move to the deployment that passed)
+        env:
+          STAGED_URL: ${{ steps.stage.outputs.url }}
+        run: pnpm dlx "vercel@${VERCEL_CLI_VERSION}" promote "$STAGED_URL" --timeout=5m --token="$VERCEL_TOKEN"
+      - name: smoke the public origin (the domain, the certificate, the alias)
+        run: pnpm exec tsx scripts/smoke.ts "$BETTER_AUTH_URL" --tier "$APP_TIER"
+      - name: where things stand (only when a step above failed)
+        if: failure()
+        run: |
+          echo "If the staged smoke or anything before the promote failed: no domain moved, the previous deployment still serves."
+          echo "The database may be ahead by expand-only migrations, which the previous code tolerates."
+          echo "If only the last smoke failed: the new deployment is live; docs/runbooks/rollback.md is the way back."

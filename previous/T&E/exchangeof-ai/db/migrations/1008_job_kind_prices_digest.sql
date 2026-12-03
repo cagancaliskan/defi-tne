@@ -1,0 +1,21 @@
+-- 1008 · the weekly prices email's job (Round 4 · Part 2 · W0, lane C0a; plan "PART 2", the weekly
+-- prices email). Owner I-admin (the 10xx ops range: job kinds), written for L-PRICES.
+--
+-- WHAT THIS FILE DOES. One job-kind slot for `prices_digest` (lib/jobs/prices-digest.ts), so it is
+-- queued, recorded in ops.job_run and run by `pnpm clock advance` like every other job (ADR-17).
+-- Mondays 07:00 UTC (vercel.json) it sends `prices.weekly` to every confirmed subscriber in
+-- core.prices_subscriber (1007, L-PRICES): each published series' value, kind word and as-of
+-- date, and nothing in a week with nothing published. Until L-PRICES lands, the registry's stub
+-- returns a zero summary with `detail.pending`.
+--
+-- Appended, never inserted: domain/enums.ts JOB_KIND is the single source and
+-- tests/db/enums.test.ts compares label ORDER — it follows 1005's `evidence_assembly` (1006 and
+-- 1007 add no job kind). ONE value per migration (1009 `two_step_recovery`, 1010
+-- `desk_weekly_snapshot`). The value is not used in this file, so the migration's own transaction
+-- is enough. No table or column is added; the Drizzle enum mirror (lib/db/schema/enums.ts) carries
+-- the new label. Idempotent.
+--
+-- FRESH vs LIVE: needs only 0003 (ops.job_kind); on a live database it appends one label after
+-- 'evidence_assembly' and touches no row.
+
+ALTER TYPE ops.job_kind ADD VALUE IF NOT EXISTS 'prices_digest';

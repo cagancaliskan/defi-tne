@@ -1,0 +1,26 @@
+$ pnpm gen && eslint
+$ tsx scripts/merge-messages.ts && tsx scripts/gen-barrels.ts
+  merge-messages: en, tr — 7072 keys, 26 namespaces → .generated/messages/
+  gen-barrels: lib/db/schema/index.ts
+  gen-barrels: lib/nav/index.ts
+  gen-barrels: lib/actions/registry.ts
+
+/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/components/app/data-table.tsx
+  332:17  warning  Compilation Skipped: Use of incompatible library
+
+This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized.
+
+/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/components/app/data-table.tsx:332:17
+  330 |
+  331 |   const sortingState: SortingState = sorting ? [{ id: sorting.id, desc: sorting.desc }] : []
+> 332 |   const table = useReactTable({
+      |                 ^^^^^^^^^^^^^ TanStack Table's `useReactTable()` API returns functions that cannot be memoized safely
+  333 |     data: rows,
+  334 |     columns: defs,
+  335 |     getCoreRowModel: getCoreRowModel(),  react-hooks/incompatible-library
+
+/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/tests/db/blobs-migrate.test.ts
+  116:52  warning  '_mime' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 2 problems (0 errors, 2 warnings)
+

@@ -1,0 +1,62 @@
+---
+title: What eleven providers charge for the same GPU, and what that does not tell you
+date: '2026-08-28'
+summary: A dated observation of posted on-demand rates for the H100 80GB SXM across fourteen providers, with the workings, the exclusions, and what would make it wrong.
+datasets:
+  - h100-posted-2026-08
+---
+
+We read the published on-demand price for one piece of hardware — the NVIDIA H100 80GB SXM
+— at fourteen providers on the same day, and wrote down what each of them says.
+
+Eleven of the fourteen publish a rate you can read without talking to anyone. The lowest is
+Hyperstack and the highest is Microsoft Azure, and the gap between them is wider than most
+people expect for a component that is identical in every one of those racks. The full table,
+with every seller's page and the artefact we filed at capture time, is on the
+[method page](/method#h100-posted).
+
+## Three of the fourteen publish nothing
+
+Google Cloud routes you to an interactive pricing tool rather than a table. Voltage Park's
+published tiers say to get in touch. Vast.ai is a venue where the price is whatever the
+market did that hour, which is a different kind of number and not comparable to a list rate.
+
+We kept all three in the panel and marked them, rather than dropping them and reporting a
+tidier eleven. Removing a seller because they are inconvenient to count is how a sample
+starts flattering itself, and the fact that a fifth of a panel does not post a price is a
+finding in its own right — arguably a more interesting one than the spread.
+
+## What this is not
+
+It is not an index, and we are careful about that word. What we did was read prices that
+sellers publish about themselves. The Commodity Futures Trading Commission described that
+category precisely, in its August request for comment on compute derivatives:
+
+> Certain published compute price series are constructed in whole or in part from posted or
+> listed rates that the compute capacity providers themselves administer, with the remainder
+> of transactions executed on venues that a small number of participants operate or dominate.
+
+That criticism applies to this table. A posted rate is what a seller wants quoted. It is not
+what a company with a signed commitment actually pays, and the difference between those two
+things is the entire reason this project exists.
+
+## What is actually missing
+
+The number a finance team needs is not on any of those fourteen pages. It is the rate their
+own company agreed to, in a contract, for a term — and whether that rate is above or below
+what the same capacity costs today. Nobody publishes that, because the only people who could
+are the two parties to each contract.
+
+We think it can be measured, from enough contracts, with the method published alongside it.
+That is what the empty slot on the front page is for, and it stays empty until there is
+something real to put in it.
+
+## Method and corrections
+
+The instrument definition, the panel, the exclusions, the capture protocol, the full
+observations table and the paragraph on what would falsify this are all on the
+[method page](/method#h100-posted). Corrections are logged, versioned and dated
+[there too](/method#corrections).
+
+We will recapture monthly, same protocol, same day. A single observation is an anecdote;
+three of them with a stated method start to be a series.

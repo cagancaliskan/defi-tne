@@ -1,0 +1,490 @@
+[
+  {
+    "package": "P5-A Register",
+    "verdict": "pass_with_fixes",
+    "findings": [
+      {
+        "severity": "minor",
+        "file": "scripts/te.ts",
+        "line": 109,
+        "problem": "`pnpm te commitment load` with a `commitment_id` that is a well-formed uuid but doesn't resolve for the target tenant silently falls through to INSERT, minting a brand-new commitment with a new id instead of refusing. An operator who mistypes an id (or points --tenant at the wrong org) gets a duplicate record, not an error.",
+        "fix": "Refuse with a clear message (\"commitment <id> not found for <slug>\") when parsed.data.id is set but the row doesn't exist for that tenant, and require an explicit flag (e.g. --create-as-new) to fall back to insert. Disclosed in the report as intentional, so this is a judgement call to revisit rather than a hidden bug, but it cuts against the corpus's \"unknown, not a guess\" spirit applied to the id itself."
+      },
+      {
+        "severity": "minor",
+        "file": "app/[locale]/(customer)/register/alerts/digest/[week]/page.tsx",
+        "problem": "The report claims all register pages were \"already on disk from the halted run (committed in a665c30)\" and lists this page under \"already built and verified, not changed\" — but this file is untracked (git status ??), i.e. it postdates a665c30, and it imports lib/report/digest-plan.ts and lib/report/digest-view.ts, which are P5-J's owned files and are also untracked. The page works today (typecheck/lint clean) only because P5-J's helpers happened to land concurrently.",
+        "fix": "No code change needed — it compiles and passes gates — but the report's provenance claim for this file is inaccurate; worth a one-line correction so the orchestrator doesn't assume it's stable, previously-reviewed baseline code."
+      }
+    ],
+    "numbers_differing_from_corpus": [],
+    "requests_to_other_packages": [
+      "Verified as still accurate: tests/db/schema-drift.test.ts still fails with register.commitment.{economic_structure,data_class,region,instrument} (plus core.tenant.admin_suspended_*, compliance.provenance_declaration.*, desk.deal.baseline_envelope_id) missing from P1's lib/db/schema mirror — the P1 request in the report is live and correctly scoped.",
+      "Now STALE / already resolved: the report asks P1 to add idle_timeout and a globalThis pool singleton to lib/db/client.ts:46-58. Both are already present in the current tree (idle_timeout: 20 at line 33; globalThis.__exchangeofAiPools singleton at lines 43-52, with a comment describing exactly the wave-2 connection-exhaustion incident the report cites). The file is uncommitted (git status M), so someone fixed it after P5-A's report was written; the orchestrator can close this request.",
+      "Now STALE / already resolved: the report says next build fails at lib/actions/admin/users.ts:21 (P5-I) and blocks every package's e2e. In the current tree pnpm build succeeds cleanly and users.ts has only one export, an async Server Action — the P5-I blocker is fixed. Consequently the report's other blocked claim is also resolved: I ran pnpm exec playwright test e2e/journeys/register.spec.ts --project=en --project=tr end-to-end against the real :3100 production build and got 14/14 passing in both locales, including the /r/[id] + PDF/CSV/JSON + post-revoke-404 assertions that only run when P5-J's renderer is present (it now is, at app/r/[id]/page.tsx and app/api/r/[id]/{pdf,csv,json}).",
+      "Now STALE / resolved: the report says the repo-wide gates fail 9/22/1 findings in provider/admin/compliance/dashboard files. Re-running lint:copy, lint:fmt, lint:enums, lint:tokens, lint:schema on the current tree, all five are clean repo-wide (0 findings) — other packages evidently landed fixes since the report was written.",
+      "Not independently re-verified: whether P1's register.commitment_reference table exists — the schema-drift failure list only surfaces missing columns on existing tables, not a missing table, so this part of the P1 request needs separate confirmation.",
+      "Not independently re-verified (no reason to doubt): the P3e audit-catalog request, the P5-J token-hash/renderer-contract request, the P5-G provider.nav message-key request, and the seed-data ends_on note — process/documentation requests about other packages, consistent with what I saw of REGISTER_AUDIT_ACTIONS and the seed file, and out of scope for me to adjudicate."
+    ],
+    "dead_ends_in_demo_path": [],
+    "package_id": "P5-A"
+  },
+  {
+    "package": "P5-B (Desk)",
+    "verdict": "fail",
+    "findings": [
+      {
+        "severity": "blocker",
+        "file": "lib/actions/desk/matching.ts",
+        "line": 44,
+        "problem": "createMatchAction inserts market.slice and market.match directly but never inserts a market.fee_assessment row. The g_settled transition guard (db/migrations/0007_market.sql:874-876) refuses settlement unless `market.fee_assessment` exists with `finalised_at` set, and lib/actions/transfers/core/fees.ts:56 throws `fee_not_finalised — no fee assessment for slice <id>` when no row is found at all. P5-E's real createMatch (lib/actions/transfers/core/match.ts:312) inserts this row at match time; desk's duplicate skips it entirely.",
+        "fix": "Any slice matched through /desk/matching/[listingId] can never reach `executed`/`settled`/`printed` — the desk-originated half of the plan's own 20-minute walkthrough (desk match → consent → execution → payout → fee invoice → print) is structurally impossible for a live match, not just the pre-seeded one. Stop duplicating createMatch: call lib/actions/transfers/match.ts's createMatchAction (already registered under the identical permission 'desk.match.create' in lib/actions/transfers/registry.ts) from the desk page, or if that is truly not viable, port the fee_assessment insert (domain/fees feeAssignment call + base = units × committed_rate) into matching.ts before returning."
+      },
+      {
+        "severity": "blocker",
+        "file": "lib/actions/desk/matching.ts",
+        "line": 33,
+        "problem": "createMatchAction performs none of ADR-04's buyer-eligibility checks (T1+ KYB, verified market.buyer_payment_method, signed mirror_intermediation_ban acknowledgement, fresh attestation re-poll) or the 08 §2.1 20% buyer-concentration cap before inserting the match. lib/queries/desk/matching.ts's candidateBuyers() only *displays* kybTier/paymentMethodOnFile/ndaAccepted as columns (WHERE clause only filters org_type/kyb_tier>=T1, not payment method or NDA) — it does not gate the action. P5-E's real createMatch (lib/actions/transfers/core/match.ts, steps 2-4 in its own header comment) enforces all of this server-side.",
+        "fix": "A staff user can match a buyer with no verified payment method and no signed acknowledgement directly against the DB, since nothing besides the DB's price-corridor/capacity triggers stands in the way. Re-check eligibility server-side inside the action (not just render it in the table), or switch to calling the real transfers createMatch action which already does this."
+      },
+      {
+        "severity": "major",
+        "file": "lib/actions/desk/matching.ts",
+        "line": 26,
+        "problem": "`uboOverlap: z.enum(['true','false'])` is taken as a raw client-supplied boolean from the match form and written straight to `market.match.ubo_overlap`, instead of being recomputed server-side from UBO-hash/payout-destination/corporate-domain matching (which candidateBuyers() already computes for display, at lib/queries/desk/matching.ts's `ubo_overlap` subquery — but that computed value never round-trips back into the write). Since `match.is_print` is GENERATED from ubo_overlap, a stale or spoofed client value can misroute a related-party trade as print-eligible, in tension with plan Invariant 10 ('UBO overlap at match ⇒ is_print=false').",
+        "fix": "Recompute ubo_overlap server-side inside the action transaction (reuse the same UBO-hash query candidateBuyers() runs) rather than trusting the submitted form field."
+      },
+      {
+        "severity": "major",
+        "file": "lib/actions/desk/matching.ts",
+        "line": 29,
+        "problem": "Money/rate figures are accepted through `z.coerce.number()` — a JS number — rather than a Decimal-safe string, then inserted straight into SQL: matching.ts `pricePerUnit` (line 29), deals.ts `amount` for recovery events (line 177), providers.ts `ceilingUsd` for offer-ladder ceilings (line 42), reference.ts `rate` for price points/instrument rates (lines 21, 47) and FX rate (line 70). This violates the Hard Rule that money/rates are `Decimal` (domain/decimal.ts) and never a JS number (COMMON.md rule 4; CLAUDE.md rule 3). It passes `pnpm lint:fmt` only because that gate's regex looks for literal `Number(`/`parseFloat(` text (scripts/lint-fmt.ts lines 25-27), not `z.coerce.number()`. The correct pattern already exists in the same codebase: lib/actions/transfers/match.ts validates the identical field as `pricePerUnit: z.string().regex(/^[-]?\\d+(\\.\\d{1,10})?$/)`.",
+        "fix": "Change these zod schemas to a decimal-string regex (matching the transfers package's `signedDecimal` pattern) and pass the string straight through to SQL / wrap in `dec()` before use, instead of `z.coerce.number()`."
+      },
+      {
+        "severity": "major",
+        "file": "docs/build/reports (P5-B §3 item 3)",
+        "problem": "The package's report states 'only attestation.ts exists there as of this build' under lib/actions/transfers/**, and defers de-duplication to 'once P5-E's own actions land.' This is already false at the time the report was written: lib/actions/transfers/match.ts, consent.ts and execution.ts exist with createMatchAction/sendConsentRequestAction/recordProviderResponseAction/recordExecutionAction — exactly the four names the brief said were P5-E's — registered in lib/actions/transfers/registry.ts. File mtimes (transfers/consent.ts, execution.ts at 10:44:02) predate desk's own consents.ts (10:46:16) and executions.ts (10:50:42), so the real actions were already available before desk finished writing its duplicates.",
+        "fix": "Re-open the de-duplication now rather than deferring it: matching.ts, and the direct-write halves of consents.ts/executions.ts, should call the transfers package's real actions."
+      },
+      {
+        "severity": "minor",
+        "file": "lib/queries/desk/matching.ts",
+        "line": 60,
+        "problem": "`usdRefFloor`/`usdRefCeiling` are aliased directly from `corridor_floor`/`corridor_ceiling` with no FX conversion (`usdRefFloor: row.corridor_floor, usdRefCeiling: row.corridor_ceiling`). market.listing stores the corridor only in settlement currency; there is no stored USD-equivalent corridor column. For a TRY-settled listing (the plan's TR↔TR demo scenario) this silently mislabels a TRY figure as 'USD ref' — a unit-integrity bug of exactly the kind the Figure/fmt-v0 discipline (COMMON rule 7) exists to prevent, and a direct miss against the brief's 'corridor shown to both sides in settlement currency + USD ref.'",
+        "fix": "Convert corridor_floor/ceiling through register.fx_rate (domain/fx) when settlement_currency !== 'USD', the same way deals.ts already does for the desk fee invoice's usd_ref."
+      }
+    ],
+    "numbers_differing_from_corpus": [],
+    "requests_to_other_packages": [
+      "lib/actions/transfers/match.ts, consent.ts, execution.ts already implement createMatchAction/sendConsentRequestAction/recordProviderResponseAction/recordExecutionAction under the exact permission names desk's duplicates use (e.g. 'desk.match.create' in both lib/actions/transfers/registry.ts and desk's own action). P5-B's report should be corrected and the desk duplicates in matching.ts/consents.ts/executions.ts retired in favor of calling these real actions, which additionally close the fee_assessment and buyer-eligibility gaps found in this review.",
+      "lib/routes.ts has no static desk.providers list route (already flagged in the package's own report, item 1) — confirmed still true; a literal '/desk/providers' string is used as a workaround."
+    ],
+    "dead_ends_in_demo_path": [
+      "Any slice matched live through /desk/matching/[listingId] (as opposed to the pre-seeded Lakeshore/Northwind matches, which appear to be inserted directly by seed scripts and so bypass this bug) can never reach settled/printed, because matching.ts never creates the market.fee_assessment row the g_settled guard and the settlement fee-finalisation step both require. This is a dead end for the founder actually using the live Desk matching workspace beyond the canned seed data — the package's own 'live smoke' testing (per its report) verified the matching page's candidate gating and corridor display but did not report clicking 'Match at price' through to a real settlement, which is why this was not caught."
+    ],
+    "package_id": "P5-B"
+  },
+  {
+    "dead_ends_in_demo_path": [
+      "None found. /market/listings, /market (overview), E0 states for <T2, and every empty-state all carry a next action (EmptyState sentence + action href). The listing detail's exits panel shows only legal exits from domain/lifecycle (nextStates), and the wizard's stepReachable()/completedSteps() logic prevents a reader from being stranded on an out-of-order step (each redirect names the next legal wizard URL). One pre-existing gap noted by the package itself, not newly introduced: the listing detail links to routes.market.evidence(packId) once a slice is printed, but /market/evidence/[packId] is P5-D's route and not yet built — a real dead end in the full walkthrough, already flagged in the package's own report §3 item 7 and in the orchestrator follow-ups file."
+    ],
+    "findings": [
+      {
+        "severity": "minor",
+        "file": "lib/actions/market-seller/refusals.ts",
+        "line": 13,
+        "problem": "The package report claims \"52 codes, each with its corpus rule\" for the refusal catalogue. MARKET_SELLER_REFUSALS actually contains 46 keys (counted directly from the object literal), not 52.",
+        "fix": "Either add the missing 6 codes the report believes exist, or correct the report's count to 46. Not a functional defect — every code present does carry a corpus citation — just a misstatement in the package's own verification report."
+      },
+      {
+        "severity": "minor",
+        "file": "lib/actions/market-seller/quotes.ts",
+        "line": 52,
+        "problem": "submitQuoteAction inserts market.quote with valid_until = rfq.deadlineAt explicitly, which reads as if quote validity were being set to the RFQ deadline rather than 20 §4's \"48 hours from reveal\" (ADR-12). The value is actually harmless because migration 0007's BEFORE INSERT/UPDATE trigger market.quote_validity() unconditionally recomputes NEW.valid_until := deadline_at + 48h before the row is written, so the correct value always lands regardless of what this action passes.",
+        "fix": "No functional fix needed (the DB trigger is authoritative and correct per ADR-12). Optionally drop the valid_until column from this INSERT's column list, or add a one-line comment noting the value is inert and trigger-recomputed, to stop a future reader from mistaking the app-level value for the source of truth."
+      },
+      {
+        "severity": "minor",
+        "file": "docs/ownership.json",
+        "line": 199,
+        "problem": "C-market-seller's ownership.json entry does not list the paths the package actually built and that the P5C brief assigns to it: app/[locale]/(customer)/market/page.tsx, market/_components/**, components/market/{listing-wizard,listing-timeline,corridor-preview,exits-panel,declaration-form,quote-form}.tsx, messages/*/market-seller.json, messages/*/market-common.json, and e2e/journeys/market-seller.spec.ts. It instead lists messages/*/market.json (a file that does not exist) and e2e/journeys/market-happy.spec.ts (which P5-E wrote, not P5-C). This is pre-existing (not something this session introduced) and the package's own report already flags it accurately as request #6.",
+        "fix": "Update docs/ownership.json's C-market-seller entry to the paths above and move market-happy.spec.ts's ownership row to whichever package (P5-E per the report) actually wrote it. This is an orchestrator-level fix outside P5-C's own edit rights."
+      }
+    ],
+    "numbers_differing_from_corpus": [
+      "None found that are uncited. Azure PTU list rate 150 USD/PTU-month and OpenAI GC list rate 1.00 USD are both explicitly tagged [EST] in db/seed/market-seller.ts with a stated reason (\"no published Azure PTU list rate in the corpus\"; \"a Global Commit is denominated in dollars, one unit is one dollar of commitment (20 §2)\"), consistent with COMMON.md's estimate-tagging rule. Fee rates 10%/8% (Mode 1/Mode 2) match 20 §6's table exactly. WEAK_COLLATERAL_RATIO = 0.25 matches 08 §2.2's \"25% collateral\" verbatim. The 120-day working rule (MIN_REMAINING_DAYS) matches 20 §3's stated 120-day working budget. Amber band bounds (0.45–0.65) and red counter thresholds (3rd → re-audit, 5th → suspend) match 08 §2.4 verbatim. Corridor formula verified by hand against all four of 20 §5's worked examples (A–D) via domain/corridor — all four reproduce exactly (e.g. example D: ceiling −2.00, floor −0.20, gap 1.80, empty)."
+    ],
+    "package": "P5-C market-seller",
+    "requests_to_other_packages": [
+      "Confirmed and still open, from the package's own report: (1)/(2) playwright.config.ts webServer.env needs APP_ENV:'test' and BETTER_AUTH_URL matching baseURL's origin — P0/P6. (3) lib/db/client.ts should cache pools on globalThis in dev to avoid per-bundle pool exhaustion — P1. (4) e2e/journeys/auth.spec.ts's getByLabel('Password',{exact:true}) breaks under P2's new required-field '*' marker — P2, and this package's own auth.spec.ts-adjacent journey already worked around it by matching on input[name] instead. (5) domain/audit/actions.ts AUDIT_ACTIONS_FIXED is missing the 11 action names this package's registry.ts emits — P3e. (6) docs/ownership.json's C-market-seller entry needs correcting per the finding above — orchestrator/P0. (7) /market/evidence/[packId] (P5-D's route, referenced by this package's listing detail page once a slice prints) does not exist yet — a real demo-path dead end once a slice reaches printed, already flagged by the package and in the wave-2 follow-ups file."
+    ],
+    "verdict": "pass",
+    "package_id": "P5-C"
+  },
+  {
+    "package": "P5-D — Market, buyer side + RFQ board + matches/settlements views",
+    "verdict": "fail",
+    "findings": [
+      {
+        "severity": "blocker",
+        "file": "lib/actions/market-buyer/rfq.ts",
+        "line": 209,
+        "problem": "acceptQuote's own match/slice-creation block (also duplicated in browse.ts's bidLift) directly INSERTs `market.slice` at state='matched' and `market.match`, bypassing lib/actions/lifecycle/transition.ts and the canonical match-writer. It also SKIPS two invariants the corpus requires at match time and that this package's own brief names as its scope: 20 §8 A1 (attestation re-poll at match) and 20 §8 A4 (buyer 20% quarterly concentration cap, 'concentration 20%, card cap' — cited verbatim in docs/build/briefs/P5D-market-buyer-rfq.md line 3). Neither check exists anywhere in this call path. Confirmed no DB backstop either: guard_slice() in db/migrations/0007_market.sql has no 'g_matched' branch (the trigger only fires on UPDATE OF state, and a slice is INSERTed here, never transitioned), and no concentration CHECK/trigger exists in any migration (grep confirms `domain/concentration.buyerShare` is called nowhere in this package). Meanwhile lib/actions/transfers/core/match.ts (P5-E, now present in the tree) already implements createMatch/acceptQuoteAndMatch correctly — attestation re-poll, buyerShare() concentration check, UBO overlap, fee assessment, all in one transaction. P5-D's own files' header comments (rfq.ts:12-23, browse.ts:6-11) documented this as a stopgap for 'no acceptQuoteAndMatch exists yet' — that dependency has now landed, but the duplicate/unsafe code path was not updated to call it.",
+        "fix": "Replace the inline match/slice-insert block in both acceptQuote (rfq.ts) and bidLift (browse.ts) with a call into lib/actions/transfers/core/match.ts's acceptQuoteAndMatch / createMatch, so the concentration cap, attestation re-poll and UBO checks actually run on every buyer-initiated match."
+      },
+      {
+        "severity": "major",
+        "file": "app/[locale]/(customer)/market/browse/page.tsx",
+        "problem": "The brief (line 12) and docs/design/panel/product.md §1.3 both require `/market/browse` to show `provider_billing_to_buyer` gated behind the buyer's NDA acceptance. lib/queries/market-buyer/browse.ts fetches `providerBillingToBuyer` on every row and its own header comment says 'Callers gate visibility... on the reader's own NDA acceptance' — but the page never reads `elig.ndaAccepted` and never renders `providerBillingToBuyer` anywhere, NDA-accepted or not. The field is folded invisibly into the effective-all-in calculation only; the corpus-required, NDA-gated figure itself is simply never shown to any buyer. Not disclosed as a gap in the package's report (§1 lists browse.ts as fully implementing 'Mode 3 bid/lift' with no caveat).",
+        "fix": "Add a provider-billing column/figure to the browse table, rendered through <Money>/<Figure> only when eligibility's ndaAccepted (or equivalent) is true, with a REF/suppressed state otherwise."
+      },
+      {
+        "severity": "major",
+        "file": "tests/actions/market-buyer/registry.test.ts",
+        "problem": "tests/actions/market-buyer/** contains exactly one file (88 lines) with zero-DB shape/registry assertions only (permission catalogue, refusal codes). None of the brief's explicitly required action tests exist: eligibility gate, NDA gate on the rate column, RFQ validation, sealed-until-deadline, accept-after-reveal-only, decline logged, mode REF, forward-date refusal (brief §7) — the file's own header comment admits this ('DB-backed behaviour... this package did not have time to stand up in this pass'). The package's verification table reports 'npx vitest run tests/actions/market-buyer tests/unit/domain/rfq | 26/26 pass' without flagging that 10 of those 26 are this shape-only file and the other 16 belong to a different package's (P3d, wave 1) domain/rfq suite — reading the report alone, it is easy to conclude the brief's action-test requirement was met when it was not.",
+        "fix": "Stand up tests/actions/market-buyer/* against a real Postgres session (tests/db pattern) covering the eight behaviors the brief names, or explicitly re-flag the gap as unmet (not merely 'no time') in the report so the orchestrator can schedule it."
+      },
+      {
+        "severity": "minor",
+        "file": "components/market/sealed-quotes.tsx",
+        "line": 61,
+        "problem": "q.validUntil (from domain/rfq's quoteValidUntil, a raw ISO datetime string per ADR-12) is rendered directly as `{q.validUntil}` in a <td>, not through <Stamp>. Every other timestamp in this package's own pages (deadlineAt on rfq/page.tsx, rfq/[id]/page.tsx) goes through <Stamp>; this one doesn't, so the 48h quote-validity countdown the brief calls out ('effective all-in and validity countdown') will render as a raw ISO string in the UI instead of a formatted stamp.",
+        "fix": "Wrap with <Stamp iso={q.validUntil} />, matching the other timestamp renders in this package."
+      },
+      {
+        "severity": "minor",
+        "file": "app/[locale]/(customer)/market/rfq/[id]/page.tsx",
+        "line": 59,
+        "problem": "rfq.transferBy (a YYYY-MM-DD business date, `transfer_by`) is rendered as raw text `{rfq.transferBy ?? '—'}` instead of through <Stamp mode=\"dateOnly\">, which this package's own Stamp component explicitly supports for this exact shape. Violates WAVE2-COMMON's 'every business date shown with stamp()'.",
+        "fix": "Use <Stamp iso={rfq.transferBy} mode=\"dateOnly\" /> (guard for null)."
+      },
+      {
+        "severity": "minor",
+        "file": "app/[locale]/(customer)/market/rfq/page.tsx",
+        "line": 59,
+        "problem": "r.quoteCount (a live integer) is rendered as bare `{r.quoteCount}` rather than through a Figure-family component. CLAUDE.md rule 1 states 'No number reaches the DOM except through <Figure>/<FigureCell>/<Money>/<Rate>'. The automated lint:copy bare-digit gate cannot catch this because it only AST-walks literal JSXText digits, not JSXExpressionContainer values, so it passed clean despite the gap.",
+        "fix": "Either wrap in an approved figure component, or (if plain UI counts are an accepted exception elsewhere in the app) note the convention explicitly since the written rule as stated doesn't carve one out."
+      },
+      {
+        "severity": "minor",
+        "file": "app/[locale]/(customer)/market/matches/[id]/page.tsx",
+        "line": 16,
+        "problem": "`current` is built as the hardcoded template string `/market/matches/${id}` instead of calling the existing `routes.market.match(id)` (lib/routes.ts:82), which returns the identical string. Low practical impact (used only for nav-highlight/audit-resource comparison, not as an href), but violates CLAUDE.md rule 11 ('every path through lib/routes.ts') and creates silent drift risk if the route ever changes.",
+        "fix": "Use routes.market.match(id) instead of the inline template literal."
+      }
+    ],
+    "numbers_differing_from_corpus": [],
+    "requests_to_other_packages": [
+      "P5-D's own rfq.ts/browse.ts should be rewired to call P5-E's now-landed lib/actions/transfers/core/match.ts acceptQuoteAndMatch/createMatch (see blocker finding) — this is actionable now, not merely a standing request, since P5-E's file exists in the current tree.",
+      "The package's own reported request stands and was independently confirmed: two NDA-shaped columns exist (market.listing.buyer_nda_accepted_at from P1/0007 vs this package's market.buyer_nda_acceptance from 0501) — needs reconciliation with P5-E at match time.",
+      "playwright.config.ts's webServer.env never sets PORT (P0/P6-owned) — confirmed still open, blocks pnpm test:e2e for every package, not just this one.",
+      "During this review a `next-server` process was observed freshly bound to :3100 (started within the last ~90 seconds, unrelated to this review — no build/e2e was run here), suggesting another concurrent wave-2 session's build/e2e attempt is in flight against the shared repo; worth the orchestrator's awareness given P5D's own report describes multiple transient sibling-package build failures during the same window."
+    ],
+    "dead_ends_in_demo_path": [
+      "Not independently re-verified live end-to-end (avoided starting a competing pnpm build/e2e/dev process given clear signs of concurrent wave-2 activity already touching :3100 and shared Postgres; static source review only).",
+      "The package's own report discloses a live sign-in failure for lakeshore-buyer@lakeshore.example on the restored dev server (generic auth.genericError despite a 200 from the auth API) during its own smoke test — if unresolved, this would dead-end the walkthrough's min 9-11 step ('Buyer fin@lakeshore -> /o/lakeshore/market/matches/[id]') since the buyer persona can't sign in at all. Outside this package's owned files (P2-auth), but flagged since it sits directly in this area's demo path and was not confirmed fixed.",
+      "provider_billing_to_buyer never rendering on /market/browse (see major finding) means the NDA-gated figure the corpus and walkthrough imply buyers can see is never actually visible — not a hard dead end (the page still loads and bid/lift still works) but a silently missing promised view."
+    ],
+    "package_id": "P5-D"
+  },
+  {
+    "package": "P5-E — Transfers (transition service, transfer operations, ledger, jobs, transfer widgets)",
+    "verdict": "fail",
+    "findings": [
+      {
+        "severity": "blocker",
+        "file": "docs/ownership.json",
+        "line": 0,
+        "problem": "docs/ownership.json (COMMON.md's stated authority: 'a package edits only what docs/ownership.json gives it') grants E-transfers the three routes app/[locale]/(customer)/market/{settlements,invoices,evidence}/**. None of these routes exist anywhere in the built app (confirmed by `find` and by the production `next build` route listing, which lists /market/browse, /market/listings, /market/matches, /market/nda, /market/payment-method, /market/quotes, /market/rfq — but no /market/settlements, /market/invoices, or /market/evidence/[packId]). The report explains this as deferring to P5-D's brief, which does independently claim the same three routes — but P5-D has not built them either. Both the plan's page map (§1.3) and the 20-minute walkthrough (minutes 13-17: 'seller sees T&E fee invoice separately'; 'Open /market/evidence/[pack]') require these pages in both locales. Right now hitting them 404s in en and tr — a dead end in the demo path, and 'a state your pages can show' with literally no page, which WAVE2-COMMON requires every package to avoid.",
+        "fix": "Either P5-E builds /market/settlements, /market/invoices and /market/evidence/[packId] using its own already-built SettlementSummary and EvidencePackView widgets (which exist unused today), or the orchestrator amends docs/ownership.json to assign them to P5-D and confirms P5-D builds them before the wave closes. Either way, someone must build them — today nobody has."
+      },
+      {
+        "severity": "blocker",
+        "file": "app/[locale]/(staff)/desk/reconciliation/page.tsx",
+        "line": 36,
+        "problem": "app/[locale]/(staff)/desk/reconciliation/** is granted to E-transfers in docs/ownership.json (not to P5-B, despite the report's account). The live page renders `{r.maxBreakAbs} {r.currency} · {r.breakCount}` as raw JSX text — a reconciliation break amount and count reaching the DOM with no <Figure>/<FigureCell>/<Money> wrapper, no unit/decimals/observedAt/quality, in direct violation of CLAUDE.md hard rule 1 ('No number reaches the DOM except through <Figure>/<FigureCell>/<Money>/<Rate>') and WAVE2-COMMON ('every table through <DataTable> with unit/decimals on numeric columns'). The same line's <StateChip code={r.status} gloss={r.status}> passes the untranslated code as its own gloss, so the enum is never actually translated for the TR locale either. A fully compliant replacement, components/transfers/reconciliation-table.tsx (ReconciliationTable, using <Money>, a Figure-backed count column, and StateChip with a real glosses map), already exists in this same package but is wired into nothing — grep confirms zero files outside components/transfers/ import from that directory.",
+        "fix": "Swap the page's inline <table> for the already-built <ReconciliationTable rows=... glosses=... /> component. This is a same-package fix: both the broken page and the correct component are inside E-transfers's own ownership grant."
+      },
+      {
+        "severity": "major",
+        "file": "components/transfers/consent-status.tsx",
+        "line": 0,
+        "problem": "The four shared read-only widgets the brief describes as 'components/transfers/** (shared read-only widgets other areas embed): <ConsentStatus>, <ExecutionChecklist>, <SettlementSummary>, <EvidencePackView>' are built, but nothing embeds them. Verified with `grep -rln \"components/transfers\" app/ components/ lib/` — the only hit is lib/queries/transfers/slice.ts (the widgets' own data source), not a single page. /market/matches/[id] (P5-D) hand-rolls its own <MatchStatus>; /desk/executions/[sliceId] and /desk/consents (P5-B) render without any of these components; /index/intake (P5-F) likewise. The brief's own description of this deliverable ('other areas embed') is currently false for all four widgets.",
+        "fix": "Either get the consuming pages (owned by P5-B/D/F) to actually import and render these components, or note in the report that they are built-but-unconsumed rather than 'shared' — as written, the report overstates their integration status."
+      },
+      {
+        "severity": "major",
+        "file": "lib/actions/desk/consents.ts",
+        "line": 72,
+        "problem": "Confirmed still true today (the report flags this itself, and it has not been fixed since): P5-B's sendConsentRequestAction hand-rolls its own market.consent_request insert and document uploads, then calls the bare transitionSlice(...,'consent_requested',...) directly, instead of calling P5-E's own lib/actions/transfers/core/consent.ts sendConsentRequest — which now exists and is complete (the file's own header comment at lines 8-15 still says P5-E's action 'is not present under lib/actions/transfers/** yet', which is stale; it has since landed). This skips sendConsentRequest's authority active+verified check and its evidence-pack-grade schedule/letter recording. By contrast the provider side is correctly wired: components/provider/consent-forms.tsx calls P5-E's real recordProviderResponseAction, so the walkthrough's actual path (provider consents first) still funds correctly — but any consent driven desk-first bypasses P5-E's validation.",
+        "fix": "P5-B should replace its hand-rolled insert + bare transitionSlice call in sendConsentRequestAction with a call to P5-E's sendConsentRequest (lib/actions/transfers/core/consent.ts). Cross-package; not directly fixable inside P5-E's own files, but confirmed open and worth flagging back to the orchestrator since P5-E already asked for this once."
+      },
+      {
+        "severity": "minor",
+        "file": "lib/actions/transfers/core/consent.ts",
+        "line": 234,
+        "problem": "The report claims eslint on P5-E's own paths is '0 errors, 0 warnings'. Re-running `pnpm eslint` scoped to every path P5-E owns today shows one warning: `_actor` is defined but never used in `fundOnConsent(tx, s, _actor: Actor)`.",
+        "fix": "Either use the parameter (e.g. to attribute the collect trigger) or remove it from the signature; trivial, does not affect behavior."
+      }
+    ],
+    "numbers_differing_from_corpus": [
+      "None found. LAUNCH_WAIVER_COUNT = 3 in lib/actions/transfers/core/fees.ts matches the corpus's 'first three prints' waiver exactly. Fee rates (10/8/8+2) are read from the market.fee_schedule DB table at match/finalise time, never hardcoded in TS. BUYER_CAP_MIN_SLICES = 5 in core/match.ts is a self-reported [EST] choice (corpus is silent on when the 20% cap activates), honestly disclosed in the report. The withdrawal-after-match cost is read from the withdrawn_after_match row of market.fee_schedule (itself tagged [EST] per ADR-18), not hardcoded as a TS literal. The 96-entry REASON_RULES catalogue in lib/actions/lifecycle/types.ts was spot-checked against 20 §3/§5/§6/§8, 19 §5, 08 §2.1-2.5/§6, 03 §5, 05 §4.4, ADR-01/03/04/10 and every citation checked out against the corpus text (including one worth noting: doc 20 itself cites 'consent authority register' as '19 §5', which does not match doc 19's actual table of contents — a pre-existing inconsistency in the corpus, not something P5-E introduced)."
+    ],
+    "requests_to_other_packages": [
+      "P5-B (lib/actions/desk/consents.ts, executions.ts): still bypasses P5-E's core/{consent,execution}.ts operations in favor of hand-rolled inserts + bare transitionSlice calls, confirmed still true in the current tree (see finding above) — the report already asked for this fix and it has not landed.",
+      "P5-D (or P5-E, per whichever docs/ownership.json is corrected to say): /market/settlements, /market/invoices, /market/evidence/[packId] do not exist under either package today despite being claimed by both the plan's page map and both packages' briefs (a genuine cross-brief conflict with docs/ownership.json, which grants them to E-transfers) — needs an orchestrator decision and then an actual build.",
+      "P0 domain/enums.ts: the report's requested JOB_KIND additions ('execution_window', 'recon', 'settlement_run') have since landed — tests/db/enums.test.ts now passes as part of the full DB suite (314/315, only the unrelated schema-drift test still fails, on P5-A/H/I-owned columns)."
+    ],
+    "dead_ends_in_demo_path": [
+      "/market/evidence/[packId] — required at the walkthrough's minute 13-17 ('Open /market/evidence/[pack]') — 404s in both en and tr; the page does not exist.",
+      "/market/settlements and /market/invoices — required at minute 13-15 ('seller sees T&E fee invoice separately') — 404 in both locales; do not exist.",
+      "Not a hard dead end but a latent one: the /desk/consents-driven response path (recordConsentResponseAction) writes market.consent_request to 'responded' but never calls fundOnConsent, so a slice consented via that route (rather than the provider portal, which is correctly wired) never reaches funds_collected_at/consented — anyone demoing the desk-recorded consent path instead of the provider-portal path would stall at consent_requested with no funding and no visible reason on that page."
+    ],
+    "package_id": "P5-E"
+  },
+  {
+    "package": "P5-F",
+    "verdict": "pass",
+    "findings": [
+      {
+        "severity": "major",
+        "file": "docs/design/panel/product.md",
+        "line": 243,
+        "problem": "The live walkthrough's index-admin step (plan line 148: Northwind→Lakeshore pack completes Series A to 5/5, publishes unflagged, public /series/A) has not actually happened in the shared DB yet: index.series shows the Azure PTU series still at 4/4, state=draft, flagged 'n_tx_below_min'. A live click-through right now would refuse at Publish for being below threshold.",
+        "fix": "Not fixable within P5-F's owned files: P5-E/P5-C (or P6 integration) must land the Northwind→Lakeshore Azure PTU print with westeurope region, D2 data class, and a tenor placing it in the 6-12mo bucket, dated within 30 days of the existing Series A prints (day -20 to -5 relative to CLOCK_EPOCH), exactly as P5-F's own report already specifies under 'Requests to other packages'."
+      },
+      {
+        "severity": "minor",
+        "file": "docs/design/panel/product.md",
+        "line": 243,
+        "problem": "product.md §3.2's walkthrough narration targets /index/series/[B] and public /series/[B] for the index-admin demo step, while the approved plan (build-the-whole-system-silly-seahorse.md line 148) narrates the same step against Series A and public /series/A. P5-F built to the plan's version (matching its own brief's seed section verbatim), so the two design docs now disagree on which series the live demo should hit.",
+        "fix": "P6/orchestrator should reconcile product.md §3.2 with the plan's walkthrough text so there is one authoritative target series for the index-admin demo minutes (17-20)."
+      }
+    ],
+    "numbers_differing_from_corpus": [],
+    "requests_to_other_packages": [
+      "ownership.json: rename lib/nav/index-area.ts to lib/nav/index_area.ts (gen-barrels needs a valid identifier) — verified still needed, and P5-F says already done in a665c30; add lib/index/** and components/index/** to F-index.",
+      "P0 lib/routes.ts: add index.seriesList: '/index/series' — confirmed still missing.",
+      "P1 lib/db/schema/index-area.ts: add a Drizzle mirror for index.intake_decision (from 0702).",
+      "P3e domain/audit/actions.ts: add INDEX_AUDIT_ACTIONS_REQUESTED (lib/actions/index/registry.ts:31-37), plus index.access_denied, methodology.accept, methodology.reject.",
+      "P0 domain/enums.ts / ops.job_kind: quarterly_review is not a job kind yet.",
+      "P5-D: db/seed/market-buyer.ts:190 venue_quote insert has no id so ON CONFLICT never fires (duplicate rows accumulating in the shared DB); lib/jobs/rfq.ts:78 writes index.market_reference directly as a non-index role (silently 'deferred' by the barrier) instead of calling insertMarketReference() from lib/index/reference.ts.",
+      "P5-A: one observed_bilateral Azure PTU row has rate 6450.0 vs ~145 for others — looks like a total entered as a per-unit rate.",
+      "P5-C/P5-E/P6: the Northwind→Lakeshore Azure PTU print needed to complete Series A to 5/5 for the walkthrough has not landed in the shared DB as of this review — must be westeurope/D2/tenor 6-12mo, dated within 30 days of the existing Series A prints, or the live demo's Publish step will refuse."
+    ],
+    "dead_ends_in_demo_path": [
+      "Index-admin walkthrough step (plan min 17-20): 'accept pack → Series A reaches 5/5 → publish unflagged → public /series/A' currently dead-ends at Publish — the shared DB's Azure PTU series is still 4/4 draft/flagged. Not a P5-F code defect; depends on an upstream print from P5-C/P5-E landing with exact region/class/tenor/timing before a live demo is attempted.",
+      "Fallback exists for the rest of the index area's walkthrough segment: Series B is already published unflagged for 3 days with attribution and a revision, so the public-page/API/oversight portions of the demo (n and counterparties, methodology_version, minuted rejection queue, regulator landing) all have seeded state to show even if Series A's completion is delayed."
+    ],
+    "package_id": "P5-F"
+  },
+  {
+    "package": "P5-G — Provider portal",
+    "verdict": "fail",
+    "findings": [
+      {
+        "severity": "blocker",
+        "file": "lib/queries/provider/inbox.ts",
+        "line": 47,
+        "problem": "The inbox query (and the same join in consents.ts:69 and executions.ts:42) INNER JOINs market.listing under asProvider() (app_tenant role, provider's own tenant context). 0013_rls.sql gives market.listing only the base tenant_rw policy (tenant_id = current_tenant(), i.e. the SELLER's tenant) — there is no provider_r policy on market.listing the way there is on consent_request/consent_instrument/execution_confirmation/slice (the package's own lib/queries/provider/sql.ts header even lists those four and conspicuously omits listing). For a provider session, current_tenant() is never the seller's tenant, so RLS returns zero listing rows, and the INNER JOIN silently drops every consent-request row. Live-reproduced: signed in as provider-azure-authority (real seeded credentials), /provider showed \"No consent requests are addressed to this provider yet\" and /provider/consents/[id] / /provider/executions/[sliceId] both showed \"No rows.\" — despite psql confirming 5 visible consent_request rows for this tenant and a bare `select count(*) from market.listing` returning 0 under the identical simulated session. This breaks 3 of the package's 6 pages (inbox, consent detail, execution detail) for every provider user, and dead-ends the plan's 20-minute walkthrough at the very first provider step (\"provider consents, funds collected\").",
+        "fix": "Add a provider_r SELECT policy on market.listing in 0013_rls.sql mirroring the existing one on market.slice (EXISTS a consent_request/consent_authority chain to the provider's own tenant) — this is P1's file, so file it as a request — or, within P5-G's own owned files, stop relying on asProvider's RLS for the listing lookup: read the listing portion via asProviderStaff (as carve-outs.ts's own progress query already does) with the provider-kind/tenant check done precisely in TypeScript, the same pattern the package already uses elsewhere.",
+        "corpus_ref": "19 §3 A; 20 §3; Invariant 14 / ADR-10"
+      },
+      {
+        "severity": "blocker",
+        "file": "lib/queries/provider/briefing.ts",
+        "line": 65,
+        "problem": "The main stranding query pulls the latest register.stranding_forecast.stranded_p50 per azure_ptu (or other instrument) commitment and sums it per tenant for the k-anonymity share check and the published `strandedP50Usd` figure — but never reads or filters register.stranding_forecast.currency. Live-reproduced against the seeded DB: Anadolu Enerji's azure_ptu commitment (register.commitment.currency = 'TRY') has a stranding_forecast row with currency='TRY' and stranded_p50 = 2,294,980.95 (TRY, i.e. roughly $65-70k USD) — briefing.ts treats this raw number as USD, so that one tenant's share balloons to ~72% of the naive \"USD\" total, tripping domain/index.kAnon's 30% cap and permanently blocking the briefing page from ever rendering for azure_ptu. Confirmed live: /provider/briefing (signed in as the azure authority, both locales) shows \"Not enough contributing tenants\" instead of the curve, directly contradicting the package's own seed comment (\"so the briefing clears k-anonymity\") and its own e2e test's core assertion (\"the briefing renders once ≥5 azure_ptu tenants clear k-anonymity\") — an assertion that was never actually run this session and would have failed. This also violates the hard multi-currency rule (CLAUDE.md rule 3 / PRD §6: usd_ref columns only, never treat a non-USD figure as commensurable) that the sibling P5-F job (lib/jobs/index.ts:411) correctly honours via `coalesce(c.amount_usd_ref, case when c.currency='USD' then c.amount end)`.",
+        "fix": "Filter the stranding query to `sf.currency = 'USD'` (or, if a usd_ref-equivalent exists/gets added to stranding_forecast, coalesce through it the way P5-F's panel_aggregate job does) before summing into byTenant/total, and drop non-USD rows from the cohort rather than silently mislabeling them.",
+        "corpus_ref": "05 §6 (k-anonymity); 19 §4 rung 1; PRD §6 (multi-currency)"
+      },
+      {
+        "severity": "major",
+        "file": "app/[locale]/(provider)/provider/record/page.tsx",
+        "line": 76,
+        "problem": "The offer-ladder ceiling is rendered as a hand-built template string — `` ` · $${o.ceilingUsd}` `` — instead of through <Money>. Live-confirmed rendering (both en and tr): \"rung 1 · $25000.000000 · offered 2026-06-21\" — the raw numeric(20,6) DB value leaks straight to the DOM with no thousands separator and 6 decimal places, and the literal `$` is typed into rendering code exactly like the case lint:fmt's RENDER_DOLLAR check is meant to catch — except that check only scans string LITERALS, not template-literal interpolations, so `$${...}` slips past it (confirmed: `npx tsx scripts/lint-fmt.ts` reports clean). carve-outs/page.tsx:78 has the same defect one level down: `{p.capPerQuarter} {p.capCurrency}` for the carve-out's per-quarter cap, live-confirmed as \"Cap per quarter: 500000.000000 USD\". Both are money figures the <Money> component's own doc comment names as its exact use case (\"a fee line, an invoice total, a threshold\").",
+        "fix": "Render both through `<Money v={...} currency={...} decimals={0}/>` (record/page.tsx's offer-ladder ceiling and carve-outs/page.tsx's capPerQuarter), matching ADR-06's $/TRY formatting instead of a raw Decimal string.",
+        "corpus_ref": "CLAUDE.md rule 1/3; ADR-06"
+      },
+      {
+        "severity": "major",
+        "file": "lib/actions/provider/carve-outs.ts",
+        "line": 58,
+        "problem": "proposeCarveOutAction/signCarveOutAction go through runForm, which requires a client idempotencyKey to be present, but neither action actually uses that key to deduplicate — unlike every P5-E Transfers action, which routes the real work through lib/actions/transfers/run.ts's withIdempotency (24h replay cache keyed on the idempotencyKey). market.carve_out_proposal has no unique constraint on (provider, instrument, class) or similar, so a double form submission (network retry, double-click, back-button resubmit) on Propose creates two separate proposal rows with no dedupe at all — the key is checked for presence, never for effect. This is a real gap against COMMON.md rule 9 / Invariant 23's actual intent (a mutating action's idempotency key must prevent a second write, not just be non-empty).",
+        "fix": "Wrap the insert/update in withIdempotency (from lib/actions/transfers/run.ts, or an equivalent local helper) keyed on `${actor.idempotencyKey}:provider.carve_out.propose:${ctx.tenantId}` etc., the same way every other Server Action in the app does.",
+        "corpus_ref": "COMMON.md §9; plan Invariant 23"
+      },
+      {
+        "severity": "minor",
+        "file": "components/provider/provider-frame.tsx",
+        "line": 26,
+        "problem": "requireProviderAccess is exported but never called anywhere in the codebase — ProviderFrame duplicates the exact same sign-in/role-guard logic inline instead of calling it, so the same check exists in two places that can silently drift.",
+        "fix": "Either delete the dead export or have ProviderFrame call it instead of re-implementing the guard inline."
+      },
+      {
+        "severity": "minor",
+        "file": "P5G-provider.md report §0",
+        "problem": "The package's own report cites \"Corpus: 19 §2–§5, §8 A1/A2/A7\" — but 19 §8 only contains R1/R2 (provider says no; consent-cycle-vs-expiry risk); the A1-A8 threat catalogue the report means (A2 forged consent, A7 provider fails to execute) is in 20 §8, not 19 §8. Citation-only slip, not a code defect.",
+        "fix": "Correct the citation to \"20 §8 A2/A7\" in any future report."
+      }
+    ],
+    "numbers_differing_from_corpus": [],
+    "requests_to_other_packages": [
+      "P1 (schema/RLS owner, 0013_rls.sql): market.listing carries no provider_r SELECT policy, unlike consent_request/consent_instrument/execution_confirmation/slice — this silently breaks P5-G's inbox, consent-detail and execution-detail pages for every provider session (live-confirmed). Needs a policy mirroring market.slice's own provider_r (EXISTS a consent_request → consent_authority chain to the provider's own tenant).",
+      "P5-B (desk): market.carve_out_proposal.applied_at / instrument_rule.consent_status='standing' is still not wired from the desk side (confirmed no code path touches it) — the package's own report already flagged this, still outstanding.",
+      "P5-A/P5-B (register/desk, whichever job writes register.stranding_forecast for non-USD commitments): a TRY-denominated azure_ptu commitment's forecast is stored with currency='TRY' and no usd_ref-equivalent column exists on register.stranding_forecast for a downstream consumer to convert through — worth adding, since P5-F's own panel_aggregate job had the identical problem on register.commitment and solved it with amount_usd_ref."
+    ],
+    "dead_ends_in_demo_path": [
+      "The plan's 20-minute walkthrough step \"provider consents, funds collected\" (plan line 148) dead-ends immediately: signed in as the seeded provider-azure-authority (or provider-nebius-authority), /provider's inbox renders empty (\"No consent requests are addressed to this provider yet\") in both locales, so there is no \"Open\" link to click at all — confirmed live against the seeded DB, root-caused to the missing market.listing RLS grant for providers (see findings).",
+      "/provider/consents/[id] and /provider/executions/[sliceId] show \"No rows.\" for every real seeded consent request / slice id when reached directly (same root cause), so even a founder who already knows the id from the DB cannot walk through Consent → funds collected → go-to-execution → Confirm.",
+      "/provider/briefing never renders the anonymised stranding curve for azure_ptu in the current seeded environment (shows the k-anonymity E0 instead), contradicting the package's own seed comment and its own (never-run) e2e test's assertion — root-caused to a TRY-denominated forecast row being summed as if it were USD (see findings)."
+    ],
+    "package_id": "P5-G"
+  },
+  {
+    "package": "P5-H Compliance",
+    "verdict": "fail",
+    "findings": [
+      {
+        "severity": "blocker",
+        "file": "lib/actions/compliance/appeals.ts",
+        "line": 60,
+        "problem": "decideAppealAction's 'overturned' branch sets compliance.sanction_event.lifted_at = ops.now() but never sets lift_four_eyes_id. compliance.sanction_event carries CHECK sanction_lift_needs_four_eyes (lifted_at IS NULL OR lift_four_eyes_id IS NOT NULL) (db/migrations/0009_compliance.sql). Reproduced live against the actual seeded database (read-only, rolled back): running the exact UPDATE the handler issues against the seeded open sanction_event (id 6322e2ca-...) that the seeded open appeal (id 5b47ee48-..., decision=null) points to throws 'ERROR: new row for relation sanction_event violates check constraint sanction_lift_needs_four_eyes'. This is the package's own seeded 'one appeal open' exhibit (08 §3.5's retroactive-restoration requirement), so deciding it as overturned — the only interesting outcome to demo — hard-fails at the database layer every time, surfacing to the compliance officer as a generic action_failed rather than the corpus-required retroactive restoration.",
+        "fix": "Either (a) create/require a real ops.four_eyes_action (mirroring ladder.ts's applyLiftHandler and halts.ts's applyRestoreHandler, which both correctly pair *_four_eyes_id with the timestamp) before writing sanction_event.lifted_at, or (b) stop writing sanction_event.lifted_at from the appeal-decision path at all and record the retroactive restoration solely on compliance.appeal (decision/restored_at/fee_credit_*), leaving the ladder's own lift flow as the only writer of sanction_event.lifted_at."
+      },
+      {
+        "severity": "major",
+        "file": "playwright.config.ts",
+        "problem": "A next-server process (PID 3069, cwd = the project root) is currently listening on :3100 with ~6.5 hours of uptime at review time, and answers HTTP requests. The package's report explicitly states ':3100 and every Playwright/Chromium process confirmed gone afterward' after it says it started and stopped its own `next start -p 3100` for the e2e attempt. That specific claim does not hold at review time — a :3100 listener from this project is live, in direct violation of COMMON rule 11 / CLAUDE.md rule 15 ('stop every server you start' / 'never leave next start running'). It cannot be attributed with certainty to P5-H specifically versus a later run by another package or the orchestrator, but it directly contradicts the report's stated verification of its own cleanup.",
+        "fix": "Whoever started it should stop it (`lsof -nP -iTCP:3100 -sTCP:LISTEN` to confirm the PID, then terminate it) and re-confirm with a fresh listener check before the wave is reported clean; if this is P5-H's own leftover, re-verify the 'stopped' claim in the report against an actual listener check taken after the stop, not before."
+      },
+      {
+        "severity": "minor",
+        "file": "components/compliance/refusals.ts",
+        "line": 9,
+        "problem": "The report claims 'refusals.ts (18-code catalogue, each with its corpus rule)'; the file defines 16 keys. Five of those 16 (no_applicant_account, amber_cap_exceeded, credit_broker_auto_reject, four_eyes_required, halt_restore_requires_two) are never thrown by any action in lib/actions/compliance/**, so their corpus-rule glosses are presently unreachable dead documentation rather than live refusal paths. no_applicant_account in particular does not match the code P2's waitlist action actually throws for that case (org_creation_refused, in lib/actions/auth/waitlist.ts), so if it were ever wired up it would not match the real refusal.",
+        "fix": "Either wire the five unused codes to the paths they describe (e.g. surface `credit_broker_auto_reject` when rendering a trigger-driven auto-reject on /compliance/provenance, surface `no_applicant_account`/its real code `org_creation_refused` consistently on /compliance/waitlist) or drop the unused entries and correct the report's count to 16."
+      }
+    ],
+    "numbers_differing_from_corpus": [
+      "content/facts.ts cites 'concentration.buyer_max_share' and 'concentration.amber_seller_max_share' (both 0.20) to source '08 §6', but the 20% buyer-concentration figure actually traces to 20 §7/§8 A4 ('[EST: 20% of quarterly transferred units]'), not 08 §6 (which covers EU-ETS-derived four-eyes/trusted-list controls, not the concentration percentage). Not P5-H's own defect — content/facts.ts is P3f-owned and carried through unchanged per the report — but worth a citation fix upstream."
+    ],
+    "requests_to_other_packages": [
+      "docs/ownership.json's H-compliance entry omits components/compliance/** (only the brief names it) — same gap as B-desk's entry for components/desk/**; needs an orchestrator-level fix to the ownership file.",
+      "domain/audit/actions.ts (P3e): ~20 compliance.* action names are not yet in AUDIT_ACTIONS_FIXED (not a runtime break since writeAudit doesn't hard-gate, but needed for the perimeter sweep).",
+      "lib/jobs/runner.ts (P5-I): lib/jobs/compliance.ts's 7 job functions are written but not yet registered with the runner.",
+      "Confirm whether the :3100 next-server currently listening (PID 3069) belongs to this package's claimed-stopped e2e run or a later one, and stop it."
+    ],
+    "dead_ends_in_demo_path": [
+      "/compliance/ladder/appeals: deciding the seeded open appeal as 'overturned' throws a Postgres CHECK-constraint error (sanction_lift_needs_four_eyes) instead of completing 08 §3.5's retroactive restoration — confirmed by live reproduction against the seeded database. This exhibit is not part of the plan's official 20-minute walkthrough script (which only exercises waitlist/KYB/holds/payouts/halts in the compliance area), so it is a dead end within the compliance area's own appeals workflow rather than in the narrated demo path itself."
+    ],
+    "package_id": "P5-H"
+  },
+  {
+    "package": "P5-I — Admin, jobs runner, clock, mocks panel, regulator landing, dashboards plumbing",
+    "verdict": "pass_with_fixes",
+    "findings": [
+      {
+        "severity": "major",
+        "file": "app/[locale]/(staff)/regulator/page.tsx",
+        "line": 45,
+        "problem": "The market-five Tile component (lines 191-198) and the weekly-four table's slicesExecuted/prints columns (lines 77, 79) render plain numbers (marketFive.listingsAttested, .slicesMatched, .slicesConsented, .slicesExecuted, .slicesPrinted, r.slicesExecuted, r.prints) as bare JSX text with no <Figure>/<FigureCell> wrapper. CLAUDE.md rule 1 and COMMON.md rule 7 require every number a human sees to go through <Figure>/<FigureCell>/<Money>/<Rate> with unit, precision, observedAt, quality and completeness. lib/queries/dashboard/five.ts's MarketFive type already carries asOf and quality:'measured', so the AppObservation is buildable but simply isn't used — this is a genuine gap, not a missing data problem. The same pattern (raw counts) recurs at app/[locale]/(staff)/admin/audit/page.tsx:43 (ch.events), admin/jobs/page.tsx:56 (j.attempts), and admin/orgs/page.tsx:49 (o.memberCount). Static gates (lint:copy/lint:fmt) don't catch this because the values are JSX-interpolated variables, not literal digits, so it survived all seven green gates. Note: the same anti-pattern already exists in P5-B's own app/[locale]/(staff)/desk/page.tsx (not owned by this package), so this appears to be a systemic codebase gap rather than unique negligence, but every instance listed above is inside P5-I's own owned files.",
+        "fix": "Wrap each count in <Figure o={{ value, unit: 'count', decimals: 0, sourceKind: 'derived', quality: marketFive.quality, observedAt: marketFive.asOf, method: '#dashboard' }} where=\"regulator:marketFive\" /> (or a table-appropriate <FigureCell>), using the asOf/quality already returned by the query; do the same for the audit chain event count, job attempts count, and org member count."
+      },
+      {
+        "severity": "major",
+        "file": "lib/actions/admin/instruments.ts",
+        "line": 46,
+        "problem": "changeMode()'s SELECT against market.instrument_rule never fetches price_mode (only market_form::text and integration_depth::text are selected), yet the audit call two blocks later logs `from_price_mode: row.market_form` — this mislabels the *market_form* value (e.g. 'assignment') as the *previous price_mode*, and the actual prior price_mode is never captured anywhere in the audit event. The DB write itself is correct (the new row correctly carries input.priceMode), but the audit trail for this corpus-required 'mode change audited' action (brief build item 1; 20 §4: 'mode changes are facts about instruments') records a factually wrong 'from' value under a misleading key.",
+        "fix": "Add price_mode::text to the SELECT's column list and type, and change the audit meta to `from_price_mode: row.price_mode, from_market_form: row.market_form` (or drop the mislabeled field entirely) so the audit event actually reflects the transition that occurred."
+      },
+      {
+        "severity": "minor",
+        "file": "lib/db/schema/core.ts",
+        "problem": "tests/db/schema-drift.test.ts fails (ran it myself against the live shared Postgres): 12 columns exist in the DB but not in the Drizzle mirror files. 3 are this package's own (core.tenant.admin_suspended_at/admin_suspended_by/admin_suspended_reason from db/migrations/1001_admin_org_suspend.sql); the other 9 pre-exist from sibling packages. This matches the package's own disclosure exactly and is outside P5-I's ownership (lib/db/schema/core.ts belongs to P0/P1), correctly flagged as a request rather than hand-edited.",
+        "fix": "P0/P1 needs to add the three admin_suspended_* columns (and the 9 other pre-existing gaps) to lib/db/schema/core.ts's mirror."
+      },
+      {
+        "severity": "minor",
+        "file": "domain/audit/actions.ts",
+        "problem": "AUDIT_ACTIONS_FIXED (the catalogue integrity.md §4.1 names as authoritative) has zero admin.* or regulator.* entries even though every admin Server Action (admin.orgs.suspend/restore, admin.users.set_status, admin.instruments.mode_changed, admin.flags.set, admin.clock.advance/reset/set, admin.jobs.run_now) and both access-denial paths write one of those strings. writeAudit()'s `action` parameter is untyped (plain string) and ops.audit_event.action is a plain text column (verified in db/migrations/0011_ops.sql), so nothing breaks today — but any future P6 tests/perimeter sweep built against this catalogue (COMMON.md's 'every action -> permission -> audit action') would treat every admin/regulator audit event as unrecognized. Already disclosed as a request to P0 in the package's own report; confirmed accurate by reading the file.",
+        "fix": "P0 needs to add the admin.*/regulator.* action strings this package's report lists to AUDIT_ACTIONS_FIXED."
+      },
+      {
+        "severity": "minor",
+        "file": "e2e/journeys/admin.spec.ts",
+        "problem": "Could not independently verify the Playwright journey. Port 3100 was already held by a pre-existing node process (not this package's, not one I started) when I began; per the house rule against killing processes I did not start, I did not attempt to reclaim it or start a competing webServer, so the e2e journey (both locales) was verified only by reading the spec and the pages it exercises, not by running it. This is a verification gap on my side, consistent with (not worse than) the package's own disclosed 'not run' status for the same command.",
+        "fix": "Re-run pnpm test:e2e -- e2e/journeys/admin.spec.ts once port 3100 is free, or point Playwright at a different port."
+      }
+    ],
+    "numbers_differing_from_corpus": [
+      "JOB_ORDER in lib/jobs/registry.ts (23 kinds, brief's own order) differs from ADR-17/plan line 41's literal 16-kind list in the plan document — verified this is because tm_rules/concentration/halt_notices/execution_window/recon/settlement_run were added to domain/enums.JOB_KIND by P5-E's and P5-H's later migrations, after the plan text was frozen; the package's report explains this honestly and the ordering is internally consistent with the enum and the brief. Not a fabricated or unexplained number."
+    ],
+    "requests_to_other_packages": [
+      "P0 domain/audit/actions.ts: add admin.orgs.{suspend,restore}, admin.users.set_status, admin.instruments.mode_changed, admin.flags.set, admin.clock.{advance,reset,set}, admin.jobs.run_now, admin.access_denied, regulator.access_denied to AUDIT_ACTIONS_FIXED — verified missing.",
+      "P0/P1 lib/db/schema/core.ts: add core.tenant.admin_suspended_{at,by,reason} (plus the 9 pre-existing gaps from sibling packages) — verified via tests/db/schema-drift.test.ts, still failing.",
+      "P0 docs/ownership.json: I-admin's row is missing scripts/clock.ts (owned by this package per the brief text despite P0's placeholder comment claiming P1) and app/api/regulator/** (nobody owns it, so /regulator's CSV export is not built this wave) — took the package's word for it, did not independently audit docs/ownership.json line by line.",
+      "P0/P2 lib/actions/auth/{waitlist,invitation}.ts: both UPDATE auth.\"user\" through app_staff, which db/migrations/0012_grants.sql:40 grants only SELECT on that table — verified the grant line is exactly as cited; this looks like a real latent 42501 in P2's files, correctly not touched by P5-I.",
+      "P5-F lib/jobs/index.ts: its own narrower audit_verify (benchmark_admin chains only) is now shadowed/superseded by this package's cross-tenant lib/jobs/audit.ts version registered under the same 'audit_verify' enum slot — worth reconciling or removing P5-F's version."
+    ],
+    "dead_ends_in_demo_path": [],
+    "package_id": "P5-I"
+  },
+  {
+    "package": "P5-J (report renderer, alerts + digest jobs, mail catalogue, /method)",
+    "verdict": "pass_with_fixes",
+    "findings": [
+      {
+        "severity": "major",
+        "file": "lib/report/link.ts",
+        "line": 95,
+        "problem": "Live-tested against the shared :3000/db just now: the report_link rate-limit bucket for Northwind's seeded \"latest\" report (id d5e99c2a-...) — the exact link the plan's 20-minute walkthrough opens FIRST, at minute 0-3, before any clock advance — is currently exhausted (ops.rate_limit_bucket shows tokens = -11). /r/[id] answers 404 and /api/r/[id]/{pdf,csv,json} answer 429 for that link right now. Root cause is P4a's RateLimiter.take() adapter throwing under the Next runtime on the text-typed refilled_at column (already disclosed by the package as request #2), so link.ts's fallback SQL bucket (capacity 60/day per report_run id) absorbed all of today's concurrent test traffic (this review, sibling P7 reviewers, and the package's own accidental full-44-test e2e run). The bucket only clears once the business clock crosses 24h past its refilled_at (frozen at CLOCK_EPOCH 2026-09-14T09:00Z), or on a fresh pnpm db:reset (which truncates ops.rate_limit_bucket).",
+        "failure_scenario": "If the founder runs the live 20-minute walkthrough against today's shared, un-reset database before advancing the demo clock, the very first checkpoint (open the seeded report link, click PDF) dead-ends with a 404/429 instead of the report.",
+        "fix": "Not a P5-J code defect per se — but (a) P4a should fix RateLimiter.take()'s timestamp parsing so the primary limiter stops failing over to the low-capacity fallback, and (b) whoever runs the live walkthrough should `pnpm db:reset` (or manually clear ops.rate_limit_bucket for this report id) immediately before demoing, since the fallback's capacity is easily exhausted by cumulative QA traffic on a shared, non-resettable dev DB.",
+        "verdict": "CONFIRMED"
+      },
+      {
+        "severity": "minor",
+        "file": "docs/ownership.json",
+        "problem": "The brief (P5J-report-alerts.md \"You own\") assigns lib/documents/render.ts, components/report/**, tests/unit/report/**, and messages/*/alerts.json to this package, and both COMMON.md rule 1 and CLAUDE.md rule 12 name docs/ownership.json as the (co-)authoritative source for what a package may edit — but the J-report entry in ownership.json lists neither lib/documents/**, nor components/report/**, nor tests/unit/report/**, nor messages/*/alerts.json. No other package's entry claims these paths either.",
+        "failure_scenario": "A `git diff --name-only` per-package ownership check (COMMON rule 1 / the plan's final verification step) would flag these files as out-of-scope edits for J-report, even though nothing else owns them and the work is clearly needed.",
+        "fix": "P0 should add ['lib/documents/**', 'components/report/**', 'tests/unit/report/**', 'messages/*/alerts.json'] to the J-report glob list in docs/ownership.json. The package already self-disclosed this exact gap in its report (§3.6), so no action is needed from P5-J itself.",
+        "verdict": "CONFIRMED"
+      },
+      {
+        "severity": "minor",
+        "file": "lib/jobs/digest.ts",
+        "line": 183,
+        "problem": "writeAudit() is called with action: 'digest.send', but 'digest.send' does not appear in domain/audit/actions.ts's AUDIT_ACTIONS_FIXED catalogue (verbatim from docs/design/panel/integrity.md §4.1). writeAudit's `action` parameter is typed as a bare `string` (lib/queries/auth/audit.ts:27), so tsc does not catch the mismatch, and ops.audit_event.action has no DB CHECK constraint either — it silently persists an uncatalogued action code.",
+        "failure_scenario": "A future perimeter test that validates every audit_event.action against the canonical AUDIT_ACTIONS catalogue (critic.md item 36g, \"action-registry sweep\") would fail on every digest.send row until the catalogue is extended.",
+        "fix": "P3e adds 'digest.send' to AUDIT_ACTIONS_FIXED in domain/audit/actions.ts, as P5-J already requested in its report (§3.5). Already correctly self-disclosed.",
+        "verdict": "CONFIRMED"
+      },
+      {
+        "severity": "minor",
+        "file": "adapters/mock/templates.ts",
+        "problem": "The package's report claims \"All 33 catalogue templates have bodies in EN and TR,\" but adapters/mock/templates.ts's MAIL_TEMPLATES array defines exactly 32 entries (counted directly). All 32 do render correctly with EN and TR bodies through the golden mail test (verified independently: 14/14 golden tests pass, twice, including both 'mail catalogue renders' tests which iterate the full MAIL_TEMPLATES array) — this is a miscount in the report's prose, not a functional gap.",
+        "failure_scenario": "None functionally; only affects trust in the report's own self-description if someone tries to reconcile \"33\" against the actual catalogue.",
+        "fix": "Correct the report's count to 32, or double check whether one intended template (e.g. a second recovery-route or an execution.failed variant) was meant to exist but wasn't added.",
+        "verdict": "CONFIRMED"
+      }
+    ],
+    "numbers_differing_from_corpus": [
+      "None found that diverge from the corpus without an [EST] tag. Spot-checked against 16 §8/§10.8 and 05 §2.8: REPORT_LINK_DAYS=14, REPORT_TOKEN_BYTES=32, HEADLINE_MAX_RECON_PCT=0.5, GENERATION_MAX_RECON_PCT=2 all match the corpus verbatim. 'Fiscal year = calendar year' for the uncommenced schedule and the 'blast radius = 30-day spend × move size' formula are both explicitly tagged [EST] where the corpus is silent, as the package's own report states.",
+      "Self-report miscount only (not a corpus number): the report says 33 mail templates; adapters/mock/templates.ts (P4a-owned) defines 32 — see findings."
+    ],
+    "requests_to_other_packages": [
+      "P5-A: lib/actions/register/reports.ts:26 and db/seed/register.ts:502-504 should call generateReport() / import the token scheme from lib/report/token.ts so newly generated rows stop rendering the legacy headline-only shape (already disclosed, confirmed real via lib/report/model.ts's upgradeResults() legacy-row path).",
+      "P4a: adapters/mock/reference.ts:113,121 — RateLimiter.take() throws in the Next runtime because refilled_at arrives as text and normaliseZ rejects it; this review independently confirmed the consequence (see the 'major' finding above: the SQL fallback bucket it forces is what's currently exhausted on the shared DB). Also: adapters/index.ts should call installMailBundles() so other packages' mail stops rendering placeholder bodies.",
+      "P0: next.config.ts headers should add X-Robots-Tag: noindex for /r/:path* (the page currently relies only on the robots meta tag); package.json test:golden should include tests/golden/report/*.test.ts; a static Newsreader TTF is needed for the PDF display face (Plex Sans substitutes for now — reasonable given @ibm/plex-sans ships no TTF at all in this pinned version, only woff/woff2); an allowlist row for 16 §6.3's literal phrase 'List-price benchmark, not a market index' is a founder call since 'benchmark' is correctly denied by copy-gate group G (doc 17 §9) and the package substituted 'List-price comparison' instead.",
+      "P5-I: lib/jobs/registry.ts should register alerts: runAlerts and digest: runDigest.",
+      "P3e: domain/audit/actions.ts needs 'digest.send' added (see findings); domain/clock's Timezone type has no America/Chicago or America/Los_Angeles, so buyer-01/04, seller-01/04 and design-partner fall back to UTC (the digest body says so, per the report).",
+      "Ownership: docs/ownership.json's J-report entry is missing lib/documents/**, components/report/**, tests/unit/report/**, and messages/*/alerts.json (see findings) — a P0 fix."
+    ],
+    "dead_ends_in_demo_path": [
+      "Live-verified dead end (see the 'major' finding): on the CURRENT shared dev database, the very first J-report checkpoint in the plan's 20-minute walkthrough — opening Northwind's seeded report link at minute 0-3, before any clock advance — 404s/429s because its rate-limit fallback bucket is exhausted from today's cumulative QA/testing traffic (tokens = -11). This resolves itself on a fresh `pnpm db:reset` or once the business clock crosses 24h past the bucket's last refill, so it will not reproduce against a freshly seeded database — but it WILL reproduce if the live walkthrough is run against today's already-heavily-tested shared DB without a reset first. No other dead end found in J-report's slice of the walkthrough: /method resolves every Figure.method anchor actually used anywhere in the app (independently re-crawled and diffed against the live page in both en and tr — full match), the digest archive page and all eight alert types plus the cliff-90 bucket exist in the seeded data, and the report's own e2e journey (12/12, both locales, per its own report) covers the revoked/expired/wrong-token paths, the TR render, and the suppressed-headline case."
+    ],
+    "package_id": "P5-J"
+  }
+]

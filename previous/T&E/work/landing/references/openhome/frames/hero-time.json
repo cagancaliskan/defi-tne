@@ -1,0 +1,85 @@
+{
+ "description": "Frames at a fixed scroll position (hero-time-*: scrollY 0; pill-time-*: scrollY 450) sampled ~700ms apart to show time-driven (Rive) animation independent of scroll. ms = wall-clock since the first frame of that series.",
+ "frames": [
+  {
+   "file": "hero-time-0000.jpg",
+   "ms": 0
+  },
+  {
+   "file": "hero-time-0700.jpg",
+   "ms": 700
+  },
+  {
+   "file": "hero-time-1398.jpg",
+   "ms": 1398
+  },
+  {
+   "file": "hero-time-2100.jpg",
+   "ms": 2100
+  },
+  {
+   "file": "hero-time-2800.jpg",
+   "ms": 2800
+  },
+  {
+   "file": "hero-time-3500.jpg",
+   "ms": 3500
+  },
+  {
+   "file": "hero-time-4200.jpg",
+   "ms": 4200
+  },
+  {
+   "file": "hero-time-4900.jpg",
+   "ms": 4900
+  },
+  {
+   "file": "hero-time-5600.jpg",
+   "ms": 5600
+  },
+  {
+   "file": "hero-time-6300.jpg",
+   "ms": 6300
+  },
+  {
+   "file": "hero-time-7002.jpg",
+   "ms": 7002
+  },
+  {
+   "file": "hero-time-7700.jpg",
+   "ms": 7700
+  },
+  {
+   "file": "pill-time-0000.jpg",
+   "ms": 0
+  },
+  {
+   "file": "pill-time-0693.jpg",
+   "ms": 693
+  },
+  {
+   "file": "pill-time-1391.jpg",
+   "ms": 1391
+  },
+  {
+   "file": "pill-time-2090.jpg",
+   "ms": 2090
+  },
+  {
+   "file": "pill-time-2790.jpg",
+   "ms": 2790
+  },
+  {
+   "file": "pill-time-3494.jpg",
+   "ms": 3494
+  },
+  {
+   "file": "pill-time-4193.jpg",
+   "ms": 4193
+  },
+  {
+   "file": "pill-time-4891.jpg",
+   "ms": 4891
+  }
+ ]
+}

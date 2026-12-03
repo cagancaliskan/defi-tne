@@ -1,0 +1,547 @@
+{
+ "url": "https://openhome.com",
+ "pageHeight": 9769,
+ "note": "Top-level blocks in document order; blocks inside .pin-spacer wrappers are flattened and carry pinSpacer info. bboxAtScroll0 is document coords at scrollY=0 (pinned/fixed elements report their fixed position).",
+ "sections": [
+  {
+   "tag": "div",
+   "id": "logo-main",
+   "class": "logo-main set-theme dk",
+   "pinSpacer": null,
+   "headings": [],
+   "text300": "",
+   "bboxAtScroll0": [
+    665,
+    24,
+    110,
+    68
+   ],
+   "position": "absolute",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "color": "rgb(255, 252, 247)",
+   "backgroundImage": "none",
+   "counts": {
+    "video": 0,
+    "canvas": 0,
+    "svg": 1,
+    "img": 0,
+    "picture": 0,
+    "lottie": 0,
+    "rive": 0,
+    "spline": 0,
+    "iframe": 0
+   },
+   "ctas": []
+  },
+  {
+   "tag": "header",
+   "id": null,
+   "class": "dk main hpad",
+   "pinSpacer": null,
+   "headings": [],
+   "text300": "EnterpriseSolutions DiscordResourcesDevkit DEVELOPERSLOG IN",
+   "bboxAtScroll0": [
+    0,
+    0,
+    1440,
+    0
+   ],
+   "position": "absolute",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "color": "rgb(255, 252, 247)",
+   "backgroundImage": "none",
+   "counts": {
+    "video": 0,
+    "canvas": 0,
+    "svg": 0,
+    "img": 2,
+    "picture": 0,
+    "lottie": 0,
+    "rive": 0,
+    "spline": 0,
+    "iframe": 0
+   },
+   "ctas": [
+    "DEVELOPERS",
+    "LOG IN"
+   ]
+  },
+  {
+   "tag": "div",
+   "id": null,
+   "class": "sticky-nav set-theme dk hpad",
+   "pinSpacer": null,
+   "headings": [],
+   "text300": "Enterprise Solutions Robotics Smart Home & IOTDiscord Resources Devkit DevelopersLog in",
+   "bboxAtScroll0": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "position": "fixed",
+   "backgroundColor": "rgb(14, 14, 21)",
+   "color": "rgb(255, 252, 247)",
+   "backgroundImage": "none",
+   "counts": {
+    "video": 0,
+    "canvas": 0,
+    "svg": 1,
+    "img": 2,
+    "picture": 0,
+    "lottie": 0,
+    "rive": 0,
+    "spline": 0,
+    "iframe": 0
+   },
+   "ctas": [
+    "Developers",
+    "Log in"
+   ]
+  },
+  {
+   "tag": "div",
+   "id": null,
+   "class": "mobile-menu",
+   "pinSpacer": null,
+   "headings": [],
+   "text300": "Enterprise Solutions Robotics Smart Home & IOTDiscord Resources Devkit DevelopersLog in",
+   "bboxAtScroll0": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "position": "fixed",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "color": "rgb(0, 0, 0)",
+   "backgroundImage": "none",
+   "counts": {
+    "video": 0,
+    "canvas": 0,
+    "svg": 2,
+    "img": 3,
+    "picture": 0,
+    "lottie": 0,
+    "rive": 0,
+    "spline": 0,
+    "iframe": 0
+   },
+   "ctas": [
+    "Developers",
+    "Log in"
+   ]
+  },
+  {
+   "tag": "div",
+   "id": null,
+   "class": "hero section-wrapper dk",
+   "pinSpacer": {
+    "cls": "pin-spacer pin-spacer-hero-morph",
+    "rect": [
+     0,
+     0,
+     1440,
+     1350
+    ],
+    "position": "absolute"
+   },
+   "headings": [
+    {
+     "level": 1,
+     "text": "Build Real World AI Devices"
+    }
+   ],
+   "text300": "Build Real World AI Devices Ambient AI that's private, always-on, and local. Deploy on your own DevKit. APPLY FOR A DEVKIT",
+   "bboxAtScroll0": [
+    0,
+    0,
+    1440,
+    900
+   ],
+   "position": "fixed",
+   "backgroundColor": "rgb(14, 14, 21)",
+   "color": "rgb(255, 252, 247)",
+   "backgroundImage": "none",
+   "counts": {
+    "video": 0,
+    "canvas": 1,
+    "svg": 0,
+    "img": 12,
+    "picture": 0,
+    "lottie": 0,
+    "rive": 1,
+    "spline": 0,
+    "iframe": 0
+   },
+   "ctas": [
+    "APPLY FOR A DEVKIT"
+   ]
+  },
+  {
+   "tag": "div",
+   "id": null,
+   "class": "intro section-wrapper lt gridlines np-bot",
+   "pinSpacer": {
+    "cls": "pin-spacer pin-spacer-intro-morph",
+    "rect": [
+     0,
+     0,
+     1440,
+     1740
+    ],
+    "position": "relative"
+   },
+   "headings": [
+    {
+     "level": 2,
+     "text": "The Open Platform for AI Voice Agents"
+    },
+    {
+     "level": 3,
+     "text": "Private AI for devices that listen, sense, and act."
+    }
+   ],
+   "text300": "The Open Platform for AI Voice Agents PRIVATE AI FOR DEVICES THAT LISTEN, SENSE, AND ACT. Build AI that is not trapped in chat. OpenHome gives developers the OS, local models, sensor layer, voice SDK, and DevKit to create applications that understand what is happening in the room and respond in real",
+   "bboxAtScroll0": [
+    0,
+    0,
+    1440,
+    1290
+   ],
+   "position": "fixed",
+   "backgroundColor": "rgb(255, 252, 247)",
+   "color": "rgb(14, 14, 21)",
+   "backgroundImage": "none",
+   "counts": {
+    "video": 0,
+    "canvas": 1,
+    "svg": 0,
+    "img": 0,
+    "picture": 0,
+    "lottie": 0,
+    "rive": 1,
+    "spline": 0,
+    "iframe": 0
+   },
+   "ctas": [
+    "DEVELOPERS",
+    "ENTERPRISE"
+   ]
+  },
+  {
+   "tag": "div",
+   "id": null,
+   "class": "home-slider section-wrapper lt gridlines col-vpad np-top",
+   "pinSpacer": {
+    "cls": "pin-spacer",
+    "rect": [
+     0,
+     1740,
+     1440,
+     3600
+    ],
+    "position": "relative"
+   },
+   "headings": [
+    {
+     "level": 2,
+     "text": "The intelligence layer for the physical world."
+    },
+    {
+     "level": 3,
+     "text": "Unlock Human-Like Interaction"
+    },
+    {
+     "level": 3,
+     "text": "Open Source, Unlimited Potential"
+    },
+    {
+     "level": 3,
+     "text": "Customize Like Never Before"
+    },
+    {
+     "level": 3,
+     "text": "Empathy and Understanding"
+    }
+   ],
+   "text300": "The intelligence layer for the physical world. 1 2 3 4",
+   "bboxAtScroll0": [
+    0,
+    1740,
+    1440,
+    900
+   ],
+   "position": "relative",
+   "backgroundColor": "rgb(255, 252, 247)",
+   "color": "rgb(14, 14, 21)",
+   "backgroundImage": "none",
+   "counts": {
+    "video": 0,
+    "canvas": 0,
+    "svg": 0,
+    "img": 4,
+    "picture": 0,
+    "lottie": 0,
+    "rive": 0,
+    "spline": 0,
+    "iframe": 0
+   },
+   "ctas": []
+  },
+  {
+   "tag": "div",
+   "id": null,
+   "class": "api section-wrapper dk pt pb-160 overtop",
+   "pinSpacer": null,
+   "headings": [
+    {
+     "level": 2,
+     "text": "A Complete SDK for Voice AI Agents (and their developers)"
+    },
+    {
+     "level": 2,
+     "text": "Abilities that make the interface disappear."
+    },
+    {
+     "level": 4,
+     "text": "Smart Home Control"
+    },
+    {
+     "level": 4,
+     "text": "Emotion Detection"
+    },
+    {
+     "level": 4,
+     "text": "Calendar and Scheduling"
+    },
+    {
+     "level": 4,
+     "text": "Music and Media Control"
+    },
+    {
+     "level": 4,
+     "text": "Natural Conversation Handling"
+    },
+    {
+     "level": 4,
+     "text": "Background Agents & Abilities"
+    },
+    {
+     "level": 4,
+     "text": "Multi-LLM Routing"
+    }
+   ],
+   "text300": "A Complete SDK for Voice AI Agents (and their developers) One SDK handles wakeword, STT, LLM routing, TTS, and hardware I/O — so you can focus on what your Ability actually does. Works on the OpenHome DevKit and any Linux-based hardware. Turn your devices into ambient AI products without building th",
+   "bboxAtScroll0": [
+    0,
+    4440,
+    1440,
+    2618.8
+   ],
+   "position": "relative",
+   "backgroundColor": "rgb(14, 14, 21)",
+   "color": "rgb(255, 252, 247)",
+   "backgroundImage": "none",
+   "counts": {
+    "video": 0,
+    "canvas": 1,
+    "svg": 0,
+    "img": 7,
+    "picture": 0,
+    "lottie": 0,
+    "rive": 1,
+    "spline": 0,
+    "iframe": 0
+   },
+   "ctas": [
+    "TRY A DEMO",
+    "VIEW THE DOCS",
+    "EXPLORE CAPABILITIES"
+   ]
+  },
+  {
+   "tag": "div",
+   "id": null,
+   "class": "resources section-wrapper lt",
+   "pinSpacer": null,
+   "headings": [
+    {
+     "level": 2,
+     "text": "Resources"
+    },
+    {
+     "level": 3,
+     "text": "Who's talking? Why speaker awareness matters for ambient AI"
+    },
+    {
+     "level": 3,
+     "text": "Why voice assistants may need a different kind of model"
+    }
+   ],
+   "text300": "Resources Oct 15, 2026 WHO'S TALKING? WHY SPEAKER AWARENESS MATTERS FOR AMBIENT AI Picture a kitchen on a Tuesday morning. One person asks the speaker to add oat milk to the grocery list. Another says \"actually, make it two.\" A kid yells something... Oct 12, 2026 WHY VOICE ASSISTANTS MAY NEED A DIFF",
+   "bboxAtScroll0": [
+    0,
+    7058.8,
+    1440,
+    1124.4
+   ],
+   "position": "relative",
+   "backgroundColor": "rgb(255, 252, 247)",
+   "color": "rgb(14, 14, 21)",
+   "backgroundImage": "none",
+   "counts": {
+    "video": 0,
+    "canvas": 0,
+    "svg": 0,
+    "img": 1,
+    "picture": 0,
+    "lottie": 0,
+    "rive": 0,
+    "spline": 0,
+    "iframe": 0
+   },
+   "ctas": [
+    "VIEW ALL"
+   ]
+  },
+  {
+   "tag": "div",
+   "id": null,
+   "class": "community section-wrapper lt pt",
+   "pinSpacer": null,
+   "headings": [
+    {
+     "level": 2,
+     "text": "Join the OpenHome Community"
+    }
+   ],
+   "text300": "Join the OpenHome Community Ready to redefine the boundaries of voice AI? Join OpenHome today and be part of the community that’s setting the tone for tomorrow's AI innovations. Where will your imagination take you? Let OpenHome be the launchpad for your voice AI journey. JOIN THE COMMUNITY",
+   "bboxAtScroll0": [
+    0,
+    8183.2,
+    1440,
+    910
+   ],
+   "position": "relative",
+   "backgroundColor": "rgb(255, 252, 247)",
+   "color": "rgb(14, 14, 21)",
+   "backgroundImage": "none",
+   "counts": {
+    "video": 0,
+    "canvas": 6,
+    "svg": 0,
+    "img": 0,
+    "picture": 0,
+    "lottie": 0,
+    "rive": 6,
+    "spline": 0,
+    "iframe": 0
+   },
+   "ctas": [
+    "JOIN THE COMMUNITY"
+   ]
+  },
+  {
+   "tag": "div",
+   "id": null,
+   "class": "demo-sticky anim-resize home",
+   "pinSpacer": null,
+   "headings": [],
+   "text300": "DEMO",
+   "bboxAtScroll0": [
+    1486.3,
+    1009,
+    118.7,
+    56
+   ],
+   "position": "fixed",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "color": "rgb(0, 0, 0)",
+   "backgroundImage": "none",
+   "counts": {
+    "video": 0,
+    "canvas": 0,
+    "svg": 0,
+    "img": 0,
+    "picture": 0,
+    "lottie": 0,
+    "rive": 0,
+    "spline": 0,
+    "iframe": 0
+   },
+   "ctas": [
+    "DEMO"
+   ]
+  },
+  {
+   "tag": "footer",
+   "id": null,
+   "class": "main section-wrapper gridlines np-bot dk",
+   "pinSpacer": null,
+   "headings": [
+    {
+     "level": 2,
+     "text": "Your Custom AI Voice Interface"
+    }
+   ],
+   "text300": "Your Custom AI Voice Interface X LINKEDIN DISCORD DEVELOPERS LOG IN CONTACT All rights reserved to OpenHome. Copyright © 2026. Terms and Conditions Privacy Policy Design: Griflan",
+   "bboxAtScroll0": [
+    0,
+    9093.1,
+    1440,
+    675.7
+   ],
+   "position": "relative",
+   "backgroundColor": "rgb(14, 14, 21)",
+   "color": "rgb(255, 252, 247)",
+   "backgroundImage": "none",
+   "counts": {
+    "video": 0,
+    "canvas": 0,
+    "svg": 1,
+    "img": 3,
+    "picture": 0,
+    "lottie": 0,
+    "rive": 0,
+    "spline": 0,
+    "iframe": 0
+   },
+   "ctas": [
+    "DEVELOPERS",
+    "LOG IN",
+    "CONTACT"
+   ]
+  },
+  {
+   "tag": "div",
+   "id": null,
+   "class": "cover",
+   "pinSpacer": null,
+   "headings": [],
+   "text300": "",
+   "bboxAtScroll0": [
+    0,
+    0,
+    1440,
+    900
+   ],
+   "position": "fixed",
+   "backgroundColor": "rgb(14, 14, 21)",
+   "color": "rgb(0, 0, 0)",
+   "backgroundImage": "none",
+   "counts": {
+    "video": 0,
+    "canvas": 0,
+    "svg": 0,
+    "img": 0,
+    "picture": 0,
+    "lottie": 0,
+    "rive": 0,
+    "spline": 0,
+    "iframe": 0
+   },
+   "ctas": []
+  }
+ ]
+}

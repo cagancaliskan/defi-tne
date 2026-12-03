@@ -1,0 +1,33 @@
+{
+  "areas": {
+    "register": "Kayıt",
+    "market": "Piyasa",
+    "desk": "Masa",
+    "compliance": "Uyum",
+    "index": "Endeks",
+    "provider": "Sağlayıcı",
+    "admin": "Yönetim",
+    "regulator": "Düzenleyici"
+  },
+  "groups": {
+    "register": "Kütük",
+    "dev": "Geliştirme"
+  },
+  "items": {
+    "home": "Ana sayfa",
+    "method": "Yöntem",
+    "devComponents": "Bileşen galerisi",
+    "devReference": "Referans duvarı",
+    "login": "Giriş",
+    "signup": "Kayıt ol",
+    "requestAccess": "Erişim talep et"
+  },
+  "customer": {
+    "home": "Ana sayfa",
+    "commitments": "Taahhütler",
+    "market": "Piyasa",
+    "prices": "Fiyatlar",
+    "spend": "Harcama",
+    "reports": "Raporlar"
+  }
+}

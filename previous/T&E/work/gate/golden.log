@@ -1,0 +1,70 @@
+$ tsx --test tests/golden/golden.test.ts tests/golden/report/*.test.ts && LC_ALL=tr_TR.UTF-8 LANG=tr_TR.UTF-8 tsx --test tests/golden/golden.test.ts tests/golden/report/*.test.ts
+✔ web surface — <Figure> and <FigureCell> markup is byte-stable (94.964542ms)
+✔ an open founder input renders a visible mark in both figure surfaces: "Not final" on a screen, the [FOUNDER INPUT] badge on paper (5.043583ms)
+✔ pdf view-model — strings only (1.650792ms)
+✔ csv — machine precision, never rounded (2.576875ms)
+✔ json — machine form (0.800375ms)
+✔ the ambient locale cannot reach a formatted figure (0.872542ms)
+✔ display() throws when a figure cannot prove itself (1.426458ms)
+✔ web surface — full report (en) (68.78825ms)
+✔ pdf view-model strings — full report (en) (4.170542ms)
+✔ suppressed headline — web and pdf strings (en) (40.463083ms)
+✔ legacy run — rendered honestly (en) (1.11425ms)
+✔ web surface — full report (tr) (33.850042ms)
+✔ pdf view-model strings — full report (tr) (2.741375ms)
+✔ suppressed headline — web and pdf strings (tr) (46.930083ms)
+✔ legacy run — rendered honestly (tr) (1.086958ms)
+✔ csv — machine precision, unit in its own column (4.330041ms)
+✔ json — machine form (3.208167ms)
+✔ the two report languages print identical number strings (5.566292ms)
+✔ pdf — renders, and U+2212 and TRY survive into the document (1312.126708ms)
+✔ mail catalogue reconciles: 29 critic-B19 templates + 3 rule-required + 15 security notices + the audit anchor + 10 Wave 2 + the SEC-L2 link + 4 Round 3 + 6 Part 2 + 2 Part 3 = 71 ids, unique (3.797458ms)
+✔ the transfer mails speak to a personal account as "you" (en) (4.323041ms)
+✔ the transfer mails speak to a personal account as "you" (tr) (2.557542ms)
+✔ mail catalogue renders (en) (14.3275ms)
+✔ mail catalogue renders (tr) (6.701833ms)
+✔ pdf text layer — full report (en) (2526.372875ms)
+✔ pdf text layer — full report (tr) (875.972667ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4270.901333
+  golden: ambient Intl under LC_ALL=tr_TR.UTF-8 formats 2190.5 as 2.190,5
+✔ web surface — <Figure> and <FigureCell> markup is byte-stable (43.25325ms)
+✔ an open founder input renders a visible mark in both figure surfaces: "Not final" on a screen, the [FOUNDER INPUT] badge on paper (3.773917ms)
+✔ pdf view-model — strings only (1.361166ms)
+✔ csv — machine precision, never rounded (1.300875ms)
+✔ json — machine form (0.454916ms)
+✔ the ambient locale cannot reach a formatted figure (39.341916ms)
+✔ display() throws when a figure cannot prove itself (0.7255ms)
+✔ web surface — full report (en) (45.702458ms)
+✔ pdf view-model strings — full report (en) (3.855084ms)
+✔ suppressed headline — web and pdf strings (en) (30.389125ms)
+✔ legacy run — rendered honestly (en) (1.184875ms)
+✔ web surface — full report (tr) (28.227833ms)
+✔ pdf view-model strings — full report (tr) (1.936ms)
+✔ suppressed headline — web and pdf strings (tr) (28.547083ms)
+✔ legacy run — rendered honestly (tr) (0.814959ms)
+✔ csv — machine precision, unit in its own column (2.537917ms)
+✔ json — machine form (2.6715ms)
+✔ the two report languages print identical number strings (4.292ms)
+✔ pdf — renders, and U+2212 and TRY survive into the document (1006.648333ms)
+✔ mail catalogue reconciles: 29 critic-B19 templates + 3 rule-required + 15 security notices + the audit anchor + 10 Wave 2 + the SEC-L2 link + 4 Round 3 + 6 Part 2 + 2 Part 3 = 71 ids, unique (2.113917ms)
+✔ the transfer mails speak to a personal account as "you" (en) (2.996792ms)
+✔ the transfer mails speak to a personal account as "you" (tr) (1.575083ms)
+✔ mail catalogue renders (en) (8.225417ms)
+✔ mail catalogue renders (tr) (3.893292ms)
+✔ pdf text layer — full report (en) (1520.6355ms)
+✔ pdf text layer — full report (tr) (987.056166ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2847.940917

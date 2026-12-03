@@ -1,0 +1,46 @@
+header: top 0 height 56 (0.06 screens)
+section[hero]: top 0 height 1710 (1.90 screens)
+section[how]: top 1710 height 3600 (4.00 screens)
+section[who]: top 5310 height 2129 (2.37 screens)
+section[closing]: top 7567 height 720 (0.80 screens)
+footer: top 8287 height 71 (0.08 screens)
+--- headings ---
+H1 "Kullanmayacağınızı devredin.Kullanmayacağınızı devredin."
+H2 "Bir devir nasıl işlerBir devir nasıl işler"
+H3 "Teklif edin"
+H3 "Biri satın alır"
+H3 "Sağlayıcı yazılı olarak onaylar"
+H3 "Teslim edilir, sonra ödenir"
+H2 "Kimler için"
+H3 "Kişiler ve tek kişilik şirketler"
+H3 "Finans ve platform ekipleri"
+H3 "Yapay zekâ sağlayıcıları"
+H2 "Kullanmayacağınız yapay zekâ taahhüdünü devredin."
+--- links & buttons in order ---
+a "İçeriğe geç" → #main [] y=-1
+a "" → /tr [] y=6
+a "Bir devir nasıl işler" → #how [] y=6
+a "Fiyatlar" → /tr/series [] y=6
+a "Kimler için" → #who [] y=6
+a "Giriş" → /tr/login [ghost] y=12
+a "Erişim talep et" → /tr/signup [default] y=493
+a "Erişim talep et" → /tr/signup [secondary] y=2304
+a "Kendi adınıza katılın" → /tr/signup [secondary] y=5950
+a "Bir devir nasıl işler" → #how [secondary] y=6414
+a "Sağlayıcı olarak kaydolun" → /tr/contact?about=provider [secondary] y=7237
+a "Erişim talep et" → /tr/signup [secondary] y=8070
+a "Bekleme listesine katılın →" → /tr/contact?about=waitlist [] y=8070
+a "Yöntem" → /tr/method [] y=8326
+a "İletişim" → /tr/contact [] y=8326
+a "Gizlilik" → /tr/legal/privacy [] y=8326
+a "Koşullar" → /tr/legal/terms [] y=8326
+a "Çerezler" → /tr/legal/cookies [] y=8326
+a "KVKK" → /tr/legal/kvkk [] y=8326
+a "English" → /en [] y=8326
+--- prose per section (words) ---
+hero: 92 words: "<style>.landing-hero{height:auto!important}.landing-hero [data-landing-stage]{position:relative!important;height:auto!important}.landing-hero [data-landing-tiles]{position:relative!important;inset:auto!important}.landing…"
+how: 88 words: "<style>.landing-how{height:auto!important}.landing-how [data-landing-how-stage]{position:relative!important;height:auto!important}.landing-how .landing-how-line{grid-template-rows:1fr!important}.landing-how .landing-lit>…"
+who: 115 words: "<style>[data-landing-section=who] .landing-rise{opacity:1!important;animation:none!important}[data-landing-section=who] [data-landing-frame-chosen]{background-color:var(--primary)!important;color:var(--primary-foreground…"
+closing: 15 words: "Kullanmayacağınız yapay zekâ taahhüdünü devredin.Erişim talep etHesap açmaya hazır değil misiniz? Bekleme listesine katılın →…"
+--- totals --- scrollHeight 8358 (9.3 screens), nodes 589, images 2, canvases 1
+console: clean

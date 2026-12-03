@@ -1,0 +1,72 @@
+[WebServer] $ tsx scripts/ports.ts 3100
+[WebServer] $ pnpm gen && next build
+[WebServer] $ tsx scripts/merge-messages.ts && tsx scripts/gen-barrels.ts
+[WebServer] Turbopack build encountered 1 warning:
+[WebServer] ./lib/jobs/audit.ts:341:15
+[WebServer] Warning: Dynamic filesystem access causes tracing of the whole project
+[WebServer]   339 |   if (!isHardened(env)) return { ok: true, dir: configured ?? '.data/audit-ship' }
+[WebServer]   340 |   if (configured === null) return { ok: false, reason: 'unset_in_production', dir: null }
+[WebServer] > 341 |   const abs = resolve(configured)
+[WebServer]       |               ^^^^^^^^^^^^^^^^^^^
+[WebServer]   342 |   const temporary = [resolve(tmp), '/tmp', '/var/tmp', '/dev/shm'].some((t) => abs === t ...
+[WebServer]   343 |   if (temporary) return { ok: false, reason: 'temporary_directory', dir: configured }
+[WebServer]   344 |   return { ok: true, dir: configured }
+[WebServer] 
+[WebServer] Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+[WebServer] This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+[WebServer] This can slow down deployments or lead to failures when size limits are exceeded.
+[WebServer] To resolve this, you can
+[WebServer] - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+[WebServer] - only use them in development, or
+[WebServer] - opt out by adding an ignore comment to the highlighted call: path.resolve(/*turbopackIgnore: true*/ ...), or
+[WebServer] - remove them.
+[WebServer] 
+[WebServer] Import traces:
+[WebServer]   App Route:
+[WebServer]     ./lib/jobs/audit.ts
+[WebServer]     ./lib/jobs/registry.ts
+[WebServer]     ./lib/jobs/runner.ts
+[WebServer]     ./app/api/jobs/[kind]/route.ts
+[WebServer] 
+[WebServer]   Server Component:
+[WebServer]     ./lib/jobs/audit.ts
+[WebServer]     ./lib/jobs/registry.ts
+[WebServer]     ./lib/queries/admin/jobs.ts
+[WebServer]     ./lib/queries/staff/admin.ts
+[WebServer]     ./lib/queries/staff/work-queue.ts
+[WebServer]     ./app/[locale]/(staff)/compliance/page.tsx
+[WebServer] 
+[WebServer] 
+[WebServer] $ next start -p 3100
+
+Running 11 tests using 1 worker
+
+  ✓   1 [en] › e2e/journeys/index.spec.ts:86:7 › index › the public series page shows n, counterparties, methodology and the UTC stamp — never a party (688ms)
+  ✓   2 [en] › e2e/journeys/index.spec.ts:120:7 › index › the publication API carries every field and methodology_version; history is licence-gated (258ms)
+  ✓   3 [en] › e2e/journeys/index.spec.ts:142:7 › index › the administrator takes the intake and Series A through the threshold card (5.5s)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓   4 [en] › e2e/journeys/index.spec.ts:237:7 › index › oversight rejects a methodology proposal with minutes, and the rejection is listed (3.5s)
+  ✓   5 [en] › e2e/journeys/index.spec.ts:275:7 › index › Today: the administrator’s list, a pack opened as a sheet, and Return asks why first (1.1s)
+  ✓   6 [en] › e2e/journeys/index.spec.ts:313:7 › index › Today: an oversight member’s list counts the oversight rows, never the pack (1.0s)
+  ✓   7 [en] › e2e/journeys/index.spec.ts:321:7 › index › a desk seat opening /index meets the barrier, named and audited (997ms)
+  ✓   8 [en] › e2e/journeys/index.spec.ts:390:7 › the intake hold — an auto-checked trade is held, and released once the commitment is verified › a saved term re-opens the reservation's check, and the Trader sells it on the automatic check (2.9s)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓   9 [en] › e2e/journeys/index.spec.ts:418:7 › the intake hold — an auto-checked trade is held, and released once the commitment is verified › bought, consented, delivered, paid and sealed (22.4s)
+  ✓  10 [en] › e2e/journeys/index.spec.ts:464:7 › the intake hold — an auto-checked trade is held, and released once the commitment is verified › the index administrator accepts the pack: the print is recorded and HELD, reason commitment_unverified (6.1s)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓  11 [en] › e2e/journeys/index.spec.ts:483:7 › the intake hold — an auto-checked trade is held, and released once the commitment is verified › the Trader verifies the reservation, and the listing_advance job releases the held print (3.0s)
+
+  11 passed (2.1m)

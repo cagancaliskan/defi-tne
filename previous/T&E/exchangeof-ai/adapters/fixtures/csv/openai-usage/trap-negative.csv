@@ -1,0 +1,2 @@
+date,org_id,project_id,model,input_tokens,input_cached_tokens,output_tokens,input_cost_usd,output_cost_usd
+2026-08-14,org_09xyz,proj_platform,gpt-5.6-2026-06-01,1000000,1500000,90000000,1.75,1350.00

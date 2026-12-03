@@ -1,0 +1,23 @@
+-- 1016 · the kyb poll job (Round 4 · Part 3 · Stage A, lane L0 governance; plan "PART 3",
+-- Migrations: one job kind per file, all created by L0 so no lane races on enum order). Owner
+-- I-admin (the 10xx ops range: job kinds), written for L4.
+--
+-- WHAT THIS FILE DOES. One job-kind slot for `kyb_poll` (`lib/jobs/kyb-poll.ts`), so it is queued,
+-- recorded in ops.job_run and run by `pnpm clock advance` like every other job (ADR-17). Schedule
+-- in vercel.json: every 30 minutes (`*/30 * * * *`). The job is the verification poll: for every
+-- open vendor case (`vendor_ref` of the form `sumsub:<id>`, 0916) whose webhook did not arrive, it
+-- asks the vendor for the case's status and records the verdict through `recordVendorVerdict`, the
+-- same door the webhook uses; the nightly and monthly screens become reconciliations against
+-- ongoing monitoring. Until L4 identity fills it, the registry's stub returns a zero summary with
+-- `detail.pending`.
+--
+-- Appended, never inserted: it follows 1015's `refund_due` (tests/db/enums.test.ts compares label
+-- ORDER). ONE value per migration. The value is not used in this file, so the migration's own
+-- transaction is enough. No table or column is added; the Drizzle enum mirror
+-- (lib/db/schema/enums.ts) carries the new label. Idempotent.
+--
+-- FRESH vs LIVE: needs only 0003 (ops.job_kind) and 1015; on a live database it appends one label
+-- and touches no row. The tables the job reads arrive with 0916 (vendor verdict columns on the
+-- verification check).
+
+ALTER TYPE ops.job_kind ADD VALUE IF NOT EXISTS 'kyb_poll';

@@ -1,0 +1,1123 @@
+{
+  "nav": {
+    "home": "Özet",
+    "alerts": "Uyarılar",
+    "reports": "Raporlar",
+    "price": "Efektif fiyat",
+    "commitments": "Taahhütler",
+    "audit": "Denetim izi",
+    "billing": "Faturalandırma",
+    "payout": "Ödeme hesabı",
+    "accounting": "Muhasebe kontrolleri",
+    "spend": "Harcama",
+    "spendRules": "Harcama kuralları"
+  },
+  "common": {
+    "unbacktested": "erken tahmin",
+    "working": "İşleniyor…"
+  },
+  "guard": {
+    "signIn": "Bu kuruluşun kaydını görmek için giriş yapın.",
+    "signInAction": "Giriş yap",
+    "notCustomer": "Kayıt, müşteri kuruluşun kendi kaydıdır. Rolünüz başka türde bir kuruluşta; burada size ait bir şey yok.",
+    "notCustomerRule": "Kiracı başına satır düzeyi güvenlik",
+    "noOrganisation": "Bu hesap henüz bir kuruluşa bağlı değil.",
+    "noOrganisationAction": "Kayıt adımlarına devam et"
+  },
+  "results": {
+    "fallback": "Bir sorun oluştu. Hata bir referansla kaydedildi.",
+    "not_signed_in": "Oturumunuz sona erdi. Yeniden giriş yapın.",
+    "action_failed": "İşlem başarısız oldu. Hata, gösterilen referansla kaydedildi.",
+    "missing_idempotency_key": "Form anahtarı olmadan gönderildi. Sayfayı yenileyip tekrar deneyin.",
+    "no_active_organisation": "Önce bir kuruluş seçin.",
+    "source_connected": "Yalnızca okuma yetkisiyle bağlandı. İlk geçmiş yüklemesi çalıştı.",
+    "source_connected_not_backfilled": "Yalnızca okuma yetkisiyle bağlandı. Bu dışa aktarım geriye dönük doldurulmaz: geçmiş aşağıdaki tarihte başlar.",
+    "source_revoke_done": "İptal edildi. Anahtar kasadan silindi ve güncellemeler durdu.",
+    "csv_validated": "Doğrulandı. Henüz hiçbir şey yüklenmedi — raporu okuyun, sonra yükleyin.",
+    "csv_loaded": "Yüklendi.",
+    "csv_reloaded_no_change": "Yeniden yüklendi: yeni satır yok, maliyette değişiklik yok. Yükleme tekrar edilebilir.",
+    "csv_loaded_recon_blocked": "Yüklendi; ancak ay, beyan edilen faturadan izin verilen aralığın ötesinde sapıyor. Mutabakat sağlanana kadar rapor üretimi engellendi.",
+    "commitment_created": "Kaydedildi. Henüz kontrol edilmedi — yine de satılabilir.",
+    "commitment_saved": "Kaydedildi. Bu, koşulların yeni bir revizyonudur.",
+    "commitment_saved_reopened": "Yeni revizyon olarak kaydedildi. Kayıt doğrulanmıştı; doğrulama yeniden açıldı.",
+    "commitment_verified": "Doğrulandı. Kayıt artık doğrulanmış olarak işaretli.",
+    "commitment_verified_reference": "Doğrulandı. Sipariş formundaki oran, gözlemlenen ikili referans olarak kaydedildi.",
+    "lease_reviewed": "İncelendi. Bu sonuç artık taslak değil ve açıklama dökümüne girebilir.",
+    "lease_already_reviewed": "Zaten incelenmiş.",
+    "workload_saved": "İş yükü kaydedildi.",
+    "rule_saved": "Kural kaydedildi. Bir sonraki güncellemeden itibaren yüklenen kullanıma uygulanır.",
+    "rule_enabled": "Kural etkinleştirildi.",
+    "rule_disabled": "Kural devre dışı bırakıldı.",
+    "alert_acknowledged": "Görüldü olarak işaretlendi.",
+    "report_generated": "Rapor üretildi. İmzalı bağlantı aşağıda yalnızca bir kez gösteriliyor.",
+    "report_revoked": "Bağlantı iptal edildi. Artık herkes için bulunamadı yanıtı veriyor.",
+    "forecast_recomputed": "Bugün itibarıyla yeniden hesaplandı.",
+    "forecast_already_current": "Zaten güncel: bugünün satırları var ve değiştirilemez.",
+    "payout_change_requested": "Talep edildi. Herhangi bir değişiklikten önce ikinci bir kişi onaylar.",
+    "digest_saved": "Kaydedildi.",
+    "commitment_department_set": "Departman kaydedildi."
+  },
+  "refusals": {
+    "write_capable_credential": "Bu kimlik bilgisi yazma, yönetme veya faturalama yetkisi taşıyor. Bu yüzden reddedildi ve kasadan iptal edildi. Aşağıdaki daha dar, yalnızca okuma rolünü oluşturup onu yapıştırın.",
+    "request_path_key": "Bu bir çıkarım anahtarı, yalnızca okuma yetkili yönetici kimlik bilgisi değil. Saklanmadı; yalnızca öneki kaydedildi ve yapıştırma inceleme için işaretlendi.",
+    "over_scoped_credential": "Kimlik bilgisi bu bağlayıcının istediği yalnızca okuma kapsamlarından fazlasını taşıyor. Reddedildi ve iptal edildi; tam olarak aşağıdaki kapsamlara sahip bir kimlik bilgisi kullanın.",
+    "validation_blocked": "Kesin bir kontrol başarısız oldu; hiçbir şey yüklenmedi. Rapor hangisi olduğunu gösteriyor.",
+    "adapter_mismatch": "Bu adaptör bu kaynak için kullanılamıyor.",
+    "recon_delta_blocked": "Rapor üretilemiyor: son kapanan ay, beyan edilen faturayla izin verilen aralıkta mutabık değil.",
+    "report_recon_required": "Dolar başlığı mutabık bir ay gerektirir; bunun yerine sapma yazdırılır.",
+    "forecast_insufficient_history": "Modelin ihtiyacından az gün geçmişi var: tahmin, yapay olarak uzatılmak yerine reddedildi.",
+    "clause_ref_required": "Tutar ve bitiş tarihinin her biri, okunduğu alıntıyı ya da açıkça bilinmiyor işaretini gerektirir.",
+    "verifier_must_differ": "Doğrulama ikinci bir kişidir. Bu koşulları giren kişi onları doğrulayamaz.",
+    "already_verified": "Bu kayıt zaten doğrulanmış. Yeni bir revizyon açmak için düzenleyin.",
+    "lease_unreviewed": "Açıklama dökümü yalnızca incelenmiş satırları okur.",
+    "source_revoked": "Bu kaynak zaten iptal edilmiş. Bunun yerine yeni bir kimlik bilgisi bağlayın.",
+    "tier_required": "Önce şirketinizi doğrulatın.",
+    "permission_denied": "Bu kuruluştaki rolünüz bu işlemi içermiyor.",
+    "term_invalid": "Bitiş tarihi başlangıç tarihinden sonra olmalıdır.",
+    "not_found": "Bu kuruluşta bu referansla bir kayıt yok.",
+    "csv_unreadable": "Seçilen adaptör bu dosyayı okuyamadı.",
+    "payout_name_mismatch": "Hesap sahibi ya da hesabın ülkesi kayıtlı kuruluşla eşleşmiyor. Talep oluşturulmadı ve uyuşmazlık kaydedildi.",
+    "payout_no_account": "Henüz değiştirilecek güvenilir bir hesap yok. İlkini aşağıdan ekleyin.",
+    "payout_reference_in_use": "Bu referans zaten güvenilir hesaplarınızdan birine ait. Talep oluşturulmadı.",
+    "report_link_gone": "Bu bağlantı zaten iptal edilmiş ya da süresi dolmuş.",
+    "attested_rate_implausible": "Oran taahhüt tutarının altında değil, bu yüzden birim başına olamaz. Toplamın girilip girilmediğini kontrol edin.",
+    "impersonation_refused": "Başka birinin yerine geçmiş durumdasınız. Bu sürede yalnızca onun gördüklerini okuyabilir, hiçbir şeyi değiştiremezsiniz. Bu işlem kişinin kendi oturumunda yapılır, bu yüzden reddedildi. Hiçbir şey yapılmadı ve deneme kaydedildi.",
+    "identity_reverification_pending": "Şirket bilgileriniz değişti ve yeniden inceleniyor. İnceleme bitene kadar ödeme hesabı eklenemez ya da değiştirilemez.",
+    "step_up_required": "Devam etmek için kimliğinizi doğrulayın.",
+    "committed_rate_not_positive": "Taahhüt edilen oran birim başına bir fiyattır, bu yüzden sıfırdan büyük olmalıdır. Sipariş formundaki oranı kontrol edin.",
+    "order_form_not_pdf": "Sipariş formu bir PDF dosyası olmalıdır. İmzalı PDF dosyasını yükleyin.",
+    "colleague_can_verify": "Koşullarını {names} kontrol edebilir. Onlardan isteyin.",
+    "already_requested": "Koşullarını zaten kontrol ediyoruz.",
+    "terms_changed": "Kontrol sırasında koşulları değişti. Yeniden isteyin.",
+    "finance_reviews": "{org} için muhasebe kontrollerini {names} inceler.",
+    "commitment_unevidenced": "Önce Sipariş Formunu ekleyin. Koşulları ona göre kontrol ederiz.",
+    "request_not_open": "Bu talep artık açık değil.",
+    "terms_not_entered": "Önce eksik koşulları girin ya da Sipariş Formunun belirtmediklerini işaretleyin.",
+    "order_form_required": "Oranı kontrol etmek için sözleşmeye ihtiyacımız var. Yükleyin ve yeniden isteyin.",
+    "commitment_changed": "Siz düzenlerken biri bu taahhüdü kaydetti. Kontrol edip yeniden deneyin.",
+    "order_form_too_large": "Sipariş Formu {size} sınırını aşıyor.",
+    "verifier_unconfirmed": "Şirket adına işlem yetkiniz hâlâ inceleniyor. Bunun yerine bu koşulları bizim kontrol etmemizi isteyin.",
+    "verification_needs_compliance": "Bu koşulları buradan kimse girmedi. Kontrol etmemizi isteyin.",
+    "instrument_provider_mismatch": "Bu kapasite türü bu sağlayıcıya ait değil.",
+    "terms_check_returned_unchanged": "Bu koşulları geri gönderdik. Belirttiğimiz noktayı düzeltin, sonra yeniden isteyin.",
+    "order_form_not_opened": "Önce Sipariş Formunu açın, sonra onaylayın.",
+    "terms_check_ask_limit": "Bugünkü talep sınırına ulaştınız. Yarın yeniden isteyin.",
+    "department_archived": "Bu departman kapandı. Açık olan bir departman seçin."
+  },
+  "enum": {
+    "kind": {
+      "prepaid_credit": "ön ödemeli kredi",
+      "spend_minimum": "asgari harcama",
+      "reserved_throughput": "rezerve kapasite",
+      "guaranteed_capacity": "kapasite taahhüdü",
+      "cloud_commit": "bulut taahhüdü",
+      "priority_tier": "öncelik katmanı"
+    },
+    "rollover": {
+      "forfeit": "bitişte yanar",
+      "rollover": "devreder",
+      "partial_rollover": "kısmen devreder",
+      "unknown": "belgede belirtilmemiş"
+    },
+    "overage": {
+      "list": "aşım liste fiyatından",
+      "contracted": "aşım sözleşme oranından",
+      "unknown": "belirtilmemiş"
+    },
+    "structure": {
+      "prepaid": "peşin ödenir",
+      "take_or_pay": "kullanılsın kullanılmasın ödenir"
+    },
+    "verification": {
+      "unverified": "henüz doğrulanmadı",
+      "verified": "ikinci bir kişi doğruladı",
+      "derived": "hesaplandı, elle girilmedi"
+    },
+    "forecastQuality": {
+      "high": "dayanmaya yetecek geçmiş var",
+      "medium": "geçmiş yeterli, yine de pay bırakın",
+      "low": "kısa geçmiş — dikkatle okuyun",
+      "insufficient_history": "reddedildi — geçmiş yetersiz"
+    },
+    "leaseVerdict": {
+      "lease": "iki kiralama testini de karşılıyor",
+      "service": "kiralama değil: oran üzerinden paylaşılan kapasite",
+      "judgement_required": "bunu bir insan karara bağlamalı"
+    },
+    "providerCommitmentKind": {
+      "azure_reservation": "Azure rezervasyonu",
+      "azure_deployment": "Azure OpenAI dağıtımı",
+      "bedrock_provisioned_model": "Bedrock ayrılmış kapasite",
+      "vertex_reservation": "Vertex AI rezervasyonu",
+      "openai_scale_tier": "OpenAI ölçekli kapasite",
+      "anthropic_priority_tier": "Anthropic öncelikli kapasite",
+      "other": "Başka bir kimlik türü"
+    }
+  },
+  "col": {
+    "aboveMarket": "Referansın üzerinde işareti",
+    "account": "Hesap",
+    "acknowledged": "Onaylandı",
+    "action": "İşlem",
+    "actions": "",
+    "actor": "Yapan",
+    "adapter": "Adaptör",
+    "alertType": "Uyarı",
+    "amount": "Tutar",
+    "at": "Zaman",
+    "band": "Aralık",
+    "band1090": "Düşük–yüksek aralık",
+    "basisMix": "Referans dayanağı dağılımı",
+    "bucket": "Kova",
+    "cacheEfficiency": "Önbellek verimliliği",
+    "cheapestRate": "En uygun eşdeğer sınıf",
+    "cliff": "Azure rezervasyon değişimi kapanıyor",
+    "commitment": "Taahhüt",
+    "commitments": "Taahhütler",
+    "committedShare": "Taahhütlü pay",
+    "committedUsd": "Taahhüt (USD ref.)",
+    "completeness": "Tamlık",
+    "costDelta": "Maliyet farkı",
+    "dataQuality": "Veri kalitesi",
+    "daysObserved": "Gözlenen gün",
+    "daysRemaining": "Bitişe kalan gün",
+    "deferred": "Ertelenen değer",
+    "earliestAvailable": "En erken veri",
+    "effectiveFrom": "Geçerlilik başlangıcı",
+    "effectiveRate": "Efektif fiyat",
+    "endsOn": "Bitiş",
+    "exhaustion": "Tükenme tarihi",
+    "exitCap": "Çıkış maliyeti sınırı (IAS {clause} tavanı)",
+    "expectedStranded": "Muhtemelen kullanılmayacak",
+    "expiresAt": "Sona erme",
+    "firedAt": "Tetiklendi",
+    "formats": "Biçimler",
+    "framework": "Çerçeve",
+    "generatedAt": "Üretildi",
+    "hash": "Özet",
+    "headline": "Başlık",
+    "id": "#",
+    "ip": "IP",
+    "kind": "Tür",
+    "lang": "Dil",
+    "lastError": "Son hata",
+    "lastSuccess": "Son başarılı",
+    "lock": "Kilit",
+    "lockDate": "Harekete geçmek için son gün",
+    "match": "Eşleşme",
+    "model": "Model",
+    "monthlyDelta": "Kullanım karışımınızda aylık değişim",
+    "newRate": "Yeni liste",
+    "oldRate": "Önceki liste",
+    "onDemandShare": "Talebe bağlı pay",
+    "overageBasis": "Aşım dayanağı",
+    "pStrand": "Kullanılmama olasılığı",
+    "period": "Ay",
+    "precedent": "Emsal",
+    "project": "Proje",
+    "provider": "Sağlayıcı",
+    "quality": "Kalite",
+    "rationale": "Neden",
+    "realisedRate": "Gerçekleşen taahhüt oranı",
+    "reasoningRatio": "Akıl yürütme oranı",
+    "reconDelta": "Mutabakat sapması",
+    "report": "Doğrulama",
+    "resource": "Kaynak",
+    "review": "İnceleme",
+    "reviewedAt": "İncelendi",
+    "rollover": "Devir",
+    "rotationDue": "Yenileme zamanı",
+    "routing": "Yönlendirme sinyali",
+    "rowsIn": "Gelen satır",
+    "rowsNew": "Yeni satır",
+    "sameMixRate": "Aynı karışım liste fiyatından",
+    "scopes": "Kapsamlar",
+    "seq": "Sıra",
+    "severity": "Önem",
+    "share": "Pay",
+    "spendUsd": "Harcama (USD ref.)",
+    "spreadTotal": "Kalan süre boyunca fark",
+    "state": "Durum",
+    "suppressed": "Bastırıldı",
+    "team": "Ekip",
+    "term": "Süre",
+    "verdict": "Sonuç",
+    "versions": "Yöntem sürümleri",
+    "workload": "İş yükü",
+    "status": "Durum"
+  },
+  "overview": {
+    "emptyNeedsOwner": "İlk kaynağı bağlamak sahibin ya da yöneticinin işidir — başlaması için birinden rica edin."
+  },
+  "timeline": {
+    "title": "Bitiş takvimi",
+    "toggle": {
+      "all": "Tümü"
+    },
+    "today": "bugün",
+    "band": "{days} günlük aralık",
+    "cliff": "Azure rezervasyon değişimi kapanıyor",
+    "lock": "kilit · {label}",
+    "table": "Taahhütler"
+  },
+  "position": {
+    "title": "Taahhüt pozisyonu",
+    "bucket": {
+      "60": "iki ay içinde"
+    },
+    "table": "Aralık, tür ve kilide göre",
+    "blast": "Yaklaşan liste fiyatı değişiklikleri",
+    "overage": {
+      "committed_rate": "aşım sözleşme oranından"
+    }
+  },
+  "consumption": {
+    "title": "Harcama",
+    "chartHover": "Bir andaki tüketim",
+    "suppressed": "{days} gün gözlendi — yol çizmek için yetersiz",
+    "residualSentence": "{residual} henüz kimseye atanmadı."
+  },
+  "stranding": {
+    "title": "Muhtemelen kullanılmayacak",
+    "table": "Tahminler",
+    "ambiguity": "Sözleşme kullanılmayan değere ne olacağını söylemiyor. Bu belirsizlik bulgunun kendisidir."
+  },
+  "price": {
+    "title": "Efektif fiyat",
+    "lede": "Liste fiyatı karşılaştırması; bir piyasa endeksi değildir.",
+    "reasonAbove": "Taahhüt oranınız kalan süre boyunca liste referansının üzerinde. Bu bir karşılık sorusu haline gelir; sayının nasıl türetildiği aşağıda.",
+    "reasonAboveSuppressed": "Taahhüt oranınız kalan süre boyunca liste referansının üzerinde. Dayanak çoğunlukla liste fiyatı; karışım iyileşene kadar dolar tutarı soluk kalır.",
+    "reasonAtOrBelow": "Taahhüt oranınız kalan süre boyunca liste referansında ya da altında.",
+    "reasonNoComparison": "Bu sınıfta henüz liste referansı yok; karşılaştırılacak bir şey yok.",
+    "routing": {
+      "desk": "hacim — yeniden yapılandırma yolu",
+      "venue": "fiyat — riskten korunma yolu",
+      "none": "yönlendirme sinyali yok"
+    },
+    "listNotIndex": "Liste fiyatı karşılaştırması; bir piyasa endeksi değildir."
+  },
+  "basis": {
+    "venue_print": "platform işlemi",
+    "desk_brokered": "masa aracılı işlem",
+    "venue_quote": "süresi dolmuş teklif",
+    "panel_contributed": "panel katkısı",
+    "observed_bilateral": "gözlenen ikili oran",
+    "posted_rate": "ilan edilmiş oran",
+    "modelled": "modellenmiş"
+  },
+  "lease": {
+    "title": "Muhasebe kontrolü",
+    "empty": "Henüz taranmış taahhüt yok.",
+    "table": "Sonuçlar",
+    "draft": "taslak — incelenmedi",
+    "reviewedBy": "{name} inceledi",
+    "review": "İncele ve onayla",
+    "reviewConfirm": {
+      "title": "Bu sonucu onayla",
+      "consequence": "Adınız bu sonucun altına yazılır. Sonuç böylece çizelgeye girebilir. Taslağa geri dönemez.",
+      "cancel": "Taslak kalsın",
+      "submit": "Evet, onayla"
+    },
+    "rationale": {
+      "service": "Oran olarak ifade edilen paylaşılan kapasitenin bir payı, tanımlı bir varlık değildir. Müşteri ayrıca donanımın kullanımını yönlendiremez.",
+      "judgement_required": "Adlandırılmış raflar ya da ayrılmış donanım, tanımlı varlık ve yönlendirme testlerini çoğu zaman karşılar. Ama her zaman değil. Tarama tahmin etmek yerine değerlendirme gerekli der.",
+      "lease": "Tanımlı varlık ve kullanımı yönlendirme testleri karşılanıyor."
+    }
+  },
+  "commitments": {
+    "title": "Taahhütler",
+    "new": "Yeni taahhüt",
+    "empty": "İlk taahhüdünüzü ekleyin.",
+    "table": "Tüm taahhütler",
+    "tableNote": "Doğrulanmamış taahhütler, ikinci bir kişi kontrol edene kadar içeride kalır.",
+    "caption": "Tutarlar kendi para biriminde, ABD doları referansıyla.",
+    "leaves": "{value} alt taahhüt",
+    "leaf": "daha büyük bir taahhüdün parçası",
+    "verify": "Doğrula",
+    "add": "Taahhüt ekle",
+    "views": {
+      "all": "Tümü",
+      "accounting": "Muhasebe kontrolleri"
+    },
+    "estimateRule": "Kullanılmadan kalma tutarı bir tahmindir ({estimate}).",
+    "internalRule": "Doğrulanmamış taahhütler, başka biri kontrol edene kadar içeride kalır.",
+    "internalFold": "Doğrulanmamış taahhütler",
+    "chart": {
+      "title": "Önümüzdeki on iki ayda bitenler",
+      "readout": "{month} · Biten {ends} · Şimdiye kadar kullanılan {used} · Henüz kullanılmayan {rest}",
+      "used": "Şimdiye kadar kullanılan",
+      "rest": "Henüz kullanılmayan",
+      "basis": "ABD doları karşılığıyla.",
+      "none": "Önümüzdeki on iki ayda biten taahhüt yok."
+    },
+    "ends": {
+      "actBy": "Son gün {date}",
+      "ended": "{date} tarihinde bitti"
+    },
+    "unused": {
+      "notEnough": "Yeterli geçmiş yok",
+      "seeMembers": "Aşağıda"
+    },
+    "status": {
+      "termsPending": "Koşullar eksik",
+      "notVerified": "Henüz kontrol edilmedi",
+      "onOffer": "Satışta",
+      "verified": "Kontrol edildi"
+    },
+    "more": {
+      "label": "Diğer işlemler",
+      "export": "Tüm taahhütleri indir (CSV)"
+    },
+    "emptyReadOnly": "Henüz girilmiş taahhüt yok."
+  },
+  "form": {
+    "newTitle": "Yeni taahhüt",
+    "editTitle": "Koşulları düzenle",
+    "lede": "Her koşulu, geldiği cümleyle birlikte Sipariş Formundan girin.",
+    "needsRole": "Koşulları yalnızca finans operasyonları, yönetici ya da hesap sahibi girebilir.",
+    "needsRoleAction": "Taahhütleri aç",
+    "invalid": {
+      "lede": "Kaydedilebilmesi için şu alanların düzeltilmesi gerekiyor. Girdiğiniz diğer her şey korunuyor.",
+      "jump": "İlkine git",
+      "providerCommitmentRef": "Bu kimlik seçilen türe uymuyor. Sağlayıcının portalından yeniden kopyalayın.",
+      "providerCommitmentKind": "Bu kimliğin türünü seçin."
+    },
+    "reopenNotice": "Bu taahhüt doğrulandı. Bir değişikliği kaydetmek doğrulamayı yeniden açar.",
+    "create": "Doğrulanmamış olarak kaydet",
+    "save": "Taahhüdü kaydet",
+    "openRecord": "Kaydı aç",
+    "section": {
+      "identity": "Taahhüt",
+      "document": "Sipariş Formu ve duyurulan değişiklikler"
+    },
+    "clause": {
+      "page": "sayfa",
+      "quote": "alıntılanan cümle",
+      "unknown": "bilinmiyor"
+    },
+    "tri": {
+      "unknown": "Bilinmiyor",
+      "yes": "Evet",
+      "no": "Hayır"
+    },
+    "field": {
+      "label": "Ad",
+      "provider": "Sağlayıcı",
+      "providerAccountId": "Kaynak hesap",
+      "kind": "Tür",
+      "parentCommitmentId": "Bağlı olduğu taahhüt",
+      "amount": "Tutar",
+      "currency": "Para birimi",
+      "startsOn": "Başlangıç",
+      "endsOn": "Bitiş",
+      "rollover": "Bitişte kullanılmayan değer",
+      "minDrawPerPeriod": "Dönem başına asgari kullanım",
+      "overageRateBasis": "Aşım oranı dayanağı",
+      "trueUpRight": "Mahsuplaşma hakkı",
+      "terminationFee": "Fesih ücreti",
+      "earlyCancelTerms": "Erken fesih koşulları",
+      "modelLocked": "Modele kilitli",
+      "lockedModels": "Kilitli modeller, virgülle ayrılmış",
+      "exchangeable": "Değiştirilebilir",
+      "finalExchangeUsed": "Son Azure reservation exchange hakkı kullanıldı",
+      "exchangePolicyCliff": "Azure rezervasyon değişimi kapanıyor",
+      "scopeChangeable": "Kapsam değiştirilebilir",
+      "portable": "Modeller arasında taşınabilir",
+      "dedicatedHardware": "Özel donanım",
+      "promotional": "Promosyon, deneme veya hibe kredisi",
+      "committedRate": "Taahhüt oranı",
+      "committedRateUnit": "Birim, ör. per_ptu_month",
+      "committedRateCurrency": "Oran para birimi",
+      "economicStructure": "Ekonomik yapı",
+      "instrument": "Enstrüman",
+      "region": "Bölge",
+      "dataClass": "Veri sınıfı",
+      "orderForm": "Sipariş Formu",
+      "stepChanges": "Duyurulan adım değişiklikleri",
+      "providerCommitmentRef": "Sağlayıcıdaki rezervasyon kimliği",
+      "providerCommitmentKind": "Kimlik türü"
+    },
+    "hint": {
+      "label": "",
+      "provider": "",
+      "providerAccountId": "Kullanımı bu taahhütten düşen bağlı kaynak.",
+      "kind": "",
+      "parentCommitmentId": "Bu taahhüt daha büyük bir taahhüdün içindeyse ayarlayın; toplamlara yalnızca alt taahhütler girer.",
+      "amount": "Maddeyi alıntılayın. Tahmin en çok buna ve bitiş tarihine duyarlıdır.",
+      "currency": "",
+      "startsOn": "",
+      "endsOn": "Maddeyi alıntılayın ya da bilinmiyor işaretleyin. Tahminle konmuş bitiş tarihi, kendinden emin yanlış sayıdır.",
+      "rollover": "Belge söylemiyorsa bilinmiyor seçin — belirsizliğin kendisi raporlanır.",
+      "minDrawPerPeriod": "",
+      "overageRateBasis": "Bir liste fiyatı değişikliğinin taahhütlü kullanımı etkileyip etkilemeyeceğini belirler.",
+      "trueUpRight": "",
+      "terminationFee": "Bilinmiyorsa boş bırakın: çıkış maliyeti sınırı bastırılır ve eksik belirtilir.",
+      "earlyCancelTerms": "",
+      "modelLocked": "",
+      "lockedModels": "",
+      "exchangeable": "",
+      "finalExchangeUsed": "",
+      "exchangePolicyCliff": "Varsayılan Azure politika tarihidir; diğer sağlayıcılar için temizleyin.",
+      "scopeChangeable": "",
+      "portable": "",
+      "dedicatedHardware": "Adlandırılmış raflar ya da ayrılmış fiziksel donanım varsa muhasebe kontrolüne bir kişi karar verir.",
+      "promotional": "Promosyon kredisi kaydedilir ama asla listelenemez.",
+      "committedRate": "Sipariş Formundaki oran. Doğrulandığında gözlemlenen ikili referans olur.",
+      "committedRateUnit": "",
+      "committedRateCurrency": "",
+      "economicStructure": "",
+      "instrument": "Sipariş formundaki oranın referans olarak kaydedilmesi için gerekir.",
+      "region": "",
+      "dataClass": "",
+      "orderForm": "İçerik özetiyle saklanır; özet kayıtta gösterilir.",
+      "stepChanges": "Her satıra bir tane: tarih, katsayı, not — örneğin harcamayı katlayan bir lansman.",
+      "providerCommitmentRef": "Sağlayıcının portalından kopyalayın. Yoksa boş bırakın."
+    },
+    "start": "Başlamak için yedi temel bilgi yeterli.",
+    "drop": {
+      "prompt": "İsteğe bağlı: Sipariş Formunu buraya bırakın ya da bir dosya seçin.",
+      "choose": "Dosya seç",
+      "limits": "PDF, en fazla {size}",
+      "storing": "Kaydediliyor…",
+      "stored": "{name} kaydedildi.",
+      "replace": "Değiştir"
+    },
+    "cite": {
+      "trigger": "Kaynak göster",
+      "page": "Sayfa",
+      "pageShort": "Sayfa {page}",
+      "sentence": "Cümle",
+      "silent": "Sipariş Formu bunu belirtmiyor",
+      "silentShort": "Belirtilmemiş",
+      "done": "Tamam",
+      "required": "Sipariş Formunun bunu nerede söylediğini yazın ya da söylemediğini işaretleyin."
+    },
+    "cancel": "Vazgeç",
+    "date": {
+      "pick": "Tarih seçin"
+    },
+    "finishTitle": "Koşulları tamamla",
+    "step": {
+      "basics": "Temel bilgiler",
+      "leftOne": "{term} · girilmemiş son koşul",
+      "leftMany": "{term} · {n} koşul henüz girilmedi",
+      "sellLeftOne": "{term} · satış için gereken son koşul",
+      "sellLeftMany": "{term} · satış için gereken {n} koşul"
+    },
+    "jump": "Bir koşula git",
+    "jumpOption": "{term} — {state}",
+    "whereSays": "Sipariş Formunda nerede yazıyor",
+    "saveNext": "Kaydet ve ilerle",
+    "saveLast": "Kaydet",
+    "skip": "Şimdilik geç",
+    "unit": {
+      "ptuMonth": "PTU-ay başına",
+      "gsuMonth": "GSU-ay başına",
+      "gpuHour": "GPU-saat başına",
+      "millionTokens": "milyon token başına"
+    },
+    "more": {
+      "summary": "Sipariş Formu ve diğer ayrıntılar",
+      "hint": "{n} tanesi henüz girilmedi",
+      "note": "İsteğe bağlı. Kaydettikten sonra taahhütten tek tek ekleyebilirsiniz.",
+      "neededToSell": "satmak için gerekli"
+    }
+  },
+  "detail": {
+    "edit": "Koşulları düzenle",
+    "listSlice": "Kapasite sat",
+    "notListable": "Satış için satış onayı almış bir şirket ve yeterli kalan süre gerekir.",
+    "verifiedBy": "{name} doğruladı",
+    "listing": "satış ilanı",
+    "terms": "Koşullar",
+    "clauseUnstated": "Sipariş Formunda belirtilmemiş",
+    "clauseSilent": "Sipariş Formu bu konuda bir şey söylemiyor",
+    "feeNull": "Belirtilmemiş; bu yüzden çıkış maliyeti sınırı gösterilmiyor.",
+    "document": "Sipariş Formu",
+    "forecast": "Tahmin",
+    "noForecast": "Henüz tahmin yok — her gece ya da şimdi çalışır.",
+    "unverifiedForecast": "Doğrulanmamış koşullar: bu tahmin iç kullanımdır ve ikinci bir kişi doğrulayana kadar rapora girmez.",
+    "spread": "Fiyat konumu",
+    "noSpread": "Henüz fiyat konumu yok.",
+    "lease": "Muhasebe kontrolü",
+    "noLease": "Henüz taranmadı.",
+    "seeLease": "Muhasebe kontrolünü aç",
+    "alerts": "Bu taahhütteki uyarılar",
+    "alertsSuppressed": "Açık bir masa çalışması var; bu taahhütteki uyarılar bastırıldı.",
+    "revisions": "Revizyonlar",
+    "revision": "Sürüm {version} · {at}",
+    "revisionNone": "Yalnızca kayıt tutma sütunları değişti.",
+    "kpiExhaustion": "Tükeniyor",
+    "path": "Tüketim yolu"
+  },
+  "verify": {
+    "title": "Koşulları doğrula",
+    "sideBySideNote": "Her koşulu Sipariş Formuyla karşılaştırın.",
+    "entered": "Girilen",
+    "quote": "Alıntı",
+    "confirm": "Her koşulu Sipariş Formundaki alıntısıyla okudum ve eşleşiyorlar.",
+    "note": "Not (isteğe bağlı)",
+    "already": "Zaten doğrulanmış.",
+    "reference": "Gözlemlenen ikili referans olarak kaydedildi.",
+    "money": "Para",
+    "exits": "Çıkışlar",
+    "colleagues": "Koşullarını {names} kontrol edebilir.",
+    "withdraw": "Talebi geri çek",
+    "act": {
+      "title": "Bu koşulları onaylayın",
+      "submit": "Bu koşulları onayla"
+    },
+    "cancel": "Vazgeç",
+    "authorOnly": "Bu koşulları sizden başka biri kontrol eder: {names}."
+  },
+  "connect": {
+    "title": "Kaynak bağla",
+    "needsRole": "Kaynağı yalnızca hesap sahibi ya da yönetici bağlayabilir.",
+    "step": {
+      "provider": "Sağlayıcı",
+      "scope": "Kapsam ve kimlik bilgisi"
+    },
+    "pick": "Sağlayıcıyı seçin",
+    "instructions": "Kapsam talimatları",
+    "instructionsNote": "Tam olarak bunu oluşturun, daha genişini değil.",
+    "auth": "Kimlik bilgisi",
+    "scope": "Kapsam",
+    "scopesProbed": "Sorgunun kabul ettiği kapsamlar",
+    "externalAccountId": "Hesap tanımlayıcısı",
+    "displayName": "Görünen ad",
+    "credential": "Kimlik bilgisi",
+    "credentialHint": "Kasaya bir kez gönderilir ve bir daha gösterilmez. Kaynakta yalnızca bir gizli ad tutulur.",
+    "submit": "Sorgula ve bağla",
+    "submitting": "Sorgulanıyor…",
+    "narrower": "Bunun yerine oluşturulacak yalnızca okuma kapsamları:",
+    "notBackfilled": "Bu dışa aktarım geriye dönük doldurulmaz: geçmiş {date} tarihinde başlar. Önceki aylar buradan kurtarılamaz.",
+    "gcpBackfill": "Ayrıntılı faturalandırma dışa aktarımı geriye dönük doldurulmaz: veri, etkinleştirildiği gün başlar. Bağlamadan önce etkinleştirin; o günden önce geçmiş beklemeyin.",
+    "provider": {
+      "anthropic": {
+        "name": "Anthropic",
+        "auth": "Kuruluş kapsamlı yönetici API anahtarı (sk-ant-admin…).",
+        "scope": "Kullanım ve Maliyet yönetici uç noktaları, yalnızca okuma.",
+        "hides": "Kredi bakiyesi ve bitişi yalnızca konsolda; öncelik katmanı koşulları sözleşmeseldir.",
+        "accountHint": "Kuruluş tanımlayıcısı.",
+        "s1": "Konsolda kuruluş için bir yönetici API anahtarı oluşturun.",
+        "s2": "Yalnızca kullanım ve maliyet okuma yetkisi verin — çalışma alanı veya üye yönetimi yok.",
+        "s3": "Buraya yapıştırın. Bir çıkarım anahtarı (sk-ant-api…) reddedilir ve saklanmaz."
+      },
+      "openai": {
+        "name": "OpenAI",
+        "auth": "Kuruluş kapsamlı yönetici API anahtarı.",
+        "scope": "Yalnızca api.usage.read ve api.costs.read.",
+        "hides": "Taahhüt koşulları API'de yok; yalnızca Sipariş Formunda bulunur.",
+        "accountHint": "Kuruluş tanımlayıcısı.",
+        "s1": "Kuruluş için bir yönetici anahtarı oluşturun.",
+        "s2": "Kullanım okuma ve maliyet okuma ile sınırlandırın.",
+        "s3": "Buraya yapıştırın. Bir proje anahtarı (sk-proj…) reddedilir ve saklanmaz."
+      },
+      "azure_foundry": {
+        "name": "Azure Maliyet Yönetimi ve Foundry",
+        "auth": "Entra ID uygulama kaydı, istemci kimlik bilgileri ya da federasyon.",
+        "scope": "Faturalandırma hesabı veya faturalandırma profili kapsamında Cost Management Reader, ayrıca Foundry kaynağında Reader.",
+        "hides": "İptal iadeleri özgün ödeme aracına döner ve iptal sınırı faturalandırma profilindeki tüm rezervasyonlar arasında paylaşılır.",
+        "accountHint": "Faturalandırma hesabı veya faturalandırma profili tanımlayıcısı.",
+        "s1": "Entra ID'de bir uygulama kaydedin.",
+        "s2": "Faturalandırma kapsamında Cost Management Reader ve Foundry kaynağında Reader atayın — başka hiçbir şey.",
+        "s3": "İstemci sırrını buraya yapıştırın. Yazabilen bir rol reddedilir."
+      },
+      "aws_bedrock": {
+        "name": "AWS maliyet ve kullanım raporu ile Bedrock",
+        "auth": "Harici kimlikli hesaplar arası IAM rolü; kullanıcı anahtarı yok.",
+        "scope": "Rapor klasöründe nesne okuma ve listeleme, ayrıca Cost Explorer'da maliyet ve kullanım okuma.",
+        "hides": "Provisioned Throughput kullanımdan bağımsız saatlik faturalanır: rapor ücreti gösterir, kullanım oranını asla göstermez.",
+        "accountHint": "Ödeyici hesap tanımlayıcısı.",
+        "s1": "Harici kimlikli bir hesaplar arası rol oluşturun.",
+        "s2": "Yalnızca rapor klasöründe nesne okuma ve listeleme ile maliyet okumaya izin verin.",
+        "s3": "Rol kimlik bilgisini buraya yapıştırın. Daha geniş bir politika reddedilir."
+      },
+      "google_vertex": {
+        "name": "Google Cloud Faturalandırma ve Vertex",
+        "auth": "Hizmet hesabı; iş yükü kimlik federasyonu tercih edilir.",
+        "scope": "roles/billing.viewer ve ayrıntılı faturalandırma dışa aktarım veri kümesinde BigQuery Data Viewer.",
+        "hides": "Ayrıntılı dışa aktarım etkinleştirildiği gün başlar; taahhütler taahhüt nesnesi olarak değil, kredi olarak görünür.",
+        "accountHint": "Faturalandırma hesabı tanımlayıcısı.",
+        "s1": "BigQuery'ye ayrıntılı faturalandırma dışa aktarımını etkinleştirin.",
+        "s2": "Hizmet hesabına yalnızca o veri kümesinde faturalandırma görüntüleyici ve veri görüntüleyici yetkisi verin.",
+        "s3": "Kimlik bilgisini buraya yapıştırın."
+      }
+    }
+  },
+  "sources": {
+    "title": "Kaynaklar",
+    "connect": "Kaynak bağla",
+    "empty": "Henüz bağlı kaynak yok.",
+    "table": "Bağlı kaynaklar",
+    "gcpWarning": "Geriye dönük doldurulmaz: geçmiş {date} tarihinde başlar.",
+    "bedrockCard": "Provisioned Throughput kullanım oranı, model çağrı günlüğü olmadan ölçülemez. Bir depolama klasörüne veya CloudWatch hedefine çağrı günlüğünü açın; ölçülür hale gelir.",
+    "healthy": "son çalışma başarılı",
+    "stale": "iki gündür başarılı çalışma yok",
+    "revoked": "Anahtar kaldırıldı; güncellemeler durdu",
+    "revokeConfirm": {
+      "title": "Bu kaynağı iptal et",
+      "consequence": "Anahtar kasadan silinir ve güncellemeler anında durur. Yüklenmiş olanlar kalır. Biri yeni bir anahtar bağlayana kadar bu kaynaktan yeni bir şey gelmez. İptal edilen kaynak geri getirilemez.",
+      "cancel": "Kaynak kalsın",
+      "submit": "Evet, iptal et"
+    },
+    "refusals": "Reddedilen kimlik bilgileri",
+    "prefix": "önek",
+    "refusalReason": {
+      "request_path_key": "çıkarım anahtarı yapıştırıldı",
+      "write_capable": "yazma yetkili",
+      "over_scoped": "kapsamı fazla"
+    },
+    "runStatus": {
+      "ok": "satırlar yüklendi",
+      "blocked": "bir kontrol başarısız; hiçbir şey yüklenmedi",
+      "failed": "çalışma tamamlanmadı"
+    }
+  },
+  "csv": {
+    "title": "CSV yükleme",
+    "upload": "Yükle",
+    "uploadNote": "Dosyanın geldiği dışa aktarımı seçin. Ay, fatura toplamıyla karşılaştırılır.",
+    "adapter": "Adaptör",
+    "adapterHint": "Bu dosyanın geldiği dökümü seçin.",
+    "file": "Dosya",
+    "statedTotal": "Ay için beyan edilen fatura toplamı",
+    "statedTotalHint": "Sağlayıcının kendi faturasından. Mutabakatı atlamak için boş bırakın.",
+    "statedCurrency": "Fatura para birimi",
+    "validate": "Doğrula",
+    "validating": "Doğrulanıyor…",
+    "load": "Yükle",
+    "loading": "Yükleniyor…",
+    "again": "Aynı dosyayı yeniden yükle",
+    "sha256": "Dosya parmak izi",
+    "rows": "Dosyadaki satır",
+    "rowsNew": "Yeni satır",
+    "costDelta": "Maliyet farkı",
+    "status": "Çalışma durumu",
+    "warnings": "Adaptör notları",
+    "headers": "Beklenen başlıklar",
+    "report": {
+      "heading": "Doğrulama raporu",
+      "pass": "geçti",
+      "fail": "başarısız",
+      "hard": "yüklemeyi durdurur",
+      "soft": "raporlanır",
+      "names": {
+        "1": "Başlık adaptörün şemasıyla eşleşiyor",
+        "2": "Tarihler çözümleniyor, gelecekte değil, saat dilimi beyan edilmiş",
+        "3": "Dosya başına tek para birimi",
+        "4": "Miktar ve maliyet çözümleniyor; krediler sayılıyor",
+        "5": "Tarih kapsamı kesintisiz",
+        "6": "Yinelenen doğal anahtar yok",
+        "7": "Tekrar edilebilir yükleme: yeni satır yok, maliyet farkı yok",
+        "8": "Sınıflandırılmış maliyetin yeterli kısmında model bir fiyata çözümleniyor",
+        "9": "Maliyetin yeterli kısmı bir faturalandırma sınıfı taşıyor",
+        "10": "Ay toplamı beyan edilen faturayla mutabık"
+      }
+    },
+    "lastRun": "Son yüklemeniz",
+    "runGone": "Bu çalıştırma artık kayıtlı değil. Kaldırılmış olabilir. Yeniden CSV yükleyin veya kayıtlı çalıştırmalar için kaynaklar sayfasını açın.",
+    "kpiNewRows": "Yeni satır",
+    "kpiCostDelta": "Maliyet farkı",
+    "kpiRecon": "Mutabakat farkı",
+    "kpiState": "Yükleme durumu",
+    "adapterName": {
+      "anthropic_console_csv": "Anthropic Console dışa aktarımı",
+      "openai_usage_export": "OpenAI kullanım dışa aktarımı",
+      "azure_cost_management_export": "Azure Cost Management dışa aktarımı",
+      "aws_cur_v2": "AWS Cost and Usage Report",
+      "gcp_billing_export_csv": "Google Cloud faturalandırma dışa aktarımı",
+      "litellm_spend_logs": "LiteLLM harcama kayıtları",
+      "openrouter_activity": "OpenRouter etkinliği",
+      "passthrough": "Standart CSV"
+    }
+  },
+  "attribution": {
+    "title": "Atama",
+    "rulesNote": "Yeni bir kural, bir sonraki güncellemeden itibaren yüklenen kullanıma uygulanır.",
+    "field": "Eşleşecek alan",
+    "value": "Eşittir",
+    "addRule": "Kural ekle",
+    "active": "yüklenen satırlara uygulanır",
+    "inactive": "artık uygulanmıyor",
+    "enable": "Etkinleştir",
+    "disable": "Devre dışı bırak",
+    "key": "Anahtar",
+    "keyHint": "Küçük harf, rakam ve tire.",
+    "name": "Ad",
+    "addWorkload": "İş yükü ekle",
+    "largestUnmapped": "Kuralı olmayan en büyük proje: {project}, {amount}. Bunun için bir kural ekleyin."
+  },
+  "alerts": {
+    "title": "Uyarılar",
+    "gotIt": "Gördüm",
+    "open": {
+      "sources": "Kaynakları aç"
+    },
+    "subject": {
+      "commitment": "Bir taahhüt",
+      "sources": "Veri kaynakları",
+      "prices": "Liste fiyatları",
+      "models": "Kullandığınız modeller",
+      "usage": "Kullanımınız"
+    },
+    "say": {
+      "strand_risk_opened": "Süresi dolmadan bir kısmı kullanılmadan kalabilir.",
+      "strand_risk_critical": "Bir kısmı kullanılmadan kalabilir ve doksan gün içinde sona eriyor.",
+      "strand_lock_imminent": "Kullanımı artırarak kurtarmak için iki haftadan az kaldı.",
+      "commitment_expiring": "Önemli bir tarih yaklaşıyor. Kalan miktara bakın.",
+      "run_rate_break": "Haftalık kullanım beklenen aralığın dışına çıktı.",
+      "price_change_detected": "Ödediğiniz bir liste fiyatı değişti.",
+      "ingest_stale": "Bir veri kaynağı veri göndermeyi bıraktı; rakamlar güncel değil.",
+      "substitution_signal": "Kullandığınız bir model artık farklı sunuluyor olabilir."
+    },
+    "severity": {
+      "critical": "acil"
+    },
+    "earlier": "Önceki uyarılar",
+    "seen": "{when} görüldü",
+    "earlierEmpty": "Henüz önceki uyarı yok.",
+    "suppressed": {
+      "open_desk_engagement": "gönderilmedi: masa zaten ilgileniyor",
+      "forecast_low_quality": "gönderilmedi: tahmin harekete geçmeye yetmiyor",
+      "cooldown": "gönderilmedi: aynısı kısa süre önce tetiklendi"
+    },
+    "sent": "{when} gönderildi",
+    "how": "Uyarılar nasıl çalışır",
+    "howUrgent": "Acil: o taahhütteki para yakında risk altında. Oradan başlayın.",
+    "howGotIt": "Gördüm: uyarıyı listenizden ve bildirim zilinden kaldırır. Başka hiçbir şey değişmez.",
+    "howNotSent": "Gönderilmedi: fark ettik ama size mesaj atmadık; nedenini yazarız.",
+    "typesNote": "Bir taahhütte açık masa çalışması varken o taahhüdün tüm uyarıları bastırılır.",
+    "cooldown": "En fazla {hours} saatte bir tekrarlanır",
+    "cooldownDays": "En fazla {days} günde bir tekrarlanır",
+    "cooldownDaily": "En fazla günde bir kez tekrarlanır",
+    "cooldownEach": "Her olay için bir kez",
+    "type": {
+      "strand_risk_opened": {
+        "name": "kısmen kullanılmadan kalması olası ve tutar önemli",
+        "trigger": "Kullanılmama olasılığı yarıyı aşıyor ve muhtemelen kullanılmayacak tutar önemli.",
+        "channel": "e-posta, uygulama içi, Slack"
+      },
+      "strand_risk_critical": {
+        "name": "kısmen kullanılmadan kalması olası ve doksan gün içinde bitiyor",
+        "trigger": "Bir kısmının kullanılmadan kalması olası ve taahhüt doksan gün içinde bitiyor.",
+        "channel": "e-posta ve Slack, finans rolüne kopya"
+      },
+      "strand_lock_imminent": {
+        "name": "hiçbir şeyin kurtaramayacağı tarihe iki hafta kaldı",
+        "trigger": "Harekete geçmenin son günü iki hafta içinde.",
+        "channel": "e-posta ve uygulama içi, en yüksek öncelik; sonra haftalık özette"
+      },
+      "commitment_expiring": {
+        "name": "bitiş tarihi yaklaştı",
+        "trigger": "Bitiş tarihinden önceki kilometre taşları — Azure rezervasyonlarında ayrıca Azure rezervasyon değişimi kapanmadan önce.",
+        "channel": "e-posta, kilometre taşı başına"
+      },
+      "run_rate_break": {
+        "name": "haftalık kullanım hızı tahmin aralığının dışına çıktı",
+        "trigger": "Haftalık kullanım hızı tahmin aralığının dışına çıkıyor, iki yönde de.",
+        "channel": "uygulama içi ve Slack"
+      },
+      "price_change_detected": {
+        "name": "kendi kullanım karışımınızdaki bir liste fiyatı değişti",
+        "trigger": "Son harcamanızın önemli bir payını kapsayan bir liste fiyatı önemli ölçüde değişiyor.",
+        "channel": "kullanım karışımınızdaki yaklaşan liste fiyatı değişiklikleriyle e-posta"
+      },
+      "ingest_stale": {
+        "name": "bu kaynak veri göndermeyi bıraktı",
+        "trigger": "Harcamanın önemli bir payını taşıyan bir kaynağın iki gündür başarılı çalışması yok.",
+        "channel": "iç bildirim ve uygulama içi"
+      },
+      "substitution_signal": {
+        "name": "isteği karşılayan şey değişmiş olabilir",
+        "trigger": "Tokenizer farkı tek yönde kayıyor ya da hizmeti veren sağlayıcı modelin ima ettiğinden farklı.",
+        "channel": "uygulama içi, teknik lidere işaretlenir"
+      }
+    },
+    "cooldownOnce": "Bir kez gönderilir"
+  },
+  "reports": {
+    "title": "Raporlar",
+    "generate": "Üret",
+    "generateNote": "Son kapanan ay mutabık olana kadar rapor hazırlanamaz.",
+    "blockedAction": "Kaynakları aç",
+    "noRecon": "Henüz mutabık ay yok. Raporlar dolar tutarı yerine farkı yazar.",
+    "kindLabel": "Tür",
+    "kind": {
+      "scan": "taahhüt taraması",
+      "monthly": "aylık rapor",
+      "lease": "muhasebe kontrolü",
+      "desk_baseline": "masa başlangıç çizgisi"
+    },
+    "generateSubmit": "Rapor üret",
+    "signedLink": "İmzalı bağlantı",
+    "once": "yalnızca bir kez gösterilir — şimdi kopyalayın",
+    "copy": "Bağlantıyı kopyala",
+    "copied": "Kopyalandı",
+    "runs": "Rapor çalışmaları",
+    "empty": "Henüz rapor yok.",
+    "headlineSuppressed": "başlık bastırıldı — sapma yazdırıldı",
+    "state": {
+      "valid": "Bağlantı açık",
+      "expired": "Süresi doldu",
+      "revoked": "İptal edildi"
+    },
+    "revoke": "Bağlantıyı iptal et",
+    "revokeConfirm": {
+      "title": "Bu bağlantıyı iptal et",
+      "consequence": "Bağlantı, elinde olan herkes için açılmaz olur. Geri alınamaz.",
+      "cancel": "Bağlantı kalsın",
+      "submit": "Evet, iptal et"
+    },
+    "caption": "Bir bağlantının süresi on dört gün sonra dolar ve her an iptal edilebilir.",
+    "gateSentence": "Engellendi: {month} ayındaki en büyük fark {value}.",
+    "lang": {
+      "en": "İngilizce",
+      "tr": "Türkçe"
+    },
+    "download": "İndir",
+    "menu": {
+      "monthly": "Aylık rapor",
+      "scan": "Taahhüt taraması",
+      "lease": "Muhasebe raporu",
+      "schedule": "Muhasebe çizelgesi (CSV)",
+      "commitments": "Tüm taahhütler (CSV)"
+    },
+    "period": "Raporlar son kapanan ayı kapsar: {month}.",
+    "col": {
+      "report": "Rapor",
+      "created": "Oluşturuldu",
+      "link": "Bağlantı"
+    },
+    "row": {
+      "title": "{kind} · {date}",
+      "weekly": "Haftalık özet · {date} haftası"
+    },
+    "weekly": {
+      "sent": "Gönderildi",
+      "notSent": "Henüz gönderilmedi",
+      "number": "toplam taahhüt",
+      "open": "{subject} aç"
+    },
+    "email": "Her hafta bana e-posta gönder",
+    "emailSaved": "Kaydedildi.",
+    "sheet": {
+      "open": "Raporu aç",
+      "made": "{name}, {when} oluşturdu.",
+      "expires": "Bağlantı {date} tarihinde açılmaz olur.",
+      "expired": "Bağlantı {date} tarihinde açılmaz oldu.",
+      "revoked": "Bağlantı {date} tarihinde iptal edildi.",
+      "formats": "Şu biçimde indir"
+    },
+    "gen": {
+      "made": "Hazır. Bu bağlantı raporu on dört gün açar.",
+      "for": "Kapsam",
+      "wholeCompany": "Tüm şirket"
+    },
+    "alerts": {
+      "title": "Uyarılar",
+      "hint": "Önceki uyarılar ve nasıl çalıştıkları"
+    }
+  },
+  "audit": {
+    "title": "Denetim izi",
+    "verify": "Zinciri doğrula",
+    "export": "CSV dışa aktar",
+    "verified": "Zincir doğrulandı: {rows} satır; her özet kendi satırından ve önceki özetten yeniden hesaplandı.",
+    "broken": "Zincir doğrulanmıyor. İlk bozuk satır: {id}. Bozuk bir zincir bu kuruluşun içinden onarılamaz. Bildirirken o tanımlayıcıyı belirtin. Aşağıdaki olayları olduğu gibi saklayın.",
+    "events": "Olaylar",
+    "eventsNote": "En yeni önce. Özet her satırı bir öncekine bağlar.",
+    "caption": "İşlemler gerçekleştiği anda kaydedildi.",
+    "logOpenRecord": "Kaydı aç",
+    "logReviewChange": "Değişikliği incele",
+    "logCopyId": "Kayıt kimliğini kopyala",
+    "logEmpty": "Bu filtrelere uyan olay yok.",
+    "identifiers": "Olay kimlikleri, kaynak kimlikleri, IP adresleri ve zincir özetleri dışa aktarmada.",
+    "identifiersNoIp": "Olay kimlikleri, kaynak kimlikleri ve zincir özetleri dışa aktarmada."
+  },
+  "billing": {
+    "title": "Faturalandırma",
+    "current": "Mevcut abonelik",
+    "none": "Kayıtlı abonelik yok.",
+    "perMonth": "aylık",
+    "floor": "aylık, taban",
+    "bps": "Kullanım ücreti",
+    "connectors": "Bağlayıcılar",
+    "unlimited": "sınırsız",
+    "refresh": "Yenileme",
+    "designPartnerYes": "tasarım ortağı — en fazla {max}",
+    "term": "Süre",
+    "floorRule": "İşaretlenmiş bir tasarım ortağı dışında ücret, seviyenin fiyatının altına asla ayarlanmaz.",
+    "tiers": "Seviyeler",
+    "tierName": {
+      "scan": "Taahhüt taraması",
+      "team": "Ekip",
+      "business": "İşletme",
+      "enterprise": "Kurumsal"
+    },
+    "refreshValue": {
+      "daily": "Veriler her gün yenilenir"
+    }
+  },
+  "payout": {
+    "title": "Ödeme hesabı",
+    "none": "Henüz kayıtlı hesap yok.",
+    "holdUntil": "şu zamana kadar bekletiliyor",
+    "added": "eklendi",
+    "addedOk": "Eklendi. Bu hesaba ilk uzlaşma bekletilir.",
+    "first": "İlk hesabı ekleyin",
+    "change": "Değişiklik talep et",
+    "changeWhich": "Değiştirilecek hesap",
+    "note": "Değişikliğin nedeni",
+    "requestsEmpty": "Değişiklik talebi yok.",
+    "pending": "ikinci onaylayıcı bekleniyor",
+    "executed": "uygulandı",
+    "superseded": "daha yeni bir talep yerini aldı"
+  },
+  "home": {
+    "likelyUnused": "Taahhütlerinizin {value} tutarındaki kısmı büyük olasılıkla kullanılmadan kalacak ({estimate}).",
+    "notEnoughHistory": "Ne kadarının kullanılmadan kalacağını söylemek için henüz yeterli geçmiş yok.",
+    "needsNone": "Sizi bekleyen bir şey yok.",
+    "needsOne": "Sizi bekleyen bir iş var.",
+    "needsMany": "Sizi bekleyen {n} iş var.",
+    "open": "{page} sayfasını aç",
+    "yourCommitments": "Taahhütleriniz"
+  },
+  "accounting": {
+    "rule": "Tam test değil, hızlı bir tarama. Her sonuç biri inceleyene kadar taslak kalır.",
+    "exportRule": "Çizelgeye yalnızca incelenen sonuçlar girer.",
+    "more": "Çizelgeye ne girer",
+    "standardAll": "Tüm sonuçlar {framework} kullanır.",
+    "status": {
+      "draft": "Taslak",
+      "reviewed": "İncelendi",
+      "waits": "Koşulları bekliyor"
+    },
+    "review": "İncele…",
+    "download": "Çizelgeyi indir",
+    "noneReviewed": "Çizelge yalnızca incelenen sonuçları listeler. Henüz incelenen yok."
+  },
+  "commitment": {
+    "fact": {
+      "ends": "{when} bitiyor",
+      "ended": "{date} tarihinde bitti",
+      "amount": "{amount} {kind}",
+      "unused": "büyük olasılıkla {value} kullanılmayacak ({estimate})",
+      "notEnough": "Tahmin için yeterli geçmiş yok"
+    },
+    "pendingOne": "Bir koşul henüz girilmedi.",
+    "pendingMany": "{n} koşul henüz girilmedi.",
+    "allEntered": "Tüm koşullar girildi.",
+    "notListable": "Satış için satış onayı almış bir şirket ve yeterli kalan süre gerekir.",
+    "action": {
+      "finish": "Koşulları tamamla",
+      "sell": "Satışa sun"
+    },
+    "more": {
+      "orderForm": "Sipariş Formunu indir"
+    },
+    "usage": {
+      "title": "Kullanım",
+      "used": "Şimdiye kadar kullanılan",
+      "likely": "Olası seyir",
+      "needed": "Tamamını kullanmak için gereken",
+      "thin": "Çizmek için henüz yeterli kullanım yok."
+    },
+    "fold": {
+      "details": "Diğer ayrıntılar",
+      "detailsHint": "Kapsam, yer ve Sipariş Formu",
+      "detailsPending": "{n} tanesi henüz girilmedi",
+      "price": "Fiyat ve liste",
+      "alerts": "Uyarılar",
+      "alertsOne": "Bir açık uyarı",
+      "alertsMany": "{n} açık uyarı",
+      "alertsNone": "Açık uyarı yok",
+      "history": "Geçmiş"
+    },
+    "forecast": {
+      "how": "Bu tahmin nasıl yapılıyor"
+    },
+    "accounting": {
+      "draft": "Taslak, incelenmedi",
+      "reviewed": "{name} inceledi",
+      "waits": "Koşulları bekliyor",
+      "open": "Muhasebe kontrollerini aç"
+    },
+    "history": {
+      "entered": "{name}, {date} tarihinde girdi.",
+      "verified": "{name}, {date} tarihinde kontrol etti.",
+      "desk": "Masa bu taahhüt üzerinde çalışıyor: {stage}.",
+      "grouped": "{name}, {date} tarihinde {n} koşulu değiştirdi.",
+      "groupedOne": "{name}, {date} tarihinde bir koşulu değiştirdi."
+    },
+    "where": "Nerede ve nasıl kullanılabilir",
+    "askNeedsTier": "Önce şirketinizi doğrulatın. Ardından koşullarını kontrol edebiliriz.",
+    "askNeedsTierPersonal": "Önce kimliğinizi doğrulatın. Ardından koşullarını kontrol edebiliriz.",
+    "askNeedsTierAction": "Doğrulamayı başlat",
+    "sellPending": {
+      "committed_rate": "Satmak için taahhüt oranını girin.",
+      "model_locked": "Satmak için modele kilitli olup olmadığını belirtin.",
+      "both": "Satmak için taahhüt oranını girin ve modele kilitli olup olmadığını belirtin."
+    },
+    "notChecked": "Henüz kontrol edilmedi — yine de satılabilir.",
+    "notCheckedDetailsOne": "Henüz kontrol edilmedi — yine de satılabilir. Bir ayrıntı daha henüz girilmedi.",
+    "notCheckedDetailsMany": "Henüz kontrol edilmedi — yine de satılabilir. {n} ayrıntı daha henüz girilmedi.",
+    "sellAsks": {
+      "one": "Satışa sun adımında sorulur.",
+      "both": "İkisi de Satışa sun adımında sorulur."
+    }
+  },
+  "terms": {
+    "notEntered": "Henüz girilmedi",
+    "noCitation": "Kaynak gösterilmedi",
+    "citation": "Sayfa {page} · “{quote}”",
+    "provider": "Sağlayıcı",
+    "kind": "Tür",
+    "structure": "Nasıl ödeniyor",
+    "instrument": "Kapasite türü",
+    "instrumentNote": "Sağlayıcıya göre belirlenir.",
+    "neededToSell": "Satış için gerekli"
+  },
+  "spend": {
+    "views": {
+      "spend": "Harcama",
+      "price": "Ödenen fiyat ve liste"
+    },
+    "groupBy": "Grupla",
+    "rules": "Harcama kuralları",
+    "rulesShort": "Kurallar",
+    "sentence": "Son doksan günde {total}. {attributed} bir yere bağlandı, {committed} taahhütlerden karşılandı.",
+    "unattributed": "Bağlanmamış",
+    "unclassified": "Sınıflandırılmamış",
+    "col": {
+      "perMillion": "Milyon token başına"
+    },
+    "more": "{n} tane daha",
+    "empty": "Harcamayı görmek için bir fatura kaynağı bağlayın.",
+    "emptyReadOnly": "Henüz kayıtlı harcama yok.",
+    "listPrices": {
+      "title": "Yaklaşan liste fiyatı değişiklikleri",
+      "one": "Bir duyuru",
+      "many": "{n} duyuru"
+    },
+    "price": {
+      "paid": "Birim başına ödenen",
+      "list": "Liste, aynı karışım",
+      "diff": "Süre sonuna kadar fark",
+      "basis": "Dayanak"
+    },
+    "group": {
+      "caption": "{dimension} · son doksan gün",
+      "split": "{dimension} kırılımı"
+    }
+  },
+  "departments": {
+    "label": "Departman",
+    "all": "Tümü",
+    "none": "Departman yok",
+    "spendRule": "Bir harcama, ekibi departmanın adını taşıdığında o departmana sayılır.",
+    "spendSentence": "Bu departman için son doksan günde {total}.",
+    "empty": "Bu departman altında henüz bir şey yok.",
+    "save": "Kaydet"
+  }
+}

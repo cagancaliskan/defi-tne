@@ -1,0 +1,158 @@
+{
+  "vendor": "stripe",
+  "scenario": "invoice-us",
+  "recordedOn": "2026-10-12",
+  "apiVersion": null,
+  "source": "SYNTHETIC: hand-written by lane L9 (12 Oct 2026) from the vendor's public API reference, never recorded. Stage G (F23) replaces it with a sandbox recording via scripts/record-vendor.ts.",
+  "interactions": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.stripe.com/v1/invoices/search?query=metadata%5B%27te_invoice_key%27%5D%3A%27fee%3A00000000-0000-4000-8000-0000000000f1%3Abuyer%27",
+        "headers": {
+          "authorization": "[SCRUBBED]"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_contract"
+        },
+        "body": "{\"object\": \"search_result\", \"data\": []}"
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.stripe.com/v1/customers/search?query=metadata%5B%27te_tenant%27%5D%3A%2700000000-0000-4000-8000-0000000000c1%27",
+        "headers": {
+          "authorization": "[SCRUBBED]"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_contract"
+        },
+        "body": "{\"object\": \"search_result\", \"data\": []}"
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "https://api.stripe.com/v1/customers",
+        "headers": {
+          "authorization": "[SCRUBBED]",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "body": "name=Northwind+Systems+Inc"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_contract"
+        },
+        "body": "{\"id\": \"cus_TEcontract1\", \"object\": \"customer\"}"
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "https://api.stripe.com/v1/invoices",
+        "headers": {
+          "authorization": "[SCRUBBED]",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "body": "customer=cus_TEcontract1"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_contract"
+        },
+        "body": "{\"id\": \"in_TEcontract1\", \"object\": \"invoice\", \"status\": \"draft\", \"number\": null}"
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "https://api.stripe.com/v1/invoiceitems",
+        "headers": {
+          "authorization": "[SCRUBBED]",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "body": "amount=12000"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_contract"
+        },
+        "body": "{\"id\": \"ii_TEcontract1\", \"object\": \"invoiceitem\"}"
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "https://api.stripe.com/v1/invoices/in_TEcontract1/finalize",
+        "headers": {
+          "authorization": "[SCRUBBED]",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "body": "auto_advance=false"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_contract"
+        },
+        "body": "{\"id\": \"in_TEcontract1\", \"object\": \"invoice\", \"status\": \"open\", \"number\": \"TEUS-0001\", \"total_taxes\": []}"
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "https://api.stripe.com/v1/invoices/in_TEcontract1/send",
+        "headers": {
+          "authorization": "[SCRUBBED]",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "body": ""
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_contract"
+        },
+        "body": "{\"id\": \"in_TEcontract1\", \"object\": \"invoice\", \"status\": \"open\", \"number\": \"TEUS-0001\", \"total_taxes\": []}"
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.stripe.com/v1/invoices/in_TEcontract1",
+        "headers": {
+          "authorization": "[SCRUBBED]"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_contract"
+        },
+        "body": "{\"id\": \"in_TEcontract1\", \"object\": \"invoice\", \"status\": \"open\", \"number\": \"TEUS-0001\", \"total_taxes\": []}"
+      }
+    }
+  ]
+}

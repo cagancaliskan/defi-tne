@@ -1,0 +1,65 @@
+{
+  "page": {
+    "empty": "Nothing here yet.",
+    "loading": "Loading",
+    "error": "Error",
+    "refused": "Refused",
+    "suppressed": "Suppressed"
+  },
+  "listing": {
+    "intake": "Draft",
+    "attested": "Ownership checked",
+    "kyb_cleared": "Company verified",
+    "consent_precheck": "Approval checked",
+    "listed": "On offer",
+    "rejected": "Rejected",
+    "withdrawn": "Withdrawn",
+    "expired": "Expired"
+  },
+  "slice": {
+    "matched": "Buyer found",
+    "consent_requested": "Waiting for provider",
+    "consented": "Provider approved",
+    "executed": "Delivered",
+    "settled": "Paid to seller",
+    "printed": "Complete",
+    "withdrawn": "Withdrawn",
+    "expired": "Expired",
+    "refused": "Refused by provider",
+    "failed_execution": "Provider couldn't deliver",
+    "refunded": "Refunded"
+  },
+  "quality": {
+    "measured": "measured",
+    "derived": "derived",
+    "estimated": "estimated",
+    "unmeasurable": "unmeasurable"
+  },
+  "sourceKind": {
+    "posted": "posted",
+    "transacted": "transacted",
+    "quote": "quote",
+    "derived": "derived",
+    "estimate": "estimate",
+    "assessment": "assessment (too few independent trades)"
+  },
+  "screenBand": {
+    "green": "Passed",
+    "amber": "Low-price hold",
+    "red": "Refused"
+  },
+  "corridor": {
+    "open": "open",
+    "empty": "empty"
+  },
+  "dealStage": {
+    "identified": "identified",
+    "qualified": "qualified",
+    "baseline_frozen": "baseline frozen",
+    "engaged": "engaged",
+    "provider_submitted": "submitted to provider",
+    "provider_approved": "provider approved",
+    "realised": "realised",
+    "closed_lost": "closed, lost"
+  }
+}

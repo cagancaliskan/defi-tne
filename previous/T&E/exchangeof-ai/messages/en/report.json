@@ -1,0 +1,249 @@
+{
+  "doc": {
+    "title": "{tenant} — AI commitment report",
+    "tenantUnknown": "Organisation",
+    "legacy": "This run was generated before the full report was frozen. Only the headline, the versions and completeness were recorded; the other blocks are left blank rather than filled from today's data.",
+    "footer": "Rendered from the frozen results of this run · input_hash {hash} · numbers en-US in every language",
+    "contents": "Contents",
+    "downloads": "Machine and print forms",
+    "pdf": "PDF",
+    "csv": "CSV",
+    "json": "JSON",
+    "print": "Print",
+    "confidential": "Private link. Anyone holding it can read this report until it expires or is revoked."
+  },
+  "figure": {
+    "n": "n = {n}",
+    "pairs": "{pairs} pairs",
+    "complete": "{value} complete",
+    "method": "method",
+    "draft": "DRAFT",
+    "suppressed": "WITHHELD",
+    "founderInput": "FOUNDER INPUT",
+    "usdRef": "USD ref. {value}",
+    "provenance": "Provenance",
+    "sourceKind": {
+      "posted": "Posted",
+      "transacted": "Transacted",
+      "quote": "Quote",
+      "derived": "Derived",
+      "estimate": "Estimate",
+      "assessment": "Assessment"
+    }
+  },
+  "common": {
+    "none": "—"
+  },
+  "meta": {
+    "generated": "Generated",
+    "expires": "Link expires",
+    "kind": "Kind",
+    "lang": "Language"
+  },
+  "suppressed": {
+    "unknown": "Dollar figures withheld: no month of this data has been reconciled against a stated invoice total, so no dollar amount is printed.",
+    "overBand": "Dollar figures withheld: the reconciliation delta for {month} is {delta}, above the {band} band. Rates and dates are printed; dollar amounts are not."
+  },
+  "block0": {
+    "title": "The one number",
+    "after": "of committed AI spend is projected to expire unused.",
+    "band": "Range ({band})",
+    "lockPassed": "The last date on which increased consumption could have recovered it was {date}.",
+    "lockAhead": "Increased consumption can still recover it until {date}.",
+    "lockNone": "No commitment reaches its lock date inside its term.",
+    "stamp": "{tenant} · as of {date} · {strand} · {dtok} · unbacktested",
+    "afterSuppressed": "Projected value of committed AI spend left unused at expiry — withheld until the data reconciles."
+  },
+  "block1": {
+    "title": "What we measured",
+    "lede": "Where every number below comes from.",
+    "window": "Date range",
+    "days": "Days covered",
+    "completeness": "Completeness",
+    "recon": "Reconciliation vs stated invoices",
+    "reconVerdict": "Reconciliation result",
+    "reconMonth": "Month reconciled",
+    "versions": "Method versions",
+    "noSources": "No connected source.",
+    "missing": "{provider}: {days} days missing ({from} → {to}), excluded and not interpolated."
+  },
+  "block2": {
+    "title": "Your commitment position",
+    "lede": "Every commitment as entered, with the clause each term was read from.",
+    "none": "No commitment has been entered.",
+    "clause": "{commitment} — {field}: “{quote}”",
+    "clausePage": "{commitment} — {field}: “{quote}” (page {page})",
+    "wallTitle": "Expiry wall — committed USD by month of expiry",
+    "cliff": "Azure reservation exchange policy {date}",
+    "confirmBack": "Confirm back: the committed total above matches our records. Name ________ · Role ________ · Date ________"
+  },
+  "block3": {
+    "title": "Consumption vs required run rate",
+    "lede": "Cumulative consumption so far, the forecast path from today, and the committed amount. Where the lines part is what the commitment will not use.",
+    "observed": "Consumed",
+    "p50": "Forecast path ({label})",
+    "amount": "Committed amount",
+    "none": "No commitment has enough history for a forecast.",
+    "suppressedPaths": "The cumulative dollar paths are withheld with every other dollar figure."
+  },
+  "block4": {
+    "title": "The stranding forecast",
+    "lede": "Per commitment, the projected value left unused at expiry, with its range, the date consumption runs out and the date after which it can no longer be recovered by consumption.",
+    "none": "No forecast has run.",
+    "passed": "{date} (passed)",
+    "method": "Method {version} · closed-form normal approximation · unbacktested. Named weaknesses:",
+    "ambiguity": "{commitment}: the rollover terms are unknown — the forfeit headline is shown and the ambiguity is itself the finding."
+  },
+  "block5": {
+    "title": "Effective realised price",
+    "lede": "Trailing {days} days, per million dTok consumed.",
+    "blended": "Blended $/M dTok",
+    "cacheEfficiency": "Cache efficiency (delivered ÷ consumed)",
+    "committedShare": "Spend drawn under a commitment",
+    "onDemandShare": "Spend at on-demand rates",
+    "none": "No priced usage in the window."
+  },
+  "block6": {
+    "title": "Price position",
+    "basisLabel": "List-price comparison, not a market index. Every reference rate here is a provider's published list price.",
+    "none": "No spread has been computed.",
+    "blastCaption": "Announced list-price moves applied to your own mix",
+    "noBlast": "No announced list-price move covers your recent spend.",
+    "bothEffects": "A price increase reduces projected stranding and increases cost — both effects are shown, and they are not the same decision.",
+    "dollarInAppendix": "The spread in dollars is withheld here and printed greyed in the method appendix beside its basis mix."
+  },
+  "block7": {
+    "title": "Accounting screen — DRAFT, UNREVIEWED",
+    "lede": "A lease-or-service screen per commitment under {standard}. Not an accounting conclusion; a verdict stays a draft until a named person reviews it.",
+    "none": "No commitment has been screened.",
+    "reviewed": "reviewed {at}",
+    "draft": "DRAFT · not reviewed",
+    "scheduleCaption": "Uncommenced-commitment schedule (undiscounted), reviewed rows only",
+    "noSchedule": "No reviewed commitment starts after the as-of date."
+  },
+  "block8": {
+    "title": "What we could not measure",
+    "lede": "The named gaps. Never omitted, never softened."
+  },
+  "block9": {
+    "title": "Method appendix",
+    "lede": "The weights, the formula, the direction of every known bias, and the hash of the inputs this report was rendered from.",
+    "biasCaption": "{version} simplifications and the direction of each bias",
+    "spreadCaption": "The spread in dollars, greyed, beside the literal basis mix it was computed against",
+    "noSpread": "No spread row.",
+    "inputHash": "input_hash",
+    "versions": "Versions",
+    "unbacktested": "{version} is unbacktested: it has not been graded against realised outcomes.",
+    "greyed": "A dollar spread computed against provider list price is a comparison to the thing the customer is trying to escape; it is withheld while posted or modelled rates are more than the threshold share of its basis."
+  },
+  "routes": {
+    "title": "Three routes",
+    "restructure": "Restructure the commitment with the provider.",
+    "reallocate": "Reallocate the capacity internally, to a team or workload that can use it.",
+    "accept": "Accept the loss, and record it.",
+    "note": "Named for completeness. This report recommends none of them and prices none of them."
+  },
+  "col": {
+    "provider": "Provider",
+    "account": "Account",
+    "adapter": "Adapter",
+    "lastSuccess": "Last successful run",
+    "commitment": "Commitment",
+    "kind": "Kind",
+    "amount": "Amount",
+    "endsOn": "Term ends",
+    "rollover": "Rollover",
+    "consumed": "Consumed",
+    "remaining": "Remaining",
+    "dataQuality": "Data quality",
+    "requiredPerDay": "Required per day",
+    "observedPerDay": "Observed per day",
+    "p50": "Stranded ({label})",
+    "band": "Range ({band})",
+    "exhaustion": "Runs out",
+    "lockDate": "Lock date",
+    "quality": "Forecast quality",
+    "daysObserved": "Days observed",
+    "effectiveRate": "$/M dTok",
+    "cost": "Cost",
+    "cacheEfficiency": "Cache efficiency",
+    "realised": "Realised committed rate",
+    "sameMix": "Same-mix list",
+    "cheapest": "Cheapest equivalent at list",
+    "cheapestProvider": "Cheapest provider",
+    "model": "Model",
+    "effectiveFrom": "Effective",
+    "oldRate": "Before",
+    "newRate": "After",
+    "onDemandShare": "On-demand share",
+    "monthlyDelta": "Per month",
+    "overageBasis": "Overage basis",
+    "verdict": "Screen",
+    "framework": "Framework",
+    "precedent": "Precedent",
+    "review": "Review",
+    "fiscalYear": "Year",
+    "billingClass": "Billing class",
+    "weight": "Weight",
+    "simplification": "Simplification",
+    "consequence": "Consequence",
+    "bias": "Bias",
+    "spreadTotal": "Spread (greyed)",
+    "basisMix": "Basis mix",
+    "postedModelled": "Posted or modelled"
+  },
+  "gloss": {
+    "recon": {
+      "pass": "within the pass band",
+      "warn": "warning band",
+      "block": "blocked",
+      "unknown": "not reconciled"
+    },
+    "rollover": {
+      "forfeit": "forfeited at expiry",
+      "rollover": "rolls over",
+      "partial_rollover": "partly rolls over",
+      "unknown": "not stated"
+    },
+    "dataQuality": {
+      "unverified": "not yet confirmed",
+      "verified": "confirmed by a second person",
+      "derived": "derived"
+    },
+    "forecastQuality": {
+      "medium": "medium",
+      "low": "low",
+      "insufficient_history": "refused — too little history"
+    },
+    "verdict": {
+      "service": "service contract",
+      "judgement_required": "judgement required",
+      "lease": "lease"
+    }
+  },
+  "gap": {
+    "reasoning_not_itemised": "Reasoning-token share: not itemised by the sources; folded into visible output, which overstates visible output and understates nothing.",
+    "long_context_unresolved": "Long-context share: daily aggregates cannot resolve per-request context, so the long-context multiplier never applies — this understates dTok and therefore overstates $/M dTok.",
+    "cache_ttl_assumed": "Cache-write duration: exact where the provider itemises it; elsewhere the five-minute weight is assumed, which understates dTok on one-hour cache workloads.",
+    "multimodal_no_dtok": "Image, audio and container-hour lines carry cost but no dTok, which overstates $/M dTok on multimodal workloads.",
+    "missing_days": "{subject}: {detail} days missing ({from} → {to}), excluded and not interpolated.",
+    "validation_failed": "{subject} · {from}: validation check {detail} did not pass.",
+    "forecast_refused": "{subject}: {detail} days of history — the forecast refuses below its minimum and prints run rates only.",
+    "forecast_unverified": "{subject}: terms not yet confirmed by a second person.",
+    "no_list_price": "{subject}: no published list price covers this mix, so the same-mix comparison is not computed.",
+    "exit_cost_unknown": "{subject}: no termination fee is stated, so the exit ceiling is not computed.",
+    "lease_unreviewed": "{subject}: the accounting screen has not been reviewed; it stays a draft and is left out of the schedule.",
+    "recon_unknown": "No month has been reconciled against a stated invoice total.",
+    "legacy_run_shape": "This run predates the frozen report shape: blocks two to seven were not recorded for it."
+  },
+  "page": {
+    "notFoundTitle": "Report not available",
+    "notFound": "This link does not open a report. It may have expired, been revoked, or been copied incompletely. Ask the person who shared it for a new link.",
+    "rateLimited": "Too many requests for this report. Try again later.",
+    "rateLimitedTitle": "Report temporarily unavailable"
+  },
+  "suppressedReason": {
+    "recon_delta_over_band": "withheld: reconciliation over band",
+    "recon_delta_unknown": "withheld: not reconciled"
+  }
+}

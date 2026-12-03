@@ -1,0 +1,1876 @@
+# UI rules
+
+**Exchange of AI · 19 September 2026 · founder-authored**
+
+These rules govern how every page in `app/` is laid out and worded. Where they conflict
+with older presentation guidance (`docs/design/panel/**`, `docs/build/briefs/WAVE-UI.md`,
+the orientation build spec §6.3 "what each dashboard keeps"), these rules win. They do not
+override any data, money, clock, i18n, routing or permission rule in `CLAUDE.md`.
+
+The problem they exist to solve: the product was correct and unreadable. Every page showed
+everything it knew. A new person could not tell what mattered.
+
+---
+
+## 1 · Numbers and states — already in force
+
+Figure density and gloss-first state chips are `CLAUDE.md` rules 1 and 10 and
+`docs/adr/0005-provenance-density.md`. Not restated here. `[FOUNDER INPUT]` stays inline at
+every density (ADR-0003).
+
+**No glyph beside a number (24 Sep 2026, ADR-0005 amendment).** The number is the
+provenance control: hover (after 300ms), focus or tap opens the popover. A table cell is
+its value and nothing else.
+
+## 2 · Page budget
+
+**The budget is per template, and it is measured (Wave 7, 26 Sep 2026; plan §10, w7-hold-line.md §10).**
+`e2e/budgets.ts` holds the numbers — every page and sheet with its template, the seats that act on it and its
+budget — and `e2e/journeys/budgets.spec.ts` is the judge: it signs in as each acting seat, in EN and TR, at
+1440×810 and 390×760, and fails on any page over its budget. The static half is
+`tests/perimeter/{page-census,menu-budget,boxes-and-charts,house-style,sheets-swept,retired-only-grows}.test.ts`.
+A new page or sheet gets its row first.
+
+| | T1 work list | T2 table | T3 record | T4 flow | T5 settings | T6 card | document | examiner |
+|---|---|---|---|---|---|---|---|---|
+| Controls, first screen | 1 per row (2 on an alert row) + 2 | ≤ 6 + 1 per row, ≤ 10 rows | ≤ 8 before the first fold | ≤ 12 | ≤ 6 + 1 per row; one form ≤ 12 | ≤ 5 | ≤ 5 before the body | – |
+| Filled buttons | ≤ 1 | ≤ 1 | exactly 1, or a next-step sentence | exactly 1, in view | ≤ 1 | exactly 1 | ≤ 1 | ≤ 1 |
+| Chips | ≤ 1 per row | ≤ 1 per row | ≤ 1 | 0 | ≤ 1 per row | 0 | 0 | ≤ 1 per row |
+| Number boxes / charts | 0 / 0 | 0 / ≤ 1 on a rule-8 page | 0 / ≤ 1 on a rule-8 page | 0 / 0 | 0 / 0 | 0 / ≤ 1 on a series | 0 / 0 | zeros kept / 0 |
+| Prose words (EN) | ≤ 25 | ≤ 20 | ≤ 60 before the action | ≤ 60 | ≤ 40 | ≤ 30 (front door ≤ 60) | exempt | ≤ 25 |
+| Columns | – | ≤ 5 | – | – | ≤ 4 | ≤ 3 | – | ≤ 6 |
+| Fold | the list within 200 px | the action | the action | the one button, in view | the action | fits | the title | the title |
+
+On every template: no sideways scroll, one sheet at a time, no breadcrumb, no uppercase, no text under 12 px, no
+empty table, no code on screen outside a fold (examiner and document aside), no banned word (§7). Number boxes are
+at most five in the whole code base, examiner pages included; charts are drawn only on the rule-8 places
+(Commitments, a commitment, `/series/[id]`, the Market activity sheet and the index series page). The pages are 46:
+the plan's 42 plus four named additions (`/mfa`, `/account/security`, `/account/confirm`, `/index/series/[id]`),
+with two forwarders and Test tools outside the count (BUILD-SPEC-W3-7 V25). The whole-app totals — controls, words
+and chips on first screens — are held at the lower of the plan's target and what W7 measured plus 5 %, and a ceiling
+is never raised without a founder line.
+
+Each page answers one question, and its title says it. Register overview: how much am I
+about to lose, by when, and what do I do next.
+
+**No page intros (Wave 1 quiet pass, 24 Sep 2026; founder decisions F1–F6).** A page opens
+on its title and its work. Three pages keep an intro — the front door (`/`), `/method` and
+`/series` — and a page may carry one instruction, or one rule a reader must see (§8 of the
+simplification plan), of fifteen words at most per sentence. Nothing else passes a `lede`.
+The allowlist, each row with its reason, is `ALLOW` in `tests/perimeter/quiet-pass.test.ts`
+(ratcheted at Wave 7 to its row count then, `ALLOW_AT_W7` = 14; it only falls), and that test
+fails on any other intro. A region with nothing in it is not drawn.
+
+### The fold — founder decision, 21 September 2026
+
+The rule stated on 20 September was **"no page needs scrolling, sideways or downwards"**, and
+it was never measured. It has been now, over all 126 localised routes, in both languages, at
+1440×810 and 390×760 — `e2e/journeys/viewport.spec.ts`:
+
+| | measured |
+|---|---|
+| routes that scroll **sideways** | **0** — the `min-w-0` fix on `SidebarInset` holds product-wide |
+| routes that scroll **down**, at 1440×810 | **93 of 126**, identical in EN and TR |
+| Turkish penalty | none that matters: 0 routes fit in EN and fail in TR; worst delta +37px on a real page |
+| `/register`, the approved exemplar | 841px — over by **31px** |
+| worst | `/admin/mocks` 13,933px · `/method` 5,871px · `/register/commitments/[id]/edit` 2,740px |
+
+Cutting every table from ten rows to four frees ~240px and rescues **20 of the 84**
+operational pages. It cannot rescue the rest: a fifteen-field form is 2,700px and no trim
+reaches it. So the literal rule is not reachable by trimming, and pretending otherwise is how
+it stays broken.
+
+**The rule is therefore about the FOLD, not the document.** What the founder was protecting is
+that *a reader cannot guess there is something below that they must do*. So:
+
+> **Everything the page is FOR must be in the first screen: the answer it exists to give, and
+> the action it exists to offer.** Detail, history and evidence may continue below the fold.
+> Nothing a reader must ACT on, and no figure the page is named after, may start below it.
+
+Sideways scrolling stays absolutely forbidden — a reader genuinely cannot discover it, and it
+costs nothing to prevent (`min-w-0`, and `DataTable`'s own bordered overflow region for a wide
+table).
+
+**Long forms become wizards.** `/register/commitments/new` (2,487px), its edit twin (2,740px)
+and `/index/intake` (2,429px) adopt `components/app/stepper.tsx` — the component the listing
+wizard already uses — so one field-group is in view at a time and Continue is always on screen.
+A form is the one surface where "scroll to find the submit button" is a real failure.
+
+*Amended 22 Sep 2026 (plan v4.1 §0.3).* **A form with one atomic save is not a wizard.** It
+keeps its action on screen with a **sticky Save footer** and a **section jump-nav** instead.
+`Stepper` needs a server write per step (`stepper.tsx:1-3`), and a form whose schema is one
+object and whose every save is one revision — the commitment terms form
+(`CommitmentTermsSchema`, `lib/actions/register/commitment-core.ts`; each save re-opens verification) — has
+no honest intermediate step to write. The rule's point stands either way: the action is never
+below the fold.
+
+`e2e/journeys/viewport.spec.ts` reports the numbers; it asserts the fold.
+
+## 3 · Tables
+
+- No internal identifiers in a visible column: no bucket ids, no hashes, no UUIDs, no
+  snake_case. They stay in `data-*` attributes, the row's detail page and every export.
+- A value that is identical on every row is not a column. Say it once above the table
+  (for example "All fired 14 Sep, 09:00 UTC").
+- Dates are relative first ("in 16 days"), absolute in `title` and on the detail page.
+  Relative strings are computed from `lib/clock.ts`, never from `Date.now()`.
+- Severity and state are shown by a chip with a gloss, not by a word in mono.
+- A cell is its value and nothing else — no quality glyph; per-row provenance rides in the
+  cell's `title` and on the row's detail surface. A count that is zero is not drawn where
+  its absence already says "none" (the instrument cards).
+
+## 4 · Navigation
+
+**Customer navigation (24 Sep 2026, F2).** A customer seat sees one menu, `lib/nav/customer.ts`: Home ·
+Commitments · Market · Spend · Reports, filtered by role (`CUSTOMER_MENU_BY_ROLE`), at most 5 entries, no
+headings, no Area switch, no Register/Market split. *Round 3 · Stage 2 (9 Oct 2026, ADR-0016): Prices joined every
+menu and Reports left it, so an owner of a Team or Departments account reads Home · Commitments · Market · Prices · Spend,
+and of a personal account or a one-person company Home · Market · Prices · Spend; other roles see their part of that row
+(`MENU_BY_EXPERIENCE`, `lib/nav/customer.ts`; `experienceOf`, `lib/ui/audience.ts`).* There is no breadcrumb for anyone; a detail page gets the
+header back link to its menu entry (`customerBack`) or, for staff, its rail parent (`parentOf`). The header
+holds the back link, the bell ("Waiting for you") and Search; the theme toggle lives in the account menu for
+signed-in people. The mobile bottom bar is the customer menu (≤ 5), drawn only on a page one of its entries owns (D1,
+below). Pages that left the menu stay reachable by Search, links and Home rows. Every row button on Home, the bell and the Market comes from
+`lib/queries/work-actions.ts`; the bell count equals Home's count (`waitingCount`).
+
+**Vocabulary for one-person and personal accounts (25 Sep 2026).** A page that a personal account or a
+one-person company can open never names a role or an officer; a who-does-this sentence names people or says
+"you"; a personal account never reads "company" or "organisation". Variants resolve through `lib/ui/audience.ts`
+`variant()`. Held by `tests/unit/messages/no-officer-words.test.ts` over the customer catalogues (the roles
+matrix, `settings.roles.*`, is no longer an exception). Round 3 · Stage 2 (9 Oct 2026): the two roles that carried the
+word read **Seller** (`signing_officer`: sells for the company, puts capacity on offer, sends prices, signs transfer
+terms) and **Buyer** (`buyer_officer`: buys for the company, asks for prices, accepts them, presses Buy) — TR Satıcı /
+Alıcı; slugs unchanged. The owner's grants read "Can sell for the company" and "Can buy for the company". The
+applicant's page is titled "Your request" (TR "Başvurunuz"), never "Waitlist". The test scans every namespace except
+the staff-only ones (`desk`, `compliance`, `dev`), with two named exemptions for the staff halt-holders' titles.
+
+**Register and Settings after batch 1 (26 Sep 2026, B1-R).** The Register is four places — Home, Commitments,
+Spend, Reports — and ⌘K adds three states: the accounting checks (a view of Commitments), the spending rules (a
+sheet of Spend) and the six Settings sections, each for the seats that read it (`lib/nav/register.ts`). Ten
+register pages retired into those places (w3-register.md §3.2) and every settings, onboarding and setup page into
+one Settings page (`/settings?section=`, w4-settings-front.md §2.2); each old path answers 308 through
+`RETIRED` (lib/routes.ts), downloads included (the two register CSVs beside Commitments, the audit chain's under
+Settings). Settings is reached from the account menu, is lit by no menu entry, and its section list is the way
+between sections.
+
+**The staff menus after Wave 5 (26 Sep 2026, the W5 closing gate; w5-staff-lists.md §2.2, §3.1).** Every staff,
+index and provider area is ONE un-headed rail of at most six entries a seat can open, each with its own lucide icon
+that no other entry in that rail repeats (BUILD-SPEC-W3-7 V9); everything else is ⌘K Search and links only
+(`paletteOnly`). Desk: Today · Transfers · Deals · Providers · Rates · Weekly review (· Instrument rules, ops_admin
+only). Compliance: To do · Halts. Admin: Health · Organisations · People · Rules · Audit. Index: Today · Series ·
+Inputs · Rules · Governance. Provider: Requests · Briefing · Your record. An entry is named by what the reader finds
+there, and the page's h1 is that entry's words (V36: "Weekly review", never "Reports" or the weekday name the page once had). A seat with
+two or more areas switches them with the stock `Select` at the top of the rail; a seat with one has no switch. Each
+area lands on its work list (Desk › Today, Compliance › To do, Admin › Health, Index › Today, Provider › Requests;
+officers on the Weekly review): a row is a link, or carries one link-button that opens its record as a sheet at that
+step — never a form, never a decision from the list. Sheets step with the words "Previous" and "Next" (J / K). The
+header carries "Halt…" for every seat that may start a halt (only the scopes that seat holds), the bell (the counted
+rows of the seat's lists, in the same order) and Search. Two-person approvals show Was and Now and one "Approve and
+apply"; the requester sees who can approve, never a button.
+
+**The staff menus after Wave 6 (26 Sep 2026, W6-R; w6-staff-merges.md §4, BUILD-SPEC-W3-7 V9, V36).** Sixty-eight
+staff pages are twenty-four (23 in production), and every one is a rail entry — nothing is `paletteOnly` any more:
+the pages W6 merged are views (`?view=`, lib/nav/tabs.ts) and records are sheets (`?sheet=`), reached from the page's
+strip, its rows and ⌘K's view rows. Desk: Today · Transfers · Deals · Providers · Rates · Reports. Compliance: To do ·
+Members · Records. Admin: Health · Organisations · Rules · Audit · Test tools (dev only; 404 in production). Index:
+Today · Series · Inputs · Rules · Governance. Provider: Requests · Briefing · Your record. The Regulator is one page
+with five views and no rail of its own. Each entry keeps one distinct lucide icon inside its rail (V9). A view carries
+its own read rule (`QUERY_READ`, lib/auth/page-read.ts): a page opened with no `?view=` renders the first view the
+seat may read, an explicit view the seat may not read is refused like a page, and ⌘K offers only the views that admit
+the seat. **An entry that opens on the only view its seat reads is named by that view** (V36,
+`components/app/shell-data.ts` `itemLabel`): the officers read "Weekly review", ops_admin "Customer registers" under
+Desk and "Halts" under Compliance, compliance "People who can consent" under Desk — and that page draws no strip and
+takes the view's name as its h1. A seat that reads two views or more reads the entry's own word ("Reports",
+"Records"). Every old staff path answers 308 through `RETIRED` (54 staff rows; 99 in all), one hop, onto its view or
+its sheet.
+
+**The menus, held (Wave 7, 26 Sep 2026; w7-hold-line.md §8, plan §3.1).** `tests/perimeter/menu-budget.test.ts`
+holds the registries and `e2e/journeys/budgets.spec.ts` the drawn DOM:
+
+| Seat | Menu | ≤ | Headings |
+|---|---|---|---|
+| owner, seller (`signing_officer`) | Home · Commitments · Market · Prices · Spend | 5 | 0 |
+| admin, finops, finance, engineer, viewer | Home · Commitments · Prices · Spend | 4 | 0 |
+| buyer (`buyer_officer`) | Home · Market · Prices | 3 | 0 |
+| Personal or Just me (any seat above) | the seat's row without Commitments (its commitments are Home rows) | ≤ 4 | 0 |
+| desk, desk lead | Today · Transfers · Deals · Providers · Rates · Reports | 6 | 0 |
+| compliance, head of compliance | To do · Members · Records; under Desk, what their read rule opens | 3; ≤ 6 | 0 |
+| platform operations | Health · Organisations · Rules · Audit; under Desk and Compliance, what their read rule opens | 4; ≤ 6 | 0 |
+| officers | Weekly review; under Compliance, Halts | ≤ 6 | 0 |
+| index seats | Today · Series · Inputs · Rules · Governance | 5 | 0 |
+| provider seats | Requests · Briefing · Your record | 3 | 0 |
+| regulator | none (plan §4.6) | 0 | 0 |
+| Settings, Team and Departments | Company · People (the members) · Connections · Payments · Agreements · Security | 6 sections | – |
+| Settings, Just me | Company · People (invite only) · Connections · Payments · Agreements · Security | 6 sections | – |
+| Settings, Personal | Your details · Connections · Payments · Agreements · Security | 5 sections | – |
+| **Whole app** | 5 + 6 + 6 + 3 + 4 + 5 + 3 | **32** | **0** |
+
+Reports left the customer menu in Round 3 · Stage 2 (9 Oct 2026): the page stays and is reached from Spend's
+header, and Spend is lit while it is open. Prices (`routes.prices`, /series) joined after Market. The menu is the
+role's row filtered by the account's experience (`customerMenuOf`, `MENU_BY_EXPERIENCE` in lib/nav/customer.ts);
+Settings is the experience's row (`SECTIONS_BY_EXPERIENCE`, lib/settings/sections.ts).
+
+The regulator's rail draws no entry (Round 4 · Part 1, 11 Oct 2026, P42; debt register #72, closed): its one item,
+"Overview", is `paletteOnly` in `lib/nav/regulator.ts` — off the rail, still in ⌘K and still the area's entry — and the
+test's `MENU_DEBT` is empty, so the whole-app total stays 32 with the regulator's row at 0, as the table says.
+
+**The phone bottom bar (D1, founder, 11 Oct 2026).** The bar is the customer menu and is drawn only when the menu has
+one to five entries (`BOTTOM_BAR_MAX = 5`, `components/app/shell.tsx`) AND the page belongs to one of those entries, so
+exactly one entry is lit whenever a bar is drawn; on a menu root the lit entry and the page's h1 are the same words.
+On any other customer page — Settings, the account pages, a page outside this seat's menu — no bar is drawn, and the
+sticky header's back link (`data-shell-back`) is the way back, as on an iOS detail screen. The shell sets
+`--bottom-bar-h` (3.5rem drawn, 0 not) on its column, which a docked page action reads to clear the bar or the safe
+area. A customer page at 390 with neither a bar nor a back link is a dead end, and the budget harness says so
+(`e2e/fixtures/measure.ts`, "a dead end"). Held by `e2e/journeys/budgets.spec.ts` (the bar rule: ≤ 5, exactly one
+current, when drawn) and `a11y.spec.ts` (390 `/settings` as owner: no bar, back link visible, axe clean).
+
+**The shell's header is outside `<main>` (Round 4 · Part 1, lane A).** The sticky header (`data-shell-chrome`: back link,
+bell, Search), the impersonation strip and `<main id="main">` (the `SidebarInset`) are siblings in the shell's column
+(`data-shell-column`), never parent and child: a page's budget is measured inside `<main>`, and the chrome is not the
+page's. The measure fails a page whose chrome is inside it ("the shell chrome is inside <main>").
+
+The bullets below predate Wave 2; for a customer seat the paragraphs above replace them, and for staff, index and
+provider seats the Wave 6 paragraph does.
+
+- The left rail holds at most six items per area, no group headings needed at that size.
+- Register rail: Home, Commitments, Risk, Prices, Reports, Sources.
+  - Risk holds stranding, expiry timeline and alerts as tabs.
+  - Prices holds effective price and consumption as tabs.
+  - Commitments holds committed position, lease accounting and cost attribution as tabs.
+  - Sources holds sources and CSV upload.
+- Setup, Organisation, Members, Roles, Security, Billing, Payout and Audit trail move to
+  one Settings page reached from the account menu, laid out with the accordion sidebar.
+- Component gallery is not in production navigation. Gate it behind a dev flag.
+- Below 768px the rail becomes a bottom bar with the same items.
+- Existing routes keep working. Moved pages keep their URLs or redirect; update
+  `lib/routes.ts`, `shell-data.ts` and `e2e/routes.ts` together.
+
+## 5 · Components
+
+Build from these, installed from 21st.dev into `components/ui/**`. Do not hand-roll an
+equivalent when one of these fits.
+
+| use | component |
+|---|---|
+| app shell, overall look | `efferd/efferd-dashboard-2` |
+| stat cards | `uilayout.contact/advanced-stats`, `felipemenezes098/card-05` |
+| deltas | `serafimcloud/badge-delta` (solid) |
+| primary chart | `reaviz/area-chart-1` |
+| share breakdown | `LegionWebDev/pie-chart` |
+| item cards (commitments, listings) | `ravikatiyar162/card-9`, `kristen17/course-design-cards` |
+| audit trail | `corr/audit-log` |
+| settings | `cnippet-dev/settings-sidebar-accordion` |
+| icon rail | `rayimanoj8/whatsapp-sidebar` |
+| mobile nav | `arunachalam/bottom-nav-bar` |
+| forms | `cnippet-dev/v-form-8` |
+| sign-in | `jahed/auth-ui` |
+| welcome and tour frame | 21st.dev onboarding set |
+| public landing hero and its first scroll | hand-written `<HeroScene>` (`components/landing/hero-scene.tsx`; the morph in `components/landing/use-scroll-progress.ts` and app/globals.css `.landing-hero`; since 16 Oct 2026, part 1e — catalog searched, part 1e first-scroll records; ~~`youcefbnm/hero-gallery-scroll-animation` #1849~~ installed 16 Oct, retired the same day: its whole-layer scale read as a slide transition, the file deleted; `felipemenezes098/hero-05` #19075 before both, on disk unused, see the part 1c records) |
+| landing hero headline (letters light up) | hand-written `<LitLetters>` (`components/landing/lit-letters.tsx`; since 16 Oct 2026 — catalog searched, part 1c records; `ibelick/text-roll` #56 before it, on disk unused) |
+| landing hero figure (the price index as a full-bleed candlestick chart drawn stick by stick) | hand-written `<IndexChart>` (`components/landing/index-chart.tsx`, one canvas, geometry in `lib/landing/chart-geometry.ts`; candlesticks since 16 Oct 2026, part 1e — catalog searched, part 1e chart records; since 17 Oct 2026, part 1g, the stage's backdrop and no red candle — part 1g records; the same file drew part 1d's bars grown from the Open mark before it, the same day — part 1d records; ~~`unlumen/matrix` #24868~~ the same morning, deleted for lagging the first scroll; `ruixen.ui/tilted-grid-hero` #36749 the hero band before both, on disk unused) |
+| landing "How a transfer works" (four steps pinned, a product frame that changes state as you scroll) | hand-written `<HowScene>` (`components/landing/how-scene.tsx`; the step in `components/landing/use-section-progress.ts`, the data in `components/landing/how-steps.ts`, the entrance in `components/landing/lit-on-view.tsx`, the rules in app/globals.css `.landing-how`; the four rebuilt screens are `components/landing/how-frames/*`, lane L-FRAMES; since 17 Oct 2026, part 2 — catalog searched, part 2 records; the screens recomposed to fill a larger frame the same day, part 2b records; ~~`danielpetho/stacking-cards` #25275~~ installed 10 Oct 2026, retired 17 Oct 2026: cards pinned and scaled on `motion`, no frame, the file deleted — see the Round 3 · Stage 10 records) |
+| landing "Who it is for" (three readers, each its own shape, composition and animation: a phone right of the words, a desk below them, a letter left of them; one outline door a reader) | hand-written `<WhoFor>` (`components/landing/who-for.tsx`; the three shapes are `components/landing/who-frames/{people,teams,providers}.tsx` — the phone, the desk, the letter — from the how-frames pieces, `components/landing/how-frames/parts.tsx`; the doors the stock outline `Button` as how-scene.tsx draws it; the entrance in `components/landing/lit-on-view.tsx` and app/globals.css `.landing-rise`, the three animations beside it; redesigned 17 Oct 2026, part 3b records — catalog searched again for a device shell and a letter sheet, nothing fits; rebuilt the same day, part 3 records; the Round 3 · Stage 10 three-column version before it, hand-written too) |
+| weekly activity with money (the `?sheet=activity` sheet, v4.2 §9.3) | `eugeneshilow/stacked-activity` (#29474, vizcn) |
+| session-wide strip (impersonation) | `serafimcloud/banner` (#355) |
+| state chip (by group, ADR-0010 §7) | shadcn `Badge`, `secondary` variant — already installed (`components/ui/badge.tsx`) |
+
+- **Hand-written on purpose: the four rebuilt product screens (`components/landing/how-frames/*.tsx`, lane L-FRAMES, 17 Oct 2026).** CATALOG SEARCH (17 Oct 2026, `mcp__plugin_21st_21st__search`) for the four screens: "checkout payment sheet order summary pay button" — #7477 Payment Summary (animated card), #25322 / #25091 payment card forms (card number, expiry and CVC inputs: real inputs, card digits), #36084 Checkout Summary (pulled: its own Intl formatter where fmt-v0 is the only one, money as integer minor units in JS numbers where rule 3 wants Decimal, its own surface / radius tokens and an enter-fade motion helper, a `border-t` rule over the total, `text-sm` / `text-xs`), #29356 Order Summary Separator (pulled: hard-coded copy and figures, `text-sm`, a `text-success` hue on a row, a Radix Separator), #7053 Checkout Form (inputs and a Place Order button), #7478 payment selector (radio controls, motion), #7498 (avatar stack, a clickable sub-section), #28473 invoice table (status badges, download buttons, more than three columns); "sell order form price per unit total" — #19887 Price (its own Intl formatting), #24942 add-on selector (checkboxes and a live total), #28324 price range input group (bordered inputs), #27098 / #28176 pricing sliders, #3034 / #6261 pricing plan grids, #25094 invoice builder (dialogs); "document approval signed letter approve" — #23595 / #26580 / #23792 approval cards (an agent's question, radio options, controls), #26945 Signature Pad (a drawing canvas), #12387 / #12362 / #12373 agent tool cards, #26522 / #8888 approve-reject button pairs (real buttons, icon motion), #24840 a requests dropdown; "payout received balance card paid status" — #5214 / #29187 wallet cards (card art, swipe), #7633 Withdrawal Card (an account selector with a layout animation), #25160 / #25169 payments tables (coloured status badges), #2514 Card Status List (framer-motion), #25174 billing card (a progress bar), #7759 shipment card; "app screen mockup inside device frame static product UI" — #29339 iPad, #6474 / #1542 iPhone mockups (an SVG device chassis wider than 120 px: a second image, and the frame is L-HOW's dark fill), #23322 / #23323 device mockups (a chat UI), #20020 phone carousel (controls, autoplay), #24478 hero with device mockups, #31173 screenshot capture (motion), #9679 spatial showcase (framer-motion). Each is a live form, a control, a coloured badge, motion or a device drawing, where a frame here is a still picture of OUR screen in the product's own words and figures. Nothing fits without edits that would be the whole file, so the screens are hand-written from house type roles and the figure family (parts.tsx). (Recorded here by the orchestrator from the file's header comment, as the rule asks.)
+
+An action that destroys goes through `<ConfirmSubmit>`; its confirming submit is the stock
+`default` Button, and house code never renders the stock `destructive` variant (its label is
+3.99:1 in light — debt #41, closed 24 Sep 2026). The red lives in the trigger's words, the
+mark beside the question and the words. Since Wave 1 (AM-W1-5) the trigger is a stock
+`outline` Button — a neutral edge, red only as a critical trigger's ink — and so is the
+remedy under a `<Refusal>`: no house control keeps a red edge.
+
+**One empty state** (DESIGN-DIRECTION §0.14, AM-W1-9): the house `<EmptyState>` — one
+sentence and at most one stock `outline` button. The stock `Empty` family is not used in
+house code (its icon tile and its link underline are both on the never list);
+`tests/perimeter/quiet-pass.test.ts` fails on an import of `@/components/ui/empty`.
+
+**A refusal is one sentence and a Details fold** (`<Refusal>`, Wave 1): what happened and who
+can act, then the one remedy; the reason code, the rule and the audit id sit in a closed
+native `<details>` named "Details".
+
+**Fact rows are `<KeyValueList>`** (`components/app/key-value-list.tsx`, from #25162; the old
+`components/index/key-value-list.tsx` re-exports it): the key in the `.label` register
+(13/500 muted, sentence case), a 12rem key column, values that never truncate, no hover.
+
+**Install them UNMODIFIED (founder decision, 19 Sep 2026 — this replaces the list of
+adaptations that stood here).** Markup, classes, spacing, radius, type sizes and motion stay
+exactly as the author shipped them. The look now comes from these components, not from us,
+and a component only brings a look if it is allowed to keep it. `app/tokens.css` is deleted
+and `scripts/debrand-ui.ts` — which repainted every install into the house palette — is
+deleted with it. The theme is shadcn's stock `neutral`, light and dark (`CLAUDE.md` rule 6,
+`docs/adr/0006-stock-theme.md`).
+
+The only edits allowed on install:
+
+- real data in, in place of the demo data
+- every string to `messages/**`, in both locales
+- every link through `@/i18n/navigation`, every path through `lib/routes.ts`
+- every number through `<Figure>` / `<Money>` / `<Rate>`, which now render as plain
+  inherited text in the foreground colour — no accent, no left bar — so they take the
+  component's own typography
+- every animation keeps a reduced-motion escape
+
+Amber (`--signal`) stays reserved for `transacted`. A component that uses amber
+decoratively is the one thing that must be changed, and only that.
+
+If a component cannot be used without breaking a gate, stop and say which gate and why. Do
+not silently fall back to a hand-built version.
+
+### Named deviations
+
+Every edit beyond the four above is listed here, with the founder's decision behind it.
+If it is not on this list it did not happen.
+
+| component | edit | why |
+|---|---|---|
+| `uilayout.contact/advanced-stats` | `dark:` variants added; series colour to `--chart-1` | shipped light-only (`bg-white`, `bg-zinc-*`, `#FCA070`) with no dark arm at all, and this app's default theme is dark — installed literally it is a white slab in a dark product. Founder, 20 Sep 2026. |
+| `reaviz/area-chart-1` | `ChartDataTypes` -> `ChartDataShape`; `.dark` -> `[data-theme="dark"]` | did not compile against reaviz 16, and keyed its dark arm on a stamp this app does not use, so that arm had never fired |
+| `reaviz/funnel-chart-big` | `ChartData` -> `ChartShallowDataShape<number>` | reaviz 16 does not export `ChartData`; its successor is a union an interface cannot extend. The component was deleted with debt register #27 (Round 4 · Part 2); the row stays as the record |
+| `isaiahbjork/animated-dashboard-card` | `: Variants` on two motion objects | framer-motion 13 narrowed `ease`/`type` to literal unions |
+| `kinfe123/jelly-animated-hero` | not used; kept for reference | its CDN image and remote MP4 are blocked outright by our CSP, so it cannot render here at all |
+| `eugeneshilow/stacked-activity` (#29474) | E1–E2 · `StackSegment.display?: ReactNode[]`; the legend's value is `display[i]` when given, else the author's `fmt` | rule 1: its `fmt` is a `toFixed` on a float, and the legend must print the week's count and each currency's value (or the withheld words) through `<Rate>`/`<Money>`. 23 Sep 2026, v4.3 CHART lane |
+| `eugeneshilow/stacked-activity` (#29474) | E3–E4, E7–E8 · `MONTHS`/`fmtDay`/`fmtTick` removed; `dayLabels` and `tickLabels` props, pre-formatted, aligned with `days` | hard-coded English month names in a bilingual product; the dates arrive through fmt-v0 `dateOnly`, identical in EN and TR, and the legend's heading from messages (`market-common.activity.weekOf`) |
+| `eugeneshilow/stacked-activity` (#29474) | E4, E6 · `yTick` prop; the y tick is `yTick(t)` (was `{t}{unit}`) | rule 1: a tick is a count, printed by fmt-v0 `count()`; a fractional tick (a step of 0.25 when the busiest week is one transfer) is left unlabelled by the wrapper rather than printed as a fraction of a transfer |
+| `eugeneshilow/stacked-activity` (#29474) | E4–E5 · `ariaLabel` prop; the svg's `aria-label` is `ariaLabel` (was the segment labels joined with " + ") | strings to messages: the chart's name is `market-common.chart.svgTitle`. `partialNote` and `note` were already props and come from messages (`chart.partialWeek`; `activity.rule` or `activity.allWithheld`) |
+| `eugeneshilow/stacked-activity` (#29474) | NOT edited: its `var(--vz-*)` colours and light hex fallbacks | the wrapper `components/app/activity-chart.tsx` sets the seven `--vz-*` properties to neutral theme tokens on its own element (dark mode follows the theme) and carries `.catalog` (ADR-0007). The one segment's colour is `identityVar(instrument)` — data marks only (ADR-0010). Why it lives in a sheet and not in the chart region: its 960×360 viewBox and 380px plot floor beside a 220px legend cannot fit the ~345×190 `overflow-hidden` region without clipping (the fold gate) |
+| `felipemenezes098/hero-05` #19075 — `components/ui/hero-05-utils/cta.tsx` | C1 · the link branch's `<a target="_blank" rel="noopener noreferrer">` is the locale `Link` from `@/i18n/navigation`, and its sr-only "(opens in new tab)" goes with the new tab; C2 · `CtaProps.data` (`data-*` attributes) spread onto that `Link`; C3 · `CtaProps.className?: string`, merged last into that `Link`'s classes (`cn(ctaVariants({ invert }), className, cta.className)`), and `components/landing/hero.tsx` passes `h-11` and nothing else. **C3 amended, Round 4 · Part 1 (D4, founder, 11 Oct 2026): the call site passes `h-11 rounded-lg`** — the control radius every CTA carries (§11), merged over the catalog's `rounded-full` by the same `cn`; `cta.tsx` is untouched by the amendment, and the closing door stays an outline `h-11 rounded-lg` button | C1 is the allowed edit "every link through `@/i18n/navigation`" (rule 11): a same-site door that opened a new tab and bypassed the locale. C2 is the badge-delta precedent (`data-delta`): the landing's Request access must carry the page contract's `data-landing-cta` and the Button's `data-slot="button"` / `data-variant="default"` that the budget harness and e2e/journeys/landing.spec.ts count filled buttons by — `<Cta>` renders `buttonVariants` on a bare anchor, not the stock `Button`, so it has neither. C2 is load-bearing for the budgets gate: `e2e/fixtures/measure.ts` counts filled buttons by `[data-slot="button"][data-variant="default"]`, so without it the hero's Request access is not counted as the first screen's one filled button. C3 is the plan's "targets ≥ 44 px": the catalog's largest size, `lg`, is the stock Button's `h-9` (36 px); the call site's `h-11` wins over it through `cn`'s merge, and every other class the catalog ships stays. C2 and C3: landing plan §4, approved 10 Oct 2026; orchestrator decision 10 Oct 2026. The catalog's classes and sizes, and the button branch, untouched. Round 3 · Stage 10, 10 Oct 2026 (lane A) |
+| ~~`kevingirelli/marquee` #35200 — `components/ui/marquee.tsx`~~ **(retired 17 Oct 2026, part 4: the band is gone; the hero's bento shows the published index; the file is deleted)** | ~~C4 · the root's `data-direction={direction}` renamed `data-marquee-direction={direction}`; it is the file's only read or write of that attribute (no CSS selector keys on it)~~ | **Struck, not removed: the record stays.** `kevingirelli/marquee` #35200 was installed on 10 Oct 2026 (Round 3 · Stage 10) for the landing's published band and left with it on 17 Oct 2026 (part 4; lane L4-BAND): the strip of today's values after the who section repeated what the hero's bento (the index tile, its value and its day) and the header's Prices link already say. `components/ui/marquee.tsx` and `components/ui/marquee-utils/use-in-view.ts` are deleted, so C4 no longer applies to any file on disk. `components/ui/marquee-utils/use-media-query.ts` stays: the hero and how scenes import it (the folder keeps its name). The row as it stood: ~~ADR-0008 reserves `data-direction` for the sign of a delta (`up`/`down`/`flat`, `lib/fmt/direction.ts`), and the smoke gate's `directionFindings` (`e2e/fixtures/figures.ts`) refuses any other value, so the landing band's `data-direction="left"` failed `home · /` in EN and TR. The smoke test is not widened. Smoke gate ADR-0008; orchestrator decision 10 Oct 2026. The props, the `direction` prop's values, the classes and the behaviour untouched. Round 3 · gate fixes, 10 Oct 2026 (lane B)~~ |
+| `felipemenezes098/hero-05` #19075 — `components/ui/hero-05.tsx` | C5 · `Hero05Props.title: string` → `title: React.ReactNode` (line 13), and nothing else: the `<h1>`, its classes, its `<Balancer>` and the `title && …` guard are as shipped | the rolling headline must be the page's h1 inside the catalog hero: `components/landing/hero.tsx` passes `title={<HeroTitle text={lede} />}` (`ibelick/text-roll` #56, one no-wrap group a word), so the h1 keeps hero-05's type, place and balance, and its accessible name is still `landing.lede` exactly — TextRoll's letters are `aria-hidden` and its `sr-only` copy carries each word (`tests/unit/landing/hero-title.test.ts`). A string-only `title` would force a second, hand-written h1 beside the catalog's. The landing rebuild, Part 1 (orchestrator brief, 14 Oct 2026; lane L1-HERO). The file's other lines untouched: a diff against the Round 3 install is this one line |
+| ~~`unlumen/matrix` #24868 — `components/ui/matrix.tsx`~~ **(retired 16 Oct 2026, part 1d: the file is deleted)** | ~~C6 · a trailing `// lint-enums-allow: a wave's phase, not a provider's (C6, docs/ui-rules.md §5)` on lines 277, 332 and 336, and nothing else: no token of code changes~~ | **Struck, not removed: the record stays.** `unlumen/matrix` #24868 was installed on 16 Oct 2026 (part 1c) and replaced the same day by the hand-written canvas chart (`components/landing/index-chart.tsx`, the part 1d records below): its 2,220 SVG elements and 92 blur filters in the hero lagged the first scroll (work/landing/perf/before-matrix.json). `components/ui/matrix.tsx` is deleted, so C6 no longer applies to any file on disk. The row as it stood: ~~the enum gate (`scripts/lint-enums.ts`, tests/perimeter/inv-13-three-enums.test.ts; CLAUDE.md rule 5, "never the bare word phase") reads `components/ui/**` and failed on the catalog's own `pulse` and `wave` presets, whose loop variable is `phase` (`const phase = (frame / 16) * Math.PI * 2` and its uses, four hits). The gate's own escape is a `lint-enums-allow` marker on the line or the line above, so the presets keep their code byte for byte and the gate is not widened; the landing uses neither preset. Precedent C4 (an edit that only clears a gate, behaviour untouched). The landing rebuild, part 1c (16 Oct 2026; lane L-HERO). A diff against the payload is these three comments~~ |
+| `serafimcloud/badge-delta` | compound variants → `text-up`/`text-down`/`text-flat`; `solid`/`solidOutline` tint is a 10% `color-mix` of the same ink; `neutral` paints no surface (no `bg-muted`); root span gains a hard-coded `data-delta` | founder decision 4, 22 Sep 2026 (ADR-0008): direction carries colour. The author's raw `emerald-`/`red-`/`gray-` scales are palette hues `lint:tokens` bans in house code. 10%, not 18%: 18% over white leaves up at 4.26:1 and down at 4.32:1; `--flat` on `bg-muted` is 4.34:1 — all measured in `tests/unit/lib/contrast.test.ts`, which reads the tints out of the file. `data-delta` is the anchor the e2e direction gate scopes colour to. Replaces the unrecorded 18 Sep repoint the file's header used to claim |
+| shadcn `toggle` / `toggle-group` (`components/ui/toggle.tsx`) | the on state is `bg-primary text-primary-foreground` (hover included), was `bg-muted` / `aria-pressed:bg-muted` | founder, walk loop 2 (10 Oct 2026): selection is a solid neutral fill, never "a faint grey"; the radio, checkbox and switch already take `bg-primary`. The primitive carries it, so every toggle group in the app (the terms flow's Yes / No, the Sell screen's chips) gets it. |
+
+### What is actually installed
+
+The table above lists what the founder chose. On disk, as of 20 Sep 2026:
+`efferd-dashboard-2`, `advanced-stats`, `card-05`, `area-chart-1`, `badge-delta`,
+`funnel-chart-big`, `animated-dashboard-card`, `card-9`, `jelly-animated-hero`; since
+23 Sep 2026 also `stacked-activity` (#29474, `components/ui/stacked-activity.tsx`, pulled
+through the MCP and written verbatim, its edits above), and `serafimcloud/banner` (demo #355,
+component 1168, `components/ui/banner.tsx`, pulled through the MCP and written verbatim, **no
+edits** — so no row under "Named deviations"). The impersonation strip uses its `border`
+variant, the only one that sets no background, and passes `bg-foreground text-background`
+through its own `className`; the `dark` class in its `muted` variant is inert here and unused.
+
+**The state chip, searched 23 Sep 2026 (rule 16, before any UI).** 21st.dev, query "status badge
+state chip": `hero_ui/heroui-chip` (#13844), `motiondotdev/motion-multi-state-badge` (#24966),
+`arihantcodes_1f7b8c4d/status-badge` (#4869), `diceui/status` (#25393),
+`serafimcloud/status-badge` (#521), `sean0205/badge-2` (#3558), `prebuiltui/badge-tag` (#6960),
+`coss.com/coss-badge` (#11356), `ai2/badges-styled` (#29986), `isaiahbjork/primitive-badge`
+(#27366), `serafimcloud/badge-delta` (#513, installed — direction only), `hero_ui/heroui-badge`
+(#13824). **Kept the installed shadcn `Badge`; nothing new installed.** Read before rejecting:
+`diceui/status` draws each status as a tinted pill with a hued border (`border-green-500/20`,
+`border-destructive/20` …) and a pinging dot — palette hues `lint:tokens` bans, and a coloured
+edge (§9); `coss-badge` is a second badge primitive on Base UI (`useRender`) whose semantic
+variants read `--success` / `--info` / `--warning` tokens this theme does not have;
+`serafimcloud/status-badge` is a two-label bordered pill whose icons are `emerald-`/`red-`
+palette classes (Tremor tokens, `@remixicon/react`). By description: `ai2/badges-styled` is
+gradient fills, glows and gradient outlines (the look the founder called AI slop);
+`heroui-chip` brings HeroUI; the motion badges animate a fixed success / error set. None gives
+four groups by fill and ink without a coloured edge, and the founder's B6 asked for "filled
+subtle badges" — which the stock `secondary` Badge painted through its own `style` prop is, with
+`components/ui/badge.tsx` untouched.
+
+**Not installed, though listed above:** `LegionWebDev/pie-chart`, `corr/audit-log`,
+`cnippet-dev/settings-sidebar-accordion`, `rayimanoj8/whatsapp-sidebar`,
+`arunachalam/bottom-nav-bar`, `cnippet-dev/v-form-8`, `jahed/auth-ui`,
+`kristen17/course-design-cards`. Do not write as though they are.
+
+**Installing needs a working key.** `~/.config/21st/auth.json` holds a login that the
+registry now answers 401 to, so `npx @21st-dev/cli add` fails. Until it is refreshed, a
+component arrives by asking the authenticated MCP for the registry payload and writing it
+to disk verbatim. Same bytes, more steps.
+
+Since 24 Sep 2026 also shadcn `item` and `empty`, found on 21st.dev as #8669 and #8625 but
+**not installed from those payloads**: `pnpm exec shadcn add item empty` (shadcn 4.21.0, no new
+dependency) wrote the shadcn registry's `radix-nova` files. They match
+`ui.shadcn.com/r/styles/radix-nova/{item,empty}.json` byte for byte apart from the CLI's own two
+transforms — the `Separator` import path is rewritten to `@/components/ui/separator`, and
+`cn-font-heading` is dropped from `EmptyTitle` because `globals.css` defines no
+`--font-heading`. The 21st payloads are the new-york style (an icon tile with a border and
+`bg-muted`, `p-4`, a `text-lg` Empty title, `@radix-ui/react-slot`); none of that is on disk.
+**No edits** since — used by the alerts inbox (`components/register/alert-inbox.tsx`, wrapper
+carries `.catalog`). Call-site classes only: `m-0` on `ItemDescription` / `EmptyDescription`
+(`.catalog p { margin: revert }` reverts to the browser's 1em, not Tailwind's 0) and
+`max-sm:basis-full max-sm:pl-[26px]` on `ItemActions` — radix-nova's icon media is a bare 16px
+glyph after the Item's 10px gap, so 26px puts the wrapped buttons under the sentence. Never put
+a link inside `ItemDescription` or `EmptyDescription` — both underline it.
+
+### Searched, and hand-written on purpose (24 Sep 2026)
+
+- **Links (`<InlineLink>`).** 21st.dev: #19261 Text Underline, #26016 Link Button, #15606
+  Animated Link, #1881 Animated Underline — every one draws an underline, which is banned.
+  House code: weight 500 + a trailing arrow + a neutral hover fill. A link that fills a whole
+  table cell is the row's own name and drops the arrow: `<InlineLink arrow={false}>`.
+- **URL tab strip (`<PageTabs>`).** #575, #7877, #4060 draw an underline; #26923 and #18325
+  are button tabs driven by component state (the URL is not the state), and #26923 carries a
+  hex focus border — a coloured edge. House code: the current tab is a solid fill.
+- **Alert inbox.** Searched "notification list", "alerts inbox", "activity feed", "task list
+  with actions", "triage queue", "issue list", "empty state all caught up", "grouped list
+  collapsible", "action required list", "incident alert list acknowledge". Chose #8669 and
+  #8625, the shadcn Item and Empty, and installed them from the shadcn registry in
+  `radix-nova` through the shadcn CLI, not from the 21st payloads (above); composition after
+  #28284 and #29394; rejected #19367 (Base UI Button, remixicon), #27135 (a 3px tab rail,
+  unread dots, palette hues), #8245 (hover underline, unread dot), #28857 (a red ring edge),
+  #28483 (type tag per row, hard-coded times). The folds are native `<details>`: they open
+  with JavaScript off, which Radix Collapsible's closed content does not.
+- **The destructive confirm.** Searched "destructive confirm button delete confirmation":
+  an underline animation, hold-to-confirm gestures that need JavaScript, and portalled
+  dialogs that break the in-form submit. Kept the stock `Button`, `default` variant.
+- **Fold (`components/app/fold.tsx`, Wave 1, BUILD-SPEC R12).** Searched 14029, 1660, 25016,
+  25011, 19706, 24849, 9016, 6437: every one an animated client disclosure. The installed
+  `components/ui/collapsible.tsx` (Radix) needs JavaScript and unmounts closed content, and a
+  hash, an id or a refusal code must stay in the server HTML and the accessibility tree (the
+  smoke regex; rule 3). House code: a thin wrapper over native `<details>/<summary>`, `name` →
+  `data-fold`, an optional `hint` in muted words; theme tokens only, no border colour, the house
+  focus outline.
+- **The Simple chart text layer (`components/charts/axis.tsx`, Wave 1, AM-W1-2).** Recorded in
+  DESIGN-DIRECTION §7 (#28470 and #29532 as patterns only). The marks stay SVG, stretched with
+  `preserveAspectRatio="none"` and `non-scaling-stroke`; every word is HTML at 12px sans — at
+  most five x ticks, dropped rather than overlapped (container query), row labels that wrap and
+  are never clipped, and a visually hidden data table. `<AreaChart>` is the house line now, not
+  recharts (gradient fills are on the never list). A chart draws only with six observations or
+  more that vary (`lib/ui/observations.ts`).
+- **"early estimate" (`components/figure/early-estimate.tsx`, Wave 1, R9).** The stock
+  `Popover` (`components/ui/popover.tsx`) behind a real `<button>` whose face is the words at
+  weight 500 — no underline, no dotted underline, no ⓘ.
+
+### Wave 2 records (25 Sep 2026, the closing gate)
+
+Every Wave 2 lane searched the catalog first; nothing below was newly installed, and each hand-written piece is
+glue over stock parts (`components/ui/**` unedited). The ids and the gate each rejected one would break:
+
+- **Authority controls (W2-L1, `components/auth/authority-toggle.tsx`; AM-W2-16).** #24436 colours the state
+  and draws bordered rows (a coloured edge); #28871 ships its own design system; #24929 paints scopes as coloured
+  badges; #24862 puts avatars beside names; #25151 is a bulk-action table. House: the saved state in words, one
+  "Turn on… / Turn off…" `Button`, one open `ConfirmSubmit` at a time.
+- **Home and the bell (W2-L2, `components/app/work-{item,list,rows}.tsx`).** The stock `Item` (#8669) in the row
+  anatomy of #28284 "Item Action List" (title, one sentence, one action). Rejected: #28596 and #28573 (a card per
+  row), #27135 (nested interactive rows, amber on a kind, wall-clock times), #29964 (a destructive count badge),
+  #1697; #248 is the stock `Button`. The zero state ("Nothing needs you.") is hand-written.
+- **The Market by role (W2-L3).** `components/app/market-layout.tsx`: no catalog layout keeps named regions sized
+  by their content with an inner scroll (scroll areas, split panes, parallax grids searched) — flexbox and a
+  hairline. `components/app/instrument-select.tsx`: the markup of #25123 "Select With Description Items",
+  COPIED (its payload would overwrite `components/ui/select.tsx`). `components/app/more-menu.tsx`: the pattern of
+  #23696 / #23699 (a ghost `icon-sm` trigger) over the stock `DropdownMenu`.
+- **Sell in three screens (W2-L4).** `components/app/checklist.tsx`: #29294, #24947, #29505, #30552, #8459,
+  #23569, #28423, #24989 strike through done items, draw progress bars or animated ticks, or offer "accept all".
+  `components/app/stepper.tsx` `variant="inline"`: #3733, #772, #29815, #24864, #6095, #19143, #28558 draw
+  numbered circles, check glyphs or coloured lines. `components/market/sell-flow.tsx`: "price input fee
+  breakdown" (#27098, #26309, #7539, #6261, #28176) returns pricing sections with sliders, receipts and mono
+  ledgers, none a fee line under an input.
+- **The sheets and Buy (W2-L5).** Documents list: #22187, #22164, #25160, #28327 draw coloured status badges or
+  row and bulk actions. Progress line (`components/transfers/progress-line.tsx`): #7710, #8205, #8597 draw
+  coloured connectors or animation — the house line is words, the current station the solid fill, an 8 px grey
+  connector (`no-underlines` `LINE_ALLOWANCES`). Disclosures: #14029, #19706, #25011, as under R12 (the house
+  `<Fold>`).
+- **The terms check (W2-L6, `components/compliance/terms-check-{sheet,decision}.tsx`,
+  `components/register/ask-us-to-check.tsx`).** #28857 uses framer-motion, sub-12px type and bulk approve;
+  #23595 / #23792 are an AI agent's approval cards; #7913 swaps in ✅/❌ glyphs. Composed from the stock
+  `Sheet`, `Button`, `Select` and the house `ConfirmSubmit`.
+- **Admission and personal accounts (W2-L7).** The "A company, or just me?" chooser
+  (`components/auth/signup-form.tsx`) is the pattern of #28339 "Radio Group in Card with Separators", COPIED (its
+  payload would overwrite `components/ui/{radio-group,card,label,separator}.tsx`); the selected row takes the
+  house selection fill. The consent-then-video step (`components/auth/video-check-form.tsx`): #24989 keeps the
+  submit disabled until every box is ticked (a disabled submit is on the never list), #8255 is a virtual ID card
+  with motion and a PIN input, #661 / #11451 underline a linked phrase. The person's details
+  (`components/auth/personal-forms.tsx`): the searches returned sign-up sections with social buttons and split
+  panels.
+- **The buyer's confirmation (W2-L8, `components/transfers/{buyer-confirm-act,decline-transfer-form}.tsx`,
+  `components/auth/buyer-confirmation-control.tsx`).** #24958 and #24913 overwrite `components/ui/**` (and #24958
+  confirms with a toast, #24913 is pre-ticked); #661 / #8999 underline a linked phrase; #4506 is scroll-to-accept;
+  #28284 and #28573 are this row's pattern, composed from stock anatomy; #29860 is the switch AM-W2-16 rules out;
+  #28277 / #26651 duplicate the stock dialog. The act is the house X1 shape (words, signing-as line, `ActTick`,
+  a button that is never disabled).
+- **Support people search (Lane F, `app/[locale]/(staff)/admin/users/page.tsx`).** #22169, #4798, #16937, #7460,
+  #1660 are client-side or animated tables, or a modal that takes the submit out of its form. House: the
+  `DataTable` rows with one "Open" `<Fold>` each.
+
+### Batch 1 records (26 Sep 2026, B1-R; w3-register.md §6.4, w4-settings-front.md §10)
+
+Searched through the MCP before anything was written; no AI generation; nothing newly installed. What each
+search returned, and the gate each rejected result would break:
+
+- **A term's citation (W3, `components/register/term-cite.tsx`).** #19314, #23585 (already the house `Cite`'s
+  source), #15585, #23791, #29355, #17211, #1582 / #23679: every citation result is an AI-answer source card
+  (favicons, numbered chips, hover reveal); #15585 was rejected on 24 Sep (blue edges, amber); #17211 draws an
+  accent left border (a coloured edge). Hand-written over the stock `Popover`.
+- **Grouped rows (W3, `DataTable` `rowDepth` / `stackBelow`).** #22169 (overwrites `button` and `table`, collapses
+  leaves), #103, #4798, #16937, #18310, #10379, #2646: expandable trees or second primitive sets. The house
+  `DataTable` gained the rows (B1-C0, V24).
+- **"Email me weekly" (W3, `components/register/digest-switch.tsx`).** #26523 Notification Settings Field, pulled
+  and read: PATTERN ONLY (title, description, `Switch`); its payload ships old `checkbox`, `label`, `switch` and a
+  `field` primitive we do not have, so installing it would overwrite `components/ui/**` (rule 16).
+- **Commitments' monthly bars (W3).** #29223, #2395, #30660, #2341 / #2342, #10118, #29218: tooltips-as-legend,
+  trend badges, gradients or motion; #29474 (installed as `stacked-activity`) describes a live day. The house
+  `StackedBars`.
+- **Generate ▾ (W3, `components/register/generate-menu.tsx`).** #23636 (rejected 24 Sep), #389, #11568, #3918
+  (a split button: two targets on one filled control), #24949, #15397, #7185. The stock `DropdownMenu` and
+  `Button` (the MoreMenu composition).
+- **The Order Form dropzone (W3, `components/register/order-form-drop.tsx`).** #19201 kept, COPIED (its payload
+  overwrites `components/ui/button.tsx`); #21308's animated border beam and #31348's high-contrast zone are motion
+  and edge slop. It posts to the authenticated upload handler, never a Server Action (V4).
+- **The date field (W3, `components/app/date-field.tsx`).** The stock `shadcn add calendar` was NOT installed: it
+  brings `react-day-picker` (not in the lockfile) and would overwrite `components/ui/{button,label,popover}.tsx`.
+  V24's stop rule: the native `<input type="date">` behind the same props.
+- **The Settings page (W4, `components/settings/settings-layout.tsx`).** #28366 Settings Sidebar Layout, pulled and
+  read: LAYOUT ONLY (a 13 rem list beside the content). As code it nests a second `SidebarProvider`, wraps
+  everything in a `Card`, draws an avatar tile and icons beside each entry, and its payload overwrites `button`,
+  `card`, `input`, `sheet`, `sidebar`. #24875 is an accordion; #28358 a card per tab.
+- **Settings rows (W4, `components/settings/settings-row.tsx`).** #28284's row anatomy, already adopted; #28573 /
+  #28596 draw a card per row.
+- **People (W4, `components/settings/members-table.tsx`).** #25166 Members Table Block, pulled and read: COLUMN SET
+  ONLY. As code: a `bg-muted` header tray, avatars and role icons beside names, ISO dates, and a payload that
+  overwrites `button`, `table`, `avatar`. #26144 (coloured role badges, uppercase "PENDING"), #25151 (bulk
+  actions), #22189 (coloured status badges) rejected.
+- **Connect a billing source (W4, the connect sheet).** #22082 Integrations 02, pulled and read: rejected — a
+  bordered card per row, favicons from a third-party host (rule 8), an `emerald-600` badge, `shadow-lg`; #28170
+  success toasts. A list of provider NAMES over stock parts.
+- **The level choice (W4, the verify sheet).** #28339's pattern, already copied by W2-L7; #29190 (tone colours, an
+  animated dot) and #28337 / #10156 / #28351 (price cards) rejected.
+- **Was / Now (W4, the payout change).** #12387 (diff cards with +/- colours), #24840 (bulk approve), #24862 (avatar
+  stacks): nothing fits. `KeyValueList` rows (X2).
+- **The site footer (W4, `components/app/site-footer.tsx`).** #26908 reads `new Date()` for its year (rule 4) and
+  sets 11 px uppercase tracked mono labels; #5952, #21474, #2223, #26006, #7264, #29772, #28291 are multi-column
+  marketing footers. About fifteen hand-written lines.
+- **Discard this draft (B1-R, `components/market/sell-flow.tsx` `DiscardDraft`; SEC2-038).** No search: it is the
+  house `ConfirmSubmit` over the stock `Button`, the same composition as the exits panel's Withdraw.
+
+### Wave 5 records (26 Sep 2026, the W5 closing gate; w5-staff-lists.md §12)
+
+Searched through the MCP; nothing installed; no AI generation. The design's own five searches (A5 §12), then what
+each lane searched before it hand-composed:
+
+- **The area switch (W5-L1, `components/staff/area-select.tsx`).** #4511 Workspaces (efferd), pulled and read:
+  rejected — an avatar beside every name, a ✓ on the current one (a glyph as state), and a payload that overwrites
+  `components/ui/{button,avatar,popover}.tsx`. #1178 Root Toggle (glass), #29811 (a role picker) and #8252 (animates)
+  rejected by description. The stock `Select`.
+- **Previous / Next (W5-L1, `components/staff/sheet-stepper.tsx`).** #25103 Numberless Pagination, PATTERN ONLY: two
+  joined buttons with words. Not installed — its payload writes `pagination.tsx` and an old `button.tsx`, uses
+  `<a href>` (we route through `@/i18n/navigation`), and hides the words below `sm` (we keep them). #23541 animates a
+  thumb; #1581, #25126, #28300 number pages.
+- **"Halt…" (W5-L3, `compliance/_sheets/halt-new.tsx`, `components/compliance/halt-new-form.tsx`).** #24884
+  slide-to-confirm and #24092 an industrial switch (gesture and motion controls, banned); #25081 disables its submit
+  until a phrase is typed (banned); #2364 / #2363 are display cards. Hand-composed from the stock `RadioGroup`,
+  `Select`, `Textarea` and the house `ConfirmSubmit`.
+- **Was / Now (W5-L1, `components/staff/four-eyes-review.tsx`).** #23595, #23792, #26580, #12387, #12374 are AI-agent
+  approval cards; #20077 has an undo grace period on send (banned on legal acts); #26826 is a marketing before/after
+  with strikethroughs. The installed `KeyValueList` (#25162), Was and Now as two rows.
+- **Health (W5-L4, `/admin`).** #5693 (green and red bars, own primitives) and #25394 (a pulsing dot) rejected again;
+  #26906 colour-coded uptime bars; #29369 a refresh widget; #31659 threshold-tinted meters. Health is the T1 list.
+- **The decided line (W5-L1, `components/staff/decided.tsx`).** #23623 and #336 are an icon, a title and a
+  description in a box for one sentence, with a check glyph beside words. One status line and the stock `Button` as
+  a link.
+- **Compliance item sheets (W5-L3, `compliance/_sheets/item.tsx`).** #12387, #23595, #23792 (AI-agent approval
+  cards), #24840 (bulk approve, the never list), #25011 / #14029 (disclosure groups the house `<Fold>` already is).
+- **Run a job (W5-L4, `admin/_components/run-job.tsx`).** #1575 and #11876 are the stock dropdown already installed;
+  #3918 Split Button pairs a primary action there is none of; #7913 swaps its label for ✅ / ❌ glyphs; #24884 is a
+  drag gesture. The stock `DropdownMenu`, then the house `ConfirmSubmit` in controlled mode.
+- **Return… on a proof pack (W5-L4, `index/_components/pack-return.tsx`).** #7913 and #24884 again; none takes a
+  reason. The stock `Button` and `Textarea` inside the house confirm.
+- **Consent or refuse (W5-L4, `components/provider/consent-forms.tsx`).** #26522 and #8888 are icon pairs with
+  micro-interactions; #24840 an avatar dropdown; none takes a reason. Stock `Button` and `Textarea`; "Refuse in
+  writing…" opens the reason in place, with what refusing does said above it.
+- **The decline reason on a sign-up (W5 closing gate, `components/compliance/waitlist-decision.tsx`; SECURITY-R2
+  SEC2-046, hand-off H-12).** #27907, #25148, #25080, #25072 are selects bound to react-hook-form or TanStack Form
+  (neither is in the lockfile); #14305 is HeroUI's (a second primitive set); #276 and #25127 re-ship
+  `components/ui/select.tsx`. The same native `<select>` the business-check and unusual-activity forms in that
+  folder already use, no option preselected.
+
+Carried and still in force: #28284 row anatomy (Wave 2), #25162 key-value list, #23696 / #23699 ⋯ patterns, #25163
+audit log (short admin lists only, Wave 6). Rejected earlier and not re-opened: #8242, #22168, #24840, #24943, #24959,
+#27135's colours, #29266.
+
+### Wave 6 records (26 Sep 2026, W6-R; w6-staff-merges.md §11)
+
+Searched through the MCP; nothing installed; no AI generation. The design's six searches (A6 §11) stand as recorded
+there — the settings-style accordion (#1530, #24849, #5553, #29251, #31351, #3219, #19548, #27107: the house `<Fold>`),
+the people search (#28871 pulled and rejected; #31848, #7455, #25159: LP-3's search kept), the audit table (#29266,
+#25163 kept for short lists, #28483, #10635, #230, #24949, #23604, #26969: the copy-hash button hand-written), the view
+switch (#24423, #23552, #18835, #24931, #31280, #26923, #14467, #5051: the house `PageTabs`), the record sheet with
+parts (#425, #25010, #28385, #24959, #28473, #11638, #953, #29984: `RouteSheet` + `PageTabs` with `part=`) and the
+rates history switch (pricing cards only: `components/app/history-switch.tsx` over the stock `switch.tsx`). What each
+lane searched before it composed:
+
+- **W6-C0.** The history switch: only other switch primitives, novelties or coloured-edge cards came back; it composes
+  the stock `Switch`.
+- **W6-L1 (desk).** Three searches — the provider sheet's people list, "Log an update ▾" and the weekly review table —
+  returned stock duplicates, number boxes, portal modals and split buttons; everything composes house components
+  (`DataTable`, `RouteSheet`, `ConfirmSubmit`, `MoreMenu`, `Fold`, `KeyValueList`).
+- **W6-L2 (compliance).** The member file's parts and the examiner tables: the house `ComplianceTable` over the stock
+  table, `PageTabs` for the parts; nothing installed.
+- **W6-L3 (admin, regulator).** "roles matrix", "search form" and "copy button": nothing fits the house rules (the
+  reasons are in each file's header); the copy-hash button is `components/admin/copy-hash.tsx`.
+- **W6-L4 (index, provider).** The folds, the day sheet and the form sheets compose `Fold`, `RouteSheet`,
+  `ConfirmSubmit` and `KeyValueList`; nothing installed.
+- **W6-R.** Deleted `components/app/kanban.tsx`, `components/desk/deal-board.tsx` and the gallery's Kanban demo (the
+  deals board is a table), and the components only the retired pages drew: `components/desk/{desk-link,desk-toolbar,
+  friday-editor,leads-table}.tsx`, `components/compliance/{kind-rows,terms-check-sheet}.tsx` and
+  `components/index/key-value-list.tsx`. Hand-written: the single-view label (`shell-data.ts`, data, no markup).
+
+### Round 3 · Stage 3 records (9 Oct 2026, lane C; the People page per experience, departments)
+
+Searched through the MCP; nothing installed; no AI generation.
+
+- **The role picker (`components/settings/role-picker.tsx`).** Searched "role picker radio cards" and "selectable
+  cards radio group": #28351 "Icon Card Radio Group" and #34718 "Choicebox" were pulled and rejected — each hard-codes
+  its demo items, marks the chosen card with a coloured border (a coloured edge, §9), and installing either would
+  overwrite the stock `components/ui/radio-group.tsx`. House code reuses #28351's card-grid PATTERN over the stock
+  `RadioGroup`, `Card` and `Separator` and the house `Fold` ("More roles…"): the chosen card is the solid fill
+  (`bg-accent-ui`), never a line; the radios post `role`, exactly what the select posted, so the actions are unchanged.
+  Hand-written on purpose, recorded here as the named deviation.
+- **The department chips (`components/settings/department-chips.tsx`).** The house `<ChipLink>` row (the current chip a
+  solid fill), the filter in the URL (`?dept=`); no search was needed beyond the chip row the toolbar already had.
+- **The commitment's department (`components/register/commitment-department.tsx`).** Searched "inline select with save
+  button form row" and "editable key value detail row select": #29832 "Select With Submit Button" is the exact
+  composition and the house already has it — the native `SelectField` (works with JavaScript off) beside the stock
+  outline `Button`, as Settings › People's department form draws it. Composed from those two; nothing installed.
+- **Deleted.** `InviteForm` and `ChangeRoleForm` in `components/auth/settings-forms.tsx` (the select, then W4-L2's role
+  rows): the People sheets draw `PresetInviteForm` / `PresetChangeRoleForm` over the presets and nothing called the old
+  pair.
+
+### Round 3 · Stage 4 and 5 records (10 Oct 2026, lane E; copied from the file headers)
+
+Searched through the MCP; nothing installed; no AI generation.
+
+- **The Sell ticket (`components/market/sell-flow.tsx`, Stage 4).** Searched "single-step order form" (#4883, #28569,
+  #9660, #8281, #7974, #7053: multistep forms, a questionnaire, a checkout card), "trade ticket" (#27122 a swap ticket,
+  #22433, #6492, #7644, #31044 event and flight tickets, #27124 a trade journal table), "sell order entry form price
+  quantity total" (#20055, #28589 steppers; #36084, #29356 checkout summaries; #24942 an add-on selector with a live total)
+  and "multi-select toggle chips" (#26775, #35008 dropdowns; #35042 a chip group; #29206 a toggle group). None is a single
+  sell ticket: the tickets are decorative cards, the checkout summaries a fixed cart, and the chip groups animate a check
+  the stock `ToggleGroup` already draws. So it is glue over stock parts (`Input`, `InputGroup`, `RadioGroup`,
+  `ToggleGroup`, `Select`, `Textarea`, `KeyValueList`, `<Figure>`, `<Money>`, `<Fold>`), hand-written and said so.
+- **The Buy sheet (`components/market/bid-button.tsx`, Stage 5).** Searched "checkout sheet" and "one-step checkout"
+  (#7053, #36084, #8339, #109, #25010, #26142): each is a card of fixed sections with integer-cent money. Taken from
+  them: #7053's sections-then-footer-total and #36084's rule that an amount not yet known is said in words, never a
+  false zero. Hand-written in the house components for the money and the tick.
+- **The role picker (`components/settings/role-picker.tsx`, Stage 3).** Searched "role picker radio cards" and
+  "selectable cards radio group": #28351 and #34718 pulled and rejected (hard-coded demo items, a coloured border on
+  the chosen card, and a reinstall of `components/ui/radio-group.tsx`). The grid pattern is #28351's, built over the
+  stock `RadioGroup` and `Card`; the chosen card is a solid fill. Same record as the Stage 3 entry above.
+- **The statement sheet (`components/desk/statement-form.tsx`, Stage 5).** The file and its sheet's header record no
+  catalog search, because none was made while it was built. Lane E searched afterwards (10 Oct 2026, Stage 6),
+  "sign and attest statement confirmation form" and "document signature approval panel". It found signature pads
+  (#26945, #6141, #6138, #35053), sign-in and sign-up cards, AI approval cards (#23595, #23792) and a consent gate with
+  checkboxes (#24989). None fits, because the statement is signed with one press under the session, with no drawn
+  mark, no checkbox and no choice to make. So the sheet stays the house `DeskForm` with one `SubmitButton`. Nothing
+  was pulled or installed.
+
+### Round 3 · Stage 2, 6 and 7 records (10 Oct 2026, lane B; copied from the file headers)
+
+Searched through the MCP; nothing installed; no AI generation. Together with the Stage 3, 4 and 5 records above these
+are every catalog search the file headers record for the round: the role picker, the Sell ticket, the Buy sheet and the statement sheet are
+above; the Prices table, the contact form, the follow switch and the bootstrap sheets are here.
+
+- **The Prices table (`components/index/published-table.tsx`, Stage 2).** Searched "market prices table list with row
+  links" (9 Oct): #20110 "Market Watchlist" marks the selected row with an accent rail (a coloured edge, §9) and draws a
+  sparkline per row, which would rank series whose units are not comparable; #29424 and #27124 are dashboards. None fits.
+  The table is the front door's own, extracted unchanged so `/` and Prices (`/series`) can never name a series two ways:
+  the house `SimpleTable`, `<FigureCell>`, `<StateChip>`, the whole row a link.
+- **The contact form (`components/auth/lead-form.tsx`, Stage 6).** Searched "contact form" (#35258 a two-column section
+  with its own header and contact details; #27904 centred, with trust badges; #4741; #25224 a brand marquee; #26911
+  "Centered Contact Form", pulled and read) and "waitlist form" (#2276, #3073, #20047, #7230, #9534: an email box with a
+  countdown, avatars or an animated hero). #26911 brings its own heading and lede, a `rounded-full` button, a client-only
+  `onSubmit` that sends nothing, and a registry payload that overwrites `components/ui/{button,input}.tsx`; the others
+  restyle `<AuthCard>`, whose card already carries the h1. So the form is composed from `components/ui` (`Input` through
+  `<Field>`, `Textarea`, `RadioGroup`, `Card`, `Separator`), and its "I want to…" chooser is the sign-up form's own copy of
+  #28339 "Radio Group in Card with Separators": rows in one stock `Card`, the selected row a solid fill, no coloured edge.
+- **The follow switch (`components/market/follow-switch.tsx`, Stage 6).** Searched "follow toggle notify me switch" and
+  "watchlist switch settings row": #29793 "Switch List Card", pulled and read, taken as a PATTERN only (its payload ships
+  its own card, label, separator and switch primitives and would overwrite `components/ui/**`, rule 16); #26523
+  "Notification Settings Field", the row `DigestSwitch` already follows; #22252 "Market Watchlist", a price table with an
+  accent rail (banned). So it is the stock `Switch` and `Label`, unmodified, label first; **Got it** is the stock ghost
+  `Button`.
+- **The bootstrap sheets (Stage 6).** Admin › Organisations › Create organisation
+  (`app/[locale]/(staff)/admin/_sheets/org.tsx`), Admin › Rules › Add instrument rule (`.../_sheets/rule.tsx`) and the index's New
+  series (`app/[locale]/(index)/index/series/page.tsx`): searched "create organization form in a side sheet"
+  (shadcnspace sheet-01, cnippet-dev v-sheet-1 and v-sheet-7). Each result is the stock shadcn `Sheet` with labelled
+  inputs, which `<RouteSheet>` and `<IndexFormSheet>` already are. Nothing installed.
+- **Run every job now (`app/[locale]/(staff)/admin/tools/page.tsx`, `run-all-jobs.tsx`, Stage 1 and the walk fixes).**
+  Searched for an action row ("Item Action List", "Basic Item"): the page's own `Fold` and `AdminForm` already are that row.
+  Nothing installed.
+- **The commitment's department (`components/register/commitment-department.tsx`).** #29832 "Select With Submit Button" is
+  the exact composition and the house already has it (`SelectField` beside the stock outline `Button`); composed, not
+  installed. Same record as the Stage 3 entry above.
+- **The Enquiries view and sheet (`app/[locale]/(staff)/desk/_views/enquiries.tsx`, `_sheets/enquiry.tsx`,
+  `components/desk/enquiry-forms.tsx`, Stage 6), searched after the fact (10 Oct 2026, Stage 7).** Built without a search;
+  the search was made at Stage 7, before the round closed, through the MCP (search only; nothing pulled or installed).
+  "inbox table of contact messages with status": #9048 "Contacts Table With Modal" (row checkboxes, a connection-strength
+  meter, follower counts, CSV and JSON export, the record in a modal rather than a sheet); #25152 "Filterable Invoices
+  Table" and #22187 "Invoice History Table" (row checkboxes, bulk actions, status badges painted by the component, which
+  `<StateChip>` alone may paint, CLAUDE.md rule 6 and ADR-0010 §7); #25160, #22164 and #24936 are payment, invoice and
+  settings tables. "message detail side sheet with reply and mark as handled": #28625, #31661, #28568, #29393 and #30730
+  are chat-bubble threads, and #26900 and #35077 are comment threads with reactions and mentions; an enquiry is one
+  message the desk answers from its own mailbox (`mailto:`), so it has no thread to draw; #364 is a dialog. None fits. The
+  three files stay as built: the house `DeskTable`, `DeskSheetFrame`, `DeskForm`, `KeyValueList` and `StateChip`, as
+  every Desk view and sheet is. Their file headers do not carry these ids yet; the next change to those files adds them.
+
+### Round 3 · Stage 10 records (10 Oct 2026, lane A; the landing page, `/` signed out)
+
+Searched through the MCP (`mcp__plugin_21st_21st__search`, then `get_component`), 10 Oct 2026; the ids are the plan's
+appendix (LANDING-PLAN.md, approved "as planned" by the founder) and were not re-litigated. No AI generation. Four
+catalog pieces, three of them installed:
+
+- **`felipemenezes098/hero-05` #19075 "Editorial Hero" — installed.** Search "editorial hero asymmetric headline tagline":
+  #19075, #19077, #19074, #5156, #5260, #4582, #7035, #10444. `components/ui/hero-05.tsx` is the MCP payload byte for
+  byte (it matches the author's own registry, `ui.flexnative.com/r/hero-05.json`, apart from 21st's import path and
+  default export). Its `hero-05-utils/cta.tsx` is NOT in the MCP payload and the 21st registry answers 403 to the expired
+  CLI login, so it was taken from the author's registry (`ui.flexnative.com/r/cta.json`, the `@flx/cta` item hero-05
+  depends on), then edited as the Named deviations row says. Needs `react-wrap-balancer` (pinned 1.1.1, ADR-0001) and
+  `motion` (already installed). Used by `components/landing/hero.tsx` with `variant="compact"`, `landscapeImage=""` (no
+  image, no request), `animation="none"`, the secondary CTA never enabled (its default `link` variant underlines). D2:
+  the wrapper sets `--font-serif: var(--font-body)`, so the author's `font-serif` is the house sans; the file is untouched.
+  `.catalog` on the wrapper (ADR-0007). The 44 px target (plan §4) is the named deviation C3: the catalog's largest
+  size (`lg`) draws the stock Button at 36 px, so the CTA object carries `className: 'h-11'` and nothing else (landing plan
+  §4, approved 10 Oct 2026; orchestrator decision 10 Oct 2026; the Named deviations row above) — amended 11 Oct 2026
+  (Round 4 · D4) to `h-11 rounded-lg`, the control radius, and nothing else.
+- **~~`kevingirelli/marquee` #35200 "Marquee" — installed; one edit, C4 (the Named deviations row: `data-marquee-direction`).~~ RETIRED 17 Oct 2026 (landing part
+  4, lane L4-BAND, the part 4 records below): `components/ui/marquee.tsx`, `components/ui/marquee-utils/use-in-view.ts`, its
+  wrapper `components/landing/band-marquee.tsx` and the band `components/landing/published-band.tsx` are deleted, and the
+  `--animate-marquee-x/-y` properties and the two `@keyframes marquee-*` are out of `app/globals.css`;
+  `components/ui/marquee-utils/use-media-query.ts` stays, because the hero and how scenes import it. The band is gone: the
+  hero's bento shows the published index. This bullet stays, struck, as the record of the install.** ~~Search "marquee pause on hover reduced motion":
+  #19091, #23537, #35200, #20147, #18221, #27529, #1423, #10277. `components/ui/marquee.tsx` is the MCP payload byte for
+  byte but for C4 (otherwise identical in code to the author's `KevinGirelli/corsair-ui` `registry/default/ui/marquee.tsx`; 21st reformatted it).
+  Its two hooks are not in the payload: `components/ui/marquee-utils/use-in-view.ts` and `use-media-query.ts` are the
+  author's `registry/default/hooks/*.ts` as published on GitHub (main, 10 Oct 2026), unedited. Its registry item's
+  `cssVars.theme` and `css` (`--animate-marquee-x/-y`, `@keyframes marquee-x/-y`) are in `app/globals.css`'s
+  `@theme inline` block as shipped. Wrapper: `components/landing/band-marquee.tsx` (`data-landing-band`, `data-paused`
+  as data only; `motion-safe:` keyframes, so reduced motion is a still hand-scroll region — the author's own behaviour).~~
+- **~~`danielpetho/stacking-cards` #25275 "Stacking Cards" — installed, no edits.~~ RETIRED 17 Oct 2026 (landing part
+  2, lane L-HOW, the part 2 records below): `components/ui/stacking-cards.tsx` (sha256
+  `f128c307c2ddb8afd3fecdf3a9d45d749428df5d193825caea36a5e2c6822791`, the payload as installed), its wrapper
+  `components/landing/step-stack.tsx` and `components/landing/how-it-works.tsx` are deleted; this bullet stays, struck,
+  as the record of the install.** ~~Search "stacking cards scroll": #25275,
+  #2834, #25296, #9813, #21516, #2093, #26717, #33309. `components/ui/stacking-cards.tsx` is the MCP payload byte for
+  byte. Wrapper: `components/landing/step-stack.tsx`, which passes `scaleMultiplier={0}` under reduced motion (the plan's
+  install table: reduced motion comes from props). The demo's images and colours are not used.~~
+- **Budget note (plan §7 "Lighthouse-ish": about 60 KB gzipped of new JavaScript).** `/` now ships `motion/react`
+  through hero-05 (even with `animation="none"`) and stacking-cards; a catalog file cannot drop the import (rule 16).
+  Estimated 10 Oct 2026 without a Next build (esbuild, tree-shaken, minified, `NODE_ENV=production`; react, next and
+  the house modules external): hero-05 + cta + stacking-cards + react-wrap-balancer + the `motion` subset they import
+  (`motion`, `useReducedMotion`, `useScroll`, `useTransform`) is about 47 KB gzipped, the motion subset alone about
+  44 KB. Inside the budget on this estimate; the production chunk sizes are read at the end-of-round gate, and a
+  reading over about 60 KB is a founder decision (hand-written hero or band), not a lane fix.
+- **`mohammadshehadeh/faq-05` #26656 "FAQ Two Column" — LAYOUT ONLY, nothing installed** (founder D5). Search "faq two
+  column": #26656, #26910, #27103, #27097, #27102, #2207, #13936, #29476. `components/landing/questions.tsx` carries the
+  author's two-column grid, neutral hairlines and spacing; the items are the house `<Fold>`. Not taken: its Radix
+  accordion (`hover:underline`, closed content unmounted), its 10 px uppercase mono eyebrow, its serif headline, its intro.
+- **Hand-written on purpose** (the plan's table: no catalog piece fits without an icon tile, a number box or a line as a
+  marker — #26891, #26902, #19863, #26901, #18898, #9594, #4517 and the rest rejected in the plan's appendix):
+  "Who it is for" (`components/landing/who-for.tsx`: type and `<InlineLink>` in Stage 10; rebuilt 17 Oct 2026, part 3 records; redesigned 17 Oct 2026 — three shapes and the stock outline Button as its doors — part 3b records), the inverted "never" band
+  (`components/landing/never-band.tsx`: type, `clip-path: ellipse()` on a layer of its own, a link drawn like
+  `<InlineLink>` in the inverted ink because `<InlineLink>` hard-codes `text-foreground`), the closing door
+  (`components/landing/closing.tsx`) and the first-party `<Beacon>` (`components/landing/beacon.tsx`, renders nothing).
+- **Not used:** `kinfe123/jelly-animated-hero` stays on disk unused (its CDN image and MP4 are blocked by CSP), so the
+  "public landing hero" row in the table above is now `felipemenezes098/hero-05`. `kevingirelli/newsletter` #35256 is not
+  installed: the weekly prices email is NOT NOW (founder D3, 10 Oct 2026).
+
+### Round 4 · landing rebuild records (14 Oct 2026, Part 1, lane L1-HERO; the header and the hero)
+
+Pulled through the MCP (`mcp__plugin_21st_21st__get_component`), 14 Oct 2026; the ids are the Part 0 catalog audit's
+(`work/landing/part-0/catalog-audit.md`). No AI generation, no shadcn CLI (its login answers 401). Two installs:
+
+- **`ibelick/text-roll` #56 (component 1106) "Text Roll" — installed, no edits.** `components/ui/text-roll.tsx` is the
+  payload's `component.componentCode` byte for byte (sha256 `9e02885baec4688cc2e8764434e83e6bb48abe1a9814367e9142f759e8592ffd`).
+  Needs `motion` (`motion/react`, already a dependency); no registry dependency. It has no reduced-motion escape of its
+  own and starts letter i at i × 0.1 s, so the house wrapper `components/landing/hero-title.tsx` renders the plain
+  string under `prefers-reduced-motion: reduce` (`useMediaQuery`, marquee-utils) and passes `getEnterDelay` /
+  `getExitDelay` that step every letter of the line at most 0.02 s apart, across word boundaries, so the roll has
+  finished at about 1.5 s; duration and exit lag stay the catalog's (0.5 s, 0.2 s). One `inline-block
+  whitespace-nowrap` group a word with a literal space between groups, so a line breaks only between words. The
+  wrapper imports the catalog file, never `motion` (landing-truth (c)). It reaches the page as hero-05's `title`
+  through C5 (the Named deviations row above).
+- **`ruixen.ui/tilted-grid-hero` #36749 (component 20596) "Tilted Grid Hero" — installed, no edits.**
+  `components/ui/tilted-grid-hero.tsx` is the payload's `component.componentCode` byte for byte (sha256
+  `830cd1b39bb8e6fc02f137819f8e829edc3b296cc9f53c8a99aecf62b2946cd5`); no npm or registry dependency; it imports `cn`
+  from `@/lib/utils`, which re-exports the house `cn` (`lib/cn.ts`), so that is no deviation. CSS keyframes and one
+  ResizeObserver; the band is `aria-hidden`; its images come from props (same-origin files). The demo's R2 CDN images
+  and its `border border-border` frame are demo code and are not used. Wrapper: `components/landing/screen-band.tsx`
+  (`.catalog`; `data-landing-hero-band`, `data-motion-paused`; the stock ghost Button for Pause).
+
+**Round 4 · landing rebuild (14 Oct 2026) — what the hero is now.** The first screen shows the product.
+
+1. A landing-only frame, `components/landing/landing-frame.tsx`, reproduces `<SignedOutFrame>` attribute for attribute
+   — the skip link, the header, `main#main[data-landing]`, `<SiteFooter>` with the frame's labels, `data-template="card"`
+   on the root — with its own header, `components/landing/landing-header.tsx`: the brand's own Solid lockup file
+   (§9: `lockup-solid.svg`, the Solid mark + the wordmark "exchangeof.ai" in the brand's letterforms, the README's
+   primary lockup and site-header file; its reversed twin under `dark:`); from `md` three plain links in the `<InlineLink>` idiom
+   without arrows (How a transfer works → `#how`, Prices → `/series`, Questions → `#landing-questions`, the questions
+   heading's id — `questions.tsx` carries no `id="questions"`); and the ghost Sign in exactly as `doors="signIn"` draws
+   it. No filled button, no theme toggle, not sticky, no blur. The lockup is 24 px tall (the file is 320 × 49, so
+   157 px wide); its mark-to-wordmark ratio (x-height × 1.4) and gap (half the mark's width) are the brand file's own.
+   Only the Solid mark appears on the page (the favicon is Solid too): the README's hard rule is that Solid and Open
+   never share a surface. **Amended 16 Oct 2026 (part 1e, the founder's pick):** the header draws the reversed OPEN
+   lockup at 32 px and is the page's only brand element; the Solid mark stays the favicon, on the browser's own
+   surface, so the rule holds (the part 1e first-scroll records). The header's links are 44 px tall, the landing's target size.
+2. hero-05 as before (C1–C3 untouched; Request access is still the page's one filled button), its h1 rolled in (C5).
+3. Under it ONE `<TiltedGridHero>`: the eight `HERO_SCREENS` (`lib/landing/screens.ts`, the shots lane's contract —
+   real screens of the built product on sample data, the app shell cropped off) in the page's language and in the
+   theme the page is PAINTED in: `components/landing/use-effective-theme.ts` reads the `data-theme` stamp, else
+   `prefers-color-scheme`, so the band never shows a dark product on a light page. The images are themed sets, two a
+   locale. Calm settings: a tile every 6 s, a 40° curve, the row on the band's centre line, tiles 62% of the band's
+   height at the screens' own aspect (1184 / 754), 12% fade at each end. On `lg` the hero section is a two-row grid at
+   least the first screen less 40 px tall — the text in the `auto` row, the band in the `minmax(0,1fr)` row, growing to
+   fill it (at most 46svh) above its caption row — so Request access and the band's Pause both end inside the first
+   screen at 1440×810; below `lg` the band is `40svh`, after Request access in DOM order.
+4. A stranger with no theme cookie gets the system theme: `readTheme(cookie, fallback)` (lib/theme.ts), and the root
+   layout passes `system` when the request carries no Better Auth session cookie (`SESSION_COOKIE_NAMES`). Light unless
+   the operating system asks for dark (the `dark` variant's second arm already paints that); signed-in people keep the
+   dark ground. A te-theme cookie still wins for anyone.
+
+**Why the Pause control and the one rule in app/globals.css.** A band that moves for more than five seconds beside other
+content needs a way to pause it (WCAG 2.2.2). The catalog moves each tile with an inline `animation` shorthand, and no
+stylesheet rule outranks an inline declaration without `!important` — which is also why the catalog's own
+`@media (prefers-reduced-motion)` pause never takes effect here. Rather than edit the catalog file, the wrapper sets
+`data-motion-paused` whenever the band is not moving — the reader's Pause (the stock ghost icon Button at 44 px,
+`aria-pressed`, a constant name "Pause the screens"; its icon and `title` say Play while it is pressed, because a
+toggle's name never changes), the pointer over the band, focus inside it, the band off screen (`useInView`), or reduced
+motion — and ONE rule next to the reduced-motion block holds every tile: `[data-motion-paused] * {
+animation-play-state: paused !important; }`. An explicit Pause wins until Play. Under reduced motion the global block
+also collapses every duration, so the band is a still and no Pause is drawn. Held by e2e/journeys/landing.spec.ts (d)
+and (i); measured in no browser in this lane (no server, by brief).
+
+### Round 4 · landing part 1c records (16 Oct 2026, lane L-HERO; the openhome-literal first screen)
+
+The founder's direction of 16 Oct 2026, "openhome-literal": the first screen translates openhome.com's hero with our
+own subject (work/landing/references/openhome/capture.md) — a dark stage, one centred h1 whose letters light up in a
+shuffled order, one line, one call to action, and under them an animated pixel figure; the first scroll is the part-1
+shortlist's §3 composition unchanged (work/landing/catalog/SHORTLIST.md), with the glass hero (#30015) replaced by that
+first screen. #30015 was never installed. Pulled through the MCP (`mcp__plugin_21st_21st__get_component`), 16 Oct 2026;
+no AI generation, no shadcn CLI. Two installs and **one edit, C6** (the Named deviations row above):
+
+- **`unlumen/matrix` #24868 (component 12103) "LED Dot Matrix Display" — installed; one edit, C6. RETIRED THE SAME
+  DAY (part 1d, below): `components/ui/matrix.tsx`, `components/landing/index-matrix.tsx`, `lib/landing/matrix-frames.ts`
+  and `tests/unit/landing/matrix-frames.test.ts` are deleted; this bullet stays as the record of what was installed.**
+  `components/ui/matrix.tsx` was written as the payload's `component.componentCode` byte for byte (sha256
+  `9e1bd111cfcf411d41407c327f7c705cab955c112a3dbbae2ef2ef13d7503961`), then C6 added three trailing
+  `// lint-enums-allow` comments and nothing else (sha256 on disk
+  `31dc97d12a7afe9dac858f050ae07586f6f00233cd809b1c4fbbf5cb745cd6b9`); no npm or registry dependency; it imports `cn`
+  from `@/lib/utils` (the house `cn`, no deviation). SVG pixels, a radial fill and a faint per-pixel glow on lit
+  pixels — a glow on a data mark, never on a container (§9). Its root is `role="img"` with `ariaLabel`. Wrapper:
+  `components/landing/index-matrix.tsx` (`data-chart`, `data-landing-figure`): 24 rows, as many columns as the box
+  fits (10 px pixels with 3 px gaps from `md`, 6 with 2 below), frames from `lib/landing/matrix-frames.ts` (one column
+  a day of the frozen sample's OpenAI GC index, lit from the bottom, the top pixel at 1 and the rest at 0.5 — the file
+  glows and enlarges only a pixel above 0.5, so only each column's cap glows), drawn
+  in column by column over two seconds at 24 fps from 1.6 s after navigation and held (`loop={false}`); under reduced
+  motion the last frame as a still (`pattern`). Two things are set on the WRAPPER, not the file: `palette` is
+  `{ on: var(--landing-stage-2), off: var(--landing-stage-3) }`, and because the file paints an off pixel from
+  `--muted-foreground` (at its own 20 %, 10 % on a dark page) and never reads `palette.off`, the wrapper points
+  `--muted-foreground` at `--landing-stage-3` on its own element — a theme variable on our element, the D2
+  precedent. Not used: its digit, chevron, loader, pulse, wave, snake and VU presets; the demo (an image-to-frame
+  tool with sliders and an upload button) is demo code.
+- **~~`youcefbnm/hero-gallery-scroll-animation` #1849~~ (component 1670) "Hero Gallery Scroll Animation" — installed, no
+  edits. RETIRED: installed 16 Oct, retired the same day: its whole-layer scale read as a slide transition (part 1e,
+  the first-scroll records below). `components/ui/hero-gallery-scroll-animation.tsx` is deleted; struck, not removed:
+  this bullet stays as the record of what was installed.** `components/ui/hero-gallery-scroll-animation.tsx` is the payload's `component.componentCode` byte for byte
+  (sha256 `ec19fafbddd9fda3937f3701bd2ad8cd08d2a224a0db0315256953f070ad59a1`); the payload is one file (no
+  `filesWithRegistry`); it needs `motion` (`motion/react`) and `class-variance-authority`, both already dependencies.
+  Composition (`components/landing/hero-scene.tsx`, `'use client'`): a `ContainerScroll` track (`h-[240vh]
+  md:h-[300vh]`); the hero layer in `ContainerScale` (scales 1 → 0 and fades over progress 0–0.5, `fixed` until 0.6;
+  the file spreads the caller's `style` last, so `{ width: 100%, height: 100dvh }` overrides its `size-fit` — a prop,
+  not an edit); a sticky `BentoGrid` (`sticky top-0 h-svh w-full gap-4 p-4`) of five `BentoCell`s, each `rounded-2xl
+  bg-card overflow-hidden` and nothing else (no border, ring or shadow; the demo's `shadow-xl` and its underlining
+  `link` Button are demo code). While the stage still covers the bento (progress under 0.5) the grid is `inert` and
+  `aria-hidden`, read from a passive scroll listener in the house file (no `motion` import). The file has no
+  reduced-motion handling, so the wrapper owns it: under reduced motion the static tree — the hero content in normal
+  flow, then the five tiles in the catalog's `BentoGrid` (a plain div with its class strings) holding plain divs,
+  because `BentoCell` and `ContainerScale` throw outside `ContainerScroll`. Without JavaScript a `<noscript>` rule puts
+  the fixed layer back in the flow. The tiles (`components/landing/hero-tiles/*`, lane L-TILES) are rendered by the
+  page on the server and handed to the scene at both layouts.
+- **Hand-written on purpose: the five hero tiles (`components/landing/hero-tiles/*.tsx`, lane L-TILES, 16 Oct 2026).**
+  Each file's header carries its own catalog search; the ids, in one place: `index.tsx` — "stat tile big number bento
+  cell typographic": #25311 Stats Bento (hard-coded copy and numbers, `border border-border` cells, uppercase labels, a
+  bar sparkline = a second chart), #18898, #26904, #9594, #4517, #6541, #622, #1197 (whole grids with their own cells,
+  icons and shadows — #1849 already owns the grid), #9658 Analytics Bento (a chart card); `consent.tsx` — "signed consent
+  approval document card": #29982 OAuth Consent Card, #23595 / #36498 / #23792 / #26580 approval cards, #24989, #7325,
+  #6492 (every one an interactive request with controls); `audiences.tsx` — "large words audience list typography bento":
+  #26698 Stack Tower, #4176, #15551 (motion that hides names), #10470 / #25310 / #6541 (grids); `ticket.tsx` — "transaction
+  ticket receipt card seller buyer": #6492 Ticket Confirmation Card (digits and a barcode wider than 120 px = a second
+  chart), #27122 Swap Ticket (inputs), #9038, #22433 / #35500 / #31044 (3D tilt, glare, halftone), #31601, #7759;
+  `quotes.tsx` — #29968 Depth Chart, #27124, #20110 Market Watchlist (a sparkline per row and an accent rail), #28470 /
+  #20107, #16240, #26309, #28378 / #8374 / #3034 / #8282 (plans and sliders). Nothing draws one fact in a given cell
+  without a chart, a border, a coloured rail or controls, so each tile is house type on the cell's fill.
+- **Hand-written on purpose: `<LitLetters>` (`components/landing/lit-letters.tsx`), the hero's h1.** openhome's
+  headline reveal (SplitText letters in a shuffled order, each from opacity 0, no colour and a 30 px glow to solid,
+  0.5 s quad-in, 0.02 s apart, from 1.2 s). Searched 16 Oct 2026 ("text reveal letters shuffled order glow blur to
+  solid on load", and the orchestrator's list): #27105 Text Blur Reveal, #3170 Blur Text Effect, #18544 Blur Reveal,
+  #19228 Blur In Text, #26072 Glow Text Reveal, #26077 Flickering Text, and in the same search #23571 Text Reveal,
+  #21959 Shutter Text, #23864 Blur Out Up, #18593 Random Letter Swap, #19242 Hyper Text, #27425 Reveal Text, #27522
+  Text Shimmer. Rejected because none lights the letters in a shuffled order from a glow: most are scroll-triggered or
+  run left to right, #18593 swaps letters on hover, #19242 scrambles characters, #27522 loops a highlight band, and
+  several import `motion` (which house code under components/landing/** may not). The house piece is markup plus one
+  CSS rule — `@keyframes landing-lit` and `.landing-lit > span > span` in app/globals.css, inside `@media
+  (prefers-reduced-motion: no-preference)` — with each letter's `--lit-delay` from a deterministic shuffle seeded by
+  the title (server and browser agree), one no-wrap group a word, the letters `aria-hidden` and one `sr-only` copy
+  naming the h1. No JavaScript.
+- **The stage palette** is five variables defined once in app/globals.css `:root`, `--landing-stage-0..4` (ground,
+  ink, the brand's light tint from the reversed lockup's mark, a neutral for off pixels, muted ink). The stage is dark
+  in both themes; the bento's tiles follow the page's theme (`bg-card`) — until part 1e, where the whole section,
+  bento included, is one dark surface (`data-theme="dark"` on the section; the part 1e first-scroll records). The stage maps the stock tokens its children
+  read (`--foreground`, `--muted-foreground`, `--primary`, `--primary-foreground`) onto them on its own element, so
+  Request access — the stock Button `asChild` over the locale Link, `h-11 rounded-lg`, the page's one filled button —
+  is a light fill on the dark ground with the Button file untouched. `--landing-stage-2` carries hue and is named in
+  `HUED` (tests/perimeter/no-coloured-edges.test.ts), so an edge drawn in it fails.
+- **The header is an overlay** (`components/landing/landing-header.tsx`): `absolute inset-x-0 top-0 z-30`, no fill,
+  no hairline, the stage's ink, the REVERSED Solid lockup in both themes (one image now, `data-brand-mark="dark"`; since part 1e the reversed Open
+  lockup, 32 px tall — the part 1e first-scroll records),
+  fading in from 500 ms over 500 ms (`motion-safe:` tw-animate-css classes; none under reduced motion). The frame's
+  root is `relative` and `<main>` starts at the top, so the stage runs under the header; every <SignedOutFrame>
+  contract piece stays (the skip link, `main#main[data-landing]`, `data-template="card"`, the footer's legal line).
+- **Retired from the landing, kept on disk unused** (the `jelly-animated-hero` precedent): `felipemenezes098/hero-05`
+  (`components/ui/hero-05.tsx`, `components/ui/hero-05-utils/*` — its C1–C3 and C5 rows above stay as the record),
+  `ibelick/text-roll` (`components/ui/text-roll.tsx`) and `ruixen.ui/tilted-grid-hero`
+  (`components/ui/tilted-grid-hero.tsx`). The house files that drew them are deleted: `components/landing/hero.tsx`,
+  `hero-title.tsx`, `screen-band.tsx`, `use-effective-theme.ts`, and `tests/unit/landing/hero-title.test.ts`.
+  `lib/landing/screens.ts`, the screens under `public/landing/screens/`, the `landing.hero.screens.*` and
+  `landing.screens.*` messages and the `[data-motion-paused]` rule in app/globals.css have no reader left on the
+  landing; they are not this lane's to delete.
+
+### Round 4 · landing part 1d records (16 Oct 2026, lane L-CHART; the hero chart grown from the Open mark)
+
+**Superseded 16 Oct 2026, part 1e** (the part 1e chart records below): the same file now draws candlesticks, stick by
+stick, and the caption speaks plain words. What follows is the record of part 1d as it stood.
+
+The founder, 16 Oct 2026: "hero is too heavy so it's lagging. Also the graph is a good idea I think but it should be
+fitting the width of the screen so it will be a part of user's computer and feel better. Also that graph be better
+suiting price graph and earning themes." And, of the Open mark (exchange-of-ai-logo/mark-open.svg): "that is our logo
+looking like a graph. Which also symbolizes the letters T and E sideways. maybe you can make some design with turning
+that to a graph and animate it". The lag was measured (work/landing/perf/before-matrix.json, scripts/landing-perf.ts at
+1440 × 900): 2,359 DOM nodes in the hero, 2,220 of them SVG and 92 with an SVG blur filter, 1.4 s of main-thread CPU
+in the first 6 s (152 layouts) while the matrix re-rendered 24 times a second, and the whole field transformed on every
+frame of the first scroll.
+
+- **Retired: `unlumen/matrix` #24868 — installed 16 Oct 2026 (part 1c), replaced the same day by the canvas chart:
+  its 2,220 SVG elements and 92 filters lagged the first scroll.** Deleted, not kept unused (unlike the
+  `jelly-animated-hero` precedent, nothing on the landing or in the product reads it): `components/ui/matrix.tsx` (the
+  catalog file, C6 struck in the Named deviations table above), `components/landing/index-matrix.tsx` (its wrapper),
+  `lib/landing/matrix-frames.ts` (its frames) and `tests/unit/landing/matrix-frames.test.ts`. Backed up before deletion
+  in work/landing/part-1d/before/. The part 1c bullet above stays as the record of the install.
+- **Searched, and hand-written on purpose: `<IndexChart>` (`components/landing/index-chart.tsx`, `'use client'`).**
+  Catalog searched 16 Oct 2026 (`mcp__plugin_21st_21st__search`, "full width canvas area price chart animated draw-in
+  hero" and "striped bar area chart logo reveal stock growth line", plus the orchestrator's list); every id read before
+  rejecting:
+  #35038 Sparkline (kuratlielia) — an SVG with per-point scrubbing marks at inline size; #34512 Sparkline (appica) — a
+  KPI-card inline sparkline; #2546 HUD Area Chart — a sci-fi frame round the chart in the candles register; #18252
+  Pixel Canvas — a cursor-trail effect, not a chart; #24868 — the matrix itself, retired above; the data-visualization
+  collection's recharts area charts (sean0205's line charts, #30642 Gradient Area Chart with Stripe Overlay and #30671
+  Area Chart with Glowing Dot Markers among them; uiable's chart-area; corr's area-chart) — a new dependency, axes and
+  tooltips in a card, not full-bleed, and no draw-in from the mark; #31482 Dither Growth Chart (pulled) — the nearest
+  in kind, a canvas line chart with a pixel-dither fill, but it redraws every frame forever (an ambient loop, the cost
+  this part removes), and ships range buttons (four more controls on the first screen), a bordered card, demo data
+  built with `new Date()`, a counter in `motion` and `toLocaleString`; #30538 Balance Chart — a wallet chart with
+  timeframe controls and high/low marks; #20044 Interactive Dot Grid Hero, #2517 Dynamic Wave Canvas Background, #14681
+  Pixel perfect Hero, #33251 Hero Dipole Field — canvas backgrounds that answer the cursor, not charts of a series.
+  None is a full-bleed canvas chart that grows out of the brand mark. The house chart `components/charts/line-chart.tsx`
+  is the app's own SVG chart for the series pages and is kept for those.
+- **What it draws** (geometry: `lib/landing/chart-geometry.ts`, pure, held by `tests/unit/landing/chart-geometry.test.ts`).
+  ONE `<canvas>` (device-pixel ratio capped at 1.5, sized by a ResizeObserver on its wrapper's layout box, so the
+  first scroll's scaling never redraws it) in a band from the left edge of the screen to the right edge with no gutter,
+  touching the stage's bottom edge: `h-[max(240px,38svh)]` from `md`, `h-[max(240px,30svh)]` below. The series is the
+  frozen sample's OpenAI GC index (120 days, `components/landing/hero-tiles/sample-data.ts`), its own low..high mapped
+  to 12 %..88 % of the band so it ends high, through a monotone cubic (Fritsch–Butland tangents: through every point,
+  no overshoot) sampled once a pixel column. The area under it is the mark's bars: horizontal rows in the brand tint
+  (`--landing-stage-2`) with the mark's thickness : gap of 3.4 : 1.9 (8 px : 4.5 px at a 342 px band, scaled with the
+  band below it, never above 8 — about 27 rows on every screen), stacked from the bottom edge up, each filled wherever
+  the curve clears its top edge, so a row may have several segments and the ragged right ends trace the curve the way
+  the mark's three bars end at three lengths. On top, the index line, 2 px in the ink (`--landing-stage-1`), ending in a
+  soft 6 px end dot (a solid dot and a halo of the ink at 22 %, no filter and no canvas shadow) at the latest value, 16 px
+  short of the right edge; past it the bars run on to the edge at the last value. Colours are read once at mount and
+  converted to rgba by the technical canvas's converter (`components/charts/technical/engine/theme.ts`, which also reads
+  the `lab()` a production CSS build ships). No digit and no word on the canvas.
+- **The motion: the logo turning into the graph.** Before the reveal the band holds only the Open mark: its three bars
+  as the band's bottom three rows (bar height = the row thickness), left-aligned at the band's left edge, 9 : 16 : 11
+  with the long bar 22.5 row thicknesses (180 px at an 8 px row; 133 px on a 390 px phone). Those rows are under the
+  curve across the whole width (the curve never drops below 12 % of the band; three rows stand lower). From 1.6 s after
+  mount (the title's letters start at 1.2 s) a sweep crosses the band in 1.8 s, eased out (cubic): the mark's three bars
+  run on to the right, every other row grows in from the left edge, and the line draws with the same sweep. Each frame
+  paints only what the sweep added since the last frame (`sliceRects`; their union is exactly the finished chart, each
+  pixel once — a unit test holds it); the last frame repaints the whole chart once and adds the end dot. Then the
+  canvas is STILL: no ambient loop, nothing redrawn until the band's size changes. Reduced motion (the scene's own media
+  query, passed as `still`): the finished chart at once, no timer, no frame loop. `data-reveal` on the wrapper reads
+  `seed` · `running` · `done` for the journeys.
+- **The one chart.** The wrapper is `role="img"` named by `landing.hero.figureLabel`, with `data-chart` and
+  `data-landing-figure`; `CHART_FILES` (tests/perimeter/boxes-and-charts.test.ts) names
+  `components/landing/index-chart.tsx` for `home`, which e2e/budgets.ts `CHART_ROUTES` keeps. The hero now holds two
+  figure nodes where the matrix held 2,220 (about 150 elements in all, with the tiles): e2e/journeys/landing.spec.ts (i)
+  holds it under 400, with no element carrying a CSS or SVG filter, one canvas and one `[data-chart]`.
+- **The caption is DOM, beside the band's top-right corner** — just above the band, right-aligned, in the flow below
+  `xl`; from `xl` laid over the foot of the room (`absolute bottom-full`) so the text column keeps the whole room. It
+  is rendered on the server by app/[locale]/page.tsx the index tile's way and handed to `<HeroScene>` as
+  `figureCaption`: the series' display name (`text-footnote`, muted), the latest value through `<FigureCell>` in the
+  series' unit and precision (`text-title`; an `sr-only` "Latest value" — `landing.hero.figure.latest`, new — names it),
+  and the kind word with the day through `<Stamp mode="dateOnly">` and the tiles' "Sample" word (`landing.tiles.sample`)
+  — all inside ONE `[data-landing-data]` block, because the name carries digits. The observation is the sample's:
+  `estimate` / `estimated` / EST, never `transacted` (ADR-07). It sits outside the `role="img"` wrapper, because the
+  children of an image are presentational and would be lost to a screen reader.
+- **The stage's layout** (components/landing/hero-scene.tsx): a column the screen's height — the room (`flex-1`, the
+  h1, the lede, Request access and the never line centred in it, `pt-16` under the overlay header, `pb-6`) and the band
+  at its foot. The stage itself has no side padding any more (the room carries `px-4 md:px-6`), so the band is
+  edge to edge. The tiles, the track, the bento, the letters, the CTA and the never line are as part 1c left them.
+
+### Round 4 · landing part 1e records — the chart (16 Oct 2026, lane L-CHART; candlesticks drawn stick by stick)
+
+The founder, 16 Oct 2026, of part 1d's chart: "the sell / buy thing must be understood via our hero. So something like
+a cryptocurrency graph may be better for our hero. Also the info you provided which is OpenAI GC · US-East · D2 · 6-12
+months … is not making readers understand anything cuz it's technical." And: "The animation of the new graph must be
+stick by stick from left to right and vertical, not horizontal." The same file, `components/landing/index-chart.tsx`,
+and the same geometry module, `lib/landing/chart-geometry.ts`, are rewritten (backed up in work/landing/part-1e/before/);
+nothing is installed and nothing is retired.
+
+- **Searched, and hand-written on purpose: `<IndexChart>` as a candlestick chart (`'use client'`).** Catalog searched
+  16 Oct 2026 (`mcp__plugin_21st_21st__search`, "candlestick chart canvas animated OHLC" and "full width stock market
+  candles hero background chart draw in", plus the orchestrator's list); the two nearest pulled and read
+  (`get_component`):
+  #29283 Candlestick Chart (bklitai, pulled) — animated candles, but `@visx/*`, `d3-array` and `motion` types (new
+  dependencies), one SVG group a candle, grid, axes and a hover tooltip, demo data built with `new Date()`;
+  #29290 Candlestick Chart (arihantcodes, pulled) — the nearest in motion (each candle scales in, staggered), but
+  `recharts` and `framer-motion`, an SVG group a candle animated by `motion` (house code never imports it), the scale
+  taken from the candle's low rather than its open, `Date.now()` for the stagger, grid, axes and a tooltip in a framed
+  card; #28470 Market Chart — pure SVG OHLC with a volume pane, a snapping crosshair, a range selector (six more
+  controls on the first screen) and a fake live-updating tape: rejected for the per-candle SVG nodes and the invented
+  tape; #20107 / #22250 Candle Chart (ssychui) — a trading terminal's candles with a volume histogram, a magnet crosshair
+  and a live OHLC legend; #20110 Market Watchlist — every watched coin as a line from one open, a row a coin: a
+  watchlist, not one series; #2546 HUD Area Chart — an area chart in a sci-fi frame; #30538 Balance Chart — an area with
+  timeframe controls; the recharts set (#5917 Stock Market Tracker Chart, #29257 Indicator Chart, #29532 Portfolio
+  Chart) — cards with axes, tooltips and range buttons; #35038 / #34512 Sparkline — inline size; #37635 "candelstick" —
+  ASCII art baked to a looping video, not data. None is a full-bleed canvas candlestick chart, drawn stick by stick,
+  without a dependency; the hand-written one stays one canvas and two DOM words.
+- **What it draws** (geometry: `lib/landing/chart-geometry.ts`, pure, held by `tests/unit/landing/chart-geometry.test.ts`,
+  42 tests). The frozen sample's 120 daily index values (the OpenAI series, `components/landing/hero-tiles/sample-data.ts`)
+  as candles: two days a candle on a band from 768 px wide (60 candles), four below it (30), counted from the end so the
+  last candle closes on the latest value. A candle opens on the previous candle's close (the first on its own first
+  value), closes on its bucket's last value, and its high and low are the extremes of its bucket's values and its open —
+  every one a value of the series, so no wick is invented and no body sticks out past its wick. Each candle is a slot of
+  the band's width (less a 12 px right inset) over n; the body 60 % of the slot (never under 3 px), the wick 8 % (never
+  under 1 px, of the body's parity so it sits exactly in the middle), on whole pixels; the series' low..high at
+  90 %..10 % of the band, so it ends high. At 1440 × 342: 60 candles, slot 23.8 px, body 14 px, wick 2 px; at 390 × 253:
+  30 candles, slot 12.6 px, body 8 px (7.3 at a 1.5 device-pixel ratio), wick 2 px. The body's colour is its direction,
+  the sign of close − open, read from `--up` / `--down` / `--flat` (ADR-0008: what those three mean). A doji
+  (open = close) is a 1 px body in `--flat` — the series rests often (32 of the 60 candles, 11 of the 30), so in the
+  stage's ink they would have been the brightest marks on the chart. The latest close gets a 5 px end dot in the stage's
+  ink (`--landing-stage-1`) in the right inset. No grid, no axis, no guide line; no digit and no canvas text. ONE
+  `<canvas>`, device-pixel ratio capped at 1.5, sized by a ResizeObserver on its wrapper's layout box; nothing listens to
+  the scroll, so the first scroll's transform never redraws it.
+- **The motion: stick by stick, left to right, vertical.** From 1.6 s after mount (after the letters) candle i starts
+  24 ms · i later (60 candles in about 1.6 s, 30 in about 0.9 s) and grows for 160 ms, eased out: its wick from the open
+  price out to its high and its low, its body from the open toward the close — so each stick rises or falls into place.
+  Every candle keeps to its own slot column (a unit test holds it), so one requestAnimationFrame loop clears and repaints
+  only the columns in motion and stops when the last candle settles; the last frame adds the end dot. Then the canvas is
+  still: no ambient loop. Reduced motion (`still`): every candle at once, no timer, no frame loop. `data-reveal` reads
+  `seed` · `running` · `done`.
+- **The marks: the sell / buy story, from the sample's own dates.** The page (app/[locale]/page.tsx) reads the sample's
+  dated events and keeps one only when its day is one of the series' days — never a date made up to fit: the consent's
+  `signedOn` (4 Sep 2026, "Approved") and the ticket's `matchedAt` (12 Sep 2026, "Bought"); the sample dates no offer
+  and no settlement, so "Offered" and "Sold" are not drawn (their words exist for when it does). Each is a small filled
+  triangle in the ink under its candle, pointing up at it, and its word in the DOM (`text-caption`, muted;
+  `landing.hero.figure.marks.*`), positioned by `--x` / `--y` from `placeLabels()`: centred on its candle where it fits,
+  kept inside the band, under everything drawn in its span, moved down a line where it would touch an earlier word (on
+  a phone the two words stack); the words fade in when the chart is done. The words sit under the triangles rather than
+  at the band's top edge, because the latest candles reach the top of the band there.
+- **The caption, in plain words** (app/[locale]/page.tsx, DOM, server-rendered, one `[data-landing-data]` block): "OpenAI
+  compute · price per unit" (`landing.hero.figure.series` — no code, no region, no term), the latest value through
+  `<FigureCell>`, the day through `<Stamp mode="dateOnly">` with the "Sample" word, and one line, "Sell what you won't
+  use, or buy at the published price." (`landing.hero.figure.line`). The kind word (index / assessment) is gone with the
+  code. EN and TR for the translator (`merge-messages --dev` fills them from English).
+- **The one chart** is unchanged: `role="img"` named by `landing.hero.figureLabel`, `data-chart`, `data-landing-figure`,
+  `CHART_FILES` naming `components/landing/index-chart.tsx` for `home`.
+
+### Round 4 · landing part 1e records — the first scroll and the header (16 Oct 2026, lane L-MORPH; one dark surface, nothing scales as a layer)
+
+The founder, 16 Oct 2026, of part 1c's first scroll: "the hero scaling down until it disappears is not a bad idea
+generally but making the whole page scale down looks like a cheap powerpoint design, make the morph more homogeneous."
+Part 1f (16 Oct, later): at the founder's ask the lede lost its second sentence ("Your provider signs off."), the band's
+caption left the first screen (it lives in the index tile only) and the header lockup turned white (`lockup-open-white.svg`).
+And of the brand package's `lockup-open-reversed.svg`: "way better. use that logo on navbar and make our logo a bit
+bigger." Every changed file is backed up in work/landing/part-1e/before/. Decisions taken for this build, reversible at
+review: the hero section — stage AND bento — is one dark surface in both themes; the header shows only the Open
+lockup; the first scroll keeps the five tiles but drops the whole-layer scale.
+
+- **Retired: `youcefbnm/hero-gallery-scroll-animation` #1849 — installed 16 Oct, retired the same day: its whole-layer
+  scale read as a slide transition.** Deleted, not kept unused (nothing else reads it):
+  `components/ui/hero-gallery-scroll-animation.tsx`. The part 1c bullet above stays, struck, as the record of the
+  install. `motion` stays a dependency: other catalog files import it (`stacking-cards`, `card-9`, `area-chart-1` …).
+- **Searched, and hand-written on purpose: the first scroll** — `components/landing/hero-scene.tsx` (the composition),
+  `components/landing/use-scroll-progress.ts` (one passive scroll listener, throttled to one requestAnimationFrame, and
+  the pure maths) and the `.landing-hero` block in app/globals.css (keyframes-free rules driven by `--p`). Catalog
+  searched 16 Oct 2026 (`mcp__plugin_21st_21st__search`: "scroll hero shrinks into card slot shared element morph
+  sticky", "scroll driven container scale reveal image into grid", "container scroll animation scroll choreography clip
+  mask inversion", plus the orchestrator's list); every id read before rejecting:
+  #1849 Hero Gallery Scroll Animation — the piece retired above: `ContainerScale` scales the whole hero layer 1 → 0;
+  #1081 Container Scroll Animation (manuarora700) — a card tilted in 3D and scaled on scroll, a whole layer; #24466
+  Scroll Reveal Image (unlumen) — width, zoom and radius on springs (`motion`): a layer scaled, and smoothed rather than
+  scrubbed; #19204 Scroll Choreography (componentry) — four images flown about before one expands to the screen: whole
+  layers scaled; #25479 Inversion Circle Scroll Animation — a circle mask grown over the viewport, with a colour flip;
+  #31436 SVG Clip Mask (educalvolpz) — a reveal through a morphing mask: a whole layer masked; and, from the same
+  searches, #9583 Scroll Morph Hero (cards scattered → circle → arc, `motion`), #23165 Scroll Loop Inception (the page
+  zooming into itself — exactly the slide transition), #2025 Immersive Scroll Gallery (images scaled at different
+  rates), #20138 Scroll Autoplay (a cross-fading slideshow), #12330 MacBook Neo Hero (an image sequence scrubbed by the
+  scroll), #3529 / #24620 / #18675 (`motion`'s scroll hooks and viewport reveals), and #18357 Stagger Reveal Grid
+  (pulled: GSAP + ScrollTrigger, a new dependency; it fires once on entering the viewport instead of scrubbing, scales
+  from 0.9, and keys on `data-reveal`, the attribute the chart already writes). Rejected because each scales or masks a
+  whole layer, or needs `motion` / GSAP (house code under components/landing/** never imports `motion`), and none
+  carries one object from its place into another component's slot. The model is openhome's M1
+  (work/landing/references/DIGEST.md §3): one gesture, scrubbed and reversible, no smoothing; the house morph is about
+  80 lines of CSS variables and one listener.
+- **The composition.** The section is the track (`h-[220svh]`, `md:h-[240svh]`) and holds ONE sticky stage (`sticky
+  top-0 h-svh`; never `fixed`; no ancestor sets overflow, transform or filter — the journey holds it). p = clamp((scrollY
+  − the track's top) / (the track's height − the stage's height), 0, 1); e = 1 − (1 − p)⁴ (openhome's quartic
+  ease-out), written to the section as `--p`; `data-landing-morph` = `start` below 0.02, `end` above 0.98, `moving`
+  between; `data-landing-text-hidden` past 0.35; the bento `inert` + `aria-hidden` below 0.45. What `--p` drives:
+  the TEXT (the room — h1, lede, Request access, the never line — and the band's caption): `opacity: clamp(0, 1 −
+  p / 0.35, 1)`, `translate: 0 calc(p · −24px)`, then `visibility: hidden` past 0.35 so Request access cannot be focused
+  or clicked behind the tiles; the CHART's wrapper (inside the band's static frame): `transform-origin: 0 0; transform:
+  translate(mx · p, my · p) scale(1 + (ms − 1) · p)`, `will-change: transform` only while `moving`; the TILES:
+  `opacity: clamp(0, (p − 0.45 − i · 0.06) / 0.35, 1)` and `translate: 0 calc((1 − that) · 32px)`, i = 0 for the index
+  and consent, 1 audiences, 2 ticket, 3 quotes; the index tile only fades (its slot must not move). The stagger is 0.06,
+  not the brief's 0.07: at 0.07 the fourth tile would stand at 97 % opacity at the end of the track.
+- **The chart's move, measured** (use-scroll-progress.ts, on mount and on every resize of the track, the band's frame and
+  the index tile's free area): the band's rect is its static frame's (the element holding the transformed wrapper, so
+  the move never measures itself); the slot is the largest box of the band's own aspect inside the index tile's free
+  area (under its caption), at the area's bottom-left corner, and the hook sizes `[data-landing-chart-slot]` to it; both
+  read in the same frame from inside the stage. `--mx` / `--my` = the slot's left / top less the band's; `--ms` = the
+  slot's width over the band's — one uniform scale, so the chart is never distorted, and the canvas is never resized
+  by the move (transform only; the chart's ResizeObserver reads its layout box). A static estimate from the classes:
+  at **1440 × 900** the band is 1440 × 342 at (0, 558), the index tile 1052 × 579 at (16, 16), the slot 1004 × 238 at
+  (40, 332) — `--ms` 0.697, `--mx` 40 px, `--my` −226 px; at **390 × 844** the band is 390 × 253 at (0, 591), the index
+  tile 358 × 541 at (16, 16), the slot 318 × 206 at (36, 331) — `--ms` 0.815, `--mx` 36 px, `--my` −260 px (the
+  caption taken as about 110 px; the slot is width-limited at both, so the caption's real height moves only its top).
+  Held by tests/unit/landing/hero-scene.test.ts; measured in no browser in this lane (no server, by brief).
+- **One dark surface.** `data-theme="dark"` on the section root in both themes: the stage and the bento are one dark
+  island, the tiles' `bg-card` resolves to the dark card, and the chart keeps its colours when it lands in the index
+  tile. The ground is `--landing-stage-0` on the section and the stage; the bento draws no ground of its own. The stage
+  palette's stock-token mapping (`--foreground`, `--muted-foreground`, `--primary`, `--primary-foreground`) moved from
+  the stage onto the section.
+- **The bento** is house code now (the catalog's `BentoGrid` went with #1849): its layout is part 1c's — eight columns,
+  rows 1 : ½ : ½ : 1, `gap-4 p-4`, the index six columns by three rows (all eight below `md`), consent and audiences two
+  by two (not drawn below `md`), ticket and quotes three columns in the last row (four each below `md`) — `absolute
+  inset-0` in the stage, after the stage's content in reading order. A cell is `min-w-0 overflow-hidden rounded-xl
+  bg-card` and nothing else: the container tier (§11) replaces the catalog composition's `rounded-2xl`, and still no
+  border, ring or shadow. The INDEX cell is the scene's own: the chart's caption (the page's `figureCaption` node, the
+  same one the band shows) in its top area, right-aligned, over the free area that holds the slot.
+  `components/landing/hero-tiles/index.tsx` (`IndexTile`) is no longer rendered on the landing; it stays on disk (its
+  unit test renders it), not this lane's to delete.
+- **Reduced motion, and no JavaScript.** Reduced motion gets the static tree: the stage in the flow (the room and the
+  band, the chart finished at once), then the bento in the flow — the index cell with its caption only (no second chart:
+  the one-chart rule) and the four tiles; no track, nothing sticky, no `.landing-hero`, so no `--p`. Without
+  JavaScript the scroll tree is served and a `<noscript>` rule lays it out the same static way (the track at its own
+  height, the stage in the flow, every tile shown, the empty slot not drawn).
+- **The header** (`components/landing/landing-header.tsx`): ONE `<img src="/brand/lockup-open-reversed.svg" alt=""
+  width={209} height={32} className="h-8 w-auto" data-brand-mark="dark">` — the brand package's reversed Open lockup
+  (the Open mark's three bars and the wordmark, #6FB3D6), copied verbatim into `public/brand/` (sha256
+  `d057f675424fe89ea2f33d510442940877658075967349e0fe757e45b2411d0d`), 32 px tall where the Solid one was 24 (320 : 49,
+  so 209 px wide, over the README's 120 px minimum; the 56 px header leaves 12 px above and below, over the README's
+  clear space of twice the bar's thickness, 5.9 px at this size). The link keeps `landing.header.home`, `min-h-11`; the
+  header stays the transparent overlay. `lockup-solid.svg` and `lockup-solid-reversed.svg` are deleted from
+  `public/brand/` — grepped first: nothing but these records, the header and its journey named them (app/globals.css's
+  note on `--landing-stage-2` now points at the Open file, the same #6FB3D6). The Solid mark remains the favicon
+  (`app/favicon.ico`), on the browser's own surface, so the README's rule — Solid and Open never share a surface — holds.
+- **Tests.** e2e/journeys/landing.spec.ts (i): the header draws one mark, `/brand/lockup-open-reversed.svg`, 32 × 209
+  px, and the page no other brand image; the first scroll — at the top `start`, the text at opacity 1, every tile at 0
+  and the bento inert and aria-hidden, the stage `sticky` with plain ancestors; at the end of the track `end`, the text
+  at 0 and Request access hidden, the chart's box within 4 px of the slot's, the slot inside the index tile, every tile
+  whole and inside the viewport, one `[data-chart]`; scrolled back, `start` again; reduced motion: no sticky, the tiles
+  in the flow, one chart, the index tile's caption and no slot; the DOM-size guard (under 400 elements, no filter) and
+  the 390 tests unchanged. The chart's own test reads the new chart generically (drawn, then still; inside the image
+  only the canvas and the marks' words, no digit). tests/unit/landing/hero-scene.test.ts: both trees, the morph's data
+  attributes, one `[data-chart]` in each tree, and the maths above.
+
+### Round 4 · landing part 1g records (17 Oct 2026, lane L-STAGE; no red candle, the chart as the stage's backdrop)
+
+Part 1h (17 Oct 2026, orchestrator): the load choreography. The founder saw the lede, the button and the never line (server-rendered, no entrance) show a second before the letters (from 1.2 s) and the candles (from 1.6 s): "some assets load faster than others and page looks buggy … all must have animation and load at the same time". Now nothing shows without an entrance: the header fades in from 0.3 s; the letters light from 0.3 s (LIT_START); the lede, the button and the never line rise in 0.6 s at 0.8 / 0.95 / 1.1 s (`.landing-enter`, `--enter-delay`, app/globals.css, inside `prefers-reduced-motion: no-preference` — under reduced motion they are simply there); the candles start at 0.9 s (CHART_START_MS). Frames: work/landing/part-1h/entrance/.
+
+Orchestrator's amendment (17 Oct 2026): the lane kept every candle below Request access (plot top 40 %), which left the chart under the text and the fade invisible — not the blend the founder asked for. The plot's top is now `plotTop(width)`: 22 % of the band on a wide band (the latest, highest candles at the right rise into the room up to the lede, inside the band's faded top third; under the centred text columns — the middle half of the width — every candle stays below Request access, and none reaches the h1) and 42 % on a phone, where the text spans the whole width. Pinned in tests/unit/landing/chart-geometry.test.ts ("the stage" cases) and e2e/journeys/landing.spec.ts (`expectBackdrop`).
+
+The founder, 17 Oct 2026, verbatim: "1) the red candles can be understood as negative effect by our users, so avoid using
+red candles in our graph. 2) Also these text parts can bend into the visual of the part much more, currently they look
+separate from the design itself. But they are good." The words stay as they are — the h1, the lede, Request access and
+the never line, centred, the same words at the same sizes. Every changed file is backed up in
+work/landing/part-1g/before/. Nothing is installed and nothing is retired.
+
+- **Searched, and hand-written on purpose.** Catalog searched 17 Oct 2026 (`mcp__plugin_21st_21st__search`: "hero with
+  chart as background fading into ground, headline over candlestick chart" and "hero background graph mask gradient fade
+  top text centered stock market"): #29524 Toolkit Hero Section (a cursor glow and a shader), #29786 Hero With Pixel
+  Background (a pixel-dissolve shader, `motion`), #7035 Illuminated Hero (glowing text), #32935 Hero Text Ring Funnel,
+  #7611 / #8615 (image marquees), #19156 / #19149 / #19151 (cult-ui split heroes over WebGL shaders), #33305 / #33260
+  (pointer-driven canvas art), #26183 (a path-drawn name), #8707 Gradient bars Background, #5963 / #10024 (glow and
+  radial-gradient heroes), #30994, #29741 Motion Grid (grid lines — banned as a marker), #36492 (a generated WebGL mesh).
+  None puts the house's one chart behind the words; each brings a shader, a glow or `motion`. The change is a layout and
+  colour change to the hand-written `<HeroScene>` and `<IndexChart>`.
+- **No red on this chart (ask 1).** `components/landing/index-chart.tsx` `CHART_INKS`: a rise stays `--up`; a fall is the
+  stage's muted ink `--landing-stage-4` (oklch 0.708, neutral), a doji the faint neutral `--landing-stage-3` (oklch 0.62,
+  read again for the first time since the LED matrix); a wick takes its body's colour; the end dot and the marks'
+  triangles stay the stage's ink `--landing-stage-1`. The chart's code never names `--down`
+  (tests/unit/landing/hero-scene.test.ts reads it; the journey counts red pixels on the canvas: none). The colour rule
+  for THIS chart: ADR-0008 still holds — `--up` / `--down` / `--flat` mean the sign of a delta and nothing else — but on
+  the landing chart the founder bans red, so a down candle is drawn in a neutral muted ink, never `--down`. The
+  direction still reads from the candle itself: a body grows up from its open or down from it, stick by stick.
+- **The chart becomes the stage's backdrop (ask 2).** The band is no longer a strip under the words: `absolute
+  inset-x-0 bottom-0 z-0` at the stage's foot, edge to edge, **62svh from `md` (never under 380 px), 50svh below
+  (never under 280 px)**; the room (`relative z-10`) is centred in the stage as a whole (`pt-16 pb-16`: clear of the
+  overlay header, the same room below), so its lower half — Request access and the never line — stands on the band,
+  and the chart's right-hand rise climbs beside the never line. The words come first in reading order, then the
+  chart. Both trees: the static (reduced-motion) stage is `relative` and holds the same backdrop.
+- **The y-range: 86 %..40 % of the band** (`lib/landing/chart-geometry.ts` `PLOT_BOTTOM` / `PLOT_TOP`; was 90 %..10 %).
+  The rule: no candle and not the end dot above Request access's bottom edge, so nothing ever reaches the h1. The brief's
+  86 %..18 % collided — the room is about 258 px tall at 1440 (one 96 px h1 line) and 268 at 390 (two 44 px lines, the
+  never line on two), so Request access ends at 537 px of 900 and 496 of 844 (503 in Turkish), while 18 % put the high
+  at 442 and 498. Lowering the band to 58svh was not enough on its own (it needs 31 % at 900 and 33 % at 810), so the
+  range moved instead, to the smallest share that clears every common height: at **1440 × 900** the band is 1440 × 558
+  from 342, the highest candle tops out at 565 and the end dot at 563 (Request access ends at 537, the never line at
+  579); at **1440 × 810** (the journey's screen) 509 against 492; at **1280 × 720** 452 against 443; at **390 × 844**
+  the band is 390 × 422 from 422, the highest candle at 591 and the dot at 588 (Request access 496, the never line 556;
+  Turkish 503 and 563 — so on a phone no candle meets the two-line never line either). The never line keeps its
+  contrast: no candle sits behind it, so no ground was added behind the words.
+- **The top fade: one mask, on the chart's moving wrapper.** `.landing-band-fade` (app/globals.css): `mask-image` and
+  `-webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 30%)` — a mask, not a filter (the hero still
+  has none). The brief put it OUTSIDE the transformed element; it sits ON the moving wrapper instead, because a mask
+  clips to its own element's box: on the band's static frame it would cut the chart off on its way up into the index
+  tile (the slot's top is at 182 px at 1440 × 900, the frame's at 342). On the wrapper it travels with the chart, and
+  the wrapper's box is still the band's, so the morph's maths are unchanged (the frame is what the hook measures). With
+  the high at 40 %, no candle reaches into the top 30 %: the fade is the band's soft top, not a dimmer on the data.
+- **The first scroll, measured from the new band.** The slot keeps the band's aspect (wider than tall at 1440, 2.58;
+  taller than wide at 390, 0.92). At 1440 × 900 the 1440 × 558 band lands as **1004 × 389** at (40, 182) in the index
+  tile — `--ms` 0.697, `--my` −160 px — inside the tile's free area (1004 × 405 under a 110 px caption); at 390 × 844
+  the 390 × 422 band lands as **318 × 344** at (36, 193) — `--ms` 0.815 — inside its area (318 × 375). The canvas is
+  still never redrawn by the move. A static estimate from the classes (no browser in this lane, by brief).
+- **Tests.** tests/unit/landing/hero-scene.test.ts: the band class (`h-[max(280px,50svh)] md:h-[max(380px,62svh)]`), the
+  backdrop (`absolute inset-x-0 bottom-0 z-0`, the room `relative z-10` and `pt-16 pb-16`, the words first), the fade on
+  ONE element (the moving wrapper, not the measured frame), `CHART_INKS` and no `--down` in the chart's code, and the
+  morph's maths at the new band sizes. tests/unit/landing/chart-geometry.test.ts: the sample at 1440 × 558 and 390 × 422,
+  the price map at 86 %..40 %, and on the stage — 1440 × 900 and 390 × 844, English and Turkish — the band reaching
+  above Request access and the highest candle and the end dot below it. e2e/journeys/landing.spec.ts (i): the band
+  formula (62svh, 380 px floor; 50svh, 280 px floor at 390), the backdrop under the centred room, the topmost painted
+  canvas row below Request access's bottom edge, no red pixel, one masked element, the same in the static tree; after
+  the first scroll the moving wrapper's box within 4 px of the slot and the slot at the band's aspect.
+
+### Round 4 · landing part 2 records (17 Oct 2026, lane L-HOW; "How a transfer works", pinned, with a product frame)
+
+The founder's choice for part 2, 17 Oct 2026 (relayed by the orchestrator): "How a transfer works — openhome's
+SDK-section idea with our subject: a dark band, a big letter-reveal headline, and the four steps (offer → Buy → the
+provider signs → paid) shown with the product's own screens rebuilt in HTML inside a dark frame that changes state as
+you scroll — pinned, scrubbed, reversible." The section becomes the first one after the hero (hero → how → published →
+who → never → questions → closing), so the page is one dark surface from the top through it. The words are the approved
+`landing.how.*`, unchanged. Every changed file is backed up in work/landing/part-2/before/. The four screens are lane
+L-FRAMES' (`components/landing/how-frames/*`, its own records in offer.tsx); this lane draws the section around them.
+
+- **Retired: `danielpetho/stacking-cards` #25275 — installed 10 Oct 2026 (Round 3 · Stage 10), retired 17 Oct 2026.**
+  Deleted, not kept unused (nothing else reads it): `components/ui/stacking-cards.tsx`, its wrapper
+  `components/landing/step-stack.tsx` and the section `components/landing/how-it-works.tsx`. Why: cards pinned and
+  scaled over one another on `motion` (a whole layer scaled — the founder's "cheap PowerPoint" of part 1e), with no
+  place for a product frame and no step state; the Stage 10 bullet stays, struck, as the record. `motion` stays a
+  dependency: other catalog files import it (`card-9`, `area-chart-1` …). The house's landing now ships no `motion`
+  through this section.
+- **Searched, and hand-written on purpose: the pinned steps.** Catalog searched 17 Oct 2026
+  (`mcp__plugin_21st_21st__search`, components): "sticky scroll steps with device frame", "feature steps scroll
+  pinned", "sticky scroll reveal", "timeline steps scroll". Code pulled (`get_component`) and read before rejecting:
+  #29767 Features With Panel (scrollxui) — `motion` + `AnimatePresence`, the active row marked by `ring-1
+  ring-foreground` (a ring on a container), the step's number a digit in a filled circle, the panel a bordered `Card`,
+  and it changes on click, not on scroll; #20138 Scroll Autoplay (youcefbnm) — `motion`'s `useScroll`, each item only
+  fades IN over its slice (the stack order hides the rest), no rows, and the demo's frame is a border, a ring and an
+  inset glow; #952 Sticky Scroll Reveal (aceternity) — `framer-motion`, its own inner `overflow-y-auto` scroller instead
+  of the page, hued gradients (cyan, emerald, pink, indigo), inactive text at 0.3 opacity; #18041 Scroll 01
+  (felipemenezes098) — `motion`, the active item found per item by a scroll window (string props: title, description,
+  an image URL), images only; #19203 Scroll Reveal Content A (abui) — `motion`, a 2 px progress line growing beside each
+  step (a line as a marker, banned), "01"/"02" digits, three steps fixed by props; #12461 Story scroll — GSAP +
+  `@gsap/react`, panels rotated in and pinned (a new dependency, layers transformed); #26064 Sticky Content Wrapper
+  (hyperiux, already read for DIGEST.md §6) — GSAP + ScrollTrigger and scroll-snap, the image scales and swaps. Seen by
+  description and rejected on it: #3734 / #3736 Stepper (a form stepper, controls), #33309 Services Stack (cards shrink
+  under the next, film grain, chips), #35029 Scroll animated timeline and #28273 Growth Story Timeline (a progress line
+  that draws — a marker), #857 Timeline (a scroll beam), #26930 Product Timeline (Lenis + GSAP, horizontal), #18674 /
+  #18675 / #18676 Scroll Reveal (`motion` viewport reveals), #19240 Reveal (a blur), #24525 Scroll word reveal
+  (`motion`), #3723 Parallax Scroll Feature Section (`framer-motion`), #3531 Scroll trigger animations (`motion`),
+  #13583 Scroll Portrait Wall (GSAP), #24623 Scroll Horizontal Gallery (`motion`), #11714 Motion Footer (GSAP, a
+  glow), #27042 Tile Scrollbar (a 3D progress scrollbar), #29553 (a spotlight border), #23554 Scroll Spy (a sliding
+  pill), #28550 (a spring progress pill), #6095 Steps (numbered). Each needs `motion` or GSAP (house code under
+  components/landing/** never imports `motion`; GSAP is a new dependency), marks the step by a ring, a border or a line,
+  or scales a layer; none pins steps beside a frame of our own. So the section is house code, linearity's M4
+  (work/landing/references/DIGEST.md §3) without its step marker.
+- **The composition** (`components/landing/how-scene.tsx`, `'use client'`; the data in `components/landing/how-steps.ts`,
+  a plain module so the server page can read `HOW_STATE`). `<section id="how" data-landing-section="how"
+  data-theme="dark">`, the hero's ground (`--landing-stage-0`) and ink. **From `md`, motion allowed — the pinned tree:**
+  the section is a track `h-[400svh]` holding one `sticky top-0 h-svh` stage (never `fixed`; no ancestor sets overflow,
+  transform or filter — landing.spec holds it). `components/landing/use-section-progress.ts` (the hero's mechanism
+  generalised, `use-scroll-progress.ts` untouched; one passive listener, one requestAnimationFrame) writes `--p` and
+  `data-landing-how-step` = floor(`--p` × 4), held to 3 at the end: **0–.25, .25–.5, .5–.75, .75–1 of the track's
+  travel (its height less the stage's: 300svh, so 75svh of scrolling a step)**. `--p` takes no curve here on purpose: a
+  curve shares the track unevenly (the hero's cubic ease-out would end step three at 37 % of it and leave the last step
+  63 %); the movement is eased in time by the CSS instead. The stage is two columns (max-w-7xl, px-6, gap-12;
+  `minmax(0,1fr) minmax(0,1.15fr)` from md, `minmax(0,1fr) minmax(560px,640px)` from xl): LEFT the h2 and the four rows,
+  RIGHT the frame. Everything that changes is app/globals.css `.landing-how`: an element of step n carries
+  `data-how-at="n"`; the step's elements get `--how-on: 1` and `--how-row: 1fr`. The ACTIVE ROW is raised — the light
+  location fill (`--accent-ui` through `color-mix`, `rounded-lg px-4 py-3`, 0.4 s) — and its line opens
+  (`grid-template-rows` 0fr → 1fr, 0.4 s); the other rows show the title and the state word only. A row whose door has
+  the focus opens too (`:focus-within`), so Request access is never focused while folded. THE FRAME is one dark product
+  frame (`rounded-xl bg-card`, a fill — no border, ring or shadow; `aria-hidden`, `inert`), a top bar naming the screen in
+  plain words (`landing.how.frames.<frame>.screen`, lane L-FRAMES' words: Sell, Buy, Provider portal, Money) and the
+  four screens stacked in one grid cell: the active one at opacity 1 and in place, the others at 0 and
+  12 px down (0.35 s ease-out). State by fill and expansion; no line, no marker. Scrolled back, everything runs back.
+  **Below `md`, at every width under reduced motion, and in a window under 560 px tall (a phone on its side, where one
+  screen cannot hold the words and the frame) — the static tree:** no track, nothing sticky, no `--p`: the
+  h2, then each row with ITS frame right under it (four frames in the flow, each in its own chrome), every line shown,
+  no active row (and so no raised fill). Without JavaScript the pinned tree is served and a <noscript> rule lays it out
+  the static way.
+- **The headline and the entrance.** `<LitLetters>` gains `as` (the hero's h1, this h2), `size` and `trigger`:
+  `mount` is the hero's load run, unchanged; `view` renders the letters unlit (`data-lit-on="view"`; app/globals.css
+  `.landing-lit[data-lit-on="view"]:not([data-lit]) > span > span`, opacity 0) until the wrapper gets `data-lit`, then
+  the same shuffled glow-to-solid run from 0 s (`.landing-lit[data-lit] > span > span`, beside the load rule, both inside
+  `no-preference`). `data-lit` is set by `<LitOnView>` (`components/landing/lit-on-view.tsx`, one IntersectionObserver,
+  root margin `0 0 -35% 0`): openhome's SDK heading, "top 65%", once; a block already scrolled past is lit at once. The
+  same `data-lit` lets the frame rise in with the letters and the rows a beat after (`landing-enter`, the hero's 0.6 s
+  idiom, `--enter-delay` 0 and 300 ms). The h2's size is a display line for a column, `min(clamp(2.25rem, 0.5rem + 4vw,
+  4.5rem), …)` capped like the h1 so the longest word fits a phone line — 36 px on a phone to 72 px wide (pending the
+  founder's line on the size: the house roles stop at 24 px, as for the h1).
+- **The contract kept.** Four `[data-landing-step]` (offer, buy, consent, delivered), each with ONE
+  `[data-landing-state=<code>]` gloss (listed, matched, consented, settled — the words of messages/<locale>/states.json),
+  never a chip; the number is the CSS counter; only step four carries the door (the outline Request access,
+  `data-landing-cta="request-access-outline"`, `h-11 rounded-lg px-4`, routes.auth.signup), so the page keeps ONE filled
+  button and TWO outline doors. No frame lives inside a step (a frame's figures are digits inside `[data-landing-data]`).
+  The section's prose is the four lines — 29 words in English, under the 30 of landing.spec (f) with no per-section
+  allowance. No chart, no `role="img"`, no table, no filter; about 175 elements in the pinned tree with L-FRAMES' screens
+  as written on 17 Oct 2026 (about 80 of the section's own, about 95 in the four screens; the static tree about the
+  same), under the hero's 400.
+- **Tests.** tests/unit/landing/how-scene.test.ts (both trees, the contract in EN and TR, the frames `aria-hidden` and
+  `inert` with no control and no `data-slot`, the quarters, the view trigger, the CSS); e2e/journeys/landing.spec.ts
+  (the section order, pinned never fixed, the four quarters and back, the letters lit when reached, under 400 elements
+  and no filter, the static tree under reduced motion and at 390).
+
+### Round 4 · landing part 2b records (17 Oct 2026, lane L-FRAMES-2; the how-section's screens, enhanced)
+
+The founder, 17 Oct 2026, on part 2's right-hand frames: "can u enhance the right hand side visuals, this simplicity
+is perfect but they are too small and too bad whitespace usage. enhance it". Kept: the four screens, their words and
+their figures, the frame's chrome and crossfade, every data attribute, the `aria-hidden` / `inert` frame. Every changed
+file is backed up in work/landing/part-2b/before/. No message key was added in either locale: every label the
+recomposition needs was already a product key.
+
+- **What grew, and why.** (1) THE FRAME: from `xl` the column is `minmax(600px,720px)` (was 560–640; the words keep
+  464 px of the 7xl stage), and the pinned screen cell takes the height the stage allows — a capped minimum,
+  `min(33rem, 82svh − 6rem)` from `md`, `min(35rem, 82svh − 6rem)` from `xl` (720 × ~600 px on a 1440 × 900 window,
+  was 640 × ~430); a minimum, so a taller screen grows the frame and is never clipped. The phone's frames keep their
+  natural height (`max-w-[720px]`). (2) EVERY SCREEN IS ONE COLUMN: the FOCAL block at the top — a label, then the
+  screen's one figure at display presence (Sell "Your price" $118.00 per PTU-month; Buy "Total" $11,800.00; the
+  provider portal "Consent letter" Seller → Buyer with Azure AI Foundry under it; Money "Payout" $11,800.00) — and the
+  FOOT pinned to the bottom (`mt-auto`): the supporting rows at `text-body` (muted labels, foreground values, the
+  neutral `divide-y` hairline between rows, a 14 px rhythm), then the ACTION ROW last (the drawn button at the stock
+  Button's `h-11` with `text-body`, an arrow, the state word on the light fill at `px-3 py-1.5 text-body`). The room a
+  tall frame adds opens between the figure and the rows, so no screen leaves an empty lower half and the figure and the
+  press keep their place as the four screens cross-fade. Money has no press (ADR-0016): its foot ends with the
+  transfer's path, four lines (On offer · Buyer found · Provider approved · Paid to seller), a `size-2 rounded-full`
+  dot each, the last in foreground on the light fill — fills only, no line. (3) THE FOCAL SIZE is the landing's display
+  exception, as the h1 and the h2: an inline clamp, `FOCAL_SIZE = clamp(2rem, 0.95rem + 5.6cqi, 3.25rem)` in
+  components/landing/how-frames/parts.tsx, weight 500, tabular through <Money>; it reads the FRAME's width (`cqi`, the
+  screen root is the container), 32 px in a phone's frame to 52 px in the 720 px one. No `text-[Npx]` class, no other
+  inline size. (4) "SAMPLE" moved from each screen's foot to the frame's top bar, at the right of the screen's name
+  (`landing.tiles.sample`, `data-landing-sample`, text-footnote muted) — once a frame; <HowScene> takes it as `sample`.
+  (5) Padding `p-5` below `md`, `p-6` from `md`, `p-8` from `lg` (the bar's sides match).
+- **Not drawn: a payout day on Money.** The brief asked for one through <Stamp>; the sample holds no payout date (its one
+  transfer still waits for the provider), and rule 2 forbids inventing one.
+- **Searched, and hand-written on purpose.** Part 2b's catalog search (components): "payment confirmation sheet large
+  amount summary rows pay button" and "vertical order status progress list dots steps tracker"; #37491 Delivery
+  progress and #23569 Task Steps pulled and read — real buttons, a progress line between the steps, palette hues,
+  `motion`, named sizes. Recorded in offer.tsx's header.
+- **Weight.** About 107 elements in the four screens (Sell 24, Buy 30, the portal 29, Money 24; ~95 before), the bar
+  +2 a frame; the how section stays well under landing.spec's 400. tests/unit/landing/how-frames.test.ts holds the
+  composition (two blocks, one focal figure at `FOCAL_SIZE`, the action row last, ≤ 40 elements a screen, no control,
+  every digit inside `[data-landing-data]`, no "Sample" inside a screen); how-scene.test.ts the width, the cell's
+  height and the bar's one "Sample".
+- **Orchestrator follow-ups, the same day (after viewing the frames).** (a) The foot takes the rest of the height
+  (`flex-1 justify-between`, was `mt-auto`): the rows sit right under the figure and only the action row is docked at
+  the foot — the product's sheet composition (§11 item 9: content hugs the top, the act is docked); the lane's version
+  left a ~200 px hole between the figure and the rows. (b) The cell's minimum fell to `min(29rem, 82svh − 6rem)` from
+  `md`, `min(30rem, 82svh − 6rem)` from `xl` (the frame no longer carries height no screen uses; still a minimum).
+  (c) Money's path lines take the fact rows' rhythm (`py-3.5`, the first and last flush, no gap) so the path fills the
+  height the tallest screen (Buy: four rows and a press) gives every frame — the four cross-fade in one grid cell and
+  share that height — instead of a hole between "Receives" and the list. (d) Sell gained the one-screen Sell's own origin
+  question as a fact row, answered No (`market-seller.sell.unusual.question`, `market-seller.wizard.no`; still no key
+  added), between the chosen commitment and the tick (Sell 28 elements). What remains is 60–100 px of air above each
+  frame's docked block (Sell ~100, Buy ~60, the portal ~80, Money ~90 on 1440 × 900): the price of a frame edge that
+  never moves between steps. Proof and gates: work/landing/part-2b/REVIEW.md.
+
+### Round 4 · landing part 3 records (17 Oct 2026, lane L3-WHO; the who section, rebuilt)
+
+The founder directs the landing part by part (parts 1 and 2 approved: the dark hero and the pinned "How a transfer
+works"). Part 3 is "Who it is for", rebuilt: the section that lets each visitor find themselves, now the FIRST LIGHT
+section after the dark island (hero + how) — it opens the page into the visitor's own theme, light by default and dark
+when the operating system asks, through theme tokens only (never a fixed colour, never `data-theme`). Its words are the
+approved `landing.who.*`, word for word; the three doors keep their hrefs and `data-landing-link` values. No message
+key was added in either locale: every word the three screens draw is a product key. Every changed file is backed up in
+work/landing/part-3/before/ (app/globals.css and components/landing/how-frames/parts.tsx added there by this lane
+before it edited them).
+
+- **The composition** (`components/landing/who-for.tsx`, a server component; `<section id="who"
+  data-landing-section="who" aria-labelledby="landing-who">`, `w-full px-6 pt-24 md:pt-32 pb-8`, max-w-7xl). The h2
+  (`who.title`) at the how section's display size — `whoTitleSize`, the same formula as how-scene.tsx `howTitleSize`
+  (36 px on a phone to 72 px wide, capped so the longest word fits a phone line), light weight and tight as the how h2;
+  the formula is repeated, not imported, because how-scene.tsx is a client module whose exports a server component
+  cannot call — tests/unit/landing/who-for.test.ts holds the two equal. It is NOT letter-lit: `landing-lit` inks to the
+  dark stage's `--landing-stage-1`, which would vanish on the light page; it rises in. Then THREE ROWS in the founder's
+  order — people, teams, providers — each `data-landing-reader=<key>`, `gap-16 md:gap-24` apart. ONE GRAMMAR with the
+  how section: from `md` each row is `grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]` (`minmax(600px,720px)` for the screen
+  from `xl`), `items-center gap-12` — WORDS LEFT, THE PRODUCT RIGHT, the same side every row (alternating sides read as
+  a SaaS feature page); below `md` the words, then the screen, `gap-6`. THE WORDS (`flex-col gap-5`): an h3 with
+  `who.<key>.name`, a `<p>` with `who.<key>.line` at `text-headline` muted, `max-w-[36ch]` (not smaller: the founder
+  called the old `text-callout` line "too small"), and the door as the house `<InlineLink>` at `text-callout` on its own
+  44 px line (the anchor's own target, as before). The three lines are the section's only prose: 26 words in English by
+  landing.spec (f)'s count (whitespace-separated), under its 30.
+- **Named deviation of the type roles: `WHO_NAME_SIZE`.** The h3 is set by an inline clamp, `WHO_NAME_SIZE =
+  clamp(1.75rem, 1.15rem + 1.9vw, 2.5rem)` (28 px on a phone to 40 px from about 1300 px wide), weight 500,
+  `leading-[1.1]`, `text-foreground`, `max-w-[18ch]` — the landing's SECOND inline clamp after part 2b's `FOCAL_SIZE`,
+  and on the same terms: never a `text-[Npx]` class, documented here, pinned by the unit test. Why: the house's largest
+  role, `text-display` (24/30), is too small for a reader's name beside a 720 px screen whose focal line reaches 52 px.
+  A hyphenated word in a name is kept whole (`<Unbroken>`: "one-person" never breaks at its hyphen at a display size;
+  the h1's one-no-wrap-group-a-word idiom, the message unchanged).
+- **The panel: one fill, `bg-muted`.** Each screen sits in a light product panel — `rounded-xl bg-muted
+  text-foreground`, ONE fill, no border, ring or shadow — `aria-hidden` and `inert`, nothing to press inside (no `<a>`,
+  `<button>`, `<input>`, no `data-slot`), `data-landing-who-screen=<key>`. On the dark stage the how frames are
+  `bg-card`; on the page the panel's ground is `bg-muted`, so it reads as a surface in light (0.97 on a 1.0 page) and in
+  dark (0.269 on 0.145). A top bar like the how frame's: the screen's name in the product's own words at the left
+  (`auth.signup.title` "Request access", `market-common.views.label` "Your transfers", `provider.inbox.title` "Consent
+  requests"), `landing.tiles.sample` "Sample" at the right (`data-landing-sample`, once a panel), `text-footnote`
+  muted, `px-5 md:px-6 lg:px-8 pt-4`. The panel keeps the how frame's minimum-height idiom,
+  `md:min-h-[min(26rem,calc(70svh_-_6rem))]` (a capped minimum, never a clip), and its body takes the rest of the height:
+  the panel is two grid rows (`grid-rows-[auto_1fr]`, the bar and the body), a sturdier way to the brief's "the body
+  `flex-1`" (a percentage height inside a flex item whose container has only a minimum height does not resolve), so a
+  screen's last block docks at its foot. On 1440 the screens are taller than that minimum (about 500–560 px), so no
+  panel carries air the screen does not use. Contrast, measured from the tokens: muted ink on `bg-muted` is 4.34:1 in
+  light (5.83:1 in dark) — the panel is an inert picture of the product (WCAG 1.4.3's incidental case; axe skips an
+  `inert` subtree), and every value inside is in foreground ink.
+- **The three screens** (`components/landing/who-frames/*.tsx`, async server components like the how frames, built
+  from components/landing/how-frames/parts.tsx — FrameScreen, Focal, Facts, FakeButton, Act, StateWord, Progress,
+  Amount, Units, Data — every word a product key, every figure the sample's, lib/landing/sample.json):
+  (1) PEOPLE · the sign-up's first question (components/auth/signup-form.tsx): FOCAL the question itself,
+  `auth.signup.kindLabel` "Who is this account for?", at `FOCAL_SIZE` weight 500 with no label (the bar names the
+  screen; a money figure would be a number the sign-up never shows); ROWS the two answers as chooser rows,
+  `auth.signup.kindCompany` / `kindCompanyHint` and `auth.signup.kindPersonal` / `kindPersonalHint`, "Just me" CHOSEN
+  (`data-landing-frame-chosen`), the other plain at the same inset; then ONE field as a fact row, `auth.signup.emailLabel`
+  with `auth.signup.emailHint` as the muted value (no address: the sample holds none); ACTION `<Act>` with
+  `<FakeButton>` `auth.signup.submit` "Request access" and nothing after it. (2) TEAMS · a seller's transfer in "Your
+  transfers" (app/[locale]/(customer)/market/_regions/mine.tsx): FOCAL the ticket's state, `states.slice.consent_requested`
+  "Waiting for provider", under the list's own column word `market-common.rows.col.status` "Status"; ROWS
+  `market-buyer.buy.capacity` the instrument, `transfers.buyerConfirm.facts.units` 100 PTU-month,
+  `transfers.buyerConfirm.facts.price` $118.00, and `market-seller.detail.matchedAt` "Matched" (the transfer sheet's
+  own) 12 Sep 2026 through `<Stamp mode="date">` — the sample's `matchedAt` is recorded, so it may be drawn; FOOT the
+  path `<Progress>` On offer · Buyer found · Waiting for provider, the last on the light fill
+  (`data-landing-frame-state="consent_requested"`). No press: nothing waits on the team. The state is said twice
+  (large at the top, as the path's end) on purpose, as the brief asks — pending the founder's line, the path may go.
+  (3) PROVIDERS · a consent request in the provider's inbox (app/[locale]/(provider)/provider/_sheets/request.tsx):
+  FOCAL `provider.consents.detailTitle` "Consent request" over Seller → Buyer (`provider.consents.documents.field.
+  {seller,buyer}`, the letter's own role words, never a company) with `common.provider.azure_foundry` under it; ROWS
+  `provider.consents.documents.field.{instrument,units}`, then `landing.colState` "Status" with
+  `provider.states.consentRequestState.sent` "Waiting for an answer" on the light fill (`data-landing-frame-state="sent"`;
+  the sample's ticket stands at `consent_requested`, which is that request, sent); ACTION `<FakeButton>`
+  `provider.consents.sign` "Consent" → `states.slice.consented` "Provider approved". It is NOT part 2's consent frame
+  (the signed LETTER): its bar names the inbox, its focal label the request, its third row the open status where the
+  letter shows the signed day, its press the portal's own word. Weight: 19, 36 and 29 elements (≤ 40 each); the section
+  131 in all, the hero's 400 far off.
+- **Deviation from the brief, on a house rule: "Just me" is chosen on the SOLID fill.** The brief drew it on the light
+  location fill (`bg-accent-ui`); on the `bg-muted` panel in light that is a 0.97 → 0.925 step — the faint grey the
+  founder refused for a selection (walk loop 2, 10 Oct 2026: "selection is a solid neutral fill, never a faint grey";
+  the shadcn toggle row above) — and the CLAUDE.md checklist reserves `bg-accent-ui` for where you are and gives a
+  chosen radio `bg-primary`. The product's own chooser draws a checked answer `bg-primary text-primary-foreground`
+  with its hint at `opacity-80` (signup-form.tsx `KindRow`), so the picture does the same. One class to flip if the
+  founder prefers the light fill.
+- **parts.tsx, widened, the how screens unchanged** (tests/unit/landing/how-frames.test.ts still green, its markup
+  identical): `WHO_FRAMES` / `WhoFrameKey` beside `HOW_FRAMES`, and `<FrameScreen frame>` takes either; `<Focal
+  label>` is optional (the sign-up's question is its own focal line); `<Act state>` is optional (the press alone, no
+  arrow). The state word in a fact row sits in an `inline-flex` box so its fill's padding counts in the row's height.
+- **The entrance.** The h2 and each row are a `<LitOnView>` (the h2's carries `data-landing-who-title`); when the
+  block's top passes 65 % of the viewport it gets `data-lit`. The words block and the screen are `.landing-rise`; in
+  app/globals.css, next to `.landing-enter` and inside the same `@media (prefers-reduced-motion: no-preference)`:
+  `[data-landing-section="who"] :is([data-landing-reader], [data-landing-who-title]):not([data-lit]) .landing-rise {
+  opacity: 0 }` and, lit, `animation: landing-enter 0.6s cubic-bezier(.2,.7,.2,1) both` at `--enter-delay` (the screen
+  150 ms after the words). Under reduced motion no rule applies: everything is simply there. Without JavaScript the
+  section's `<noscript>` rule shows every `.landing-rise` at once (the how section's idiom).
+- **The page order.** app/[locale]/page.tsx draws `<WhoFor locale>` right after `<HowScene>`: hero → how → who →
+  published → never → questions → closing (was hero → how → published → who …). The published band keeps its own
+  slanted top over the who section's foot.
+- **The spec.** e2e/journeys/landing.spec.ts: `SECTIONS` in the new order; one new test (not run here — the
+  orchestrator runs the browser), '(i) "who": three reader rows after the dark island, each with its screen on the
+  right, words on the left; the rows rise when reached; the panels are pictures' — who right after how, no
+  `data-theme`, three `[data-landing-reader]` in order, each with one aria-hidden inert `[data-landing-who-screen]`
+  holding no control, chart, canvas or picture wider than 24 px, one h3 and one door; the screen right of the words from
+  `md` and below them at 390; each row reached gets `data-lit` and its parts reach opacity 1 within 1.5 s; under reduced
+  motion every part at opacity 1 at once, no animation. The (f) budgets are unchanged and hold: no button, no chip, 26
+  words of prose; the page keeps ONE filled button, TWO outline doors and ONE chart. Unit tests:
+  tests/unit/landing/who-frames.test.ts and who-for.test.ts.
+- **Searched, and hand-written on purpose.** CATALOG SEARCH (`mcp__plugin_21st_21st__search`, 17 Oct 2026, by the
+  orchestrator): "who it's for audience segments section three columns use cases" — #29418 Split Feature Section (a
+  coloured panel, icons, buttons); #1965 Testimonials Columns; #28297 Content Section — PULLED: lucide icons, a Radix
+  toggle group, a `text-orange-500` hue, `border` / `divide-y` rails as decoration, mask-image, `text-4xl` / `text-lg`;
+  #19886 / #5574 pricing; #29577 marquee pills and a chat mockup; #26826 / #26827 comparison tables; #28310 Split
+  Content Section — PULLED: imports `motion/react`, a serif face, react-wrap-balancer, an `outline` ring around the media,
+  `filter: blur()` entrances, a remote `<img>`; #30001 statistic tiles. "feature section large product screenshot cards
+  light background rounded panels" — #5541 bordered cards with a scrolling options list; #18898 Feature Bento with stat
+  tiles; #29553 spotlight-border icon cards; #8706 / #8437 icon grids on framer-motion; #29549 animated illustrated
+  cards; #26797 spotlight cards on hairline rails with corner marks; #9311 a carousel. "bento grid features section with
+  mockups" — #9594 / #9205 / #6541 / #622 / #1197 bento grids with shadows, hover scale or skew; #27082 hairline lattice
+  with metric tiles; #4439 colourful; #25310 About Bento stats. Each is an icon grid, a stat tile, a hue, a border or
+  spotlight edge, motion or a carousel — nothing fits unmodified, so the section is hand-written from the house pieces
+  (the type roles, `<InlineLink>`, the how-frames parts).
+
+### Round 4 · landing part 3b records (17 Oct 2026, lane L3B-WHO; the who section, redesigned after the founder's reaction)
+
+The founder, on part 3 (17 Oct 2026, verbatim): "good but different kind of users cannot be easily visibly seperated,
+they must be, maybe with another animation or sth else. also "call to action" buttons are hard to notice. this part
+needs to be improvised visually, and it must be easier to understand and not repeating itself on each part". Three
+problems at once: (1) the three readers must be VISIBLY DISTINCT at a glance; (2) the three doors must be NOTICED; (3)
+the section must not repeat itself row after row, nor repeat the how section's composition (words left, one frame
+right). Kept from part 3: the section's attributes (`data-landing-section="who"`, `id="who"`,
+`aria-labelledby="landing-who"`), the h2 and its size, the readers in the founder's order with their kept words
+(`who.*.name`, `who.*.line`, `who.*.link` — no key added in either locale, so `pnpm merge-messages` was not needed), the
+three hrefs and `data-landing-link` values, `WHO_NAME_SIZE`, `data-landing-reader`, `data-landing-who-screen`
+(aria-hidden, inert, nothing to press, no `data-slot` inside), the one "Sample" a screen, <LitOnView> and
+`.landing-rise`. Every changed file is backed up in work/landing/part-3b/before/.
+
+- **Three shapes** (each root `data-landing-who-screen=<reader>` + `data-landing-who-shape`, fills only — no border,
+  ring, outline or shadow anywhere):
+  (1) PEOPLE · THE PHONE (`components/landing/who-frames/people.tsx`): a portrait device whose SHELL IS A FILL —
+  `bg-foreground`, `p-2.5`, `rounded-[2.25rem]`, `w-[300px] md:w-[320px]`, centred in its column — with the screen inside
+  (`bg-background`, `rounded-[1.75rem]`, `min-h-[560px] md:min-h-[600px]`, the `@container`). No notch, no home bar, no
+  status icons. In dark mode the tokens invert: a light phone with a dark screen, still a phone. The sign-up's first
+  question re-flowed for a narrow screen, in the product's words (components/auth/signup-form.tsx): the bar
+  `auth.signup.title` / "Sample"; the question `auth.signup.kindLabel`; the two answers as the product's chooser rows (the
+  name `text-body` medium, the hint `text-footnote`, as `KindRow`), "Just me" chosen on the solid `bg-primary` fill
+  (`data-landing-frame-chosen`); the Email field as the product's Field draws it — the label, an EMPTY `bg-muted` box
+  (no address: the sample holds none) and the hint muted under it; the press `auth.signup.submit` full width at the
+  screen's foot. 20 elements (cap 40).
+  (2) TEAMS · THE DESK (`components/landing/who-frames/teams.tsx`): the widest shape on the page — `rounded-xl bg-muted
+  p-5 md:p-6 lg:p-8 min-h-[24rem]`, the 7xl container's full width. The bar is the Market's own title
+  (`market-common.workspace.title`, "Market") / "Sample". Two blocks from `md` (`1.2fr` / `1fr`, stacked below): LEFT
+  THE BOARD — the hero quote board's keys and row grammar (components/landing/hero-tiles/quotes.tsx) at desk size:
+  titled `landing.tiles.quotes.title` "Asks and agreed prices" (two of the four sample quotes are agreed prices, so the
+  product's "Offers" would be untrue), the instrument and `register.form.unit.*` "per PTU-month" said ONCE under the
+  title, then the four `sampleQuotes()` rows — <Units>, the state as a MUTED WORD (`states.<kind>.<code>`, no fill, no
+  `data-landing-state`), <Amount> pushed right; a `divide-y` hairline between rows. RIGHT "YOUR TRANSFERS"
+  (`market-common.views.label`): the ticket in the same row grammar (the instrument, 100 PTU-month, $118.00) and the
+  path <Progress> On offer → Buyer found → Waiting for provider, the last on the light fill. Part 3's "Status" focal is
+  gone: the state is said once, at the path's end. 61 elements (cap 64).
+  (3) PROVIDERS · THE LETTER (`components/landing/who-frames/providers.tsx`): a PAPER SHEET on a desk — the desk
+  `rounded-xl bg-muted p-6 md:p-10`, the sheet `bg-card text-card-foreground rounded-lg max-w-[520px] p-7 md:p-9`, a
+  lighter fill with no shadow or ring (in dark mode card on muted is a quieter step, still a sheet). Inside: the bar
+  `provider.inbox.title` / "Sample"; the title `provider.consents.documents.letter` "Consent letter" (`text-title`
+  medium) and the provider it is addressed to (`common.provider.azure_foundry`, `text-headline` muted); "Seller →
+  Buyer" in the letter's own field words; <Facts> with the letter's own fields Instrument and Units; the scope sentence
+  `provider.consents.documents.perTransaction` (`text-body` muted, aria-hidden); the act `provider.consents.sign`
+  "Consent" → `states.slice.consented` "Provider approved". It differs from part 2's consent frame by shape (light paper
+  on a desk), by the scope sentence, by the portal's own press word and by the signing animation. 29 elements (cap 44).
+- **Three compositions** (components/landing/who-for.tsx): people — words LEFT, the phone RIGHT
+  (`md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] items-center`); teams — the words a BAND ABOVE
+  (`md:grid-cols-[minmax(0,1fr)_auto] md:items-end`: the name and the line at the left, the door at the right end),
+  the desk the full width below; providers — MIRRORED, the letter LEFT (`md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]`,
+  the letter's root `md:order-first`, so the words stay first in reading order and on a phone) and the words right.
+  Below `md` every row is words, then its shape (`gap-6`). Rows `gap-20 md:gap-28` apart.
+- **Three animations**, each once, after the row rises (`data-landing-who-anim` on the row's <LitOnView>; app/globals.css,
+  inside the first `@media (prefers-reduced-motion: no-preference)` beside the `.landing-rise` rules): "choose" — unlit,
+  the chosen answer has no fill and the foreground ink; lit, the fill and ink arrive over 320 ms after 600 ms, and the
+  phone's press rises on its own `.landing-rise` at `--enter-delay: 900ms`; "path" — the path's lines, each carrying
+  `--i` (0, 1, 2), wait at nothing, then enter on `landing-enter` 0.45 s at `500ms + --i × 260ms`; "sign" — the
+  letter's drawn press gets the new `landing-press` keyframes (scale 1 → 0.96 → 1, 0.35 s at 700 ms) and the arrow and
+  the state (`[data-landing-frame-act] > :not(:first-child)`) wait at nothing, then enter at 950 ms. PARITY: under
+  reduced motion none of these rules apply, so the fill, the path and the state are there at once; without JavaScript
+  the section's <noscript> rule shows every `.landing-rise`, paints the chosen fill (`var(--primary)`) and shows every
+  path line and the act. The entrance itself is part 3's, unchanged.
+- **The doors: the landing's outline Button.** Each reader's door is the stock `<Button asChild variant="outline"
+  size="lg" className="h-11 w-fit rounded-lg px-4">` over the anchor — how-scene.tsx's `Door` exactly, no arrow — on its
+  own line under the words (`mt-2`), or at the right end of the teams band. people: the locale Link to
+  `routes.auth.signup` (`data-landing-link="signup"`); teams: a plain `<a href="#how">` (`data-landing-link="how"`; the
+  locale Link would prefix the hash with a path); providers: the locale Link to `routes.forProviders()`
+  (`data-landing-link="provider"`). None carries `data-landing-cta="request-access-outline"`: the page keeps exactly two
+  of those (how step four, the closing) and ONE filled button (the hero's). **landing.spec (f) revised**: the flat "at
+  most one button a section" is now a per-section map, `const BUTTONS: Record<string, number> = { who: 3 }`, defaulting
+  to 1, with the founder's line as its comment ("founder, 17 Oct 2026 (part 3b): the three readers' doors must be seen —
+  one outline door a reader, three in the who section"). The prose budget is unchanged: the three lines, 26 words.
+- **parts.tsx, widened again, the how screens unchanged**: `<FakeButton block>` (`w-full` instead of `w-fit`; the
+  phone's press) and `<Progress stagger>` (each line's index in `--i`, for the "path" animation). Both default off, so
+  the how frames' markup is as it was (tests/unit/landing/how-frames.test.ts green).
+- **Named deviations.** (a) The landing's THIRD inline clamp: `PHONE_FOCAL_SIZE = clamp(1.5rem, 1rem + 2.2cqi,
+  1.75rem)` (24 px to 28 px on the phone screen's own width, `cqi`), the question's size inside the phone and the ONE
+  inline font size in that screen (pinned by tests/unit/landing/who-frames.test.ts); the desk and the letter set none,
+  using `text-title` / `text-headline` / `text-body` / `text-footnote` only. FOCAL_SIZE (52 px at the widest) would not
+  fit a 280 px screen. (b) The device's radii, `rounded-[2.25rem]` (the shell) and `rounded-[1.75rem]` (the screen),
+  outside the five radius tiers: they are a phone's corners, not a UI container's, and nothing else on the page uses
+  them. (c) From the brief: the letter's Seller and Buyer are NOT drawn as two label/value fact rows — the sample names
+  no company, so the rows would print "Seller  Seller" / "Buyer  Buyer"; the two field words make one "Seller → Buyer"
+  line instead (rule 2: if the sample holds no value, draw none). The board keeps all four quotes, so its last row
+  ("100 PTU-month · Waiting for provider · $118.00") is the team's own transfer, the one the right block follows.
+- **The spec.** e2e/journeys/landing.spec.ts: the header and the DOM contract name the shapes and the animations; (f)
+  carries `BUTTONS`; the '(i) "who"' test is rewritten (not run here — the orchestrator runs the browser): the shapes
+  phone · desk · letter in order, each a picture; three outline doors with their hrefs, 44 px, no `data-landing-cta`, the
+  page still at two request-access doors; from `md` the phone right of its words, the desk below its band at the row's
+  full width, the letter left of its words, and at 390 every shape below its words; unlit, the parts at nothing, the
+  chosen answer without its fill, the path and the letter's state at nothing; reached, `data-lit` within 1.5 s, the
+  parts whole and the end states (the chosen fill equal to the press's primary fill, every path line at opacity 1, the
+  act's press, arrow and state at opacity 1) within 2.5 s; under reduced motion all eight `.landing-rise` parts at
+  opacity 1 with no animation, the chosen fill there at once, the path and the act unanimated. Unit tests rewritten:
+  tests/unit/landing/who-frames.test.ts (shapes, caps 40 / 64 / 44, the one inline size, the chosen fill, the path's
+  `--i`, the letter's fields, the two widenings) and who-for.test.ts (the three compositions, the doors as outline
+  anchors, the noscript parity, the CSS rules).
+- **Searched, and hand-written on purpose.** Part 3's catalog search (above) covered the section; part 3b adds two kinds
+  of piece, a device shell and a letter sheet, so ONE more search was run (`mcp__plugin_21st_21st__search`, 17 Oct 2026,
+  components): "phone device mockup frame showing an app screen, and a paper document letter sheet" — #23322 Great UI
+  Mobile Mockup (a realistic chassis with a status bar and a chat UI), #6474 Iphone Mockup (a wallpaper image slot),
+  #29339 iPad Mockup and #1542 iPhone 16 Pro (SVG device frames wider than 120 px, made to hold a screenshot), #23323
+  Great UI Macbook Mockup and #1540 Macbook Pro (3D / SVG laptops), #20020 Phone Mockups 1 (an autoplay carousel with
+  controls), #36599 Hairline Phone and #36593 Hairline Exploded (isometric line drawings that move with the pointer),
+  #24478 Hero Section with Device Mockups (a blur-in hero over a screenshot), #31173 Screenshot Capture (a flash and swipe
+  animation), #1111 Safari (an SVG browser frame). No letter sheet came back. Each is an SVG or image frame for a
+  screenshot, a status bar or notch, a carousel, a line drawing or motion of its own — where the house draws its own
+  screen in HTML from message keys, with the body as a fill. Nothing fits; the shapes are hand-written from house pieces.
+
+- **Follow-up the same day (the orchestrator, after the founder's line on the first 3b capture — "the outer grey thing
+  is looking bad, fix").** The letter stood on a second grey panel (a `bg-muted` desk around a `bg-card` sheet): two
+  nested containers read as a box in a box. Now the sheet is the only container — the root itself, `rounded-xl
+  bg-muted text-foreground`, at most 560 px wide, `p-7 md:p-9`, `md:order-first`; no `bg-card`, no desk. The letter
+  reads from its portrait proportions and its words (the phone is a tall dark shell, the desk a wide muted panel, the
+  letter a portrait muted sheet). tests/unit/landing/who-frames.test.ts pins one container and no second ground.
+
+### Round 4 · landing part 4 records (17 Oct 2026, lane L4-BAND; the prices band retired)
+
+- **What went.** The strip of today's values after the who section: `components/landing/published-band.tsx`,
+  its client wrapper `components/landing/band-marquee.tsx`, the catalog marquee under it (`components/ui/marquee.tsx`,
+  with `components/ui/marquee-utils/use-in-view.ts`) and, in `app/globals.css`, the `--animate-marquee-x|y` properties
+  and the two `@keyframes marquee-*`. The hero's bento already shows the price index as a tile with its value and its
+  day, and the header's Prices link goes to `/series`, so the band said it a second time. The page renders hero → how →
+  who → never → questions → closing. `app/[locale]/page.tsx` no longer reads `publishedSeries()` (the hero's caption is
+  the frozen sample's), nor `latestAsOf` / `publishedTableLabels` (both stay: Prices uses them) nor the clock. The
+  marquee rows of §5 (the C4 named deviation and the install record) are struck above, not removed.
+- **What stayed.** `components/ui/marquee-utils/use-media-query.ts`: the hero and how scenes import it, and
+  two unit tests mock it by that path (the folder keeps its name). The message keys `landing.published`,
+  `publishedEmpty`, `bandLabel` and `seeAllPrices` have no reader now and are left in place (no test fails on an unused
+  key; a later part may use them for the footer); `howBuilt`, `colName`, `colValue` and `colAsOf` are Prices'.
+- **Where the beacon's `band` target lives now.** `components/landing/beacon.tsx` keeps its event name and its
+  `[data-landing-band]` query. The attribute moved to the hero's bento: the grid that carries `data-landing-tiles`, in the
+  static tree and in the scroll tree (only one of the two is ever in the DOM). The scroll tree's grid is on screen from the
+  first frame, behind the words, but `inert` until the first scroll brings the tiles in, so an IntersectionObserver alone
+  would count every view; the beacon also waits for `inert` to go (a MutationObserver on that one attribute), which
+  keeps "band reach" meaning "scrolled to the bento" at every width. The wire contract (`lib/landing/contract.ts`) is
+  unchanged but for its comment.
+- **The spec.** `e2e/journeys/landing.spec.ts`: `SECTIONS` loses `published`; the beacon test scrolls to the end of the
+  hero's track and expects no `band` before it, one after; the band's marquee tests and the reduced-motion hand-scroll
+  box test are deleted, with the band's 56 px item height; the doors test takes Prices from the header
+  (`a[data-landing-nav-link="prices"]`) and the method from the footer; the number-strings test reads every
+  `[data-landing-data]` block of the page instead of the band's links. `tests/unit/charts/prices-page.test.ts` no longer
+  renders the front door.
+
+## 6 · Type
+
+Geist Sans for everything, numbers in tabular figures; Geist Mono only for copy-verbatim
+strings (hashes, ids, tickers, key prefixes, recovery codes), `<kbd>`, and the printed report
+(AM-W1-1, 24 Sep 2026). Headings, labels, chips, nav, body copy, money, dates and names are
+never mono. No uppercase and no added letter-spacing outside `<kbd>` and ISO inputs, and no
+text under 12px (`tests/perimeter/quiet-pass.test.ts`). The sizes themselves are seven named roles (§11): screen code
+says `text-body`, never `text-[14px]` or `text-sm`.
+
+## 7 · Copy
+
+- Plain second person. "Your organisation", "your role", "this page".
+- Fifteen words a sentence at most. No page intro except `/`, `/method` and `/series`; one
+  instruction sentence of fifteen words at most is allowed (§2).
+- A page does not explain how the system works. That is the method page and the tour.
+- Words to retire from visible copy: "seat", "venue" as a speaker, "the record's own
+  word", "nothing realistic saves it", "converts an abstraction into a deadline".
+- **The banned words are `tests/unit/messages/plain-words.ts`** (Wave 7): the founder's bans ("demo" anywhere,
+  the weekday name of the weekly review anywhere, an officer word in anything a customer reads, their mail
+  included), the plan §6 glossary, the staff words and the three words held for counsel. A word is banned by adding
+  a row there; an exception is a row in `plain-words-allow.ts` with one of five reasons (legal, sense, name,
+  audience, debt), never a looser pattern. Legal texts are listed once, in `tests/unit/messages/legal-keys.ts`, and
+  `customer-sentences.test.ts` holds every customer sentence to fifteen words, its debt capped and shrinking.
+- Every empty state is one sentence and one action. A card with nothing to show is not
+  rendered; it is never an em dash in a box.
+- EN and TR change together, as always.
+
+## 8 · Working method
+
+- ONE AREA AT A TIME (founder decision, 20 Sep 2026, replacing one page at a time). Build
+  the area's exemplar page, screenshot at 1440 and 390 wide in both themes, check the
+  screenshot against sections 2 to 7, then stop and show the founder. On approval, finish
+  that whole area before starting the next. Eight checkpoints, not 133.
+- Do not carry a pattern to a second AREA until the first is approved.
+- Measure in a VISIBLE viewport. A chart that measures its own container — reaviz, and
+  recharts' ResponsiveContainer — draws nothing while the browser tab is hidden, because
+  ResizeObserver does not deliver. A hidden pane reports every element as 0x0 and every
+  chart as empty, and both readings are lies. Screenshot first, then measure.
+- When a test asserts the old layout, update the test to assert the new one. Never restore
+  old layout to keep a test green, and never weaken an assertion into a tautology.
+
+## 9 · Colour: who, where, what is active — 23 September 2026
+
+ADR-0010. **Never a coloured edge** — the founder, 23 Sep 2026, shown a 2px provider hue along
+the top of each instrument card: *"these colorful thingds around those things are AI-slope,
+dont use them anymore never"*. Colour goes INSIDE the content (a dot beside a name, a chart's
+marks, a delta's ink, a filled chip or button) and never AROUND a container: no hued border,
+rule, ring, outline, edge shadow, glow or gradient edge on a card, panel, strip, chip, tab or
+header — and that includes the state red: an alert, a note, a refusal or an overdue row keeps
+its red in its icon, its words, its chip or a tint fill, and its frame is the neutral hairline.
+The one exception is a CONTROL's own edge (an outline button's border, an invalid field's
+ring), listed by name with its reason in the test's `CONTROL_EDGES`.
+`tests/perimeter/no-coloured-edges.test.ts` fails the build on anything else. Before adding
+any colour, ask: is it inside the content, or around it? If around, don't.
+
+Colour carries five meanings and nothing else — plus the brand mark, which is a picture, not a token (the last row, 14 Oct 2026):
+
+| meaning | token | drawn as |
+|---|---|---|
+| transacted | `--signal` (ADR-07) | the figure's ink |
+| direction | `--up` / `--down` / `--flat` (ADR-0008) | the delta's ink and arrow |
+| which provider | `--identity-<instrument kind>` | `<IdentityMark>`: an 8px dot beside the provider's name or code; a chart's marks |
+| where you are | `--accent-ui` (+ `-foreground`) — neutral | a light LOCATION fill under the page's own ink (D2, below): the current rail item, page tab, settings section, step, the bottom bar's current capsule, the selected card's code; the selected table row takes the table's own `bg-muted`. A chosen VALUE (a pressed filter chip, toggle, radio, checkbox, switch) is the solid `bg-primary` |
+| which state group | `--state-progress` / `--state-action` / `--state-done` / `--state-refused` (+ `-foreground`) | the FILL and INK of a `<StateChip>` (and the Your-move chip) — nothing else |
+| the brand (14 Oct 2026; the Open lockup since 16 Oct 2026, part 1e; white since part 1f) | none on the page: the header's lockup is `public/brand/lockup-open-white.svg` — the brand package's `lockup-open-reversed.svg` with its fill set to the stage ink (#FAFAFA) at the founder's ask of 16 Oct ("the hero is mostly white and black so it will look better in white"); the blue originals stay in the package for other surfaces; the Solid files of 14 Oct are deleted — no hex and no brand token in code, no brand hue in app/globals.css | the white Open lockup in the landing header, 32 px tall — the page's only brand element — and nothing else: never an edge, a surface, a link or a state (`components/landing/landing-header.tsx`). The Solid mark stays the favicon, on the browser's own surface, so the README's one-mark-a-surface rule holds |
+
+- **Identity follows the entity.** The same hue wherever that provider appears; always beside
+  its name or code, never text colour, never alone, never on the bare plane, never an edge.
+  Several identities side by side go in the enum order (`byIdentityOrder`) — it is the order
+  the six hues are validated in.
+- **Surfaces say where, in neutral steps.** A workspace sits on `--surface-plane`; each region
+  is a `--surface-panel` closed by the neutral `--panel-ring` hairline, its title bar the
+  `--surface-band`; a hovered card steps to `--surface-raised`. Use the utilities
+  (`bg-surface-panel`, `ring-panel-ring`, `bg-surface-band`), passed through a shadcn
+  component's own `className` — never an edit in `components/ui/**`.
+- **The location fill (D2, founder, 11 Oct 2026; replaces AM-W1-4's mid-grey slab).** `--accent-ui` is a light grey
+  — light `oklch(0.925 0 0)`, dark `oklch(0.34 0 0)`, print as light — with the page's own ink on it (`oklch(0.145 0 0)`
+  light, `oklch(0.985 0 0)` dark): the dark slab said "selected value" when it meant "you are here" and was the loudest
+  thing on every page. Two meanings, two fills: WHERE you are is this light fill, and the current item also takes
+  `font-medium` (`nav-group.tsx` CURRENT `data-active:font-medium`; PageTabs and the settings nav keep their classes);
+  WHAT you chose is the solid `bg-primary text-primary-foreground` (the toolbar `ChipLink` when `aria-pressed`, a toggle,
+  a radio, a checkbox, a switch). WCAG 1.4.11 is carried by `aria-current`, the weight and the ink, not by the fill's own
+  edge contrast, so the accent's 3:1 MARK pairs left `pairs()`; `tests/unit/lib/contrast.test.ts` "the location fill"
+  holds the ink on the fill at ≥ 4.5:1 in every mode and a ΔE floor from the hover fills (`--muted`,
+  `--sidebar-accent`).
+- **The accent is for the active thing only, it carries no hue, and it is a fill, never a
+  line** (founder, 24 Sep 2026: underlines are banned "in any place of design"). Not a series, not a status, not a delta. **A state is a
+  `secondary` Badge painted by its group** — needs you, done, refused (ADR-0010
+  §7) — through the chip's own fill and ink; in progress and everything else stay the stock grey (D5, below). Never a
+  state colour on a border, row, rail or card; never `--state-*` outside `<StateChip>`; never
+  *needs you* without a predicate the page already holds.
+- **A timeline is grey; a list of records keeps its groups** (ADR-0010 §7). An EVENT TIMELINE —
+  the transitions of ONE record: its audit trail, state history, revisions, a transfer's steps —
+  is neutral on every row, refusals included; the record's own chip at the head of the page
+  carries the group. A LIST OF RECORDS — runs, checks, jobs, transfers, requests, in a History
+  view or anywhere else — shows each record's own outcome group, the same chip it carries where
+  it is the subject. The test is identity, not age: a row with its own id (its own page, sheet
+  or export row) is a record and keeps its group; a row that is only a step of another record
+  is an event and is grey.
+- **Chips: three painted groups, and where a chip may stand (D5, founder, 11 Oct 2026).** The "in progress" group draws
+  as the stock grey `secondary` chip (`STATE_PAINT.progress = undefined`, `components/figure/state-chip.tsx`): most chips
+  on a page are open work someone else moves next, and a page of pale pills hid the three states that ask something of
+  the reader — needs you, done, refused. The caller still passes `tone="progress"` and the chip still carries
+  `data-state-group="progress"` and its code. A STATUS COLUMN keeps its chips (a list of records, above); a TITLE has none
+  (a record's chip sits in the sheet's `status` line, §11); an ATTRIBUTE — a series' kind, a revision — is a word in the
+  meta line, never a chip (debt #89, closed). `--state-progress*` stay in the stylesheet: the needs-you fill is the same hue.
+- **A session-wide state (today: impersonation) is an inverted neutral strip:** the page's ink
+  as its ground, an icon and the words, its exit inside it. Never a hue: amber is transacted,
+  red is a refusal, and a tint of either is ≈1.2:1 against the page.
+- Components from the catalog keep their own colours (rule 16); the hooks live in
+  `components/app/*` and the pages.
+
+## 10 · Lines — 24 September 2026
+
+The founder, shown the selected instrument card's 2px foot rail: *"The underline on these
+provider boxes are banned. You are banned to use them in any place of design from now on."*
+So: no text underline (links included — weight and an arrow, `<InlineLink>`), no rail, bar or
+border under, over or beside anything selected, current or hovered, and no one-sided rule of
+2px or more as emphasis — a note is a tinted box (`rounded-md bg-muted px-3 py-2`), a kicker
+is a label. A 1px hairline between two regions is structure. Focus is the house outline in
+`--foreground` (19.79:1 light, 17.16:1 dark) — never an underline.
+`tests/perimeter/no-underlines.test.ts` enforces it.
+
+## 11 · The polish system — Round 4 · Part 1, 11 Oct 2026
+
+The founder, shown the screens: calm, precise, typographic; nothing boxed that already has rules; one size per job. The
+decisions D1–D8 are in ADR-0017 §1; the rules they leave behind are these. Each names the test or gate that holds it.
+
+**Type roles.** Seven named sizes, defined once in `app/globals.css` (`@theme static`: `--text-<role>` with its own
+`--text-<role>--line-height`), used as utilities. Screen code uses no other size.
+
+| role | size / leading | for |
+|---|---|---|
+| `text-caption` | 12 / 16 | hints, stamps, footers, chip text; replaces `text-[12px]`, `text-xs` |
+| `text-footnote` | 13 / 18 | labels (500), secondary lines, meta; replaces `text-[13px]` |
+| `text-body` | 14 / 20 | body, cells, nav, row titles (500); replaces `text-[14px]`, `text-sm` |
+| `text-callout` | 15 / 22 | h2 (500), landing paragraphs; replaces `text-[15px]`, `text-[16px]`, `text-base` |
+| `text-headline` | 17 / 24 | landing card titles; replaces `text-[17px]`, `text-lg` |
+| `text-title` | 20 / 26 | h1 (600); replaces `text-[20px]`, `text-[22px]`, `text-xl` |
+| `text-display` | 24 / 30 | `.kpi`, a sheet's hero number, landing h2; replaces `text-[24px]`, `text-[28px]`, `text-2xl` |
+
+The base layer reads the same variables: body 14/20, h1 20/26, h2 15/22, h3 14/20, h4 13/18, `.label` 13/18, `.kpi` 24/30.
+A `leading-*` beside a role is deleted (the role carries its own line); the only overrides are `components/landing/**`
+and `/method`, written on the role (`text-callout/6`, `text-display/8`), plus three kept exceptions the codemod lists
+(`keepLeading`): `leading-none` where a leading is box geometry (the segmented toggles, the `⌘K` kbd, the label pinned
+over the password field), `components/figure/figure.tsx` `leading-[1.6]` (the printed report's row, pinned by its golden)
+and `components/auth/field.tsx` `leading-4` (the phone sign-up's arithmetic). House-style rule 9
+(`tests/perimeter/house-style.test.ts`): no `text-[Npx]` and no named Tailwind size in screen code; `components/ui/**`
+(installed unmodified, rule 16), the report (`components/report/**`, `app/r/**`) and print are exempt, with negative
+controls. `scripts/codemods/type-roles.ts` made the move and stays rerunnable: a dry run reports nothing to rewrite.
+
+A role lives in three places, held together by `tests/unit/lib/cn.test.ts`: `app/globals.css` (`@theme static`),
+`TYPE_ROLES` in `lib/cn-roles.ts` (the class merger must know a role is a font size, or `text-footnote` would sit beside
+the catalog's `text-sm` and whichever the stylesheet emits last would win; the merger's tables are compiled once by
+`tsx scripts/gen-cn-tables.ts` into `lib/cn-tables.generated.js`, never in the browser) and the codemod's
+`ROLE_LEADING_PX`. The bare `cn` specifier the catalog imports is aliased to `lib/cn.ts` in `tsconfig.json` and both
+vitest configs — import no other merger.
+
+**Radius tiers.** Five, on Tailwind's `rounded-*` over `--radius` (10 px): **inline** `rounded-sm` 6 (`InlineLink` hover,
+`<kbd>`) · **item** `rounded-md` 8 (a rail item, `PageTabs`, the settings nav, a row's hover, the note box) · **control**
+`rounded-lg` 10 (Button, Input, select, chooser, every CTA, the landing hero's included — the C3 amendment, §5) ·
+**container** `rounded-xl` 14 (Card, the auth card, catalog dialogs) · **capsule** `rounded-full` (`StateChip`/Badge, the
+bottom bar's current capsule, an identity dot — only these). A pill on anything else is wrong.
+
+**Hairlines are structure, not boxes.** Kept: the app header rule, the rail edge, the PageHeader rule; a table's header
+rule and its row rules, a list's `divide-y`; a sheet's header and footer rules, the site footer, settings rows; the
+Market's region rings. Removed: the box around anything that already has row rules — `WorkList`, a non-`fill`
+`DataTable`, `EmptyState` (box and background), `KeyValueList` (`bordered` defaults to false: `divide-y px-0`), the offers
+and rows tables, the landing FAQ's box and divider, the bell's bordered count. The `.pnl`, `.pnl-h`, `.dt` and `.kv*` shim
+(`app/globals.css`) is retired from all seventeen files that used it: a `Card` (`CodeBlock`, `StateRail`, `RevisionDiff`,
+`GhostPanel`), or an unboxed section on `KeyValueList` or the stock `Table`. `KeyValueList`'s `dense` (6 px rows) is passed
+only where a `.kv-r` row stood — the consent letter and schedule, the invite and waitlist facts — so those lists keep their
+rhythm; every other list keeps the 10 px row. **At most one
+hairline between the h1 and the first row** (the table header's rule is the only allowed second).
+
+**Alignment.** `WorkList` fills the well; a row's sentence is `max-w-[68ch]`; the action column ends where the PageHeader's
+actions end; rows are `-mx-3 px-3` so the hover reaches past the text and the text stays on the page's x. The `fit` well
+is `p-4 md:px-6` (horizontal only; the Market's vertical fold is counted in the 16). Key-value rows, form labels, first
+table cells (`pl-0` unboxed) and list rows share one x; no `-mx-3.5` hacks (`KeyValueList` drops a legacy `-mx-3.5` from its className, `LEGACY_PULL`, so the rule holds at render time; the dead classes at call sites are a follow-up to delete). A form is one column, `max-w-[28rem]`,
+`w-full` fields; numeric pairs `grid-cols-2`.
+
+**Control heights.** A page-level action is `h-8` (the default Button). `size="sm"` (`h-7`) is for in-row and toolbar
+controls only; PageHeader actions and sheet footers are default. A phone docked action is `h-11`, an auth field `h-10`
+below `md`, the bottom bar's targets ≥ 44, the landing CTAs `h-11`.
+
+**Chrome.** The inbox bell's trigger is `ghost`; the `CommandPalette` trigger is the stock `Button variant="ghost"
+size="icon"` (`md:w-auto md:px-2.5`, with its label and `⌘K` `<kbd>` from `md` up). A bar that already has a rule holds
+no bordered box.
+
+**The fold marker.** `summary { list-style: none }` and `summary::-webkit-details-marker { display: none }` in the base
+layer; `FoldChevron` (`components/app/fold.tsx`: lucide `ChevronRight`, `size-3.5`, muted, `[details[open]>summary>&]:rotate-90` (turns only with its own fold, never inside an open parent),
+`motion-reduce:transition-none`, `aria-hidden`) stands before the summary text; a hint is `ml-auto` in a flex summary.
+Adopted by `Fold`, `Refusal`, the session actions, the provider record, the consent documents and the CSV form
+(`fold.test.ts`: the chevron is `aria-hidden`).
+
+**A sheet** (`components/app/route-sheet.tsx`). A name-only title; under it the `status` slot — the record's one chip and
+its stamp, footnote size, muted (`data-sheet-status`); the body `px-4 md:px-6 pb-8`; the footer
+(`[data-sheet-footer]`) holds the act — right-aligned on desktop, full width on a phone — with
+`pb-[calc(0.75rem+env(safe-area-inset-bottom))]`. The subject comes first: a `.kpi` when the sheet is about one number,
+otherwise unboxed facts; sections are 24 px apart; detail goes in Folds. The measure counts a footer as docked.
+
+**A field** (`components/auth/field.tsx`: `Field`, `SelectField`). The label is 13/500 foreground above the control; a
+required `*` is muted; a hint is a muted caption, drawn only where a rule needs one (`hintBeside` when it is four words
+or fewer); an error is a destructive caption with `role="alert"` below. Input `h-8` on desktop, `max-md:h-10`.
+
+**A table.** Unboxed. Numeric columns are right-aligned, tabular and carry `Column.width` (money 12ch, rate and count
+10ch, date 14ch, chip 16ch); when every column declares a width, `DataTable` renders `table-fixed w-auto max-w-full`, so a
+table does not spread to the well's width. Offers and Prices declare theirs.
+
+**Settings rows** (`components/settings/settings-row.tsx`) take the fact-row grammar: the label is the question (13/500
+muted), the value the answer (14 foreground; `KeyValueList`'s own value is 13), a detail a caption beneath.
+
+**Held by.** `tests/perimeter/house-style.test.ts` (rule 9), `tests/unit/lib/contrast.test.ts` ("the location fill"),
+`tests/golden/**` (the type-role move regenerated the golden HTML, proved by the reverse token map: mapping the new
+golden back through the role table reproduces the old one byte for byte), `tests/unit/components/**` (the workspace-kit
+sha256 pins, re-pinned by their own procedure), `e2e/budgets.ts` and `e2e/journeys/budgets.spec.ts` (the dead-end
+finding; the one-hairline rule above is a review rule, no finding counts the rules between the h1 and the first row), and `scripts/lint-tokens.ts`.

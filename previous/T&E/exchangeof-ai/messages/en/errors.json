@@ -1,0 +1,21 @@
+{
+  "generic": {
+    "title": "Something went wrong",
+    "body": "The error has been recorded. Retry, or quote the reference below.",
+    "reference": "Reference",
+    "retry": "Retry"
+  },
+  "notFound": {
+    "title": "Not found",
+    "body": "There is no page at this address.",
+    "home": "Go to the start"
+  },
+  "forbidden": {
+    "title": "Not permitted",
+    "body": "Your role does not allow this action."
+  },
+  "unavailable": {
+    "title": "Not available in production",
+    "body": "This page exists only in a development build."
+  }
+}

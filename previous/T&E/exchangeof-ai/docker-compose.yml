@@ -1,0 +1,91 @@
+# Local Postgres 17 for development and tests. Loopback bind only — nothing on the LAN can
+# reach it. `pnpm db:up` / `pnpm db:down` (the latter drops the volume: the seed is the
+# state of record, not the container).
+#
+# Locale: postgres:17-alpine ships no glibc locales, so `tr_TR.UTF-8` cannot be set as the
+# database LC_*; db/init/00-extensions.sql creates an ICU collation `tr_tr` instead, which
+# is what a Turkish text column would declare. Recorded in docs/adr/0002-deviations.md.
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: exchangeof-ai-db
+    ports:
+      - '127.0.0.1:5432:5432'
+    environment:
+      POSTGRES_DB: exchangeof_ai
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_INITDB_ARGS: '--locale=C.UTF-8 --encoding=UTF8'
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d exchangeof_ai']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - exchangeof-ai-pgdata:/var/lib/postgresql/data
+      - ./db/init/00-extensions.sql:/docker-entrypoint-initdb.d/00-extensions.sql:ro
+      # db/roles.sql is P1's: app_migrator · app_login · app_tenant · app_staff · app_index
+      # · app_regulator · app_auth (ADR-10). Mounted so a fresh volume gets the roles.
+      - ./db/roles.sql:/docker-entrypoint-initdb.d/10-roles.sql:ro
+
+  # THE tr-locale PROFILE (debt register #15). Off by default: `pnpm db:up` (`up -d db`) never
+  # starts it. A Debian postgres:17 with `localedef`-built tr_TR.UTF-8 on 127.0.0.1:5434, for
+  # tests/db/numeric-locale.test.ts only (it skips, with its reason, when nothing listens).
+  #   start:  docker compose --profile tr-locale up -d --build --wait db-tr
+  #   stop:   docker compose --profile tr-locale down db-tr
+  # NAME THE SERVICE when stopping: `--profile tr-locale down` with no name also takes down
+  # the `db` service above. The data directory is a tmpfs, so there is nothing to clean up.
+  db-tr:
+    profiles: ['tr-locale']
+    build:
+      context: ./db/init/tr-locale
+    image: exchangeof-ai-db-tr-locale:17
+    container_name: exchangeof-ai-db-tr
+    ports:
+      - '127.0.0.1:5434:5432'
+    environment:
+      POSTGRES_DB: exchangeof_ai
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_INITDB_ARGS: '--locale=tr_TR.UTF-8 --encoding=UTF8'
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d exchangeof_ai']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  # THE minio PROFILE (Round 4 · Part 3 · Stage A, lane L7; CONNECT LIST rows 3–4). Off by default: `pnpm db:up` never
+  # starts it. S3 on 127.0.0.1:9000 for the real blob store's code (adapters/real/aws/s3.ts) and its contract recording
+  # (tests/contract/s3/) — in the dev tier only, where adapters/shared/http.ts admits a loopback http endpoint and
+  # adapters/real/aws/credentials.ts answers with MinIO's documented default root user (nothing is set here, so the
+  # server uses exactly that public pair; it is not a credential to anything). The data directory is a tmpfs: down is
+  # a clean slate.
+  #   start:   docker compose --profile minio up -d --wait minio
+  #   buckets: docker exec exchangeof-ai-minio sh -c 'mc alias set local http://127.0.0.1:9000 minioadmin minioadmin \
+  #              && mc mb --ignore-existing local/te-documents && mc mb --ignore-existing --with-lock local/te-audit'
+  #   use:     APP_ENV=dev ADAPTER_BLOBS=real S3_ENDPOINT=http://127.0.0.1:9000 S3_BUCKET_DOCUMENTS=te-documents …
+  #   stop:    docker compose --profile minio down minio   (NAME THE SERVICE, as for db-tr)
+  # 12 Oct 2026 (lane L7, checked by registry metadata only, nothing pulled): the pin below was the last tag MinIO
+  # published to Docker Hub, and `minio/minio` is no longer served there (the repository answers 404; the registry refuses
+  # an anonymous pull token) nor from dl.min.io (410 Gone); quay.io/minio/minio refuses anonymous reads. `up` therefore
+  # fails until the founder names an image this machine may pull (a quay.io login, a mirror, or bitnami/minio with its
+  # own command/healthcheck shape) — an orchestrator decision pending the founder's line, not a download to approve.
+  minio:
+    profiles: ['minio']
+    image: minio/minio:RELEASE.2025-04-22T22-12-26Z
+    container_name: exchangeof-ai-minio
+    command: ['server', '/data', '--address', ':9000', '--console-address', ':9001']
+    ports:
+      - '127.0.0.1:9000:9000'
+    tmpfs:
+      - /data
+    healthcheck:
+      test: ['CMD', 'mc', 'ready', 'local']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  exchangeof-ai-pgdata:

@@ -1,0 +1,672 @@
+{
+  "frozenAt": "2026-09-14T09:00:00.000Z",
+  "source": "db/seed (synthetic) - estimates, never published prices",
+  "series": [
+    {
+      "code": "TE.azure_ptu.westeurope.D2.6-12",
+      "displayName": "Azure PTU · West Europe · D2 · 6-12 months",
+      "provider": "azure_foundry",
+      "providerName": {
+        "ns": "common",
+        "key": "provider.azure_foundry",
+        "text": {
+          "en": "Azure AI Foundry",
+          "tr": "Azure AI Foundry"
+        }
+      },
+      "instrument": "azure_ptu",
+      "instrumentName": {
+        "ns": "market-common",
+        "key": "instrument.azure_ptu",
+        "text": {
+          "en": "Azure provisioned throughput",
+          "tr": "Azure ayrılmış işlem kapasitesi"
+        }
+      },
+      "region": "westeurope",
+      "dataClass": "D2",
+      "tenor": "6-12",
+      "currency": "USD",
+      "unit": "$/PTU-mo",
+      "unitLabel": "PTU-month",
+      "decimals": 2,
+      "methodologyVersion": "ref-v0",
+      "latest": {
+        "day": "2026-09-13",
+        "value": "96.9550000000",
+        "kind": "index",
+        "nTx": 10,
+        "nPairs": 10,
+        "flagged": false,
+        "publishedAt": "2026-09-13T18:00:00.000Z",
+        "revisionNo": 0
+      },
+      "chartable": true,
+      "history": [
+        { "day": "2026-09-04", "value": "96.9916150000", "kind": "index" },
+        { "day": "2026-09-05", "value": "96.9916150000", "kind": "index" },
+        { "day": "2026-09-06", "value": "96.9916150000", "kind": "index" },
+        { "day": "2026-09-07", "value": "96.6687500000", "kind": "index" },
+        { "day": "2026-09-08", "value": "96.6687500000", "kind": "index" },
+        { "day": "2026-09-09", "value": "96.6687500000", "kind": "index" },
+        { "day": "2026-09-10", "value": "96.6687500000", "kind": "index" },
+        { "day": "2026-09-11", "value": "96.9550000000", "kind": "index" },
+        { "day": "2026-09-12", "value": "96.9550000000", "kind": "index" },
+        { "day": "2026-09-13", "value": "96.9550000000", "kind": "index" }
+      ],
+      "provenance": [
+        {
+          "file": "db/seed/index-area.ts",
+          "line": 76,
+          "note": "SERIES A: code, name, and on the next line instrument, region, tenor, unit"
+        },
+        {
+          "file": "db/seed/reference.ts",
+          "line": 25,
+          "note": "INSTRUMENTS: azure_ptu is provided by azure_foundry"
+        },
+        {
+          "file": "db/seed/index-area.ts",
+          "line": 275,
+          "note": "a point is published at 09:00 UTC plus nine hours on its as-of day (18:00 UTC)"
+        },
+        {
+          "file": "db/seed/index-area.ts",
+          "line": 186,
+          "note": "every day: the value assessWindow (lib/index/assessment.ts) computes over the prints of the thirty days to its end"
+        }
+      ]
+    },
+    {
+      "code": "TE.openai_gc.us-east.D2.6-12",
+      "displayName": "OpenAI GC · US-East · D2 · 6-12 months",
+      "provider": "openai",
+      "providerName": {
+        "ns": "common",
+        "key": "provider.openai",
+        "text": {
+          "en": "OpenAI",
+          "tr": "OpenAI"
+        }
+      },
+      "instrument": "openai_gc",
+      "instrumentName": {
+        "ns": "market-common",
+        "key": "instrument.openai_gc",
+        "text": {
+          "en": "OpenAI capacity commitment",
+          "tr": "OpenAI kapasite taahhüdü"
+        }
+      },
+      "region": "us-east",
+      "dataClass": "D2",
+      "tenor": "6-12",
+      "currency": "USD",
+      "unit": "per_unit",
+      "unitLabel": "USD",
+      "decimals": 4,
+      "methodologyVersion": "ref-v0",
+      "latest": {
+        "day": "2026-09-13",
+        "value": "0.6243562500",
+        "kind": "index",
+        "nTx": 7,
+        "nPairs": 7,
+        "flagged": false,
+        "publishedAt": "2026-09-13T18:00:00.000Z",
+        "revisionNo": 1
+      },
+      "chartable": true,
+      "history": [
+        { "day": "2026-05-17", "value": "0.6063750000", "kind": "index" },
+        { "day": "2026-05-18", "value": "0.6063750000", "kind": "index" },
+        { "day": "2026-05-19", "value": "0.6072000000", "kind": "index" },
+        { "day": "2026-05-20", "value": "0.6072000000", "kind": "index" },
+        { "day": "2026-05-21", "value": "0.6072000000", "kind": "index" },
+        { "day": "2026-05-22", "value": "0.6072000000", "kind": "index" },
+        { "day": "2026-05-23", "value": "0.6072000000", "kind": "index" },
+        { "day": "2026-05-24", "value": "0.6087500000", "kind": "index" },
+        { "day": "2026-05-25", "value": "0.6087500000", "kind": "index" },
+        { "day": "2026-05-26", "value": "0.6087500000", "kind": "index" },
+        { "day": "2026-05-27", "value": "0.6087500000", "kind": "index" },
+        { "day": "2026-05-28", "value": "0.6087500000", "kind": "index" },
+        { "day": "2026-05-29", "value": "0.6075000000", "kind": "index" },
+        { "day": "2026-05-30", "value": "0.6075000000", "kind": "index" },
+        { "day": "2026-05-31", "value": "0.6082500000", "kind": "index" },
+        { "day": "2026-06-01", "value": "0.6082500000", "kind": "index" },
+        { "day": "2026-06-02", "value": "0.6082500000", "kind": "index" },
+        { "day": "2026-06-03", "value": "0.6082500000", "kind": "index" },
+        { "day": "2026-06-04", "value": "0.6082500000", "kind": "index" },
+        { "day": "2026-06-05", "value": "0.6082500000", "kind": "index" },
+        { "day": "2026-06-06", "value": "0.6082500000", "kind": "index" },
+        { "day": "2026-06-07", "value": "0.6081678000", "kind": "index" },
+        { "day": "2026-06-08", "value": "0.6058750000", "kind": "index" },
+        { "day": "2026-06-09", "value": "0.6058750000", "kind": "index" },
+        { "day": "2026-06-10", "value": "0.6058750000", "kind": "index" },
+        { "day": "2026-06-11", "value": "0.6058750000", "kind": "index" },
+        { "day": "2026-06-12", "value": "0.6058750000", "kind": "index" },
+        { "day": "2026-06-13", "value": "0.6058750000", "kind": "index" },
+        { "day": "2026-06-14", "value": "0.6040010000", "kind": "index" },
+        { "day": "2026-06-15", "value": "0.6040010000", "kind": "index" },
+        { "day": "2026-06-16", "value": "0.6040010000", "kind": "index" },
+        { "day": "2026-06-17", "value": "0.6040010000", "kind": "index" },
+        { "day": "2026-06-18", "value": "0.6007500000", "kind": "assessment" },
+        { "day": "2026-06-19", "value": "0.5985009000", "kind": "index" },
+        { "day": "2026-06-20", "value": "0.5985009000", "kind": "index" },
+        { "day": "2026-06-21", "value": "0.5985009000", "kind": "index" },
+        { "day": "2026-06-22", "value": "0.5985009000", "kind": "index" },
+        { "day": "2026-06-23", "value": "0.5985009000", "kind": "index" },
+        { "day": "2026-06-24", "value": "0.5985009000", "kind": "index" },
+        { "day": "2026-06-25", "value": "0.5985009000", "kind": "index" },
+        { "day": "2026-06-26", "value": "0.5970000000", "kind": "index" },
+        { "day": "2026-06-27", "value": "0.5970000000", "kind": "index" },
+        { "day": "2026-06-28", "value": "0.5951672000", "kind": "index" },
+        { "day": "2026-06-29", "value": "0.5951672000", "kind": "index" },
+        { "day": "2026-06-30", "value": "0.5951672000", "kind": "index" },
+        { "day": "2026-07-01", "value": "0.5951672000", "kind": "index" },
+        { "day": "2026-07-02", "value": "0.5951672000", "kind": "index" },
+        { "day": "2026-07-03", "value": "0.5942500000", "kind": "index" },
+        { "day": "2026-07-04", "value": "0.5942500000", "kind": "index" },
+        { "day": "2026-07-05", "value": "0.5942500000", "kind": "index" },
+        { "day": "2026-07-06", "value": "0.5942500000", "kind": "index" },
+        { "day": "2026-07-07", "value": "0.5942500000", "kind": "index" },
+        { "day": "2026-07-08", "value": "0.5926669000", "kind": "index" },
+        { "day": "2026-07-09", "value": "0.5926669000", "kind": "index" },
+        { "day": "2026-07-10", "value": "0.5946250000", "kind": "index" },
+        { "day": "2026-07-11", "value": "0.5946250000", "kind": "index" },
+        { "day": "2026-07-12", "value": "0.5946250000", "kind": "index" },
+        { "day": "2026-07-13", "value": "0.5946250000", "kind": "index" },
+        { "day": "2026-07-14", "value": "0.5946250000", "kind": "index" },
+        { "day": "2026-07-15", "value": "0.5946250000", "kind": "index" },
+        { "day": "2026-07-16", "value": "0.5946250000", "kind": "index" },
+        { "day": "2026-07-17", "value": "0.5964000000", "kind": "index" },
+        { "day": "2026-07-18", "value": "0.5964000000", "kind": "index" },
+        { "day": "2026-07-19", "value": "0.5970000000", "kind": "index" },
+        { "day": "2026-07-20", "value": "0.5970000000", "kind": "index" },
+        { "day": "2026-07-21", "value": "0.5970000000", "kind": "index" },
+        { "day": "2026-07-22", "value": "0.5970000000", "kind": "index" },
+        { "day": "2026-07-23", "value": "0.5970000000", "kind": "index" },
+        { "day": "2026-07-24", "value": "0.5999000000", "kind": "index" },
+        { "day": "2026-07-25", "value": "0.5999000000", "kind": "index" },
+        { "day": "2026-07-26", "value": "0.6017500000", "kind": "index" },
+        { "day": "2026-07-27", "value": "0.6017500000", "kind": "index" },
+        { "day": "2026-07-28", "value": "0.6017500000", "kind": "index" },
+        { "day": "2026-07-29", "value": "0.6017500000", "kind": "index" },
+        { "day": "2026-07-30", "value": "0.6017500000", "kind": "index" },
+        { "day": "2026-07-31", "value": "0.6043000000", "kind": "index" },
+        { "day": "2026-08-01", "value": "0.6043000000", "kind": "index" },
+        { "day": "2026-08-02", "value": "0.6075000000", "kind": "index" },
+        { "day": "2026-08-03", "value": "0.6075000000", "kind": "index" },
+        { "day": "2026-08-04", "value": "0.6075000000", "kind": "index" },
+        { "day": "2026-08-05", "value": "0.6075000000", "kind": "index" },
+        { "day": "2026-08-06", "value": "0.6075000000", "kind": "index" },
+        { "day": "2026-08-07", "value": "0.6075000000", "kind": "index" },
+        { "day": "2026-08-08", "value": "0.6075000000", "kind": "index" },
+        { "day": "2026-08-09", "value": "0.6098324000", "kind": "index" },
+        { "day": "2026-08-10", "value": "0.6105000000", "kind": "index" },
+        { "day": "2026-08-11", "value": "0.6105000000", "kind": "index" },
+        { "day": "2026-08-12", "value": "0.6105000000", "kind": "index" },
+        { "day": "2026-08-13", "value": "0.6105000000", "kind": "index" },
+        { "day": "2026-08-14", "value": "0.6115000000", "kind": "index" },
+        { "day": "2026-08-15", "value": "0.6115000000", "kind": "index" },
+        { "day": "2026-08-16", "value": "0.6135000000", "kind": "index" },
+        { "day": "2026-08-17", "value": "0.6135000000", "kind": "index" },
+        { "day": "2026-08-18", "value": "0.6135000000", "kind": "index" },
+        { "day": "2026-08-19", "value": "0.6135000000", "kind": "index" },
+        { "day": "2026-08-20", "value": "0.6135000000", "kind": "index" },
+        { "day": "2026-08-21", "value": "0.6163000000", "kind": "index" },
+        { "day": "2026-08-22", "value": "0.6163000000", "kind": "index" },
+        { "day": "2026-08-23", "value": "0.6175000000", "kind": "index" },
+        { "day": "2026-08-24", "value": "0.6175000000", "kind": "index" },
+        { "day": "2026-08-25", "value": "0.6175000000", "kind": "index" },
+        { "day": "2026-08-26", "value": "0.6175000000", "kind": "index" },
+        { "day": "2026-08-27", "value": "0.6175000000", "kind": "index" },
+        { "day": "2026-08-28", "value": "0.6175000000", "kind": "index" },
+        { "day": "2026-08-29", "value": "0.6175000000", "kind": "index" },
+        { "day": "2026-08-30", "value": "0.6184982000", "kind": "assessment" },
+        { "day": "2026-08-31", "value": "0.6181663500", "kind": "index" },
+        { "day": "2026-09-01", "value": "0.6181663500", "kind": "index" },
+        { "day": "2026-09-02", "value": "0.6181663500", "kind": "index" },
+        { "day": "2026-09-03", "value": "0.6181663500", "kind": "index" },
+        { "day": "2026-09-04", "value": "0.6181663500", "kind": "index" },
+        { "day": "2026-09-05", "value": "0.6181663500", "kind": "index" },
+        { "day": "2026-09-06", "value": "0.6181663500", "kind": "index" },
+        { "day": "2026-09-07", "value": "0.6181663500", "kind": "index" },
+        { "day": "2026-09-08", "value": "0.6181663500", "kind": "index" },
+        { "day": "2026-09-09", "value": "0.6197864000", "kind": "index" },
+        { "day": "2026-09-10", "value": "0.6197864000", "kind": "index" },
+        { "day": "2026-09-11", "value": "0.6197864000", "kind": "index" },
+        { "day": "2026-09-12", "value": "0.6197864000", "kind": "index" },
+        { "day": "2026-09-13", "value": "0.6243562500", "kind": "index" }
+      ],
+      "provenance": [
+        {
+          "file": "db/seed/index-area.ts",
+          "line": 96,
+          "note": "SERIES B: code, name, and on the next line instrument, region, tenor, unit"
+        },
+        {
+          "file": "db/seed/reference.ts",
+          "line": 41,
+          "note": "INSTRUMENTS: openai_gc is provided by openai"
+        },
+        {
+          "file": "db/seed/index-area.ts",
+          "line": 275,
+          "note": "a point is published at 09:00 UTC plus nine hours on its as-of day (18:00 UTC)"
+        },
+        {
+          "file": "db/seed/index-area.ts",
+          "line": 186,
+          "note": "every day: the value assessWindow (lib/index/assessment.ts) computes over the prints of the thirty days to its end"
+        },
+        {
+          "file": "db/seed/index-area.ts",
+          "line": 294,
+          "note": "Series B's last day carries one revision: the latest published revision of a day is what the product reads (lib/queries/index/public.ts v_series_history)"
+        },
+        {
+          "file": "db/seed/index-area.ts",
+          "line": 296,
+          "note": "revision 1 value = revision 0 value less 0.001"
+        }
+      ]
+    },
+    {
+      "code": "TE.neocloud_top.us-east.D2.0-3",
+      "displayName": "Neocloud GPU-hour · US-East · D2 · 0-3 months",
+      "provider": "together",
+      "providerName": {
+        "ns": "common",
+        "key": "provider.together",
+        "text": {
+          "en": "Together AI",
+          "tr": "Together AI"
+        }
+      },
+      "instrument": "neocloud_top",
+      "instrumentName": {
+        "ns": "market-common",
+        "key": "instrument.neocloud_top",
+        "text": {
+          "en": "neocloud take-or-pay",
+          "tr": "neocloud al ya da öde"
+        }
+      },
+      "region": "us-east",
+      "dataClass": "D2",
+      "tenor": "0-3",
+      "currency": "USD",
+      "unit": "$/GPU-hr",
+      "unitLabel": "GPU-hour",
+      "decimals": 2,
+      "methodologyVersion": "ref-v0",
+      "latest": {
+        "day": "2026-09-13",
+        "value": "2.3800000000",
+        "kind": "assessment",
+        "nTx": 2,
+        "nPairs": 2,
+        "flagged": true,
+        "publishedAt": "2026-09-13T18:00:00.000Z",
+        "revisionNo": 0
+      },
+      "chartable": false,
+      "history": [
+        { "day": "2026-09-12", "value": "2.3800000000", "kind": "assessment" },
+        { "day": "2026-09-13", "value": "2.3800000000", "kind": "assessment" }
+      ],
+      "provenance": [
+        {
+          "file": "db/seed/index-area.ts",
+          "line": 149,
+          "note": "SERIES C: code, name, and on the next line instrument, region, tenor, unit"
+        },
+        {
+          "file": "db/seed/reference.ts",
+          "line": 57,
+          "note": "INSTRUMENTS: neocloud_top is provided by together"
+        },
+        {
+          "file": "db/seed/index-area.ts",
+          "line": 275,
+          "note": "a point is published at 09:00 UTC plus nine hours on its as-of day (18:00 UTC)"
+        },
+        {
+          "file": "db/seed/index-area.ts",
+          "line": 186,
+          "note": "every day: the value assessWindow (lib/index/assessment.ts) computes over the prints of the thirty days to its end"
+        }
+      ]
+    }
+  ],
+  "ticket": {
+    "seller": {
+      "ns": "transfers",
+      "key": "settlement.side.seller",
+      "text": {
+        "en": "Seller",
+        "tr": "Satıcı"
+      }
+    },
+    "buyer": {
+      "ns": "transfers",
+      "key": "settlement.side.buyer",
+      "text": {
+        "en": "Buyer",
+        "tr": "Alıcı"
+      }
+    },
+    "instrument": "azure_ptu",
+    "instrumentName": {
+      "ns": "market-common",
+      "key": "instrument.azure_ptu",
+      "text": {
+        "en": "Azure provisioned throughput",
+        "tr": "Azure ayrılmış işlem kapasitesi"
+      }
+    },
+    "provider": "azure_foundry",
+    "providerName": {
+      "ns": "common",
+      "key": "provider.azure_foundry",
+      "text": {
+        "en": "Azure AI Foundry",
+        "tr": "Azure AI Foundry"
+      }
+    },
+    "units": "100.000000",
+    "unitLabel": "PTU-month",
+    "pricePerUnit": "118.0000000000",
+    "currency": "USD",
+    "decimals": 2,
+    "state": {
+      "kind": "slice",
+      "code": "consent_requested",
+      "gloss": {
+        "ns": "states",
+        "key": "slice.consent_requested",
+        "text": {
+          "en": "Waiting for provider",
+          "tr": "Sağlayıcı bekleniyor"
+        }
+      },
+      "tone": "progress"
+    },
+    "matchedAt": "2026-09-12T09:00:00.000Z",
+    "provenance": [
+      {
+        "file": "db/seed/provider.ts",
+        "line": 50,
+        "note": "EXHIBITS: one transfer, Seller to Buyer, matched two days before the epoch, the provider asked the day before, no answer yet"
+      },
+      {
+        "file": "db/seed/provider.ts",
+        "line": 44,
+        "note": "azure_ptu is provided by azure_foundry and counted in PTU-month"
+      },
+      {
+        "file": "db/seed/provider.ts",
+        "line": 182,
+        "note": "the slice is the whole listing (match.ts `!l.divisible` → one slice of l.units): 100 units, not divisible"
+      },
+      {
+        "file": "db/seed/provider.ts",
+        "line": 184,
+        "note": "a cross-border trade settles in USD"
+      },
+      {
+        "file": "lib/actions/transfers/core/match.ts",
+        "line": 474,
+        "note": "a Mode 1 match of a non-divisible listing reserves all of it"
+      }
+    ]
+  },
+  "quotes": [
+    {
+      "kind": "ask",
+      "instrument": "azure_ptu",
+      "instrumentName": {
+        "ns": "market-common",
+        "key": "instrument.azure_ptu",
+        "text": {
+          "en": "Azure provisioned throughput",
+          "tr": "Azure ayrılmış işlem kapasitesi"
+        }
+      },
+      "units": "1000.000000",
+      "unitLabel": "PTU-month",
+      "price": "95.0000000000",
+      "currency": "USD",
+      "decimals": 2,
+      "state": {
+        "kind": "listing",
+        "code": "listed",
+        "gloss": {
+          "ns": "states",
+          "key": "listing.listed",
+          "text": {
+            "en": "On offer",
+            "tr": "Satışta"
+          }
+        },
+        "tone": "progress"
+      },
+      "provenance": [
+        {
+          "file": "db/seed/market-seller.ts",
+          "line": 69,
+          "note": "SPECS: the seller whose Azure capacity is on offer at a posted price, in USD"
+        },
+        {
+          "file": "db/seed/reference.ts",
+          "line": 30,
+          "note": "INSTRUMENTS: azure_ptu is a posted instrument"
+        },
+        {
+          "file": "db/seed/market-seller.ts",
+          "line": 138,
+          "note": "a posted listing carries its screened price as the ask"
+        },
+        {
+          "file": "db/seed/market-seller.ts",
+          "line": 127,
+          "note": "a domestic listing settles in TRY, any other in USD"
+        }
+      ]
+    },
+    {
+      "kind": "ask",
+      "instrument": "azure_ptu",
+      "instrumentName": {
+        "ns": "market-common",
+        "key": "instrument.azure_ptu",
+        "text": {
+          "en": "Azure provisioned throughput",
+          "tr": "Azure ayrılmış işlem kapasitesi"
+        }
+      },
+      "units": "60.000000",
+      "unitLabel": "PTU-month",
+      "price": "4000.0000000000",
+      "currency": "TRY",
+      "decimals": 2,
+      "state": {
+        "kind": "listing",
+        "code": "kyb_cleared",
+        "gloss": {
+          "ns": "states",
+          "key": "listing.kyb_cleared",
+          "text": {
+            "en": "Company verified",
+            "tr": "Şirket doğrulandı"
+          }
+        },
+        "tone": "progress"
+      },
+      "provenance": [
+        {
+          "file": "db/seed/market-seller.ts",
+          "line": 70,
+          "note": "SPECS: a Turkish seller, priced in TRY, its company verified and not yet on offer"
+        },
+        {
+          "file": "db/seed/reference.ts",
+          "line": 30,
+          "note": "INSTRUMENTS: azure_ptu is a posted instrument"
+        },
+        {
+          "file": "db/seed/market-seller.ts",
+          "line": 138,
+          "note": "a posted listing carries its screened price as the ask"
+        },
+        {
+          "file": "db/seed/market-seller.ts",
+          "line": 127,
+          "note": "a domestic listing settles in TRY, any other in USD"
+        }
+      ]
+    },
+    {
+      "kind": "matched_price",
+      "instrument": "azure_ptu",
+      "instrumentName": {
+        "ns": "market-common",
+        "key": "instrument.azure_ptu",
+        "text": {
+          "en": "Azure provisioned throughput",
+          "tr": "Azure ayrılmış işlem kapasitesi"
+        }
+      },
+      "units": "100.000000",
+      "unitLabel": "PTU-month",
+      "price": "4100.0000000000",
+      "currency": "TRY",
+      "decimals": 2,
+      "state": {
+        "kind": "slice",
+        "code": "matched",
+        "gloss": {
+          "ns": "states",
+          "key": "slice.matched",
+          "text": {
+            "en": "Buyer found",
+            "tr": "Alıcı bulundu"
+          }
+        },
+        "tone": "progress"
+      },
+      "provenance": [
+        {
+          "file": "db/seed/transfers.ts",
+          "line": 100,
+          "note": "EXHIBITS: a TRY-for-TRY trade, matched and left at matched (a demo settles it live)"
+        },
+        {
+          "file": "db/seed/transfers.ts",
+          "line": 287,
+          "note": "the slice is the whole listing: 100 units"
+        },
+        {
+          "file": "db/seed/transfers.ts",
+          "line": 289,
+          "note": "a TR-TR trade settles in TRY"
+        }
+      ]
+    },
+    {
+      "kind": "matched_price",
+      "instrument": "azure_ptu",
+      "instrumentName": {
+        "ns": "market-common",
+        "key": "instrument.azure_ptu",
+        "text": {
+          "en": "Azure provisioned throughput",
+          "tr": "Azure ayrılmış işlem kapasitesi"
+        }
+      },
+      "units": "100.000000",
+      "unitLabel": "PTU-month",
+      "price": "118.0000000000",
+      "currency": "USD",
+      "decimals": 2,
+      "state": {
+        "kind": "slice",
+        "code": "consent_requested",
+        "gloss": {
+          "ns": "states",
+          "key": "slice.consent_requested",
+          "text": {
+            "en": "Waiting for provider",
+            "tr": "Sağlayıcı bekleniyor"
+          }
+        },
+        "tone": "progress"
+      },
+      "provenance": [
+        {
+          "file": "db/seed/provider.ts",
+          "line": 50,
+          "note": "EXHIBITS: the same transfer as the ticket"
+        },
+        {
+          "file": "db/seed/provider.ts",
+          "line": 44,
+          "note": "azure_ptu is provided by azure_foundry and counted in PTU-month"
+        }
+      ]
+    }
+  ],
+  "consent": {
+    "provider": "azure_foundry",
+    "providerName": {
+      "ns": "common",
+      "key": "provider.azure_foundry",
+      "text": {
+        "en": "Azure AI Foundry",
+        "tr": "Azure AI Foundry"
+      }
+    },
+    "instrument": "azure_ptu",
+    "instrumentName": {
+      "ns": "market-common",
+      "key": "instrument.azure_ptu",
+      "text": {
+        "en": "Azure provisioned throughput",
+        "tr": "Azure ayrılmış işlem kapasitesi"
+      }
+    },
+    "state": {
+      "kind": "slice",
+      "code": "consented",
+      "gloss": {
+        "ns": "states",
+        "key": "slice.consented",
+        "text": {
+          "en": "Provider approved",
+          "tr": "Sağlayıcı onayladı"
+        }
+      },
+      "tone": "progress"
+    },
+    "signedOn": "2026-09-04",
+    "signedAt": "2026-09-04T09:00:00.000Z",
+    "provenance": [
+      {
+        "file": "db/seed/provider.ts",
+        "line": 261,
+        "note": "the one provider-signed written consent the seed holds: Azure's standing carve-out for azure_ptu"
+      },
+      {
+        "file": "db/seed/provider.ts",
+        "line": 263,
+        "note": "proposed on day -12, signed by the provider on day -10 (signed_at)"
+      },
+      {
+        "file": "lib/actions/transfers/core/consent.ts",
+        "line": 169,
+        "note": "what a signed carve-out does: a slice it covers is consented in the same transaction (migration 0609). The class it was signed for (intra-group) is not shown"
+      }
+    ]
+  }
+}

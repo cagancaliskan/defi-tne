@@ -1,0 +1,12 @@
+{
+  "url": "https://openhome.com",
+  "capturedAt": "2026-10-16",
+  "viewport": "1440x900, deviceScaleFactor 1, Chrome 130 desktop UA, en-US, Playwright chromium headless",
+  "httpStatus": 200,
+  "title": "OpenHome | AI Smart Speaker & Voice SDK",
+  "networkIdleReached": true,
+  "cookieBanner": "none appeared (no cookie/consent text, no buttons); nothing accepted or declined",
+  "blocked": false,
+  "pageHeightPx": 9769,
+  "stack": "Nuxt (Vue) + GSAP 3 with ScrollTrigger + SplitText (bundled, not on window) + Rive canvas runtime 2.18.0 (unpkg) + DatoCMS assets; native window scroll, no smooth-scroll library"
+}

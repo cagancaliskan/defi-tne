@@ -1,0 +1,9 @@
+01:36:11 db:e2e:create exit 0
+01:36:43 reset exit 0
+01:36:43 ports exit 0
+01:37:07 build exit 0
+01:37:07 server pid 81092
+01:37:09 server up
+02:00:47 sweep exit 0
+02:00:50 3100 free
+02:00:50 done → sweep-out/r4-after

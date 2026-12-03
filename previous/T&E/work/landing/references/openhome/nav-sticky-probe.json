@@ -1,0 +1,442 @@
+[
+ {
+  "note": "down to 3000",
+  "scrollY": 3000,
+  "sticky": {
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "position": "fixed",
+   "bg": "rgb(14, 14, 21)",
+   "opacity": "1",
+   "tf": "none",
+   "display": "none",
+   "cls": "sticky-nav set-theme dk hpad"
+  },
+  "stickyInner": {
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "position": "relative",
+   "bg": "rgba(0, 0, 0, 0)",
+   "opacity": "1",
+   "tf": "none",
+   "display": "block",
+   "cls": "content-wrapper"
+  },
+  "stickyLogo": {
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "position": "absolute",
+   "bg": "rgba(0, 0, 0, 0)",
+   "opacity": "1",
+   "tf": "none",
+   "display": "block",
+   "cls": "logo-main sticky"
+  },
+  "stickyUl": {
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "position": "absolute",
+   "bg": "rgba(0, 0, 0, 0)",
+   "opacity": "1",
+   "tf": "none",
+   "display": "block",
+   "cls": "main-nav"
+  },
+  "header": {
+   "rect": [
+    0,
+    -3000,
+    1440,
+    0
+   ],
+   "position": "absolute",
+   "bg": "rgba(0, 0, 0, 0)",
+   "opacity": "1",
+   "tf": "none",
+   "display": "block",
+   "cls": "dk main hpad"
+  },
+  "demo": {
+   "rect": [
+    1286.5,
+    809.3,
+    118.7,
+    56
+   ],
+   "position": "fixed",
+   "bg": "rgba(0, 0, 0, 0)",
+   "opacity": "1",
+   "tf": "matrix(1, 0, 0, 1, 0.257407, 0.257407)",
+   "display": "block",
+   "cls": "demo-sticky anim-resize home lock"
+  }
+ },
+ {
+  "note": "wheel -100",
+  "scrollY": 2900,
+  "sticky": {
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "position": "fixed",
+   "bg": "rgb(14, 14, 21)",
+   "opacity": "1",
+   "tf": "none",
+   "display": "none",
+   "cls": "sticky-nav set-theme dk hpad"
+  },
+  "stickyInner": {
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "position": "relative",
+   "bg": "rgba(0, 0, 0, 0)",
+   "opacity": "1",
+   "tf": "none",
+   "display": "block",
+   "cls": "content-wrapper"
+  },
+  "stickyLogo": {
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "position": "absolute",
+   "bg": "rgba(0, 0, 0, 0)",
+   "opacity": "1",
+   "tf": "none",
+   "display": "block",
+   "cls": "logo-main sticky"
+  },
+  "stickyUl": {
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "position": "absolute",
+   "bg": "rgba(0, 0, 0, 0)",
+   "opacity": "1",
+   "tf": "none",
+   "display": "block",
+   "cls": "main-nav"
+  },
+  "header": {
+   "rect": [
+    0,
+    -2900,
+    1440,
+    0
+   ],
+   "position": "absolute",
+   "bg": "rgba(0, 0, 0, 0)",
+   "opacity": "1",
+   "tf": "none",
+   "display": "block",
+   "cls": "dk main hpad"
+  },
+  "demo": {
+   "rect": [
+    1286.3,
+    809,
+    118.7,
+    56
+   ],
+   "position": "fixed",
+   "bg": "rgba(0, 0, 0, 0)",
+   "opacity": "1",
+   "tf": "matrix(1, 0, 0, 1, 0, 0)",
+   "display": "block",
+   "cls": "demo-sticky anim-resize home lock"
+  }
+ },
+ {
+  "note": "wheel -300",
+  "scrollY": 2600,
+  "sticky": {
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "position": "fixed",
+   "bg": "rgb(14, 14, 21)",
+   "opacity": "1",
+   "tf": "none",
+   "display": "none",
+   "cls": "sticky-nav set-theme dk hpad"
+  },
+  "stickyInner": {
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "position": "relative",
+   "bg": "rgba(0, 0, 0, 0)",
+   "opacity": "1",
+   "tf": "none",
+   "display": "block",
+   "cls": "content-wrapper"
+  },
+  "stickyLogo": {
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "position": "absolute",
+   "bg": "rgba(0, 0, 0, 0)",
+   "opacity": "1",
+   "tf": "none",
+   "display": "block",
+   "cls": "logo-main sticky"
+  },
+  "stickyUl": {
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "position": "absolute",
+   "bg": "rgba(0, 0, 0, 0)",
+   "opacity": "1",
+   "tf": "none",
+   "display": "block",
+   "cls": "main-nav"
+  },
+  "header": {
+   "rect": [
+    0,
+    -2600,
+    1440,
+    0
+   ],
+   "position": "absolute",
+   "bg": "rgba(0, 0, 0, 0)",
+   "opacity": "1",
+   "tf": "none",
+   "display": "block",
+   "cls": "dk main hpad"
+  },
+  "demo": {
+   "rect": [
+    1286.3,
+    809,
+    118.7,
+    56
+   ],
+   "position": "fixed",
+   "bg": "rgba(0, 0, 0, 0)",
+   "opacity": "1",
+   "tf": "matrix(1, 0, 0, 1, 0, 0)",
+   "display": "block",
+   "cls": "demo-sticky anim-resize home lock"
+  }
+ },
+ {
+  "note": "wheel -600",
+  "scrollY": 2000,
+  "sticky": {
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "position": "fixed",
+   "bg": "rgb(14, 14, 21)",
+   "opacity": "1",
+   "tf": "none",
+   "display": "none",
+   "cls": "sticky-nav set-theme dk hpad"
+  },
+  "stickyInner": {
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "position": "relative",
+   "bg": "rgba(0, 0, 0, 0)",
+   "opacity": "1",
+   "tf": "none",
+   "display": "block",
+   "cls": "content-wrapper"
+  },
+  "stickyLogo": {
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "position": "absolute",
+   "bg": "rgba(0, 0, 0, 0)",
+   "opacity": "1",
+   "tf": "none",
+   "display": "block",
+   "cls": "logo-main sticky"
+  },
+  "stickyUl": {
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "position": "absolute",
+   "bg": "rgba(0, 0, 0, 0)",
+   "opacity": "1",
+   "tf": "none",
+   "display": "block",
+   "cls": "main-nav"
+  },
+  "header": {
+   "rect": [
+    0,
+    -2000,
+    1440,
+    0
+   ],
+   "position": "absolute",
+   "bg": "rgba(0, 0, 0, 0)",
+   "opacity": "1",
+   "tf": "none",
+   "display": "block",
+   "cls": "dk main hpad"
+  },
+  "demo": {
+   "rect": [
+    1286.3,
+    809,
+    118.7,
+    56
+   ],
+   "position": "fixed",
+   "bg": "rgba(0, 0, 0, 0)",
+   "opacity": "1",
+   "tf": "matrix(1, 0, 0, 1, 0, 0)",
+   "display": "block",
+   "cls": "demo-sticky anim-resize home lock"
+  }
+ },
+ {
+  "note": "wheel down 2400",
+  "scrollY": 2400,
+  "sticky": {
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "position": "fixed",
+   "bg": "rgb(14, 14, 21)",
+   "opacity": "1",
+   "tf": "none",
+   "display": "none",
+   "cls": "sticky-nav set-theme dk hpad"
+  },
+  "stickyInner": {
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "position": "relative",
+   "bg": "rgba(0, 0, 0, 0)",
+   "opacity": "1",
+   "tf": "none",
+   "display": "block",
+   "cls": "content-wrapper"
+  },
+  "stickyLogo": {
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "position": "absolute",
+   "bg": "rgba(0, 0, 0, 0)",
+   "opacity": "1",
+   "tf": "none",
+   "display": "block",
+   "cls": "logo-main sticky"
+  },
+  "stickyUl": {
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "position": "absolute",
+   "bg": "rgba(0, 0, 0, 0)",
+   "opacity": "1",
+   "tf": "none",
+   "display": "block",
+   "cls": "main-nav"
+  },
+  "header": {
+   "rect": [
+    0,
+    -2400,
+    1440,
+    0
+   ],
+   "position": "absolute",
+   "bg": "rgba(0, 0, 0, 0)",
+   "opacity": "1",
+   "tf": "none",
+   "display": "block",
+   "cls": "dk main hpad"
+  },
+  "demo": {
+   "rect": [
+    1286.3,
+    809,
+    118.7,
+    56
+   ],
+   "position": "fixed",
+   "bg": "rgba(0, 0, 0, 0)",
+   "opacity": "1",
+   "tf": "matrix(1, 0, 0, 1, 0, 0)",
+   "display": "block",
+   "cls": "demo-sticky anim-resize home lock"
+  }
+ }
+]

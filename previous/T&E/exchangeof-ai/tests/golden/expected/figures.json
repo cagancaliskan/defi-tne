@@ -1,0 +1,214 @@
+[
+  {
+    "slot": "usd_money",
+    "value": "1250000.000000",
+    "unit": "USD",
+    "currency": "USD",
+    "observed_at": "2026-09-14T09:00:00Z",
+    "data_quality": "measured",
+    "completeness_pct": "100",
+    "n": null
+  },
+  {
+    "slot": "try_money",
+    "value": "1250000.000000",
+    "unit": "TRY",
+    "currency": "TRY",
+    "observed_at": "2026-09-14T09:00:00Z",
+    "data_quality": "measured",
+    "completeness_pct": null,
+    "n": null
+  },
+  {
+    "slot": "rate_usd_dtok",
+    "value": "2.19",
+    "unit": "$/M dTok",
+    "currency": "USD",
+    "observed_at": "2026-09-14T09:00:00Z",
+    "data_quality": "measured",
+    "completeness_pct": null,
+    "n": 11
+  },
+  {
+    "slot": "rate_try_dtok",
+    "value": "71.230000",
+    "unit": "TRY/M dTok",
+    "currency": "TRY",
+    "observed_at": "2026-09-14T09:00:00Z",
+    "data_quality": "derived",
+    "completeness_pct": null,
+    "n": null
+  },
+  {
+    "slot": "rate_ptu",
+    "value": "312.500000",
+    "unit": "$/PTU-mo",
+    "currency": "USD",
+    "observed_at": "2026-09-14T09:00:00Z",
+    "data_quality": "measured",
+    "completeness_pct": null,
+    "n": 2
+  },
+  {
+    "slot": "pct",
+    "value": "29.04",
+    "unit": "%",
+    "currency": null,
+    "observed_at": "2026-09-14T09:00:00Z",
+    "data_quality": "derived",
+    "completeness_pct": "87.5",
+    "n": null
+  },
+  {
+    "slot": "ratio",
+    "value": "1.2",
+    "unit": "×",
+    "currency": null,
+    "observed_at": "2026-09-14T09:00:00Z",
+    "data_quality": "estimated",
+    "completeness_pct": null,
+    "n": null
+  },
+  {
+    "slot": "count",
+    "value": "5",
+    "unit": "count",
+    "currency": null,
+    "observed_at": "2026-09-14T09:00:00Z",
+    "data_quality": "measured",
+    "completeness_pct": null,
+    "n": null
+  },
+  {
+    "slot": "days",
+    "value": "28",
+    "unit": "days",
+    "currency": null,
+    "observed_at": "2026-09-14T09:00:00Z",
+    "data_quality": "measured",
+    "completeness_pct": null,
+    "n": null
+  },
+  {
+    "slot": "zero",
+    "value": "0",
+    "unit": "USD",
+    "currency": "USD",
+    "observed_at": "2026-09-14T09:00:00Z",
+    "data_quality": "measured",
+    "completeness_pct": null,
+    "n": null
+  },
+  {
+    "slot": "null",
+    "value": null,
+    "unit": "USD",
+    "currency": "USD",
+    "observed_at": "2026-09-14T09:00:00Z",
+    "data_quality": "measured",
+    "completeness_pct": null,
+    "n": null
+  },
+  {
+    "slot": "unmeasurable",
+    "value": "n/a",
+    "unit": "%",
+    "currency": null,
+    "observed_at": "2026-09-14T09:00:00Z",
+    "data_quality": "unmeasurable",
+    "completeness_pct": null,
+    "n": null
+  },
+  {
+    "slot": "negative",
+    "value": "-4.50",
+    "unit": "USD",
+    "currency": "USD",
+    "observed_at": "2026-09-14T09:00:00Z",
+    "data_quality": "measured",
+    "completeness_pct": null,
+    "n": 1
+  },
+  {
+    "slot": "negative_try",
+    "value": "-1250.5",
+    "unit": "TRY",
+    "currency": "TRY",
+    "observed_at": "2026-09-14T09:00:00Z",
+    "data_quality": "measured",
+    "completeness_pct": null,
+    "n": null
+  },
+  {
+    "slot": "rounds_half_even",
+    "value": "2.185",
+    "unit": "USD",
+    "currency": "USD",
+    "observed_at": "2026-09-14T09:00:00Z",
+    "data_quality": "measured",
+    "completeness_pct": null,
+    "n": null
+  },
+  {
+    "slot": "rounds_to_zero_no_sign",
+    "value": "-0.001",
+    "unit": "USD",
+    "currency": "USD",
+    "observed_at": "2026-09-14T09:00:00Z",
+    "data_quality": "measured",
+    "completeness_pct": null,
+    "n": null
+  },
+  {
+    "slot": "range",
+    "value": "2.19",
+    "unit": "$/GPU-hr",
+    "currency": "USD",
+    "observed_at": "2026-09-14T09:00:00Z",
+    "data_quality": "measured",
+    "completeness_pct": null,
+    "n": 11,
+    "value_high": "11.06"
+  },
+  {
+    "slot": "published_print",
+    "value": "298.750000",
+    "unit": "$/PTU-mo",
+    "currency": "USD",
+    "observed_at": "2026-09-14T09:00:00Z",
+    "data_quality": "measured",
+    "completeness_pct": null,
+    "n": 5
+  },
+  {
+    "slot": "suppressed",
+    "value": null,
+    "unit": "USD",
+    "currency": "USD",
+    "observed_at": "2026-09-14T09:00:00Z",
+    "data_quality": "derived",
+    "completeness_pct": null,
+    "n": null,
+    "suppressed_reason": "recon_delta_pct > 0.5"
+  },
+  {
+    "slot": "draft",
+    "value": "1",
+    "unit": "count",
+    "currency": null,
+    "observed_at": "2026-09-14T09:00:00Z",
+    "data_quality": "derived",
+    "completeness_pct": null,
+    "n": null
+  },
+  {
+    "slot": "founder_input",
+    "value": "10",
+    "unit": "%",
+    "currency": null,
+    "observed_at": "2026-09-14T09:00:00Z",
+    "data_quality": "estimated",
+    "completeness_pct": null,
+    "n": null
+  }
+]

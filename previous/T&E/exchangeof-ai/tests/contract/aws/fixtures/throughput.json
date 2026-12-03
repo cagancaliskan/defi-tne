@@ -1,0 +1,46 @@
+{
+  "vendor": "aws",
+  "scenario": "throughput",
+  "recordedOn": "2026-10-12",
+  "apiVersion": null,
+  "source": "SYNTHETIC: hand-written by lane L10 (12 Oct 2026) from the vendor's public API reference, never recorded. Stage H (F24) replaces it with a sandbox recording via scripts/record-vendor.ts.",
+  "interactions": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "https://sts.amazonaws.com/",
+        "headers": {
+          "content-type": "application/x-www-form-urlencoded; charset=utf-8",
+          "authorization": "[SCRUBBED]"
+        },
+        "body": "Action=AssumeRole&Version=2011-06-15&RoleArn=arn%3Aaws%3Aiam%3A%3A123456789012%3Arole%2Fte-connector&RoleSessionName=te-connector&ExternalId=%5BSCRUBBED%5D&DurationSeconds=900"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/xml",
+          "x-amzn-requestid": "req-contract-sts"
+        },
+        "body": "<AssumeRoleResponse xmlns=\"https://sts.amazonaws.com/doc/2011-06-15/\"><AssumeRoleResult><Credentials><AccessKeyId>ASIACONTRACTCUSTOMER</AccessKeyId><SecretAccessKey>[SCRUBBED]</SecretAccessKey><SessionToken>[SCRUBBED]</SessionToken><Expiration>2026-10-12T09:15:00Z</Expiration></Credentials><AssumedRoleUser><AssumedRoleId>AROACONTRACT:te-connector</AssumedRoleId><Arn>arn:aws:sts::123456789012:assumed-role/te-connector/te-connector</Arn></AssumedRoleUser></AssumeRoleResult></AssumeRoleResponse>"
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://bedrock.us-east-1.amazonaws.com/provisioned-model-throughput/arn%3Aaws%3Abedrock%3Aus-east-1%3A123456789012%3Aprovisioned-model%2Fabc123def456",
+        "headers": {
+          "authorization": "[SCRUBBED]"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-amzn-requestid": "req-contract-br"
+        },
+        "body": "{\"provisionedModelArn\": \"arn:aws:bedrock:us-east-1:123456789012:provisioned-model/abc123def456\", \"provisionedModelName\": \"acme-claude-pt\", \"modelArn\": \"arn:aws:bedrock:us-east-1::foundation-model/anthropic.claude-3-5-sonnet-20240620-v1:0\", \"desiredModelUnits\": 2, \"modelUnits\": 2, \"status\": \"InService\", \"commitmentDuration\": \"SixMonths\", \"commitmentExpirationTime\": \"2027-03-01T00:00:00Z\", \"creationTime\": \"2026-09-01T00:00:00Z\", \"lastModifiedTime\": \"2026-09-01T00:00:00Z\"}"
+      }
+    }
+  ]
+}

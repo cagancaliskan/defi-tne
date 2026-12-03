@@ -1,0 +1,490 @@
+{
+  "app": {
+    "name": "Exchange of AI",
+    "tagline": "Register, desk and assignment market for committed AI capacity."
+  },
+  "shell": {
+    "skipToContent": "Skip to content",
+    "areaSwitcher": "Area",
+    "menu": "Menu",
+    "orgSwitcher": "Organisation",
+    "noOrg": "No organisation selected",
+    "localeToggle": "Language",
+    "theme": "Colour theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System",
+    "commandPalette": "Search",
+    "commandPlaceholder": "Search pages",
+    "commandEmpty": "Nothing matches.",
+    "commandPages": "Pages",
+    "signedInAs": "Signed in as",
+    "settings": "Settings",
+    "account": "Account",
+    "display": "Display",
+    "signOut": "Sign out",
+    "stopImpersonating": "Stop impersonating",
+    "stopFailed": "You are still acting as them. Try again.",
+    "impersonating": "You are acting as {name}. Everything you do is recorded as them.",
+    "bottomBar": "Menu",
+    "personalAccount": "Personal account",
+    "commandCharts": "Price charts",
+    "backTo": "Back to {page}",
+    "security": "Security",
+    "tierStaging": "Staging"
+  },
+  "placeholder": {
+    "shellTitle": "Shell",
+    "shellBody": "The application shell is in place. Areas arrive package by package: Register, Market, Desk, Compliance, Index, Provider, Admin.",
+    "devOnly": "Development only"
+  },
+  "figure": {
+    "n": "n = {n}",
+    "pairs": "{pairs} pairs",
+    "complete": "{value} complete",
+    "method": "method",
+    "draft": "DRAFT",
+    "suppressed": "SUPPRESSED",
+    "founderInput": "Not final",
+    "earlyEstimate": "early estimate",
+    "earlyEstimateNote": "The method has not yet been checked against what actually went unused. No earlier forecast exists to compare with.",
+    "usdRef": "USD ref. {value}",
+    "observed": "observed",
+    "qualityLegend": "● measured · ◐ derived · ○ estimated · ⊘ unmeasurable",
+    "notMeasured": "not yet measured",
+    "unmeasurable": "unmeasurable",
+    "provenance": "Provenance",
+    "sourceKind": {
+      "posted": "Posted",
+      "transacted": "Transacted",
+      "quote": "Quote",
+      "derived": "Derived",
+      "estimate": "Estimate",
+      "assessment": "Assessment"
+    }
+  },
+  "table": {
+    "empty": "No rows.",
+    "page": "Page {page} of {pages}",
+    "previous": "Previous",
+    "next": "Next",
+    "rowsShown": "{shown} of {total} rows",
+    "sortAscending": "Sort ascending",
+    "sortDescending": "Sort descending",
+    "scrollRegion": "Table, scrollable",
+    "sortNone": "Not sorted",
+    "exportCsv": "Export CSV",
+    "columnProvenance": "About this column",
+    "columnPrecision": "{value} decimal places"
+  },
+  "stepper": {
+    "step": "Step {n}",
+    "of": "of {total}",
+    "back": "Back",
+    "continue": "Continue",
+    "completed": "completed",
+    "current": "current",
+    "upcoming": "upcoming"
+  },
+  "corridor": {
+    "floor": "Floor",
+    "ceiling": "Ceiling",
+    "fee": "Fee band",
+    "empty": "empty allowed price range — no price satisfies both sides",
+    "settlement": "Settlement currency",
+    "usdRef": "USD reference"
+  },
+  "threshold": {
+    "title": "Publication threshold",
+    "nTx": "transactions",
+    "nPairs": "counterparty pairs",
+    "maxPairShare": "largest pair share",
+    "maxContributorShare": "largest contributor share",
+    "flagged": "flagged",
+    "pass": "Pass",
+    "fail": "Fail",
+    "assessment": "Below threshold: publishable as an assessment only."
+  },
+  "timeline": {
+    "today": "today",
+    "band": "{days}-day band",
+    "legend": "Legend"
+  },
+  "thread": {
+    "lane": {
+      "listing": "Offer",
+      "slice": "Transfer",
+      "payment": "Money",
+      "deal": "Desk",
+      "audit": "Record"
+    }
+  },
+  "empty": {
+    "defaultAction": "Get started"
+  },
+  "refusal": {
+    "label": "Details",
+    "rule": "Rule",
+    "audited": "This refusal is recorded in the audit trail.",
+    "back": "Back"
+  },
+  "sheet": {
+    "close": "Close"
+  },
+  "relative": {
+    "today": "today",
+    "tomorrow": "tomorrow",
+    "yesterday": "yesterday",
+    "inDays": "in {value} days",
+    "daysAgo": "{value} days ago",
+    "inMonths": "in {value} months",
+    "monthsAgo": "{value} months ago",
+    "inYears": "in {value} years",
+    "yearsAgo": "{value} years ago"
+  },
+  "inbox": {
+    "title": "Waiting for you",
+    "description": "What needs you, and what changed since you last looked.",
+    "waitingNone": "Waiting for you, nothing",
+    "waitingOne": "Waiting for you, one item",
+    "waiting": "Waiting for you, {n} items",
+    "needs": "Needs you",
+    "changed": "What changed",
+    "since": "Since you last looked",
+    "sinceFirst": "Since your first visit",
+    "empty": "Nothing needs you.",
+    "changedEmpty": "Nothing has moved since you last looked.",
+    "partial": "Some sources could not be read, so this list may be incomplete.",
+    "archiveItem": "Archive: {item}",
+    "moveBack": "Move back",
+    "moveBackItem": "Move back: {item}",
+    "archived": "Archived",
+    "repeats": "{count} updates",
+    "moved": {
+      "slice": "Your transfer changed state.",
+      "listing": "Your offer changed state."
+    }
+  },
+  "shortcuts": {
+    "title": "Keyboard shortcuts",
+    "description": "Keys that work across the product, and what this screen is for.",
+    "everywhere": "Everywhere",
+    "screen": "This screen",
+    "row": {
+      "palette": "Open search",
+      "help": "Show these shortcuts",
+      "rows": "Move through a table's rows, or jump to the first or last",
+      "follow": "Open the focused row",
+      "dismiss": "Close a sheet or popover; on the market, clear the selected row",
+      "sidebar": "Collapse or expand the sidebar",
+      "submit": "Submit the ticket from any of its fields",
+      "step": "From an open sheet, go to the next or previous item on its list",
+      "list": "Go to this area's work list"
+    },
+    "key": {
+      "command": "Command",
+      "control": "Control",
+      "up": "Up arrow",
+      "down": "Down arrow",
+      "home": "Home",
+      "end": "End",
+      "enter": "Enter",
+      "escape": "Escape"
+    },
+    "singleKey": "Single-character shortcut (?)",
+    "singleKeyNote": "Turn it off if a speech or switch device types characters for you. The command-slash shortcut keeps working."
+  },
+  "details": "Details",
+  "fingerprint": "Fingerprint",
+  "notStated": "Not stated in the Order Form",
+  "provider": {
+    "anthropic": "Anthropic",
+    "aws_bedrock": "Amazon Bedrock",
+    "azure_foundry": "Azure AI Foundry",
+    "deepseek": "DeepSeek",
+    "google_vertex": "Google Vertex AI",
+    "groq": "Groq",
+    "helicone": "Helicone",
+    "litellm": "LiteLLM",
+    "manual_csv": "CSV upload",
+    "mistral": "Mistral",
+    "openai": "OpenAI",
+    "openrouter": "OpenRouter",
+    "portkey": "Portkey",
+    "together": "Together AI"
+  },
+  "region": {
+    "global": "Global",
+    "us-central1": "US Central",
+    "us-east": "US East",
+    "us-east-1": "US East (N. Virginia)",
+    "westeurope": "West Europe"
+  },
+  "dataClass": {
+    "D1": "No training",
+    "D2": "Zero retention",
+    "D3": "Zero retention, in region, certified"
+  },
+  "work": {
+    "action": {
+      "retryPayment": "Retry payment",
+      "confirmPayment": "Confirm with your bank",
+      "acceptPrice": "Accept a price",
+      "sendPrice": "Send a price",
+      "signTerms": "Sign the transfer terms",
+      "readAndSign": "Read and sign",
+      "continue": "Continue",
+      "explainPrice": "Sign why the price is low",
+      "verify": "Verify",
+      "review": "Review",
+      "sell": "Sell capacity",
+      "reconnect": "Reconnect",
+      "openSources": "Open sources",
+      "askCheck": "Ask us to check",
+      "confirmTerms": "Confirm price and units",
+      "finishTerms": "Finish the terms",
+      "putOnOffer": "Put it on offer"
+    },
+    "termsCheck": {
+      "ask": "Nobody else here can check its terms. We can check them for you.",
+      "askSell": "Likely to go partly unused. Have its terms checked so you can sell it.",
+      "waiting": "We are checking its terms against the Order Form.",
+      "returned": {
+        "rate_mismatch": "Its rate does not match the Order Form. Correct it and ask again.",
+        "amount_mismatch": "Its amount does not match the Order Form. Correct it and ask again.",
+        "dates_mismatch": "Its dates do not match the Order Form. Correct them and ask again.",
+        "structure_mismatch": "How it is paid does not match the Order Form. Correct it and ask again.",
+        "party_mismatch": "The Order Form names someone else. Upload the one in your name.",
+        "order_form_unreadable": "We could not read the Order Form. Upload a clearer copy.",
+        "other": "We could not confirm its terms. Check them and ask again."
+      },
+      "checkedBy": "Checked by Exchange of AI on {date}.",
+      "sla": "Usually within {days} business days."
+    },
+    "setup": {
+      "people": {
+        "soloTitle": "Act for {org}",
+        "soloSentence": "Turn on selling and buying for yourself.",
+        "soloAction": "Turn on",
+        "title": "Who sells and buys",
+        "sentence": "Nobody can sell or buy for your company yet.",
+        "action": "Choose who"
+      },
+      "company": {
+        "personalTitle": "Your details",
+        "personalSentence": "Add your legal name, date of birth and address.",
+        "title": "Company details",
+        "sentence": "Add your legal name, registration number and address.",
+        "action": "Add details"
+      },
+      "verification": {
+        "either": "Verify your company before it can buy or sell.",
+        "personalTitle": "Identity check",
+        "personalSell": "Verify your identity before you can sell.",
+        "personalBuy": "Verify your identity before you can buy.",
+        "personalEither": "Verify your identity before you can buy or sell.",
+        "personalAction": "Start",
+        "personalCharts": "Check your identity to see price charts.",
+        "title": "Verification",
+        "sell": "Verify your company before it can sell.",
+        "buy": "Verify your company before it can buy.",
+        "action": "Apply"
+      },
+      "payout": {
+        "personalSentence": "Add the bank account in your own name that receives payouts.",
+        "title": "Payout account",
+        "sentence": "Add the bank account in your company's name that receives payouts.",
+        "action": "Add account"
+      },
+      "moreOne": "Then one more step.",
+      "moreMany": "Then {n} more steps.",
+      "data": {
+        "title": "Billing data",
+        "connect": "Connect a billing source so your commitments can be measured.",
+        "commitment": "Add your first commitment.",
+        "actionConnect": "Connect a source",
+        "actionCommitment": "Add a commitment"
+      },
+      "finality": {
+        "sentence": "Read and sign this before selling."
+      },
+      "providerAccount": {
+        "title": "Provider account",
+        "sentence": "Name the provider account that receives what you buy.",
+        "action": "Add account"
+      },
+      "paymentMethod": {
+        "title": "Payment method",
+        "sentence": "Add and verify a payment method before buying.",
+        "action": "Add payment method"
+      },
+      "mirror": {
+        "sentence": "Read and sign this before buying."
+      },
+      "nda": {
+        "sentence": "Needed to see an offer's total price."
+      },
+      "agreements": {
+        "title": "Other agreements",
+        "one": "One more text to read and sign.",
+        "many": "{n} more texts to read and sign."
+      },
+      "done": "{step}: done.",
+      "invoice": {
+        "title": "Invoice details",
+        "sentence": "Add your tax number and tax office so we can send your invoice.",
+        "personalSentence": "Add your identity number so we can send your invoice.",
+        "action": "Add details"
+      }
+    },
+    "buyerConfirm": {
+      "sentence": "The desk found a seller. Confirm the price and units by {date}."
+    },
+    "listName": "Waiting for you",
+    "othersName": "Waiting on someone else",
+    "canDo": "{names} can do this.",
+    "nobody": "Nobody in your company can do this yet.",
+    "waitCompliance": "Waiting for review by our compliance team.",
+    "funding": {
+      "sentence": "Collecting the payment failed. Retry once your payment method works.",
+      "actionSentence": "Your bank asks you to confirm this payment."
+    },
+    "quotes": {
+      "one": "A price came in for your request. Accept it before it lapses.",
+      "many": "{n} prices came in for your request. Accept one before they lapse."
+    },
+    "document": {
+      "sentence": "Waiting for your signature."
+    },
+    "quoteRequest": {
+      "sentence": "A buyer asks for a price. Closes {when}."
+    },
+    "amber": {
+      "sign": "Held for a low-price review. Sign why the price is low so it can start.",
+      "waiting": "Held for a low-price review."
+    },
+    "leaseReview": {
+      "title": "Accounting checks",
+      "one": "One commitment needs your review before it can go in a report.",
+      "many": "{n} commitments need your review before they can go in a report."
+    },
+    "draft": {
+      "sentence": "Your offer is not finished yet."
+    },
+    "sell": {
+      "sentence": "Likely to go partly unused. Ends in {days} days.",
+      "fresh": "Its terms are in and nothing is on offer. Ends in {days} days."
+    },
+    "sources": {
+      "title": "Billing sources",
+      "staleOne": "One stopped sending data, so figures are out of date.",
+      "staleMany": "{n} stopped sending data, so figures are out of date.",
+      "blocked": "Some months do not reconcile yet, so reports wait."
+    },
+    "capacity": {
+      "offered": "It is on offer now.",
+      "asked": "A buyer asked for prices.",
+      "gotIt": "Got it",
+      "gotItPending": "Saving…"
+    }
+  },
+  "sign": {
+    "signingAs": "Signing as {name}, {role}, for {org}.",
+    "signingAsSolo": "Signing as {name}, for {org}.",
+    "signingAsSelf": "Signing as {name}, for yourself.",
+    "tickFirst": "Tick the box to sign."
+  },
+  "staff": {
+    "head": {
+      "none": "Nothing needs you.",
+      "one": "One thing needs you.",
+      "many": "{n} things need you."
+    },
+    "late": {
+      "one": "One is late.",
+      "many": "{n} are late."
+    },
+    "when": {
+      "lateOneDay": "One day late",
+      "lateDays": "{n} days late",
+      "lateOneHour": "One hour late",
+      "lateHours": "{n} hours late",
+      "leftOneHour": "One hour left",
+      "leftHours": "{n} hours left",
+      "since": "since {date}",
+      "until": "until {time}",
+      "sentToday": "sent today",
+      "sentYesterday": "sent yesterday",
+      "sentDaysAgo": "sent {n} days ago",
+      "windowEnds": "window ends {date}"
+    },
+    "chip": {
+      "halt": "Halt in force"
+    },
+    "stepper": {
+      "label": "Move through the list",
+      "previous": "Previous",
+      "next": "Next",
+      "nextItem": "Next: {item}",
+      "last": "That was the last one."
+    },
+    "decided": "{outcome}. Recorded at {time}.",
+    "rowsMore": "Show {n} more",
+    "halt": {
+      "trigger": "Halt…",
+      "title": "Halt",
+      "description": "Halt part of the venue now.",
+      "what": "What stops",
+      "which": "Which organisation",
+      "whichAll": "All organisations",
+      "whichProvider": "Which provider",
+      "whichInstrument": "Which capacity type",
+      "why": "Why",
+      "whyHint": "Say what you saw. It is kept in the record.",
+      "scope": {
+        "seller": "One seller's payouts",
+        "settlement_run": "Every payout",
+        "index_publication": "Index publication",
+        "provider_listings": "One provider's offers — recorded only",
+        "instrument_listings": "One capacity type's offers — recorded only",
+        "secret_reads": "Reading stored credentials — billing data stops",
+        "all": "Payouts, index publication and credential reads"
+      },
+      "only": "{scope} stops. Nothing else does.",
+      "onlySecretReads": "Reading stored credentials stops. Billing data stops with it.",
+      "footer": "Undoing a halt needs a second person to approve.",
+      "submit": "Halt now",
+      "confirmTitle": "{scope}: halt now?",
+      "confirm": "It stops the moment you confirm. Undoing it needs a second person to approve.",
+      "chooseScope": "Choose what stops.",
+      "chooseTarget": "Choose which one.",
+      "giveReason": "Say why.",
+      "done": "Halted at {time}."
+    },
+    "fourEyes": {
+      "what": "What",
+      "was": "Was",
+      "now": "Now",
+      "askedBy": "Asked by",
+      "askedOn": "Asked on",
+      "why": "Why",
+      "stepUp": "You confirm it's you before this applies.",
+      "stepUpFirst": "Confirm it's you first",
+      "approveApply": "Approve and apply",
+      "applyTitle": "Apply this change?",
+      "applyConsequence": "It applies now, as asked. It cannot be undone here.",
+      "return": "Return…",
+      "returnTitle": "Return this request?",
+      "returnConsequence": "Nothing changes. The request closes with your reason.",
+      "returnSubmit": "Return request",
+      "reason": "Reason",
+      "cancel": "Cancel",
+      "yours": "You asked for this. {names} can approve it.",
+      "others": "{names} can approve it.",
+      "nobody": "No one else here can approve it yet.",
+      "applied": "Applied",
+      "returned": "Returned"
+    },
+    "stub": "This page is not built yet."
+  }
+}

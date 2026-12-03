@@ -1,0 +1,156 @@
+{
+  "title": "Exchange of AI",
+  "tagline": "Finans ve platform ekipleri, kişiler ve küçük şirketler ile yapay zekâ sağlayıcıları için.",
+  "lede": "Kullanmayacağınız yapay zekâ taahhüdünü devredin. Sağlayıcınız onaylar.",
+  "never": "Bir devrin asla tarafı olmayız; anahtar ya da para tutmayız.",
+  "requestAccess": "Erişim talep et",
+  "published": "<date></date> tarihinde yayımlandı",
+  "publishedEmpty": "Henüz hiçbir serinin yayımlanmış bir günü yok.",
+  "bandLabel": "Bugün yayımlanan değerler",
+  "seeAllPrices": "Tüm fiyatlar",
+  "howBuilt": "Fiyatlar nasıl oluşur",
+  "colName": "Seri",
+  "colValue": "Değer",
+  "colAsOf": "Fiyat günü",
+  "colState": "Durum",
+  "how": {
+    "title": "Bir devir nasıl işler",
+    "offer": {
+      "title": "Teklif edin",
+      "line": "Taahhüdü seçin ve fiyatınızı belirleyin."
+    },
+    "buy": {
+      "title": "Biri satın alır",
+      "line": "Alıcı Satın al'a basar ve tek bir sayfayı yanıtlar."
+    },
+    "consent": {
+      "title": "Sağlayıcı yazılı olarak onaylar",
+      "line": "Mektubu biz göndeririz; sağlayıcı imzalar."
+    },
+    "delivered": {
+      "title": "Teslim edilir, sonra ödenir",
+      "line": "Sağlayıcı aktarır; satıcıya ödeme yapılır."
+    }
+  },
+  "who": {
+    "title": "Kimler için",
+    "people": {
+      "name": "Kişiler ve tek kişilik şirketler",
+      "line": "Kayıt sırasında şirket mi, yalnızca siz mi olduğunuz sorulur.",
+      "link": "Kendi adınıza katılın"
+    },
+    "teams": {
+      "name": "Finans ve platform ekipleri",
+      "line": "Kullanmayacağınız taahhüdü devredin ya da kapasiteye daha erken ulaşın.",
+      "link": "Bir devir nasıl işler"
+    },
+    "providers": {
+      "name": "Yapay zekâ sağlayıcıları",
+      "line": "Yazılı onayınız olmadan hiçbir şey hareket etmez.",
+      "link": "Sağlayıcı olarak kaydolun"
+    }
+  },
+  "neverDo": {
+    "title": "Asla yapmadıklarımız",
+    "money": "Paranızı asla tutmayız.",
+    "keys": "Anahtarlarınızı ya da kredilerinizi asla istemeyiz ve saklamayız.",
+    "consent": "Sağlayıcının yazılı onayı olmadan hiçbir şey hareket etmez.",
+    "price": "Sizin yerinize asla fiyat belirlemeyiz.",
+    "fees": "Ücretler"
+  },
+  "questions": {
+    "title": "Sorular",
+    "allowed": {
+      "q": "Sağlayıcım buna izin veriyor mu?",
+      "a": "Yalnızca yazılı onayıyla. Mektubu biz göndeririz; imzalayana kadar hiçbir şey hareket etmez."
+    },
+    "money": {
+      "q": "Parayı kim tutar?",
+      "a": "Lisanslı bir ödeme kuruluşu tutar. Satıcıya teslimattan sonra ödenir. Parayı asla biz tutmayız."
+    },
+    "cost": {
+      "q": "Ücreti ne kadar?",
+      "a": "Satıcı, devir tamamlanınca bir pay öder. Öncesinde hiçbir ücret alınmaz."
+    },
+    "person": {
+      "q": "Bir kişi katılabilir mi?",
+      "a": "Evet. Kaydolurken şirket yerine “Yalnızca ben” seçeneğini seçin."
+    },
+    "prices": {
+      "q": "Fiyatlar nereden gelir?",
+      "a": "Tamamlanan devirlerden; her biri endekse işlenir. Yöntem sayfası her fiyatın nasıl oluştuğunu gösterir."
+    }
+  },
+  "closing": {
+    "title": "Kullanmayacağınız taahhüdü getirin.",
+    "prices": {
+      "sentence": "Yeni yayımlanan fiyatları pazartesi günleri e-postayla alın.",
+      "emailLabel": "E-posta adresiniz",
+      "submit": "Fiyatları bana haftalık e-postayla gönderin",
+      "working": "Gönderiliyor…",
+      "invalid": "Bu geçerli bir e-posta adresi değil.",
+      "checkInbox": "Gelen kutunuzu kontrol edin",
+      "checkInboxBody": "Adres geçerliyse bir bağlantı yolda. Onaylamak için ona basın.",
+      "note": "Haftada bir e-posta. İstediğiniz zaman durdurun."
+    }
+  },
+  "notReady": "Hesap açmaya hazır değil misiniz?",
+  "joinWaitlist": "Bekleme listesine katılın",
+  "header": {
+    "home": "exchangeof.ai, ana sayfa",
+    "nav": {
+      "prices": "Fiyatlar"
+    }
+  },
+  "hero": {
+    "title": "Kullanmayacağınızı devredin.",
+    "figureLabel": "Fiyat endeksi, gün gün çizilmiş.",
+    "screens": {
+      "caption": "Kurduğumuz üründen ekranlar; örnek verilerle gösteriliyor.",
+      "pause": "Ekranları durdur",
+      "play": "Ekranları oynat"
+    }
+  },
+  "screens": {
+    "commitments": {
+      "alt": "Taahhütler sayfası: önümüzdeki on iki ayda neler bitiyor."
+    },
+    "spend": {
+      "alt": "Harcama sayfası: her taahhüde karşı kullanım."
+    },
+    "market": {
+      "alt": "Piyasa sayfası: devirleriniz ve sıradaki adım."
+    },
+    "sell": {
+      "alt": "Satış ekranı: kullanmayacağınızı sunmak için tek ekran."
+    },
+    "prices": {
+      "alt": "Fiyat listesi: her seri, değeri ve durumuyla."
+    },
+    "chart": {
+      "alt": "Yöntem notlarıyla bir fiyat grafiği."
+    },
+    "provider": {
+      "alt": "Sağlayıcı portalı: onay bekleyen devirler."
+    },
+    "signup": {
+      "alt": "Kayıt formu: şirket ya da yalnızca siz."
+    }
+  },
+  "tiles": {
+    "sample": "Örnek",
+    "index": {
+      "title": "Fiyat endeksi"
+    },
+    "consent": {
+      "title": "Sağlayıcı onayı",
+      "line": "Sağlayıcının yazılı onayı olmadan hiçbir şey hareket etmez."
+    },
+    "ticket": {
+      "title": "Bir devir"
+    },
+    "quotes": {
+      "title": "Satış teklifleri ve anlaşılan fiyatlar"
+    }
+  }
+}

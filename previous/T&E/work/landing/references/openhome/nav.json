@@ -1,0 +1,1727 @@
+{
+ "links": {
+  "header": [
+   {
+    "text": "Enterprise",
+    "href": "/enterprise"
+   },
+   {
+    "text": "Solutions",
+    "href": "/robotics"
+   },
+   {
+    "text": "Robotics",
+    "href": "/robotics"
+   },
+   {
+    "text": "Smart Home & IOT",
+    "href": "/home-automation"
+   },
+   {
+    "text": "Discord",
+    "href": "https://discord.com/invite/YFTvffFMzv"
+   },
+   {
+    "text": "Resources",
+    "href": "/blog"
+   },
+   {
+    "text": "Devkit",
+    "href": "/devkit"
+   },
+   {
+    "text": "Developers",
+    "href": "https://dev.openhome.com/"
+   },
+   {
+    "text": "Log in",
+    "href": "https://app.openhome.com/"
+   }
+  ],
+  "stickyNav": [
+   {
+    "text": "",
+    "href": "/"
+   },
+   {
+    "text": "Enterprise",
+    "href": "/enterprise"
+   },
+   {
+    "text": "Solutions",
+    "href": "/robotics"
+   },
+   {
+    "text": "Robotics",
+    "href": "/robotics"
+   },
+   {
+    "text": "Smart Home & IOT",
+    "href": "/home-automation"
+   },
+   {
+    "text": "Discord",
+    "href": "https://discord.com/invite/YFTvffFMzv"
+   },
+   {
+    "text": "Resources",
+    "href": "/blog"
+   },
+   {
+    "text": "Devkit",
+    "href": "/devkit"
+   },
+   {
+    "text": "Developers",
+    "href": "https://dev.openhome.com/"
+   },
+   {
+    "text": "Log in",
+    "href": "https://app.openhome.com/"
+   }
+  ],
+  "mobileMenu": [
+   {
+    "text": "Enterprise",
+    "href": null
+   },
+   {
+    "text": "Solutions",
+    "href": null
+   },
+   {
+    "text": "Robotics",
+    "href": "/robotics"
+   },
+   {
+    "text": "Smart Home & IOT",
+    "href": "/home-automation"
+   },
+   {
+    "text": "Discord",
+    "href": null
+   },
+   {
+    "text": "Resources",
+    "href": null
+   },
+   {
+    "text": "Devkit",
+    "href": null
+   },
+   {
+    "text": "Developers",
+    "href": "https://dev.openhome.com/"
+   },
+   {
+    "text": "Log in",
+    "href": "https://app.openhome.com/"
+   }
+  ],
+  "logo": [
+   {
+    "text": "",
+    "href": "/"
+   }
+  ]
+ },
+ "samples": [
+  {
+   "scrollY": 0,
+   "header": [
+    {
+     "sel": "header.main",
+     "hint": "div#__nuxt > div.wrapper > header.dk.main",
+     "viewportRect": [
+      0,
+      0,
+      1440,
+      0
+     ],
+     "position": "absolute",
+     "top": "0px",
+     "zIndex": "20",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "logoMain": [
+    {
+     "sel": "#logo-main",
+     "hint": "div#__nuxt > div.wrapper > div#logo-main.logo-main.set-theme",
+     "viewportRect": [
+      665,
+      24,
+      110,
+      68
+     ],
+     "position": "absolute",
+     "top": "24px",
+     "zIndex": "20",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "mainNavUl": [
+    {
+     "sel": "header.main ul.main-nav",
+     "hint": "div.content-wrapper > nav.main.header-part > ul.main-nav",
+     "viewportRect": [
+      50,
+      40,
+      1340,
+      0
+     ],
+     "position": "absolute",
+     "top": "40px",
+     "zIndex": "auto",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "ctaNav": [
+    {
+     "sel": "header.main ul.cta-nav",
+     "hint": "div.content-wrapper > nav.header-part > ul.cta-nav",
+     "viewportRect": [
+      1152,
+      30,
+      238,
+      46
+     ],
+     "position": "absolute",
+     "top": "30px",
+     "zIndex": "auto",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "stickyNav": [
+    {
+     "sel": ".sticky-nav",
+     "hint": "div#__nuxt > div.wrapper > div.sticky-nav.set-theme",
+     "viewportRect": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "position": "fixed",
+     "top": "0px",
+     "zIndex": "21",
+     "bg": "rgb(14, 14, 21)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "stickyNavInner": [
+    {
+     "sel": ".sticky-nav > *",
+     "hint": "div.wrapper > div.sticky-nav.set-theme > div.content-wrapper",
+     "viewportRect": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "position": "relative",
+     "top": "auto",
+     "zIndex": "auto",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "stickyLogo": [
+    {
+     "sel": ".logo-main.sticky",
+     "hint": "div.sticky-nav.set-theme > div.content-wrapper > div.logo-main.sticky",
+     "viewportRect": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "position": "absolute",
+     "top": "35px",
+     "zIndex": "auto",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "demoSticky": [
+    {
+     "sel": ".demo-sticky",
+     "hint": "div.main-contents > div > div.demo-sticky.anim-resize",
+     "viewportRect": [
+      1486,
+      1009,
+      119,
+      56
+     ],
+     "position": "fixed",
+     "top": "809px",
+     "zIndex": "20",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 200, 200)",
+     "visibility": "visible",
+     "color": "rgb(0, 0, 0)",
+     "borderBottom": "0px none rgb(0, 0, 0)",
+     "boxShadow": "none"
+    }
+   ],
+   "cover": [
+    {
+     "sel": ".cover",
+     "hint": "div#__nuxt > div.wrapper > div.cover",
+     "viewportRect": [
+      0,
+      0,
+      1440,
+      900
+     ],
+     "position": "fixed",
+     "top": "0px",
+     "zIndex": "21",
+     "bg": "rgb(14, 14, 21)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "0",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(0, 0, 0)",
+     "borderBottom": "0px none rgb(0, 0, 0)",
+     "boxShadow": "none"
+    }
+   ]
+  },
+  {
+   "scrollY": 600,
+   "header": [
+    {
+     "sel": "header.main",
+     "hint": "div#__nuxt > div.wrapper > header.dk.main",
+     "viewportRect": [
+      0,
+      -600,
+      1440,
+      0
+     ],
+     "position": "absolute",
+     "top": "0px",
+     "zIndex": "20",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "logoMain": [
+    {
+     "sel": "#logo-main",
+     "hint": "div#__nuxt > div.wrapper > div#logo-main.logo-main.set-theme",
+     "viewportRect": [
+      665,
+      -576,
+      110,
+      68
+     ],
+     "position": "absolute",
+     "top": "24px",
+     "zIndex": "20",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "mainNavUl": [
+    {
+     "sel": "header.main ul.main-nav",
+     "hint": "div.content-wrapper > nav.main.header-part > ul.main-nav",
+     "viewportRect": [
+      50,
+      -560,
+      1340,
+      0
+     ],
+     "position": "absolute",
+     "top": "40px",
+     "zIndex": "auto",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "ctaNav": [
+    {
+     "sel": "header.main ul.cta-nav",
+     "hint": "div.content-wrapper > nav.header-part > ul.cta-nav",
+     "viewportRect": [
+      1152,
+      -570,
+      238,
+      46
+     ],
+     "position": "absolute",
+     "top": "30px",
+     "zIndex": "auto",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "stickyNav": [
+    {
+     "sel": ".sticky-nav",
+     "hint": "div#__nuxt > div.wrapper > div.sticky-nav.set-theme",
+     "viewportRect": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "position": "fixed",
+     "top": "0px",
+     "zIndex": "21",
+     "bg": "rgb(14, 14, 21)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "stickyNavInner": [
+    {
+     "sel": ".sticky-nav > *",
+     "hint": "div.wrapper > div.sticky-nav.set-theme > div.content-wrapper",
+     "viewportRect": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "position": "relative",
+     "top": "auto",
+     "zIndex": "auto",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "stickyLogo": [
+    {
+     "sel": ".logo-main.sticky",
+     "hint": "div.sticky-nav.set-theme > div.content-wrapper > div.logo-main.sticky",
+     "viewportRect": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "position": "absolute",
+     "top": "35px",
+     "zIndex": "auto",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "demoSticky": [
+    {
+     "sel": ".demo-sticky",
+     "hint": "div.main-contents > div > div.demo-sticky.anim-resize",
+     "viewportRect": [
+      1286,
+      809,
+      119,
+      56
+     ],
+     "position": "fixed",
+     "top": "809px",
+     "zIndex": "20",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "visibility": "visible",
+     "color": "rgb(0, 0, 0)",
+     "borderBottom": "0px none rgb(0, 0, 0)",
+     "boxShadow": "none"
+    }
+   ],
+   "cover": [
+    {
+     "sel": ".cover",
+     "hint": "div#__nuxt > div.wrapper > div.cover",
+     "viewportRect": [
+      0,
+      0,
+      1440,
+      900
+     ],
+     "position": "fixed",
+     "top": "0px",
+     "zIndex": "21",
+     "bg": "rgb(14, 14, 21)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "0",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(0, 0, 0)",
+     "borderBottom": "0px none rgb(0, 0, 0)",
+     "boxShadow": "none"
+    }
+   ]
+  },
+  {
+   "scrollY": 1500,
+   "header": [
+    {
+     "sel": "header.main",
+     "hint": "div#__nuxt > div.wrapper > header.dk.main",
+     "viewportRect": [
+      0,
+      -1500,
+      1440,
+      0
+     ],
+     "position": "absolute",
+     "top": "0px",
+     "zIndex": "20",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "logoMain": [
+    {
+     "sel": "#logo-main",
+     "hint": "div#__nuxt > div.wrapper > div#logo-main.logo-main.set-theme",
+     "viewportRect": [
+      665,
+      -1476,
+      110,
+      68
+     ],
+     "position": "absolute",
+     "top": "24px",
+     "zIndex": "20",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "mainNavUl": [
+    {
+     "sel": "header.main ul.main-nav",
+     "hint": "div.content-wrapper > nav.main.header-part > ul.main-nav",
+     "viewportRect": [
+      50,
+      -1460,
+      1340,
+      0
+     ],
+     "position": "absolute",
+     "top": "40px",
+     "zIndex": "auto",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "ctaNav": [
+    {
+     "sel": "header.main ul.cta-nav",
+     "hint": "div.content-wrapper > nav.header-part > ul.cta-nav",
+     "viewportRect": [
+      1152,
+      -1470,
+      238,
+      46
+     ],
+     "position": "absolute",
+     "top": "30px",
+     "zIndex": "auto",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "stickyNav": [
+    {
+     "sel": ".sticky-nav",
+     "hint": "div#__nuxt > div.wrapper > div.sticky-nav.set-theme",
+     "viewportRect": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "position": "fixed",
+     "top": "0px",
+     "zIndex": "21",
+     "bg": "rgb(14, 14, 21)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "stickyNavInner": [
+    {
+     "sel": ".sticky-nav > *",
+     "hint": "div.wrapper > div.sticky-nav.set-theme > div.content-wrapper",
+     "viewportRect": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "position": "relative",
+     "top": "auto",
+     "zIndex": "auto",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "stickyLogo": [
+    {
+     "sel": ".logo-main.sticky",
+     "hint": "div.sticky-nav.set-theme > div.content-wrapper > div.logo-main.sticky",
+     "viewportRect": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "position": "absolute",
+     "top": "35px",
+     "zIndex": "auto",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "demoSticky": [
+    {
+     "sel": ".demo-sticky",
+     "hint": "div.main-contents > div > div.demo-sticky.anim-resize",
+     "viewportRect": [
+      1286,
+      809,
+      119,
+      56
+     ],
+     "position": "fixed",
+     "top": "809px",
+     "zIndex": "20",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "visibility": "visible",
+     "color": "rgb(0, 0, 0)",
+     "borderBottom": "0px none rgb(0, 0, 0)",
+     "boxShadow": "none"
+    }
+   ],
+   "cover": [
+    {
+     "sel": ".cover",
+     "hint": "div#__nuxt > div.wrapper > div.cover",
+     "viewportRect": [
+      0,
+      0,
+      1440,
+      900
+     ],
+     "position": "fixed",
+     "top": "0px",
+     "zIndex": "21",
+     "bg": "rgb(14, 14, 21)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "0",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(0, 0, 0)",
+     "borderBottom": "0px none rgb(0, 0, 0)",
+     "boxShadow": "none"
+    }
+   ]
+  },
+  {
+   "scrollY": 3000,
+   "header": [
+    {
+     "sel": "header.main",
+     "hint": "div#__nuxt > div.wrapper > header.dk.main",
+     "viewportRect": [
+      0,
+      -3000,
+      1440,
+      0
+     ],
+     "position": "absolute",
+     "top": "0px",
+     "zIndex": "20",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "logoMain": [
+    {
+     "sel": "#logo-main",
+     "hint": "div#__nuxt > div.wrapper > div#logo-main.logo-main.set-theme",
+     "viewportRect": [
+      665,
+      -2976,
+      110,
+      68
+     ],
+     "position": "absolute",
+     "top": "24px",
+     "zIndex": "20",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "mainNavUl": [
+    {
+     "sel": "header.main ul.main-nav",
+     "hint": "div.content-wrapper > nav.main.header-part > ul.main-nav",
+     "viewportRect": [
+      50,
+      -2960,
+      1340,
+      0
+     ],
+     "position": "absolute",
+     "top": "40px",
+     "zIndex": "auto",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "ctaNav": [
+    {
+     "sel": "header.main ul.cta-nav",
+     "hint": "div.content-wrapper > nav.header-part > ul.cta-nav",
+     "viewportRect": [
+      1152,
+      -2970,
+      238,
+      46
+     ],
+     "position": "absolute",
+     "top": "30px",
+     "zIndex": "auto",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "stickyNav": [
+    {
+     "sel": ".sticky-nav",
+     "hint": "div#__nuxt > div.wrapper > div.sticky-nav.set-theme",
+     "viewportRect": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "position": "fixed",
+     "top": "0px",
+     "zIndex": "21",
+     "bg": "rgb(14, 14, 21)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "stickyNavInner": [
+    {
+     "sel": ".sticky-nav > *",
+     "hint": "div.wrapper > div.sticky-nav.set-theme > div.content-wrapper",
+     "viewportRect": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "position": "relative",
+     "top": "auto",
+     "zIndex": "auto",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "stickyLogo": [
+    {
+     "sel": ".logo-main.sticky",
+     "hint": "div.sticky-nav.set-theme > div.content-wrapper > div.logo-main.sticky",
+     "viewportRect": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "position": "absolute",
+     "top": "35px",
+     "zIndex": "auto",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "demoSticky": [
+    {
+     "sel": ".demo-sticky",
+     "hint": "div.main-contents > div > div.demo-sticky.anim-resize",
+     "viewportRect": [
+      1286,
+      809,
+      119,
+      56
+     ],
+     "position": "fixed",
+     "top": "809px",
+     "zIndex": "20",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "visibility": "visible",
+     "color": "rgb(0, 0, 0)",
+     "borderBottom": "0px none rgb(0, 0, 0)",
+     "boxShadow": "none"
+    }
+   ],
+   "cover": [
+    {
+     "sel": ".cover",
+     "hint": "div#__nuxt > div.wrapper > div.cover",
+     "viewportRect": [
+      0,
+      0,
+      1440,
+      900
+     ],
+     "position": "fixed",
+     "top": "0px",
+     "zIndex": "21",
+     "bg": "rgb(14, 14, 21)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "0",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(0, 0, 0)",
+     "borderBottom": "0px none rgb(0, 0, 0)",
+     "boxShadow": "none"
+    }
+   ]
+  },
+  {
+   "scrollY": 4800,
+   "header": [
+    {
+     "sel": "header.main",
+     "hint": "div#__nuxt > div.wrapper > header.dk.main",
+     "viewportRect": [
+      0,
+      -4800,
+      1440,
+      0
+     ],
+     "position": "absolute",
+     "top": "0px",
+     "zIndex": "20",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "logoMain": [
+    {
+     "sel": "#logo-main",
+     "hint": "div#__nuxt > div.wrapper > div#logo-main.logo-main.set-theme",
+     "viewportRect": [
+      665,
+      -4776,
+      110,
+      68
+     ],
+     "position": "absolute",
+     "top": "24px",
+     "zIndex": "20",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "mainNavUl": [
+    {
+     "sel": "header.main ul.main-nav",
+     "hint": "div.content-wrapper > nav.main.header-part > ul.main-nav",
+     "viewportRect": [
+      50,
+      -4760,
+      1340,
+      0
+     ],
+     "position": "absolute",
+     "top": "40px",
+     "zIndex": "auto",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "ctaNav": [
+    {
+     "sel": "header.main ul.cta-nav",
+     "hint": "div.content-wrapper > nav.header-part > ul.cta-nav",
+     "viewportRect": [
+      1152,
+      -4770,
+      238,
+      46
+     ],
+     "position": "absolute",
+     "top": "30px",
+     "zIndex": "auto",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "stickyNav": [
+    {
+     "sel": ".sticky-nav",
+     "hint": "div#__nuxt > div.wrapper > div.sticky-nav.set-theme",
+     "viewportRect": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "position": "fixed",
+     "top": "0px",
+     "zIndex": "21",
+     "bg": "rgb(14, 14, 21)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "stickyNavInner": [
+    {
+     "sel": ".sticky-nav > *",
+     "hint": "div.wrapper > div.sticky-nav.set-theme > div.content-wrapper",
+     "viewportRect": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "position": "relative",
+     "top": "auto",
+     "zIndex": "auto",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "stickyLogo": [
+    {
+     "sel": ".logo-main.sticky",
+     "hint": "div.sticky-nav.set-theme > div.content-wrapper > div.logo-main.sticky",
+     "viewportRect": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "position": "absolute",
+     "top": "35px",
+     "zIndex": "auto",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "demoSticky": [
+    {
+     "sel": ".demo-sticky",
+     "hint": "div.main-contents > div > div.demo-sticky.anim-resize",
+     "viewportRect": [
+      1286,
+      809,
+      119,
+      56
+     ],
+     "position": "fixed",
+     "top": "809px",
+     "zIndex": "20",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "visibility": "visible",
+     "color": "rgb(0, 0, 0)",
+     "borderBottom": "0px none rgb(0, 0, 0)",
+     "boxShadow": "none"
+    }
+   ],
+   "cover": [
+    {
+     "sel": ".cover",
+     "hint": "div#__nuxt > div.wrapper > div.cover",
+     "viewportRect": [
+      0,
+      0,
+      1440,
+      900
+     ],
+     "position": "fixed",
+     "top": "0px",
+     "zIndex": "21",
+     "bg": "rgb(14, 14, 21)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "0",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(0, 0, 0)",
+     "borderBottom": "0px none rgb(0, 0, 0)",
+     "boxShadow": "none"
+    }
+   ]
+  },
+  {
+   "scrollY": 6500,
+   "header": [
+    {
+     "sel": "header.main",
+     "hint": "div#__nuxt > div.wrapper > header.dk.main",
+     "viewportRect": [
+      0,
+      -6500,
+      1440,
+      0
+     ],
+     "position": "absolute",
+     "top": "0px",
+     "zIndex": "20",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "logoMain": [
+    {
+     "sel": "#logo-main",
+     "hint": "div#__nuxt > div.wrapper > div#logo-main.logo-main.set-theme",
+     "viewportRect": [
+      665,
+      -6476,
+      110,
+      68
+     ],
+     "position": "absolute",
+     "top": "24px",
+     "zIndex": "20",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "mainNavUl": [
+    {
+     "sel": "header.main ul.main-nav",
+     "hint": "div.content-wrapper > nav.main.header-part > ul.main-nav",
+     "viewportRect": [
+      50,
+      -6460,
+      1340,
+      0
+     ],
+     "position": "absolute",
+     "top": "40px",
+     "zIndex": "auto",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "ctaNav": [
+    {
+     "sel": "header.main ul.cta-nav",
+     "hint": "div.content-wrapper > nav.header-part > ul.cta-nav",
+     "viewportRect": [
+      1152,
+      -6470,
+      238,
+      46
+     ],
+     "position": "absolute",
+     "top": "30px",
+     "zIndex": "auto",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "stickyNav": [
+    {
+     "sel": ".sticky-nav",
+     "hint": "div#__nuxt > div.wrapper > div.sticky-nav.set-theme",
+     "viewportRect": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "position": "fixed",
+     "top": "0px",
+     "zIndex": "21",
+     "bg": "rgb(14, 14, 21)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "stickyNavInner": [
+    {
+     "sel": ".sticky-nav > *",
+     "hint": "div.wrapper > div.sticky-nav.set-theme > div.content-wrapper",
+     "viewportRect": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "position": "relative",
+     "top": "auto",
+     "zIndex": "auto",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "stickyLogo": [
+    {
+     "sel": ".logo-main.sticky",
+     "hint": "div.sticky-nav.set-theme > div.content-wrapper > div.logo-main.sticky",
+     "viewportRect": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "position": "absolute",
+     "top": "35px",
+     "zIndex": "auto",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "demoSticky": [
+    {
+     "sel": ".demo-sticky",
+     "hint": "div.main-contents > div > div.demo-sticky.anim-resize",
+     "viewportRect": [
+      1286,
+      809,
+      119,
+      56
+     ],
+     "position": "fixed",
+     "top": "809px",
+     "zIndex": "20",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "visibility": "visible",
+     "color": "rgb(0, 0, 0)",
+     "borderBottom": "0px none rgb(0, 0, 0)",
+     "boxShadow": "none"
+    }
+   ],
+   "cover": [
+    {
+     "sel": ".cover",
+     "hint": "div#__nuxt > div.wrapper > div.cover",
+     "viewportRect": [
+      0,
+      0,
+      1440,
+      900
+     ],
+     "position": "fixed",
+     "top": "0px",
+     "zIndex": "21",
+     "bg": "rgb(14, 14, 21)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "0",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(0, 0, 0)",
+     "borderBottom": "0px none rgb(0, 0, 0)",
+     "boxShadow": "none"
+    }
+   ]
+  },
+  {
+   "scrollY": 8000,
+   "header": [
+    {
+     "sel": "header.main",
+     "hint": "div#__nuxt > div.wrapper > header.dk.main",
+     "viewportRect": [
+      0,
+      -8000,
+      1440,
+      0
+     ],
+     "position": "absolute",
+     "top": "0px",
+     "zIndex": "20",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "logoMain": [
+    {
+     "sel": "#logo-main",
+     "hint": "div#__nuxt > div.wrapper > div#logo-main.logo-main.set-theme",
+     "viewportRect": [
+      665,
+      -7976,
+      110,
+      68
+     ],
+     "position": "absolute",
+     "top": "24px",
+     "zIndex": "20",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "mainNavUl": [
+    {
+     "sel": "header.main ul.main-nav",
+     "hint": "div.content-wrapper > nav.main.header-part > ul.main-nav",
+     "viewportRect": [
+      50,
+      -7960,
+      1340,
+      0
+     ],
+     "position": "absolute",
+     "top": "40px",
+     "zIndex": "auto",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "ctaNav": [
+    {
+     "sel": "header.main ul.cta-nav",
+     "hint": "div.content-wrapper > nav.header-part > ul.cta-nav",
+     "viewportRect": [
+      1152,
+      -7970,
+      238,
+      46
+     ],
+     "position": "absolute",
+     "top": "30px",
+     "zIndex": "auto",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "stickyNav": [
+    {
+     "sel": ".sticky-nav",
+     "hint": "div#__nuxt > div.wrapper > div.sticky-nav.set-theme",
+     "viewportRect": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "position": "fixed",
+     "top": "0px",
+     "zIndex": "21",
+     "bg": "rgb(14, 14, 21)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "stickyNavInner": [
+    {
+     "sel": ".sticky-nav > *",
+     "hint": "div.wrapper > div.sticky-nav.set-theme > div.content-wrapper",
+     "viewportRect": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "position": "relative",
+     "top": "auto",
+     "zIndex": "auto",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "stickyLogo": [
+    {
+     "sel": ".logo-main.sticky",
+     "hint": "div.sticky-nav.set-theme > div.content-wrapper > div.logo-main.sticky",
+     "viewportRect": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "position": "absolute",
+     "top": "35px",
+     "zIndex": "auto",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(255, 252, 247)",
+     "borderBottom": "0px none rgb(255, 252, 247)",
+     "boxShadow": "none"
+    }
+   ],
+   "demoSticky": [
+    {
+     "sel": ".demo-sticky",
+     "hint": "div.main-contents > div > div.demo-sticky.anim-resize",
+     "viewportRect": [
+      1286,
+      809,
+      119,
+      56
+     ],
+     "position": "fixed",
+     "top": "809px",
+     "zIndex": "20",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "1",
+     "transform": "matrix(1, 0, 0, 1, 0, 0)",
+     "visibility": "visible",
+     "color": "rgb(0, 0, 0)",
+     "borderBottom": "0px none rgb(0, 0, 0)",
+     "boxShadow": "none"
+    }
+   ],
+   "cover": [
+    {
+     "sel": ".cover",
+     "hint": "div#__nuxt > div.wrapper > div.cover",
+     "viewportRect": [
+      0,
+      0,
+      1440,
+      900
+     ],
+     "position": "fixed",
+     "top": "0px",
+     "zIndex": "21",
+     "bg": "rgb(14, 14, 21)",
+     "bgImage": "none",
+     "backdropFilter": "none",
+     "filter": "none",
+     "opacity": "0",
+     "transform": "none",
+     "visibility": "visible",
+     "color": "rgb(0, 0, 0)",
+     "borderBottom": "0px none rgb(0, 0, 0)",
+     "boxShadow": "none"
+    }
+   ]
+  }
+ ],
+ "note": "samples[i].scrollY gives the scroll position; viewportRect is the rect in the viewport (not the document)."
+}

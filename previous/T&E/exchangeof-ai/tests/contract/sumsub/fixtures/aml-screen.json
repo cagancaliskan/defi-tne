@@ -1,0 +1,90 @@
+{
+  "vendor": "sumsub",
+  "scenario": "aml-screen",
+  "recordedOn": "2026-10-12",
+  "apiVersion": null,
+  "source": "SYNTHETIC: hand-written by lane L4 (12 Oct 2026) from Sumsub's public API reference, never recorded. Stage E (F21) replaces it with a sandbox recording via scripts/record-vendor.ts.",
+  "interactions": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "https://api.sumsub.com/resources/applicants?levelName=aml-only",
+        "headers": {
+          "accept": "application/json",
+          "x-app-token": "[SCRUBBED]",
+          "x-app-access-ts": "[SCRUBBED]",
+          "x-app-access-sig": "[SCRUBBED]",
+          "content-type": "application/json"
+        },
+        "body": "{}"
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": "{\"id\": \"64aa11bb22cc33dd44ee55ff\", \"externalUserId\": \"aml\", \"type\": \"individual\", \"review\": {\"reviewStatus\": \"init\"}}"
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "https://api.sumsub.com/resources/applicants/64aa11bb22cc33dd44ee55ff/status/pending",
+        "headers": {
+          "accept": "application/json",
+          "x-app-token": "[SCRUBBED]",
+          "x-app-access-ts": "[SCRUBBED]",
+          "x-app-access-sig": "[SCRUBBED]"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": "{\"ok\": 1}"
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.sumsub.com/resources/applicants/64aa11bb22cc33dd44ee55ff/one",
+        "headers": {
+          "accept": "application/json",
+          "x-app-token": "[SCRUBBED]",
+          "x-app-access-ts": "[SCRUBBED]",
+          "x-app-access-sig": "[SCRUBBED]"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": "{\"id\": \"64aa11bb22cc33dd44ee55ff\", \"type\": \"individual\", \"fixedInfo\": {\"firstName\": \"Imogen\", \"lastName\": \"Hart\", \"country\": \"GBR\"}, \"review\": {\"reviewStatus\": \"completed\", \"reviewDate\": \"2026-10-12 09:30:00\", \"reviewResult\": {\"reviewAnswer\": \"RED\", \"reviewRejectType\": \"FINAL\", \"rejectLabels\": [\"SANCTIONS\"]}}}"
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.sumsub.com/resources/checks/latest?applicantId=64aa11bb22cc33dd44ee55ff&type=AML",
+        "headers": {
+          "accept": "application/json",
+          "x-app-token": "[SCRUBBED]",
+          "x-app-access-ts": "[SCRUBBED]",
+          "x-app-access-sig": "[SCRUBBED]"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": "{\"createdAt\": \"2026-10-12 09:29:00\", \"amlData\": {\"hits\": [{\"listName\": \"OFAC SDN List\", \"score\": 0.98}, {\"listName\": \"EU Consolidated List\", \"matchStatus\": \"possible\", \"score\": 0.81}]}}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "listing": [
+    {
+      "from": "intake",
+      "to": "attested",
+      "kind": "happy",
+      "guard": "g_attested"
+    },
+    {
+      "from": "attested",
+      "to": "kyb_cleared",
+      "kind": "happy",
+      "guard": "g_kyb"
+    },
+    {
+      "from": "kyb_cleared",
+      "to": "consent_precheck",
+      "kind": "happy",
+      "guard": "g_precheck"
+    },
+    {
+      "from": "consent_precheck",
+      "to": "listed",
+      "kind": "happy",
+      "guard": "g_listed"
+    },
+    {
+      "from": "intake",
+      "to": "rejected",
+      "kind": "exit",
+      "guard": "g_rejected"
+    },
+    {
+      "from": "attested",
+      "to": "rejected",
+      "kind": "exit",
+      "guard": "g_rejected"
+    },
+    {
+      "from": "kyb_cleared",
+      "to": "rejected",
+      "kind": "exit",
+      "guard": "g_rejected"
+    },
+    {
+      "from": "consent_precheck",
+      "to": "rejected",
+      "kind": "exit",
+      "guard": "g_rejected"
+    },
+    {
+      "from": "listed",
+      "to": "withdrawn",
+      "kind": "exit",
+      "guard": "free"
+    },
+    {
+      "from": "listed",
+      "to": "expired",
+      "kind": "exit",
+      "guard": "g_listing_expired"
+    },
+    {
+      "from": "intake",
+      "to": "withdrawn",
+      "kind": "exit",
+      "guard": "free"
+    }
+  ],
+  "slice": [
+    {
+      "from": "matched",
+      "to": "consent_requested",
+      "kind": "happy",
+      "guard": "g_consent_requested"
+    },
+    {
+      "from": "consent_requested",
+      "to": "consented",
+      "kind": "happy",
+      "guard": "g_consented"
+    },
+    {
+      "from": "consented",
+      "to": "executed",
+      "kind": "happy",
+      "guard": "g_executed"
+    },
+    {
+      "from": "executed",
+      "to": "settled",
+      "kind": "happy",
+      "guard": "g_settled"
+    },
+    {
+      "from": "settled",
+      "to": "printed",
+      "kind": "happy",
+      "guard": "g_printed"
+    },
+    {
+      "from": "matched",
+      "to": "withdrawn",
+      "kind": "exit",
+      "guard": "g_withdrawn_from_matched"
+    },
+    {
+      "from": "matched",
+      "to": "expired",
+      "kind": "exit",
+      "guard": "g_slice_expired"
+    },
+    {
+      "from": "consent_requested",
+      "to": "expired",
+      "kind": "exit",
+      "guard": "g_slice_expired"
+    },
+    {
+      "from": "consented",
+      "to": "expired",
+      "kind": "exit",
+      "guard": "g_slice_expired"
+    },
+    {
+      "from": "consent_requested",
+      "to": "refused",
+      "kind": "exit",
+      "guard": "g_refused"
+    },
+    {
+      "from": "consented",
+      "to": "failed_execution",
+      "kind": "exit",
+      "guard": "g_failed_execution"
+    },
+    {
+      "from": "failed_execution",
+      "to": "refunded",
+      "kind": "exit",
+      "guard": "g_refunded"
+    }
+  ]
+}

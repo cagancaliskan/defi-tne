@@ -1,0 +1,256 @@
+'use client'
+
+/* <HeroScene> — the landing's first screen and its first scroll (the landing rebuild: part 1c, 16 Oct 2026, the
+   founder's "openhome-literal" direction; part 1d, the same day, the full-bleed chart; part 1e, the same day, ONE
+   dark surface and a first scroll in which nothing scales as a layer). The founder, of part 1c's first scroll: "the
+   hero scaling down until it disappears is not a bad idea generally but making the whole page scale down looks like
+   a cheap powerpoint design, make the morph more homogeneous." So `youcefbnm/hero-gallery-scroll-animation` #1849
+   is retired (docs/ui-rules.md §5, the part 1e records) and the first scroll is openhome's M1
+   (work/landing/references/DIGEST.md §3): the hero's one object, the chart, travels into the next view's slot while
+   the words hand off around it.
+
+     · ONE DARK SURFACE. The section root carries `data-theme="dark"` in both themes, so the stage AND the bento are
+       one dark island: the tiles' `bg-card` resolves to the dark card, and the chart keeps its colours when it lands
+       in the index tile. The ground is `--landing-stage-0` everywhere in the section; the bento has no ground of its
+       own. The stage palette (app/globals.css `--landing-stage-0..4`) is mapped onto the stock tokens the children
+       read — `--foreground`, `--muted-foreground`, `--primary` / `--primary-foreground` (Request access: a light fill
+       on the dark ground, the catalog Button untouched) — on the section.
+     · THE FIRST SCREEN (unchanged since part 1d): the room — the h1 (<LitLetters>), the lede, Request access (the
+       stock Button `asChild` over the locale Link, the page's ONE filled button, 44 px, the control radius) and the
+       never line, centred, clear of the overlay header (`pt-16`) — and under it the band: <IndexChart>
+       (components/landing/index-chart.tsx, one canvas, the landing's one chart) from the left edge of the screen to
+       the right with no gutter, touching the stage's bottom edge, 38svh from `md`, 30svh below it, never under 240 px.
+       Its caption (`figureCaption`, server DOM inside `[data-landing-data]`) sits beside the band's top-right corner.
+     · THE FIRST SCROLL is a track (`h-[220svh]`, `md:h-[240svh]`) holding one sticky stage (`sticky top-0 h-svh`;
+       never `fixed`, and no ancestor sets overflow, transform or filter — components/landing/landing-frame.tsx).
+       components/landing/use-scroll-progress.ts writes the eased progress `--p` (0 … 1) and the chart's move
+       (`--mx`, `--my`, `--ms`) on the section; every visual rule is app/globals.css's `.landing-hero` block:
+         – the TEXT (the room and the band's caption) fades out and rises 24 px, gone by 0.35, then hidden;
+         – the CHART's wrapper translates its top-left corner from the band's to the index tile's slot and scales by
+           one factor (slot width / band width), so at 1 it sits exactly in the slot — transform only, the canvas is
+           never redrawn by the move;
+         – the TILES fade in and rise 32 px, one after another (`--i`), from 0.45; the index tile only fades (its slot
+           must not move), and its caption is the same `figureCaption` node, over the slot.
+       While the tiles have not started (below 0.45) the bento is `inert` and `aria-hidden`, so the first screen holds
+       one control (landing.spec (d)). Scrolled back, everything returns: every value is a function of the position.
+     · THE TILES are the page's: app/[locale]/page.tsx renders four tile components (components/landing/hero-tiles/*)
+       on the server at their desktop and phone layouts and hands them over; this file shows the one the viewport
+       needs. The fifth cell, the index, is the scene's: the chart's caption over the chart's slot. The five-cell layout
+       is part 1c's — eight columns, rows 1 : ½ : ½ : 1; the index wide (six columns, three rows), consent and
+       audiences two columns by two rows each, ticket and quotes three columns in the last row; below `md` the index
+       spans the width, ticket and quotes share the last row, consent and audiences are not drawn. A cell is
+       `rounded-xl bg-card overflow-hidden` (the container tier, docs/ui-rules.md §11) and nothing else: no border, ring
+       or shadow — a tile is told from the stage by its fill.
+
+   REDUCED MOTION gets the static tree: the stage (the room and the band, the chart finished at once — `still`) in
+   the flow at the screen's height, then the bento in the flow: the index cell with its caption only (no second
+   chart: the one-chart rule) and the four tiles. No track, nothing sticky, no `--p`. WITHOUT JAVASCRIPT the track is
+   served and a <noscript> rule lays it out the static way. */
+import { useRef, type CSSProperties, type ReactNode, type Ref } from 'react'
+
+import { IndexChart, type IndexChartMark } from '@/components/landing/index-chart'
+import { LitLetters } from '@/components/landing/lit-letters'
+import { useScrollProgress } from '@/components/landing/use-scroll-progress'
+import { Button } from '@/components/ui/button'
+import { useMediaQuery } from '@/components/ui/marquee-utils/use-media-query'
+import { Link } from '@/i18n/navigation'
+import { cn } from '@/lib/utils'
+
+export const TILE_SLUGS = ['index', 'consent', 'audiences', 'ticket', 'quotes'] as const
+export type TileSlug = (typeof TILE_SLUGS)[number]
+/** The cells the page renders; the index cell is the scene's own (the chart's caption over the chart's slot). */
+export type PageTileSlug = Exclude<TileSlug, 'index'>
+/** One bento cell: its content from `md` up and below it (`null` where the cell is not drawn below `md`). */
+export type HeroTile = { slug: PageTileSlug; wide: ReactNode; narrow: ReactNode | null }
+
+export type HeroSceneProps = {
+  /** `landing.hero.title` */
+  title: string
+  /** `landing.lede`, the page's one intro (tests/perimeter/quiet-pass.test.ts ALLOW '/') */
+  description: string
+  /** `landing.never` — the front door carries the never-a-party sentence (auth-card.tsx contract, auth.spec) */
+  never: string
+  /** `landing.requestAccess` */
+  ctaLabel: string
+  /** routes.auth.signup */
+  ctaHref: string
+  /** `landing.hero.figureLabel`, the chart's accessible name */
+  figureLabel: string
+  /** The index series the chart draws, oldest first (heights, never printed). */
+  indexValues: readonly number[]
+  /** The sample's dated events the chart marks under their candles, with their words (none by default). */
+  indexMarks?: readonly IndexChartMark[]
+  /** The chart's caption, rendered by the page on the server inside one `[data-landing-data]` block
+   *  (app/[locale]/page.tsx): beside the band on the first screen, and the index tile's caption after the scroll. */
+  figureCaption: ReactNode
+  /** consent, audiences, ticket, quotes — in TILE_SLUGS order. */
+  tiles: readonly HeroTile[]
+}
+
+const REDUCE = '(prefers-reduced-motion: reduce)'
+const MD = '(min-width: 768px)'
+
+/** The stage palette on the section: the ground, the ink, and the stock tokens its children read. */
+const STAGE = {
+  backgroundColor: 'var(--landing-stage-0)',
+  color: 'var(--landing-stage-1)',
+  '--foreground': 'var(--landing-stage-1)',
+  '--muted-foreground': 'var(--landing-stage-4)',
+  '--primary': 'var(--landing-stage-1)',
+  '--primary-foreground': 'var(--landing-stage-0)',
+} as CSSProperties
+const GROUND: CSSProperties = { backgroundColor: 'var(--landing-stage-0)' }
+
+/** The band's height: 30svh below `md`, 38svh from it, never under 240 px. */
+const BAND = 'h-[max(240px,30svh)] md:h-[max(240px,38svh)]'
+
+/** The bento: eight columns, rows 1 : ½ : ½ : 1, the screen's height, a 16 px gutter. */
+const GRID = 'grid h-svh w-full grid-cols-8 grid-rows-[1fr_0.5fr_0.5fr_1fr] gap-4 p-4'
+const CELL = 'min-w-0 overflow-hidden rounded-xl bg-card'
+/** Each cell's place in the grid (part 1c's layout). */
+const PLACE: Record<TileSlug, string> = {
+  index: 'col-span-8 row-span-3 md:col-span-6',
+  consent: 'col-span-2 hidden md:row-span-2 md:block',
+  audiences: 'col-span-2 hidden md:row-span-2 md:block',
+  ticket: 'col-span-4 md:col-span-3',
+  quotes: 'col-span-4 md:col-span-3',
+}
+/** The order the four page tiles fade in, after the index tile (`--i`). */
+const STAGGER: Record<PageTileSlug, number> = { consent: 0, audiences: 1, ticket: 2, quotes: 3 }
+
+/** Without JavaScript nothing writes `--p`: lay the track out the static way, every tile shown. */
+const NO_SCRIPT =
+  '.landing-hero{height:auto!important}.landing-hero [data-landing-stage]{position:relative!important;height:auto!important}' +
+  '.landing-hero [data-landing-tiles]{position:relative!important;inset:auto!important}' +
+  '.landing-hero .landing-hero-tile{opacity:1!important;translate:none!important}.landing-hero [data-landing-chart-area]{display:none}'
+
+type StageProps = Omit<HeroSceneProps, 'tiles'>
+
+/** The room: the h1, the line, the one filled button and the never line. */
+function Room({ title, description, never, ctaLabel, ctaHref, fade }: Pick<StageProps, 'title' | 'description' | 'never' | 'ctaLabel' | 'ctaHref'> & { fade: boolean }) {
+  return (
+    <div
+      className={cn('flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-6 px-4 pb-6 pt-16 text-center md:px-6', fade && 'landing-hero-fade pointer-events-auto')}
+      data-landing-hero-text=""
+    >
+      <LitLetters text={title} />
+      <p className="m-0 max-w-2xl text-headline text-muted-foreground">{description}</p>
+      <Button asChild className="h-11 rounded-lg px-5">
+        <Link href={ctaHref} data-landing-cta="request-access">
+          {ctaLabel}
+        </Link>
+      </Button>
+      <p className="m-0 max-w-xl text-footnote text-muted-foreground">{never}</p>
+    </div>
+  )
+}
+
+/** The band (named apart from the chart library's band component): the caption beside its top-right corner, then the chart in its static frame and its moving wrapper. */
+function BandFigure({ figureLabel, figureCaption, indexValues, indexMarks, still, frame }: Pick<StageProps, 'figureLabel' | 'figureCaption' | 'indexValues' | 'indexMarks'> & { still: boolean; frame?: Ref<HTMLDivElement> }) {
+  const moves = frame !== undefined
+  return (
+    <div className="relative w-full shrink-0" data-landing-band-figure="">
+      <div
+        className={cn('flex justify-end px-4 pb-3 md:px-6 xl:absolute xl:bottom-full xl:right-0 xl:pb-4', moves && 'landing-hero-fade pointer-events-auto')}
+        data-landing-figure-caption=""
+      >
+        {figureCaption}
+      </div>
+      <div ref={frame} className="w-full" data-landing-band-frame="">
+        <div className={moves ? 'landing-hero-chart' : undefined} data-landing-chart-move="">
+          <IndexChart values={indexValues} marks={indexMarks} label={figureLabel} still={still} className={BAND} />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/** The index cell: the chart's caption, then (in the scroll tree) the free area whose slot the chart lands in. */
+function IndexCell({ caption, area, slot }: { caption: ReactNode; area?: Ref<HTMLDivElement>; slot?: Ref<HTMLDivElement> }) {
+  const moves = area !== undefined
+  return (
+    <div
+      className={cn(CELL, PLACE.index, 'flex flex-col gap-4 p-5 text-card-foreground md:p-6', moves && 'landing-hero-tile')}
+      style={moves ? ({ '--i': 0 } as CSSProperties) : undefined}
+      data-landing-tile="index"
+    >
+      <div className="flex justify-end" data-landing-tile-caption="">
+        {caption}
+      </div>
+      {moves && (
+        <div ref={area} className="flex min-h-0 w-full flex-1 items-end" data-landing-chart-area="">
+          <div ref={slot} className="h-0 w-full shrink-0" data-landing-chart-slot="" />
+        </div>
+      )}
+    </div>
+  )
+}
+
+function Cell({ tile, wide, moves }: { tile: HeroTile; wide: boolean; moves: boolean }) {
+  return (
+    <div
+      className={cn(CELL, PLACE[tile.slug], moves && 'landing-hero-tile')}
+      style={moves ? ({ '--i': STAGGER[tile.slug] } as CSSProperties) : undefined}
+      data-landing-tile={tile.slug}
+    >
+      {wide ? tile.wide : tile.narrow}
+    </div>
+  )
+}
+
+export function HeroScene({ tiles, ...stage }: HeroSceneProps) {
+  const reduced = useMediaQuery(REDUCE)
+  const wide = useMediaQuery(MD, { defaultValue: true })
+  const section = useRef<HTMLElement>(null)
+  const pin = useRef<HTMLDivElement>(null)
+  const band = useRef<HTMLDivElement>(null)
+  const area = useRef<HTMLDivElement>(null)
+  const slot = useRef<HTMLDivElement>(null)
+  const covered = useScrollProgress(!reduced, { section, stage: pin, band, area, slot })
+
+  if (reduced) {
+    return (
+      <section data-landing-section="hero" id="hero" data-theme="dark" data-landing-hero="static" style={STAGE}>
+        <div className="flex min-h-svh w-full flex-col" style={GROUND} data-landing-stage="" data-landing-hero-layer="">
+          <Room {...stage} fade={false} />
+          <BandFigure {...stage} still />
+        </div>
+        <div className={GRID} data-landing-tiles="">
+          <IndexCell caption={stage.figureCaption} />
+          {tiles.map((t) => (
+            <Cell key={t.slug} tile={t} wide={wide} moves={false} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  return (
+    <section
+      ref={section}
+      data-landing-section="hero"
+      id="hero"
+      data-theme="dark"
+      data-landing-hero="scroll"
+      data-landing-morph="start"
+      className="landing-hero relative h-[220svh] md:h-[240svh]"
+      style={STAGE}
+    >
+      <noscript>
+        <style>{NO_SCRIPT}</style>
+      </noscript>
+      <div ref={pin} className="sticky top-0 h-svh w-full" style={GROUND} data-landing-stage="">
+        <div className="pointer-events-none relative z-10 flex h-full min-h-svh w-full flex-col" data-landing-hero-layer="">
+          <Room {...stage} fade />
+          <BandFigure {...stage} still={false} frame={band} />
+        </div>
+        <div className={cn(GRID, 'absolute inset-0 z-0')} data-landing-tiles="" aria-hidden={covered || undefined} inert={covered}>
+          <IndexCell caption={stage.figureCaption} area={area} slot={slot} />
+          {tiles.map((t) => (
+            <Cell key={t.slug} tile={t} wide={wide} moves />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

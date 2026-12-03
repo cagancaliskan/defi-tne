@@ -1,0 +1,26 @@
+{
+  "vendor": "ecb",
+  "scenario": "daily",
+  "recordedOn": "2026-10-12",
+  "apiVersion": null,
+  "source": "www.ecb.europa.eu eurofxref-daily.xml, public reference rates, no account",
+  "interactions": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+        "headers": {
+          "accept": "application/xml, text/xml"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "text/xml"
+        },
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<gesmes:Envelope xmlns:gesmes=\"http://www.gesmes.org/xml/2002-08-01\" xmlns=\"http://www.ecb.int/vocabulary/2002-08-01/eurofxref\">\n\t<gesmes:subject>Reference rates</gesmes:subject>\n\t<gesmes:Sender>\n\t\t<gesmes:name>European Central Bank</gesmes:name>\n\t</gesmes:Sender>\n\t<Cube>\n\t\t<Cube time='2026-10-09'>\n\t\t\t<Cube currency='USD' rate='1.1206'/>\n\t\t\t<Cube currency='JPY' rate='177.34'/>\n\t\t\t<Cube currency='CZK' rate='24.369'/>\n\t\t\t<Cube currency='DKK' rate='7.4751'/>\n\t\t\t<Cube currency='GBP' rate='0.84763'/>\n\t\t\t<Cube currency='HUF' rate='365.08'/>\n\t\t\t<Cube currency='PLN' rate='4.3835'/>\n\t\t\t<Cube currency='RON' rate='5.3406'/>\n\t\t\t<Cube currency='SEK' rate='11.1675'/>\n\t\t\t<Cube currency='CHF' rate='0.9313'/>\n\t\t\t<Cube currency='ISK' rate='136.80'/>\n\t\t\t<Cube currency='NOK' rate='10.7155'/>\n\t\t\t<Cube currency='TRY' rate='55.1033'/>\n\t\t\t<Cube currency='AUD' rate='1.6052'/>\n\t\t\t<Cube currency='BRL' rate='5.6086'/>\n\t\t\t<Cube currency='CAD' rate='1.5942'/>\n\t\t\t<Cube currency='CNY' rate='7.4992'/>\n\t\t\t<Cube currency='HKD' rate='8.7940'/>\n\t\t\t<Cube currency='IDR' rate='20036.94'/>\n\t\t\t<Cube currency='ILS' rate='3.4260'/>\n\t\t\t<Cube currency='INR' rate='108.3965'/>\n\t\t\t<Cube currency='KRW' rate='1503.27'/>\n\t\t\t<Cube currency='MXN' rate='20.3950'/>\n\t\t\t<Cube currency='MYR' rate='4.5777'/>\n\t\t\t<Cube currency='NZD' rate='1.9961'/>\n\t\t\t<Cube currency='PHP' rate='70.397'/>\n\t\t\t<Cube currency='SGD' rate='1.4348'/>\n\t\t\t<Cube currency='THB' rate='37.574'/>\n\t\t\t<Cube currency='ZAR' rate='18.5270'/>\n\t\t</Cube>\n\t</Cube>\n</gesmes:Envelope>"
+      }
+    }
+  ]
+}

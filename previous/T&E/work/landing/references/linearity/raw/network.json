@@ -1,0 +1,5659 @@
+{
+  "totals": {
+    "document": {
+      "count": 2,
+      "bytes": 162927
+    },
+    "css": {
+      "count": 23,
+      "bytes": 22451
+    },
+    "scripts": {
+      "count": 176,
+      "bytes": 2379113
+    },
+    "json-data": {
+      "count": 7,
+      "bytes": 173138
+    },
+    "fonts": {
+      "count": 5,
+      "bytes": 454992
+    },
+    "images": {
+      "count": 136,
+      "bytes": 1599100
+    },
+    "other": {
+      "count": 451,
+      "bytes": 365484
+    }
+  },
+  "byDomain": {
+    "www.linearity.io": 3659999,
+    "app.lemlist.com": 2019,
+    "www.googletagmanager.com": 423687,
+    "api-js.mixpanel.com": 25,
+    "analytics.ahrefs.com": 2692,
+    "static.hotjar.com": 19258,
+    "js-eu1.hs-scripts.com": 663,
+    "consent.cookiebot.com": 37994,
+    "cdn.chatbot.com": 12160,
+    "connect.facebook.net": 679833,
+    "script.hotjar.com": 57649,
+    "consentcdn.cookiebot.com": 2771,
+    "js-eu1.hs-banner.com": 68992,
+    "js-eu1.hs-analytics.net": 109439,
+    "js-eu1.hscollectedforms.net": 79801,
+    "www.google.com.tr": 42,
+    "stats.g.doubleclick.net": 0,
+    "vc.hotjar.io": 0,
+    "analytics.google.com": 0,
+    "track-eu1.hubspot.com": 45,
+    "www.facebook.com": 0,
+    "forms-eu1.hscollectedforms.net": 136,
+    "v5-b75ccb2b73c54aa4a5098ab7f8533696.ecs.us-east-2.on.aws": 0
+  },
+  "requests": [
+    {
+      "url": "https://www.linearity.io/",
+      "type": "document",
+      "status": 200,
+      "bytes": 162535,
+      "ct": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HomePricingKP-B-UEGDoc.css",
+      "type": "stylesheet",
+      "status": 200,
+      "bytes": 735,
+      "ct": "text/css; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/RichTextKP-CI1rMyjq.css",
+      "type": "stylesheet",
+      "status": 200,
+      "bytes": 917,
+      "ct": "text/css; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/PricingCardKP-B8BIxcXl.css",
+      "type": "stylesheet",
+      "status": 200,
+      "bytes": 455,
+      "ct": "text/css; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/pagination-DioOUj-L.css",
+      "type": "stylesheet",
+      "status": 200,
+      "bytes": 970,
+      "ct": "text/css; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HomeHowItWorksKP-C5Y5V-wp.css",
+      "type": "stylesheet",
+      "status": 200,
+      "bytes": 891,
+      "ct": "text/css; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/storyblok.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 799,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/index5.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 726,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/asyncData.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 2641,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_payload.json?09ea8d68-f216-4d9d-a100-3d97af145772",
+      "type": "other",
+      "status": 200,
+      "bytes": 42538,
+      "ct": "application/json"
+    },
+    {
+      "url": "https://www.linearity.io/fonts/Inter-Regular.woff2",
+      "type": "font",
+      "status": 200,
+      "bytes": 116168,
+      "ct": "font/woff2"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/autoplay-tn0RQdqM.css",
+      "type": "stylesheet",
+      "status": 200,
+      "bytes": 0,
+      "ct": "text/css; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/languages.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 533,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/default-kp.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 4566,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/loadStory.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 926,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/listbox.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 4486,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/keyboard.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 1806,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/storyblok2.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 77,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/schema.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 3599,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/nuxt-link.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 2335,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/use-outside-click.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 752,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/useAnimationStore.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 549,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/BorderKP.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 953,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/use-resolve-button-type.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 522,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/hidden.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 2076,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/popover.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 3252,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/route.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 870,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/useBgTrigger.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 869,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/Icon.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 4313,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HeaderMobileMenuItemLink.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 842,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HeaderMobileMenuKP.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 1904,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ButtonKP.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 1386,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/BaseText.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 609,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HeaderKP.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 2477,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/index3.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 8729,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/portal.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 1768,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/Curve-Icon-text.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 1597,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HeaderMobileMenuItemLinkGroupKP.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 1300,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/TextKP.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 892,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/Linearity-Symbol.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 956,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/open-closed.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 333,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/app.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 154,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/Move-Icon-text.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 1390,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/LineKP.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 398,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/MenuItem.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 767,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/index6.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 2530,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/Linearity-Icon-text.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 3286,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ProductLogo.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 431,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HeaderDropdownBlogListKP.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 686,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/BaseHeadline.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 798,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/Move-Linearity.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 5505,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ProductLogo.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 880,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HeaderDropdownOneColumnKP.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 963,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HeaderDropdownTwoColumnListKP.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 336,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HeaderDropdownLinkKP.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 721,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/Move-Symbol.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 652,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/FooterKP.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 13873,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/Curve-Symbol.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 706,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HeaderDropdownThumbnailKP.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 602,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/NuxtLinkCustom.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 199,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HeaderDropdownLinkListKP.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 564,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HeaderLinkItem.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 475,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ImageComponent.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 1030,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HeaderDropdownTwoColumnKP.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 1110,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HeaderDropdownTransitionWrapper.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 560,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HeaderDropdownProductWithListKP.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 688,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/GlowingEdgeOverlayCore.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 5944,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HeaderDropdownProductsKP.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 1023,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/MenuItem.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 676,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/GlowingEdgeOverlay.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 893,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/BaseText.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 377,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HeaderDropdownTwoColumnListKP.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 1092,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HeaderMobileMenuKP.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 324,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/BorderKP.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 193,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/image.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 1179,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HeaderDropdownTwoColumnKP.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 349,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/pagination.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 3158,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/PricingCardKP.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 4791,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/Page.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 2232,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HeaderDropdownOneColumnKP.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 398,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/PricingBenefitLabel.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 621,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HeaderLinkItem.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 718,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/helpers.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 280,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/LineKP.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 191,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ScrollTrigger.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 18062,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/fetch.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 2539,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/RichTextKP.vue_vue_type_style_index_0_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 656,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HomeHowItWorksKP.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 313,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-kp-discord.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 618,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/chevron-down.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 431,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/index4.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 27597,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-kp-linkin.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 775,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/autoplay.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 1467,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-kp-x.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 869,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/LogoMarqueeKP.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 1035,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/Icon.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 189,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/TextKP.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 191,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-image-kp.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 685,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/swiper-vue.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 5465,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HomePricingKP.scss_vue_type_style_index_0_src_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 6866,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HeroInputKP.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 517,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HomeHowItWorksKP.scss_vue_type_style_index_0_src_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 5066,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/examplePrompts.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 1382,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/composables.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 2649,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HomeContactKP.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 856,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/RichTextKP.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 191,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HeroInputKP.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 2067,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/arrow-up.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 433,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HomeFaqKP.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 1821,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/globe.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 639,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HeroOrgHeadline.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 8005,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HomeContactKP.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 718,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HomeHeroKP.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 10051,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/fonts/FFF-AcidGrotesk-Medium.woff2",
+      "type": "font",
+      "status": 200,
+      "bytes": 73696,
+      "ct": "font/woff2"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HeroOrgPill.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 1154,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/interval.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 102,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HomePricingKP.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 322,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-kp-yt.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 846,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/swiper.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 19147,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HomeDifferenceKP.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 5215,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/NuxtImg.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 1466,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/swiper-DcNqkbms.css",
+      "type": "stylesheet",
+      "status": 200,
+      "bytes": 6403,
+      "ct": "text/css; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/fonts/Inter-Medium.woff2",
+      "type": "font",
+      "status": 200,
+      "bytes": 117812,
+      "ct": "font/woff2"
+    },
+    {
+      "url": "https://app.lemlist.com/api/visitors/tracking?k=EyFsNfppHZ2UU6frbv1MJdg9tjT3G1A9N1dA6gAWZtM%3D&t=tea_qhcoehjjfyC4p3Wp4",
+      "type": "script",
+      "status": 200,
+      "bytes": 2019,
+      "ct": "text/javascript"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HeaderDropdownProductsKP.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 400,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/entry.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 263707,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/DeferredWrapper.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 666,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/Curve-Linearity.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 3831,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/_...slug_.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 1395,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/NuxtLinkCustom.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 263,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/headerPopoverItemHover.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 267,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-kp-insta.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 814,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-lock-kp.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 695,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HomeCapabilitiesKP.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 4091,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HomeCapabilitiesDiagramKP3.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 793,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HomeCapabilitiesDiagramKP.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 1334,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-forum.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 958,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HomeCapabilitiesTestimonialKP.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 5665,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HomeCapabilitiesDiagramKP.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 570,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HomeCapabilitiesDiagramKP2.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 474,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-kp-testi5.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 926,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-kp-testi4.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 685,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-eye-kp.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 731,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HomeCapabilitiesDiagramKP2.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 852,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/media-play.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 479,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-kp-testi2.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 806,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-kp-testi1.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 822,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-kp-testi3.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 784,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?w=420&h=420&fm=webp&url=https:%2F%2Fassets.linearity.io%2Fstoryblok%2Ff%2F197805%2F2160x2160%2Fed91871548%2Fhero1.jpg",
+      "type": "image",
+      "status": 200,
+      "bytes": 27286,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-present.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 717,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/03.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2088,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/logos/logo-1.svg",
+      "type": "image",
+      "status": 200,
+      "bytes": 1607,
+      "ct": "image/svg+xml"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HomeCapabilitiesDiagramKP3.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 474,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?w=80&h=40&fm=webp&url=https:%2F%2Fassets.linearity.io%2Fstoryblok%2Ff%2F197805%2F154x80%2Fa526dfd1c0%2Flogo_hero1.png",
+      "type": "image",
+      "status": 200,
+      "bytes": 1594,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/logos/logo-3.svg",
+      "type": "image",
+      "status": 200,
+      "bytes": 2135,
+      "ct": "image/svg+xml"
+    },
+    {
+      "url": "https://www.linearity.io/images/logos/logo-4.svg",
+      "type": "image",
+      "status": 200,
+      "bytes": 886,
+      "ct": "image/svg+xml"
+    },
+    {
+      "url": "https://www.linearity.io/images/logos/logo-5.svg",
+      "type": "image",
+      "status": 200,
+      "bytes": 3840,
+      "ct": "image/svg+xml"
+    },
+    {
+      "url": "https://www.linearity.io/images/logos/logo-7.svg",
+      "type": "image",
+      "status": 200,
+      "bytes": 4247,
+      "ct": "image/svg+xml"
+    },
+    {
+      "url": "https://www.linearity.io/images/logos/logo-6.svg",
+      "type": "image",
+      "status": 200,
+      "bytes": 987,
+      "ct": "image/svg+xml"
+    },
+    {
+      "url": "https://www.linearity.io/images/logos/logo-8.svg",
+      "type": "image",
+      "status": 200,
+      "bytes": 1601,
+      "ct": "image/svg+xml"
+    },
+    {
+      "url": "https://www.linearity.io/images/logos/logo-2.svg",
+      "type": "image",
+      "status": 200,
+      "bytes": 1322,
+      "ct": "image/svg+xml"
+    },
+    {
+      "url": "https://www.linearity.io/fonts/FFF-AcidGrotesk-Bold.woff2",
+      "type": "font",
+      "status": 200,
+      "bytes": 73880,
+      "ct": "font/woff2"
+    },
+    {
+      "url": "https://www.linearity.io/fonts/FFF-AcidGrotesk-Regular.woff2",
+      "type": "font",
+      "status": 200,
+      "bytes": 73436,
+      "ct": "font/woff2"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?w=420&h=525&fm=webp&url=https:%2F%2Fassets.linearity.io%2Fstoryblok%2Ff%2F197805%2F854x1068%2F37bff3e50b%2Fhero3.jpg",
+      "type": "image",
+      "status": 200,
+      "bytes": 13808,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/FooterKP-UhHwQROR.css",
+      "type": "stylesheet",
+      "status": 200,
+      "bytes": 977,
+      "ct": "text/css; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HeaderKP-CHjBNaQM.css",
+      "type": "stylesheet",
+      "status": 200,
+      "bytes": 1185,
+      "ct": "text/css; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/GlowingEdgeOverlayCore-B6xX1Gkw.css",
+      "type": "stylesheet",
+      "status": 200,
+      "bytes": 763,
+      "ct": "text/css; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/GlowingEdgeOverlay-BLDebFX4.css",
+      "type": "stylesheet",
+      "status": 200,
+      "bytes": 265,
+      "ct": "text/css; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ButtonKP-CaBmE1dx.css",
+      "type": "stylesheet",
+      "status": 200,
+      "bytes": 792,
+      "ct": "text/css; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/home-kp-9bOm3Aau.css",
+      "type": "stylesheet",
+      "status": 200,
+      "bytes": 2550,
+      "ct": "text/css; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?w=420&h=420&fm=webp&url=https:%2F%2Fassets.linearity.io%2Fstoryblok%2Ff%2F197805%2F740x740%2Ff9261c522b%2Fhero2.jpg",
+      "type": "image",
+      "status": 200,
+      "bytes": 18384,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?w=80&h=40&fm=webp&url=https:%2F%2Fassets.linearity.io%2Fstoryblok%2Ff%2F197805%2F154x80%2F6669255b9e%2Flogo_hero3.png",
+      "type": "image",
+      "status": 200,
+      "bytes": 1592,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?w=320&fm=webp&url=%2Fimages%2Fcapabilities%2Fcapabilities-img1.png",
+      "type": "image",
+      "status": 200,
+      "bytes": 17092,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/DeferredWrapper-mihrSj_h.css",
+      "type": "stylesheet",
+      "status": 200,
+      "bytes": 52,
+      "ct": "text/css; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/LogoMarqueeKP-DfAlyzly.css",
+      "type": "stylesheet",
+      "status": 200,
+      "bytes": 776,
+      "ct": "text/css; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?w=420&h=594&fm=webp&url=https:%2F%2Fassets.linearity.io%2Fstoryblok%2Ff%2F197805%2F715x1011%2Fdf7f5bfa41%2Fhero4.jpg",
+      "type": "image",
+      "status": 200,
+      "bytes": 22840,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HeroOrgHeadline-Bkg_1JRu.css",
+      "type": "stylesheet",
+      "status": 200,
+      "bytes": 923,
+      "ct": "text/css; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HomeHeroKP-B_6DGIr3.css",
+      "type": "stylesheet",
+      "status": 200,
+      "bytes": 686,
+      "ct": "text/css; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HomeCapabilitiesKP-Bcur4iT8.css",
+      "type": "stylesheet",
+      "status": 200,
+      "bytes": 291,
+      "ct": "text/css; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HomeCapabilitiesTestimonialKP-BqLTBC_d.css",
+      "type": "stylesheet",
+      "status": 200,
+      "bytes": 598,
+      "ct": "text/css; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HomeFaqKP-DVG__4sb.css",
+      "type": "stylesheet",
+      "status": 200,
+      "bytes": 250,
+      "ct": "text/css; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/HeroOrgPill-Bgyc5Ep-.css",
+      "type": "stylesheet",
+      "status": 200,
+      "bytes": 934,
+      "ct": "text/css; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/SubNavigation.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 735,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/SubNavigationComponent.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 2369,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/default.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 3730,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://app.lemlist.com/api/visitors",
+      "type": "ping",
+      "status": 200,
+      "bytes": 0,
+      "ct": "text/plain"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/SubNavigationDropdown.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 1182,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/PopularSearches.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 783,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/SearchComponent.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 1801,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/WistiaVideoComponent.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 15218,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/SearchResultsCategoryList.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 1236,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/DeviceCategoryTag.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 655,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/BunnyPlayer.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 633,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-doc-templates.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 555,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-chart-arrow.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 603,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-instagram.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 992,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-photo.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 856,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-gift.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 647,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-paper.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 998,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/47.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2506,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-briefcase-01.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 853,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-lightbulb.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 831,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-help.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 644,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-graduate-cap.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 667,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-linkedin.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 647,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-calendar.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 604,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/WebGLBackground-DfwuQqIl.css",
+      "type": "stylesheet",
+      "status": 200,
+      "bytes": 165,
+      "ct": "text/css; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/SplitText.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 7148,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/vue3-lottie.es.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 81222,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-settings.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 1817,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-newsletter.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 941,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-people.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 994,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtm.js?id=GTM-PMLPL7DQ",
+      "type": "script",
+      "status": 200,
+      "bytes": 90808,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/WebGLBackground.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 894,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/_commonjsHelpers.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 236,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/01.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 1990,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/02.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 1982,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/04.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2008,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/06.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2050,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/09.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2226,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/08.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2826,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/07.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 3654,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/how_it_works.json",
+      "type": "fetch",
+      "status": 200,
+      "bytes": 45233,
+      "ct": "application/json"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/10.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2478,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/05.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2106,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/12.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2238,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/13.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 1754,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/14.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 1978,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/15.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 1996,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/18.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2450,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/19.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2028,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/20.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2366,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/17.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2126,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/11.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2384,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/builds/meta/09ea8d68-f216-4d9d-a100-3d97af145772.json",
+      "type": "fetch",
+      "status": 200,
+      "bytes": 1101,
+      "ct": "application/json"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/16.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2990,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/21.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 1964,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/22.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 1954,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/23.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 1834,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/25.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2356,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/27.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2134,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/26.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2136,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/28.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2904,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/24.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 1694,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/29.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2548,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/31.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2690,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/30.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2112,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/32.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 1810,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/33.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 1900,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/34.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2012,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/35.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 1926,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/36.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2366,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/37.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2464,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/38.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 3066,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/39.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2234,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/40.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 1898,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/41.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 3252,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/42.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 1976,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/44.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2180,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/43.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2316,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/45.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2218,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/46.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2072,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/48.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2274,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/49.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 1976,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/53.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2034,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/52.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2198,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/51.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 1778,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/54.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2074,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/55.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 1982,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/56.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2330,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/57.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2162,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/60.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2290,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/59.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2190,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/50.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2666,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/61.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2156,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/_commonjsHelpers.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 236,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/58.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2094,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/64.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2062,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/index7.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 972,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/MarkdownRendererNuxt.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 402,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/MarkdownRenderer.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 378,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/62.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2754,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/search2.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 563,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/BreadcrumbComponent.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 888,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/InvitationBanner.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 1741,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/dialog.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 5542,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/DiscordLogo.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 634,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/micro-task.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 144,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/transition.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 2383,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/63.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 1940,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/CommercialBar.vue_vue_type_script_setup_true_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 1073,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/MarkdownComponent.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 886,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/error-404.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 1776,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/error-500.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 1590,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/attach.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 914,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/arrow-right.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 430,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/blockqute-icon.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 926,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/FallbackComponent-ddf2f161.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 519,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/chevron-down-kp.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 462,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/clock.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 499,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/globe-01.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 632,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-add-artboard.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 726,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-academy.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 631,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/close.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 439,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-add-layer.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 768,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-add-nodes.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 678,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-ai-grab.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 604,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-ai-format.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 863,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-align-left.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 740,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-align-center-horizontal.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 755,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-align-bottom.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 748,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-align-center-vertical.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 744,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-align-right.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 744,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-alignment.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 743,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-all-files.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 511,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-align-top.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 749,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-angle-curve.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 628,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-appearance-tab.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 877,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-appearance.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 1659,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-ar.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 749,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-arrange-tab.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 998,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-animated.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 545,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-artboard-grid.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 834,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-artboard.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 822,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-atom.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 1019,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-auto-expand-layers.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 622,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-animation.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 681,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-auto-trace.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 727,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-asymmetric.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 815,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-backward.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 927,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-bezier-curve.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 726,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-bevel-joint.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 870,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-bg-removal.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 761,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-blur-in-preset.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 1022,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-blur.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 485,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-boolean-exclude.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 635,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-boolean-intersect.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 956,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-boolean-divide.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 876,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-beta-tester.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 833,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-briefcase-01.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 853,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-blur-out-preset.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 0,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-bilibili.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 1009,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-boolean-subtract.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 712,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-boolean-unite.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 595,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-boolean.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 674,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-bouncy-spring.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 934,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-bring-backward.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 725,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-brain-chip.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 850,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-bring-to-front.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 817,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-calendar.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 604,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-bring-forward.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 679,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-brush-editor.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 1001,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-butt-caps.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 708,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-brush.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 903,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-chart-arrow.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 603,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-canvas.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 513,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-canvas-rotation.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 636,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-bring-to-back.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 854,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-chain-link.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 633,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-check-verified.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 557,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-canvas-tab.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 1010,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-chevron-down.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 570,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-center-stroke.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 744,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-doc-templates.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 555,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-gift.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 647,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-graduate-cap.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 667,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-help.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 644,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-instagram.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 992,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-lightbulb.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 831,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-linkedin.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 647,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-newsletter.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 941,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-paper.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 998,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-people.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 994,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-photo.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 856,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/WebGLBackground.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 894,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/vue3-lottie.es.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 81222,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-chevron-left-big.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 437,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-settings.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 0,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/SplitText.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 0,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-chevron-left.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 567,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-chevron-right-big.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 437,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-chevron-right.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 553,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-check.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 433,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-circle-half-tilt.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 723,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-clapperboard.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 648,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-close.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 648,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-click-through.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 968,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-cmyk-preview.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 655,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-codepen.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 663,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-cloud-check.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 647,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-collaborate.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 717,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-collaboration.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 611,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-color-picker.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 845,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-color-sliders.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 626,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-colors.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 517,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-connection.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 854,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-combine-path.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 603,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-copy-file.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 938,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-copywriting.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 845,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-crop.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 679,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-create-doc.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 621,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-copy.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 941,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-controls.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 586,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-cursor.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 736,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-curve.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 724,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-custom-bezier.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 713,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-copy-style.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 745,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-custom-step.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 585,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-custom-doc.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 704,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-circle.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 594,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-cut.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 660,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-delete.2.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 903,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-dimensions.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 625,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-deselect-all.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 793,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-distribute-horizontally.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 740,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-devices.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 612,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-disconnected-2.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 905,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-document-tab.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 841,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-doc-orientation.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 596,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-download-03.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 514,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-draw-pencil.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 651,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-drop-half-bottom.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 809,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-download.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 445,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-duplicate-file.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 1022,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-easing-nautral-ease-in-out.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 988,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-easing-ease-back-in.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 959,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-duplicate-repeat.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 626,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-chevron-up.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 566,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-duplicate.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 864,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-effects-tab.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 589,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-easing-speed-up.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 844,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-easing-slow-down.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 853,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-elevate-preset.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 708,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-eraser.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 564,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-export-diagnostic.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 737,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-error.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 747,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-eraser-light.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 690,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-drawing-pen.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 729,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-exit-doc.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 751,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-corner-radius.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 535,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-export.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 602,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-eyedropper.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 914,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-external-link.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 490,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-fade-in-preset.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 914,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-facebook-2.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 733,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-film-roll.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 761,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-film-strip.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 573,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-fill.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 937,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-family.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 995,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-flip-horizontally.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 890,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-fade-out-preset.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 1013,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-facebook.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 639,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-folder.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 636,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-folders-light.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 673,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-folders.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 529,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-gentle-spring.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 705,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-gif.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 642,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-grid.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 456,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-guide.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 527,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-hide.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 700,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-font-library.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 678,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-heart.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 1159,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-icloud.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 720,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-distribute-vertically.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 738,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-idea.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 627,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-icons.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 545,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-fontsize.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 564,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-imac.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 787,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-ipad.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 640,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-input-tab.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 833,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-forward.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 940,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-kp-fb.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 513,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-fullscreen.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 610,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-grid-nine.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 548,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-guides.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 606,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-jpeg-format.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 1190,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-hand.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 773,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-import-tab.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 845,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-group.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 589,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-gestures-shortcuts.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 739,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-layers.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 624,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-kp-tiktok.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 690,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-layers-tab.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 978,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-home.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 459,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-linear.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 949,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-linearity-cloud-empty.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 889,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-merge-mode-sb.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 960,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-minus.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 478,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-erase-mode-sb.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 852,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-house.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 573,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-move.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 700,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-news-tab.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 624,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-pencil.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 844,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-icloud-drive.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 956,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-image.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 685,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-isometric-grid.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 996,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-new-folder.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 641,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-isolate-active-layer-2.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 738,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-keyframe.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 830,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-layers-tab-2.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 924,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-library-tab-fill.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 851,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-link.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 692,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-inner-stroke.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 744,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-lock.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 713,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-play-btn.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 465,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-kp-bibi.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 1069,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-library-tab.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 969,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-learn-tab.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 645,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-line.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 486,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-delete.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 968,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-property-common.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 599,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-refresh.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 505,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-reload.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 827,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-more.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 884,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-learning-hub.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 660,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-sf-symbols-tab.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 987,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-shape-builder.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 932,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-sidebar-2.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 733,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-smile.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 536,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-plan-03.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 960,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-quote.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 793,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-isolate-active-layer.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 796,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-shadow.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 663,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-shutter.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 740,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-plus.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 839,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-quick-actions.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 996,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-pen-nb.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 926,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-preferences.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 897,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-magic-canvas.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 832,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-stack-order.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 871,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-projecting-caps.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 645,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-download-icloud.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 742,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-spring.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 926,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-mirrored.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 811,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-portrait.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 514,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-rectangle.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 518,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-move-in-preset.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 867,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-remove-nodes.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 621,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-photos-app-tab.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 844,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-smart-guides.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 630,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-redo.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 720,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-step.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 865,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-shape-settings.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 975,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-style-tab.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 1010,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-star.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 952,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-new-window.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 751,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-sun.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 513,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-time.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 518,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-textbox.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 675,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-face-smile.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 605,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-download-simple.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 597,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-text.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 847,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-new-doc.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 647,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-news.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 644,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-stroke.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 721,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-feature-request.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 885,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-polygon.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 615,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-sidebar.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 936,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-twitter.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 822,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-unlock.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 683,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-unmask.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 702,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-unsplash-tab.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 423,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-undo.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 727,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-ungroup.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 571,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-linearity-symbol.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 971,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-manual.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 638,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-users-three.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 606,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/SectionFaq.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 788,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-timelapse.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 713,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-spinner.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 1467,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-flip-vertically.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 883,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-mask.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 1005,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-move-out-preset.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 879,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-palettes-tab.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 636,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-landscape.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 518,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-frame-corners.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 557,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-paste-style.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 737,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-plan-02.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 1006,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-paste.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 924,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-pin-button.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 964,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-path-tab.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 957,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-pinning.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 654,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-inner-radius.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 822,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-pin.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 707,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-selection-background.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 708,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-selection-bg.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 733,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-separate-path.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 831,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-shape.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 829,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-shield.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 487,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-share.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 852,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-linearity-cloud.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 775,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-shapes.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 674,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-print-2.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 841,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-printer.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 817,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-set-primary.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 952,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-privacy-policy.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 645,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-product-demo.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 838,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-rename.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 688,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-products-logo.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 992,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-pen.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 985,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-question-button.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 637,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-print.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 612,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-repeat-action.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 891,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/logo-fb.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 490,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-resize.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 719,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/logo-linkedin.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 689,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-images.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 912,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-show-grid.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 814,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/layout-sidebar.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 679,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/logo-slack.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 531,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/logo-tiktok.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 621,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-notes.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 784,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-number-of-points.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 716,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-offset-path.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 1293,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-number-of-sides.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 538,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/logo-twitter.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 889,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-merge-layers.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 950,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-resolutions.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 928,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-joystick.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 614,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-multiselect.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 867,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-notification.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 664,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-rotate.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 829,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-round-caps.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 695,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-scale-out-preset.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 663,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-learn-v1.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 1005,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-scale-in-preset.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 668,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-scan.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 724,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-scale.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 831,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-loop-playback.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 758,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-text-cn.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 674,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-text-japanese.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 781,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-text-aa.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 835,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-text-alignment.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 900,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-zoom-out.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 839,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-zoom-indicator.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 939,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/logo-weibo.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 935,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/mail-04.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 673,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/logo-youtube.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 653,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/marker-pin-01.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 624,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-zoom.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 714,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/search-sm.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 464,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/palette.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 644,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-snapping.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 878,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-speedclock.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 752,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-single.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 564,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-social.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 869,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/menu-05.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 437,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-sparkle.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 947,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-typography.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 786,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-spin-in-preset.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 1012,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/quote-icon.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 820,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-sneaker-move.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 846,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-spiral.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 755,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-support.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 712,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-outer-stroke.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 727,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-outline-mode.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 779,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-oval.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 461,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-paint-brush.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 846,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-outline-path.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 644,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-round-joint.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 823,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-vector-sheet.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 908,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-play.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 384,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-svg-format.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 1318,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-magic-wand.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 857,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-snap-guides.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 628,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-outline-text.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 720,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-snap-edges.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 675,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-snap-points.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 775,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-vn-format.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 669,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-text-korean.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 921,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-text-on-path.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 687,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-swap-colors.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 787,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-touches.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 979,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-zoom-in.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 561,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/search.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 499,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-pin-filled.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 702,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-png-format.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 1107,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-youtube.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 872,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/thumbs-up.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 619,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/template-use-case-card-arrow.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 463,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-rulers.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 549,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-pdf-format.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 0,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-world.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 1971,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/lenis.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 5372,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-plan-01.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 746,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/in-close-path.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 963,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-play-outline.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 714,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/logo-wechat.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 631,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-selection.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 707,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/thumbs-down.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 967,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/video-recorder.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 579,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-opacity.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 765,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-select-all.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 777,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/RichtextComponent.vue_vue_type_style_index_0_lang.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 2288,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/MarkdownComponentClient.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 817,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/RichtextComponent.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 276,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-node.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 757,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-nodetypes.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 874,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-spin-out-preset.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 996,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/RichtextComponent-D1YaWOPa.css",
+      "type": "other",
+      "status": 200,
+      "bytes": 117,
+      "ct": "text/css; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/logo-insta.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 488,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-save-image.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 730,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-mitter-join.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 819,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-new-document.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 691,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-toggle-off.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 890,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-templates-tab.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 918,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-select.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 833,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-show.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 777,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-open-path.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 632,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-pause.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 515,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-toggle-on.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 879,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-snap-grid.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 689,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/icon-eye-kp.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 731,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-scissors.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 674,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/ic-zoom-fit.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "other",
+      "status": 200,
+      "bytes": 589,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://api-js.mixpanel.com/track/?verbose=1&ip=1&_=1792146698948",
+      "type": "xhr",
+      "status": 200,
+      "bytes": 25,
+      "ct": "application/json"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/lenis.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 5372,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?url=%2Fimages%2Fdifference%2Fdifferent-logo.svg",
+      "type": "image",
+      "status": 200,
+      "bytes": 1566,
+      "ct": "image/svg+xml"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?url=%2Fimages%2Fdifference%2Fdifferent-text-group.svg",
+      "type": "image",
+      "status": 200,
+      "bytes": 7344,
+      "ct": "image/svg+xml"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?url=%2Fimages%2Fdifference%2Fdifferent-text.svg",
+      "type": "image",
+      "status": 200,
+      "bytes": 3880,
+      "ct": "image/svg+xml"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?fm=webp&url=%2Fimages%2Fdifference%2Fdifferent-logo.svg",
+      "type": "image",
+      "status": 200,
+      "bytes": 1576,
+      "ct": "image/svg+xml"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?url=%2Fimages%2Fdifference%2Fdifferent-img.png",
+      "type": "image",
+      "status": 200,
+      "bytes": 49418,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?fm=webp&url=%2Fimages%2Fdifference%2Fdifferent-text.svg",
+      "type": "image",
+      "status": 200,
+      "bytes": 3893,
+      "ct": "image/svg+xml"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?fm=webp&url=%2Fimages%2Fdifference%2Fdifferent-text-group.svg",
+      "type": "image",
+      "status": 200,
+      "bytes": 7373,
+      "ct": "image/svg+xml"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?fm=webp&url=%2Fimages%2Fdifference%2Fdifferent-img.png",
+      "type": "image",
+      "status": 200,
+      "bytes": 49418,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?fm=webp&url=%2Fimages%2Fcapabilities%2Fcapabilities-ic2.png",
+      "type": "image",
+      "status": 200,
+      "bytes": 1348,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?w=204&fm=webp&url=%2Fimages%2Fcapabilities%2Fcapabilities-img3.png",
+      "type": "image",
+      "status": 200,
+      "bytes": 922,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?fm=webp&url=%2Fimages%2Fcapabilities%2Fcapabilities-arrow-left.png",
+      "type": "image",
+      "status": 200,
+      "bytes": 2630,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?fm=webp&url=%2Fimages%2Fcapabilities%2Fcapabilities-ic4.png",
+      "type": "image",
+      "status": 200,
+      "bytes": 1500,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?fm=webp&url=%2Fimages%2Fcapabilities%2Fcapabilities-arrow-right.png",
+      "type": "image",
+      "status": 200,
+      "bytes": 2856,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?w=320&fm=webp&url=%2Fimages%2Fcapabilities%2Fcapabilities3-img1.png",
+      "type": "image",
+      "status": 200,
+      "bytes": 24704,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?w=320&fm=webp&url=%2Fimages%2Fcapabilities%2Fcapabilities3-img2.png",
+      "type": "image",
+      "status": 200,
+      "bytes": 27700,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?fm=webp&url=https:%2F%2Fassets.linearity.io%2Fstoryblok%2Ff%2F197805%2F1080x1350%2F99387bfc65%2Ftestimonial_img1.jpg",
+      "type": "image",
+      "status": 200,
+      "bytes": 118472,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?url=%2Fimages%2Ftestimonial%2Flogo_testi.svg",
+      "type": "image",
+      "status": 200,
+      "bytes": 1175,
+      "ct": "image/svg+xml"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?fm=webp&url=https:%2F%2Fassets.linearity.io%2Fstoryblok%2Ff%2F197805%2F752x752%2F1c7127b2be%2Ftestimonial_img5.jpg",
+      "type": "image",
+      "status": 200,
+      "bytes": 21830,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?fm=webp&url=https:%2F%2Fassets.linearity.io%2Fstoryblok%2Ff%2F197805%2F1080x1350%2Fe41d79861b%2Ftestimonial_img7.jpg",
+      "type": "image",
+      "status": 200,
+      "bytes": 69234,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?w=420&h=420&fm=webp&url=https:%2F%2Fassets.linearity.io%2Fstoryblok%2Ff%2F197805%2F1372x1372%2Fe2b77a32ed%2Fhero5.jpg",
+      "type": "image",
+      "status": 200,
+      "bytes": 33412,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?w=420&h=420&fm=webp&url=https:%2F%2Fassets.linearity.io%2Fstoryblok%2Ff%2F197805%2F800x800%2F4f46eb5b6c%2Fhero8.jpg",
+      "type": "image",
+      "status": 200,
+      "bytes": 11438,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?w=420&h=593&fm=webp&url=https:%2F%2Fassets.linearity.io%2Fstoryblok%2Ff%2F197805%2F840x1186%2F5cdc7debd5%2Fhero10.jpg",
+      "type": "image",
+      "status": 200,
+      "bytes": 17442,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?w=420&h=420&fm=webp&url=https:%2F%2Fassets.linearity.io%2Fstoryblok%2Ff%2F197805%2F1297x1297%2F2b7af06e0e%2Fhero12.jpg",
+      "type": "image",
+      "status": 200,
+      "bytes": 17914,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?w=420&h=594&fm=webp&url=https:%2F%2Fassets.linearity.io%2Fstoryblok%2Ff%2F197805%2F800x1132%2F7dbe1c4bc0%2Fhero15.jpg",
+      "type": "image",
+      "status": 200,
+      "bytes": 16194,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?fm=webp&url=%2Fimages%2Fcapabilities%2Fcapabilities-ic3.png",
+      "type": "image",
+      "status": 200,
+      "bytes": 1704,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?fm=webp&url=%2Fimages%2Fcapabilities%2Fcapabilities-ic1.png",
+      "type": "image",
+      "status": 200,
+      "bytes": 1484,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?fm=webp&url=https:%2F%2Fassets.linearity.io%2Fstoryblok%2Ff%2F197805%2F1080x1351%2Ff739aba042%2Ftestimonial_img2.jpg",
+      "type": "image",
+      "status": 200,
+      "bytes": 84546,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?w=204&fm=webp&url=%2Fimages%2Fcapabilities%2Fcapabilities-img2.png",
+      "type": "image",
+      "status": 200,
+      "bytes": 6280,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?w=320&fm=webp&url=%2Fimages%2Fcapabilities%2Fcapabilities2-img1.png",
+      "type": "image",
+      "status": 200,
+      "bytes": 17152,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?w=420&h=420&fm=webp&url=https:%2F%2Fassets.linearity.io%2Fstoryblok%2Ff%2F197805%2F2160x2160%2F55070f1943%2Fhero6.jpg",
+      "type": "image",
+      "status": 200,
+      "bytes": 7574,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?w=420&h=594&fm=webp&url=https:%2F%2Fassets.linearity.io%2Fstoryblok%2Ff%2F197805%2F800x1131%2F39fb91b0a7%2Fhero13.jpg",
+      "type": "image",
+      "status": 200,
+      "bytes": 25478,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?w=420&h=420&fm=webp&url=https:%2F%2Fassets.linearity.io%2Fstoryblok%2Ff%2F197805%2F1569x1569%2Fe3e4c3943f%2Fhero11.jpg",
+      "type": "image",
+      "status": 200,
+      "bytes": 17998,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?w=420&h=420&fm=webp&url=https:%2F%2Fassets.linearity.io%2Fstoryblok%2Ff%2F197805%2F1297x1297%2F92af63f917%2Fhero14.jpg",
+      "type": "image",
+      "status": 200,
+      "bytes": 16632,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?fm=webp&url=https:%2F%2Fassets.linearity.io%2Fstoryblok%2Ff%2F197805%2F714x1072%2Fe402d4492a%2Fdifference_poster1.jpg",
+      "type": "image",
+      "status": 200,
+      "bytes": 61164,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?w=420&h=525&fm=webp&url=https:%2F%2Fassets.linearity.io%2Fstoryblok%2Ff%2F197805%2F1297x1621%2F5ec33e612a%2Fhero9.jpg",
+      "type": "image",
+      "status": 200,
+      "bytes": 25318,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?w=320&fm=webp&url=%2Fimages%2Fcapabilities%2Fcapabilities2-img2.png",
+      "type": "image",
+      "status": 200,
+      "bytes": 15198,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/textures/LDR_RGB1_0.png",
+      "type": "image",
+      "status": 302,
+      "bytes": 110,
+      "ct": "text/html"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?w=420&h=441&fm=webp&url=https:%2F%2Fassets.linearity.io%2Fstoryblok%2Ff%2F197805%2F1300x1365%2Fcbe39a08fd%2Fhero19.jpg",
+      "type": "image",
+      "status": 200,
+      "bytes": 27028,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?w=420&h=420&fm=webp&url=https:%2F%2Fassets.linearity.io%2Fstoryblok%2Ff%2F197805%2F1818x1818%2F334b88cc32%2Fhero7.jpg",
+      "type": "image",
+      "status": 200,
+      "bytes": 23100,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?w=420&h=524&fm=webp&url=https:%2F%2Fassets.linearity.io%2Fstoryblok%2Ff%2F197805%2F1281x1599%2Fbacbe1bee9%2Fhero16.jpg",
+      "type": "image",
+      "status": 200,
+      "bytes": 22266,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?w=420&h=594&fm=webp&url=https:%2F%2Fassets.linearity.io%2Fstoryblok%2Ff%2F197805%2F1138x1609%2F1d9f8bf558%2Fhero22.jpg",
+      "type": "image",
+      "status": 200,
+      "bytes": 23244,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?w=420&h=525&fm=webp&url=https:%2F%2Fassets.linearity.io%2Fstoryblok%2Ff%2F197805%2F2160x2700%2F70fead6646%2Fhero18.jpg",
+      "type": "image",
+      "status": 200,
+      "bytes": 13594,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtm.js?id=GTM-KF2RH755",
+      "type": "script",
+      "status": 200,
+      "bytes": 133921,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?w=420&h=525&fm=webp&url=https:%2F%2Fassets.linearity.io%2Fstoryblok%2Ff%2F197805%2F2160x2700%2Ff772de3413%2Fhero17.jpg",
+      "type": "image",
+      "status": 200,
+      "bytes": 16850,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?fm=webp&url=https:%2F%2Fassets.linearity.io%2Fstoryblok%2Ff%2F197805%2F1080x1351%2F00aef27965%2Ftestimonial_img4.jpg",
+      "type": "image",
+      "status": 200,
+      "bytes": 127560,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?w=420&h=420&fm=webp&url=https:%2F%2Fassets.linearity.io%2Fstoryblok%2Ff%2F197805%2F1194x1194%2Fee9555fcff%2Fhero20.jpg",
+      "type": "image",
+      "status": 200,
+      "bytes": 15486,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?fm=webp&url=https:%2F%2Fassets.linearity.io%2Fstoryblok%2Ff%2F197805%2F1080x1350%2F3cf27f49b0%2Ftestimonial_img3.jpg",
+      "type": "image",
+      "status": 200,
+      "bytes": 42284,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?w=420&h=521&fm=webp&url=https:%2F%2Fassets.linearity.io%2Fstoryblok%2Ff%2F197805%2F1138x1413%2Fcee797c484%2Fhero21.jpg",
+      "type": "image",
+      "status": 200,
+      "bytes": 26190,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://analytics.ahrefs.com/analytics.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 2692,
+      "ct": "text/javascript"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?fm=webp&url=https:%2F%2Fassets.linearity.io%2Fstoryblok%2Ff%2F197805%2F750x672%2F9843931ef5%2Ftestimonial_img6.png",
+      "type": "image",
+      "status": 200,
+      "bytes": 28494,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/.netlify/images?fm=webp&url=https:%2F%2Fassets.linearity.io%2Fstoryblok%2Ff%2F197805%2F1080x1351%2F7c2fa1c2c9%2Ftestimonial_img8.jpg",
+      "type": "image",
+      "status": 200,
+      "bytes": 54180,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/textures/ldr_rgb1_0.png",
+      "type": "image",
+      "status": 200,
+      "bytes": 134359,
+      "ct": "text/html;charset=utf-8"
+    },
+    {
+      "url": "https://static.hotjar.com/c/hotjar-2178327.js?sv=6",
+      "type": "script",
+      "status": 200,
+      "bytes": 19258,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://js-eu1.hs-scripts.com/139621721.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 663,
+      "ct": "application/javascript;charset=utf-8"
+    },
+    {
+      "url": "https://consent.cookiebot.com/uc.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 37633,
+      "ct": "application/javascript"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/WebGLBackgroundCore-DNwzrLMt.css",
+      "type": "stylesheet",
+      "status": 200,
+      "bytes": 873,
+      "ct": "text/css; charset=UTF-8"
+    },
+    {
+      "url": "https://cdn.chatbot.com/widget/plugin.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 9471,
+      "ct": "text/javascript; charset=utf-8"
+    },
+    {
+      "url": "https://connect.facebook.net/en_US/fbevents.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 113993,
+      "ct": "application/x-javascript; charset=utf-8"
+    },
+    {
+      "url": "https://cdn.chatbot.com/widget/polyfill.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 72,
+      "ct": "application/javascript;charset=utf-8"
+    },
+    {
+      "url": "https://consent.cookiebot.com/0b09125b-0fb4-4b97-9973-7c3fe9d8b034/cc.js?renew=false&referer=www.linearity.io&dnt=false&init=false",
+      "type": "script",
+      "status": 200,
+      "bytes": 361,
+      "ct": "application/x-javascript; charset=utf-8"
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-BMSG56THK5&cx=c&gtm=4e6ae1",
+      "type": "script",
+      "status": 200,
+      "bytes": 198958,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://script.hotjar.com/modules.cbb571aa58c48ef8fa6e.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 57649,
+      "ct": "application/javascript; charset=utf-8"
+    },
+    {
+      "url": "https://consentcdn.cookiebot.com/sdk/bc-v4.min.html",
+      "type": "document",
+      "status": 200,
+      "bytes": 392,
+      "ct": "text/html"
+    },
+    {
+      "url": "https://www.linearity.io/_nuxt/WebGLBackgroundCore.d2ea4a745e1ba64aecc76bbf680458929795d2d8.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 231144,
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://js-eu1.hs-banner.com/v2/139621721/banner.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 68992,
+      "ct": "text/javascript; charset=UTF-8"
+    },
+    {
+      "url": "https://js-eu1.hs-analytics.net/analytics/1792145700000/139621721.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 109439,
+      "ct": "text/javascript"
+    },
+    {
+      "url": "https://consentcdn.cookiebot.com/consentconfig/0b09125b-0fb4-4b97-9973-7c3fe9d8b034/settings.json",
+      "type": "xhr",
+      "status": 200,
+      "bytes": 291,
+      "ct": "application/json"
+    },
+    {
+      "url": "https://consentcdn.cookiebot.com/consentconfig/0b09125b-0fb4-4b97-9973-7c3fe9d8b034/linearity.io/configuration.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 2088,
+      "ct": "application/x-javascript"
+    },
+    {
+      "url": "https://js-eu1.hscollectedforms.net/collectedforms.js",
+      "type": "script",
+      "status": 200,
+      "bytes": 79801,
+      "ct": "application/javascript; charset=utf-8"
+    },
+    {
+      "url": "https://connect.facebook.net/signals/config/1681556139015009?v=2.9.419&r=stable&domain=www.linearity.io&hme=7459fa3e38c2784dbaf309537bed5fa7e8560fab51fb61e53e5ffafeb46a02a9&ex_m=118%2C241%2C171%2C27%2",
+      "type": "script",
+      "status": 200,
+      "bytes": 565840,
+      "ct": "application/x-javascript; charset=utf-8"
+    },
+    {
+      "url": "https://www.google.com.tr/ads/ga-audiences?v=1&t=sr&slf_rd=1&_r=4&tid=G-BMSG56THK5&cid=1104984622.1792146703&gtm=45je6ae1v9132854372za20ozb9265662639zd9265662639xf1&rcb=2&aip=1&dma=0&gcd=13l3l3l3l1l1&",
+      "type": "image",
+      "status": 200,
+      "bytes": 42,
+      "ct": "image/gif"
+    },
+    {
+      "url": "https://cdn.chatbot.com/widget/66ab24ac861e5e0007901153/settings.json",
+      "type": "fetch",
+      "status": 200,
+      "bytes": 2617,
+      "ct": "application/json"
+    },
+    {
+      "url": "https://stats.g.doubleclick.net/g/collect?v=2&tid=G-BMSG56THK5&cid=1104984622.1792146703&gtm=45je6ae1v9132854372za20ozb9265662639zd9265662639xf1&rcb=2&aip=1&dma=0&gcd=13l3l3l3l1l1&npa=0&frm=0&tag_exp=",
+      "type": "ping",
+      "status": 204,
+      "bytes": 0,
+      "ct": "text/plain"
+    },
+    {
+      "url": "https://vc.hotjar.io/sessions/2178327?s=0.25&r=0.19973426900348945",
+      "type": "xhr",
+      "status": 204,
+      "bytes": 0,
+      "ct": ""
+    },
+    {
+      "url": "https://analytics.google.com/g/collect?v=2&tid=G-BMSG56THK5&gtm=45je6ae1v9132854372za20ozb9265662639zd9265662639xf1&_p=1792146693725&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&ecid=932682112&_eu=AAAAAGAC&cid",
+      "type": "fetch",
+      "status": 204,
+      "bytes": 0,
+      "ct": "text/plain"
+    },
+    {
+      "url": "https://track-eu1.hubspot.com/__ptq.gif?k=1&sd=1440x900&cd=24-bit&cs=UTF-8&ln=en-us&v=1.1&a=139621721&rcu=https%3A%2F%2Fwww.linearity.io%2F&pu=https%3A%2F%2Fwww.linearity.io%2F&t=Linearity+%7C+AI+Desi",
+      "type": "image",
+      "status": 200,
+      "bytes": 45,
+      "ct": "image/gif"
+    },
+    {
+      "url": "https://www.facebook.com/tr/?id=1681556139015009&ev=PageView&dl=https%3A%2F%2Fwww.linearity.io%2F&rl=&if=false&ts=1792146703183&iw=false&sw=1440&sh=900&v=2.9.419&r=stable&ec=0&o=4126&aems=0%3B0&fbp=fb",
+      "type": "image",
+      "status": 200,
+      "bytes": 0,
+      "ct": "text/plain"
+    },
+    {
+      "url": "https://forms-eu1.hscollectedforms.net/collected-forms/v1/config/json?portalId=139621721&utk=d66fc0c53e701c6c0ed85984de9e4056",
+      "type": "xhr",
+      "status": 200,
+      "bytes": 136,
+      "ct": "application/json;charset=utf-8"
+    },
+    {
+      "url": "https://v5-b75ccb2b73c54aa4a5098ab7f8533696.ecs.us-east-2.on.aws/events?cee=no",
+      "type": "fetch",
+      "status": 200,
+      "bytes": 0,
+      "ct": "application/json"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/64.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2062,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/27.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2134,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/05.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 2106,
+      "ct": "image/webp"
+    },
+    {
+      "url": "https://www.linearity.io/images/hero-avatars/51.webp",
+      "type": "image",
+      "status": 200,
+      "bytes": 1778,
+      "ct": "image/webp"
+    }
+  ]
+}

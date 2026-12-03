@@ -1,0 +1,44 @@
+{
+  "vendor": "azure",
+  "scenario": "unauthorised",
+  "recordedOn": "2026-10-12",
+  "apiVersion": "2023-11-01",
+  "source": "SYNTHETIC: hand-written by lane L10 (12 Oct 2026) from the vendor's public API reference, never recorded. Stage H (F24) replaces it with a sandbox recording via scripts/record-vendor.ts.",
+  "interactions": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "https://login.microsoftonline.com/11111111-2222-4333-8444-555555555555/oauth2/v2.0/token",
+        "headers": {
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "body": "client_id=%5BSCRUBBED%5D&client_secret=%5BSCRUBBED%5D&scope=https%3A%2F%2Fmanagement.azure.com%2F.default&grant_type=client_credentials"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": "{\"token_type\": \"Bearer\", \"expires_in\": 3599, \"access_token\": \"eyJ.contract.token\"}"
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "https://management.azure.com/subscriptions/aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee/providers/Microsoft.CostManagement/query?api-version=2023-11-01",
+        "headers": {
+          "authorization": "[SCRUBBED]"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "x-ms-request-id": "req-contract"
+        },
+        "body": "{\"error\": {\"code\": \"AuthorizationFailed\", \"message\": \"The client does not have authorization to perform action 'Microsoft.CostManagement/query/action'.\"}}"
+      }
+    }
+  ]
+}

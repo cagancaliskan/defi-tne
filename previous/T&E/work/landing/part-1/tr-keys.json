@@ -1,0 +1,18 @@
+{
+  "header": { "home": "Exchange of AI, ana sayfa", "nav": { "prices": "Fiyatlar" } },
+  "hero": { "screens": {
+    "caption": "Kurduğumuz üründen ekranlar; örnek verilerle gösteriliyor.",
+    "pause": "Ekranları durdur",
+    "play": "Ekranları oynat"
+  } },
+  "screens": {
+    "commitments": { "alt": "Taahhütler sayfası: önümüzdeki on iki ayda neler bitiyor." },
+    "spend": { "alt": "Harcama sayfası: her taahhüde karşı kullanım." },
+    "market": { "alt": "Piyasa sayfası: devirleriniz ve sıradaki adım." },
+    "sell": { "alt": "Satış ekranı: kullanmayacağınızı tek ekranda sunun." },
+    "prices": { "alt": "Fiyat listesi: her seri, değeri ve durumuyla." },
+    "chart": { "alt": "Yöntem notlarıyla bir fiyat grafiği." },
+    "provider": { "alt": "Sağlayıcı portalı: onay bekleyen devirler." },
+    "signup": { "alt": "Kayıt formu: şirket ya da yalnızca siz." }
+  }
+}

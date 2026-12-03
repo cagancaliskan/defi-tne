@@ -1,0 +1,17 @@
+baseline 14 Oct 2026 · route /[locale]/page · entries ['[project]/node_modules/.pnpm/next@16.3.6_@babel+core@7.29.7_@opentelemetry+api@1.9.1_@playwright+test@1.63.0_@types+_aebc7d177f62a746f277b5ef7a8069e2/node_modules/next/dist/client/components/builtin/not-found', '[project]/node_modules/.pnpm/next@16.3.6_@babel+core@7.29.7_@opentelemetry+api@1.9.1_@playwright+test@1.63.0_@types+_aebc7d177f62a746f277b5ef7a8069e2/node_modules/next/dist/client/components/builtin/global-error', '[project]/app/[locale]/layout', '[project]/app/[locale]/error', '[project]/app/[locale]/not-found', '[project]/app/[locale]/page'] · 15 js files · raw 500 KB · gzip 171 KB
+
+   40.2 KB gz    122.2 KB raw  static/chunks/10v_gsrn4cw_-.js
+   16.8 KB gz     60.5 KB raw  static/chunks/0w9hv1_bq-ux9.js
+   16.7 KB gz     46.7 KB raw  static/chunks/44fu-kos9m3sj.js
+   15.4 KB gz     38.7 KB raw  static/chunks/155jz_kq25-a4.js
+   14.3 KB gz     37.1 KB raw  static/chunks/2o6a48mfkec6g.js
+   13.9 KB gz     42.7 KB raw  static/chunks/1_74urkxxxnzd.js
+   11.8 KB gz     39.0 KB raw  static/chunks/3j7r_yq3mggxk.js
+   10.9 KB gz     26.2 KB raw  static/chunks/2zn28qq7b_v8r.js
+   10.0 KB gz     28.0 KB raw  static/chunks/01pb0dca0qr40.js
+    5.4 KB gz     14.6 KB raw  static/chunks/10owh23n_2zd3.js
+    5.0 KB gz     12.5 KB raw  static/chunks/2za_5r49dm244.js
+    4.5 KB gz     12.7 KB raw  static/chunks/0gmkiga7eiwj0.js
+    3.6 KB gz     14.1 KB raw  static/chunks/3ij501_6qx9ot.js
+    1.2 KB gz      2.3 KB raw  static/chunks/3jyutfhxw71zb.js
+    1.2 KB gz      2.4 KB raw  static/chunks/0nlt33l-uc-2r.js

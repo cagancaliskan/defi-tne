@@ -1,0 +1,21 @@
+{
+  "generic": {
+    "title": "Bir sorun oluştu",
+    "body": "Hata kaydedildi. Yeniden deneyin ya da aşağıdaki referansı iletin.",
+    "reference": "Referans",
+    "retry": "Yeniden dene"
+  },
+  "notFound": {
+    "title": "Bulunamadı",
+    "body": "Bu adreste bir sayfa yok.",
+    "home": "Başlangıca dön"
+  },
+  "forbidden": {
+    "title": "İzin yok",
+    "body": "Rolünüz bu işleme izin vermiyor."
+  },
+  "unavailable": {
+    "title": "Üretimde kullanılamaz",
+    "body": "Bu sayfa yalnızca geliştirme derlemesinde bulunur."
+  }
+}

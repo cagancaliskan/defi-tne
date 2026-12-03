@@ -1,0 +1,2 @@
+$ tsx scripts/copy-gate/lint-copy.ts
+  lint:copy: clean — 1493 files, 75 strings, 5 patterns, 31 allowlist rows, TR denylist pending

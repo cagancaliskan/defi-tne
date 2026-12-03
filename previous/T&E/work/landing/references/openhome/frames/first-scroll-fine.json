@@ -1,0 +1,81 @@
+{
+ "description": "Extra frames every 25px across the 0-450px hero pin range (fine detail of the hero-to-pill morph). State per scrollY is in first-scroll-curve.json.",
+ "frames": [
+  {
+   "file": "first-scroll-fine-0000.jpg",
+   "scrollY": 0
+  },
+  {
+   "file": "first-scroll-fine-0025.jpg",
+   "scrollY": 25
+  },
+  {
+   "file": "first-scroll-fine-0050.jpg",
+   "scrollY": 50
+  },
+  {
+   "file": "first-scroll-fine-0075.jpg",
+   "scrollY": 75
+  },
+  {
+   "file": "first-scroll-fine-0100.jpg",
+   "scrollY": 100
+  },
+  {
+   "file": "first-scroll-fine-0125.jpg",
+   "scrollY": 125
+  },
+  {
+   "file": "first-scroll-fine-0150.jpg",
+   "scrollY": 150
+  },
+  {
+   "file": "first-scroll-fine-0175.jpg",
+   "scrollY": 175
+  },
+  {
+   "file": "first-scroll-fine-0200.jpg",
+   "scrollY": 200
+  },
+  {
+   "file": "first-scroll-fine-0225.jpg",
+   "scrollY": 225
+  },
+  {
+   "file": "first-scroll-fine-0250.jpg",
+   "scrollY": 250
+  },
+  {
+   "file": "first-scroll-fine-0275.jpg",
+   "scrollY": 275
+  },
+  {
+   "file": "first-scroll-fine-0300.jpg",
+   "scrollY": 300
+  },
+  {
+   "file": "first-scroll-fine-0325.jpg",
+   "scrollY": 325
+  },
+  {
+   "file": "first-scroll-fine-0350.jpg",
+   "scrollY": 350
+  },
+  {
+   "file": "first-scroll-fine-0375.jpg",
+   "scrollY": 375
+  },
+  {
+   "file": "first-scroll-fine-0400.jpg",
+   "scrollY": 400
+  },
+  {
+   "file": "first-scroll-fine-0425.jpg",
+   "scrollY": 425
+  },
+  {
+   "file": "first-scroll-fine-0450.jpg",
+   "scrollY": 450
+  }
+ ]
+}

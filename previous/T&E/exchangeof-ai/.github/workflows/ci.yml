@@ -1,0 +1,220 @@
+# The cheap lane, on every push and pull request: jobs gates → unit → db (and db-tr-locale) → redaction, plus tr-denylist
+# (red but not blocking). No secrets in CI. Every action is pinned by commit SHA — a tag is mutable (16 §10.5).
+# Resolved on 14 Sep 2026 with `gh api repos/<o>/<r>/git/ref/tags/<tag>`:
+#   actions/checkout        v7.0.1  3d3c42e5aac5ba805825da76410c181273ba90b1
+#   pnpm/action-setup       v6.1.0  ea17c68df8912ef543352723c149a84f56e3d413
+#   actions/setup-node      v7.0.0  820762786026740c76f36085b0efc47a31fe5020
+#
+# 19 Oct 2026 (FREE-STACK P4, F6; delivery.md §1.6 named an e2e job here): e2e and the accessibility run are NOT in this
+# workflow any more. They live in .github/workflows/e2e.yml and start by hand (workflow_dispatch), because GitHub Free gives
+# a private repository 2,000 minutes a month and the old full run took about 145–200 of them per push.
+# .github/workflows/deploy.yml follows THIS workflow (`workflow_run` on `ci`), so a deploy waits for the lanes below and
+# no longer for e2e. Read docs/runbooks/deploy.md before the first meeting: e2e is then run by hand, on purpose.
+name: ci
+
+on:
+  push:
+    # `staging` too (Round 4 · Part 3, lane L8): .github/workflows/deploy.yml deploys a branch only after ci passes on it.
+    branches: [main, staging]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CI: '1'
+  # The typecheck and `next build` pass Node's default ~2 GB heap on this codebase (the first GitHub run, 19 Oct 2026,
+  # died out of memory in `tsc`). GitHub's runner for a private repository has 7 GB; 4 GB leaves room for the rest.
+  NODE_OPTIONS: --max-old-space-size=4096
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm gen-barrels && git diff --exit-code -- lib/db/schema/index.ts lib/nav/index.ts lib/actions/registry.ts
+      - run: pnpm lint:copy
+      - run: pnpm lint:fmt
+      - run: pnpm lint:enums
+      - run: pnpm lint:tokens
+      - run: pnpm lint:schema
+      - run: pnpm typecheck
+      - run: pnpm lint
+
+  # ADR-19: the TR legal denylist is a founder/counsel input. Red-but-not-blocking until
+  # it arrives, so the gap stays visible on every run.
+  tr-denylist:
+    runs-on: ubuntu-latest
+    continue-on-error: true # TODO remove when counsel supplies the list and TR_DENYLIST_STATUS flips
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec tsx scripts/copy-gate/lint-copy.ts --require-tr-denylist
+
+  unit:
+    needs: gates
+    runs-on: ubuntu-latest
+    # The unit, action and perimeter suites read a migrated database seeded with the `gate` scenario (on the Mac `.env`
+    # points them at one; the first GitHub run, 19 Oct 2026, had none and 15 files failed at import). Rehearsed on the Mac
+    # with work/prod/ci-unit-rehearsal.sh: a fresh database, these values only, no .env.
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: exchangeof_ai
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d exchangeof_ai"
+          --health-interval 2s --health-timeout 3s --health-retries 30
+    env:
+      # As on the Mac and the hosted database: the superuser only creates the extensions and the roles; migrating and
+      # seeding run as app_migrator, whose search_path (db/roles.sql) resolves the schemas' types and tables.
+      DATABASE_SUPERUSER_URL: postgres://postgres:postgres@127.0.0.1:5432/exchangeof_ai?sslmode=disable
+      DATABASE_MIGRATOR_URL: postgres://app_migrator:app_migrator@127.0.0.1:5432/exchangeof_ai?sslmode=disable
+      DATABASE_URL: postgres://app_login:app_login@127.0.0.1:5432/exchangeof_ai?sslmode=disable
+      DATABASE_AUTH_URL: postgres://app_auth:app_auth@127.0.0.1:5432/exchangeof_ai?sslmode=disable
+      # CI-only values, never secrets and each distinct (the app refuses equal ones); the app's address stays unset so
+      # the tests read the default http://localhost:3000.
+      BETTER_AUTH_SECRET: ci-only-not-a-secret-0123456789abcdef
+      REPORT_TOKEN_PEPPER: ci-only-pepper-not-a-secret-0123456789abc
+      CRON_SECRET: ci-only-cron-secret-not-a-secret-0123456789
+      UBO_NAME_KEY: ci-only-ubo-name-key-not-a-secret-0123456789
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: sudo locale-gen tr_TR.UTF-8 || true
+      - run: psql "$DATABASE_SUPERUSER_URL" -f db/init/00-extensions.sql -f db/roles.sql
+      - run: pnpm db:migrate
+      - run: pnpm db:seed
+        env:
+          SEED_SCENARIO: gate
+          MOCK_CLOCK: '1'
+          CLOCK_EPOCH: 2026-09-14T09:00:00Z
+      - run: pnpm test
+      - run: pnpm test:golden
+
+  db:
+    needs: unit
+    runs-on: ubuntu-latest
+    # Skipped until P1 lands the first migration; the job is wired so nothing changes then.
+    # No job-level `if: hashFiles(...)` here: GitHub allows hashFiles only inside steps, and the file it checked always exists.
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: exchangeof_ai
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d exchangeof_ai"
+          --health-interval 2s --health-timeout 3s --health-retries 30
+    env:
+      # As on the Mac and the hosted database: the superuser only creates the extensions and the roles; migrating and
+      # seeding run as app_migrator, whose search_path (db/roles.sql) resolves the schemas' types and tables.
+      DATABASE_SUPERUSER_URL: postgres://postgres:postgres@127.0.0.1:5432/exchangeof_ai?sslmode=disable
+      DATABASE_MIGRATOR_URL: postgres://app_migrator:app_migrator@127.0.0.1:5432/exchangeof_ai?sslmode=disable
+      DATABASE_URL: postgres://app_login:app_login@127.0.0.1:5432/exchangeof_ai?sslmode=disable
+      DATABASE_AUTH_URL: postgres://app_auth:app_auth@127.0.0.1:5432/exchangeof_ai?sslmode=disable
+      CLOCK_EPOCH: 2026-09-14T09:00:00Z
+      MOCK_CLOCK: '1'
+      # The seed signs report links and the suite builds sessions: the same distinct CI-only values as the unit job.
+      BETTER_AUTH_SECRET: ci-only-not-a-secret-0123456789abcdef
+      REPORT_TOKEN_PEPPER: ci-only-pepper-not-a-secret-0123456789abc
+      CRON_SECRET: ci-only-cron-secret-not-a-secret-0123456789
+      UBO_NAME_KEY: ci-only-ubo-name-key-not-a-secret-0123456789
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: psql "$DATABASE_SUPERUSER_URL" -f db/init/00-extensions.sql -f db/roles.sql
+      - run: pnpm db:migrate
+      - run: pnpm db:seed
+      - run: pnpm test:db
+
+  # Debt register #15: NUMERIC text I/O under lc_numeric = tr_TR.UTF-8. The development image
+  # (alpine) has no glibc locales, so this job builds the Debian image in db/init/tr-locale and
+  # runs tests/db/numeric-locale.test.ts against it, for real: in CI the file must not skip, so
+  # the step fails if vitest reports a skipped test.
+  db-tr-locale:
+    needs: unit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: build and start the tr_TR.UTF-8 Postgres
+        run: |
+          docker build -t exchangeof-ai-db-tr-locale:17 db/init/tr-locale
+          docker run -d --name exchangeof-ai-db-tr -p 127.0.0.1:5434:5432 \
+            -e POSTGRES_DB=exchangeof_ai -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres \
+            -e POSTGRES_INITDB_ARGS='--locale=tr_TR.UTF-8 --encoding=UTF8' \
+            exchangeof-ai-db-tr-locale:17
+          for i in $(seq 1 60); do
+            docker exec exchangeof-ai-db-tr pg_isready -U postgres -d exchangeof_ai && exit 0
+            sleep 2
+          done
+          docker logs exchangeof-ai-db-tr
+          exit 1
+      - name: numeric-locale.test.ts (must run, not skip)
+        run: |
+          set -o pipefail
+          pnpm exec vitest run --config vitest.locale.config.ts 2>&1 | tee numeric-locale.log
+          if grep -q "SKIPPED" numeric-locale.log; then echo "numeric-locale.test.ts skipped in CI"; exit 1; fi
+
+  # 16 §10.4: build and run the app against a fixture credential; nothing that looks like
+  # the key may appear in the build output or the logs.
+  redaction:
+    needs: gates
+    runs-on: ubuntu-latest
+    env:
+      FIXTURE_KEY: sk-ant-FIXTURE-REDACTION-TEST-0123456789abcdef
+      MOCK_CLOCK: '1'
+      CLOCK_EPOCH: 2026-09-14T09:00:00Z
+      LOG_REDACT: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: ANTHROPIC_API_KEY="$FIXTURE_KEY" pnpm build 2>&1 | tee build.log
+      - run: pnpm exec tsx tests/unit/lib/log.redaction.check.ts "$FIXTURE_KEY" | tee redaction.log
+      - name: grep for the fixture key
+        run: |
+          if grep -rq "FIXTURE-REDACTION-TEST" .next build.log redaction.log; then
+            echo "fixture credential leaked into the build or the logs"; exit 1
+          fi
+          echo "redaction: clean"

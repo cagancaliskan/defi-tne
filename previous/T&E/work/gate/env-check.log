@@ -1,0 +1,26 @@
+$ tsx scripts/env-check.ts
+  env:check · tier dev (APP_ENV is not set, so this is the dev tier)
+  adapters: 0 real, the rest mock or unset
+  ok       tier        0 set, 1 optional unset
+             optional, not set: APP_ENV
+  ok       adapters    14 set
+  ok       database    3 set, 8 optional unset
+             optional, not set: DB_POOL_MAX, DATABASE_ADMIN_URL, DB_PASSWORD_APP_LOGIN, DB_PASSWORD_APP_AUTH, DB_PASSWORD_APP_MIGRATOR, PGHOST, PGHOST_UNPOOLED, PGDATABASE
+  ok       app-secrets 5 set, 2 optional unset
+             optional, not set: UBO_NAME_KEY_PREVIOUS, OUTBOX_SEAL_KEY
+  skip     aws         ADAPTER_BLOBS / ADAPTER_SECRETS not real
+  skip     stripe      ADAPTER_PAYMENTS / ADAPTER_INVOICING not real
+  skip     iyzico      ADAPTER_PAYMENTS not real
+  skip     sumsub      ADAPTER_KYB / ADAPTER_LIVENESS / ADAPTER_SANCTIONS not real
+  skip     postmark    ADAPTER_MAILER not real
+  ok       pager       0 set, 1 optional unset
+             optional, not set: OPS_ALERT_TO
+  skip     parasut     ADAPTER_INVOICING not real
+  skip     fx          ADAPTER_FX not real
+  skip     connectors  ADAPTER_PROVIDERS not real
+  ok       sentry      0 set, 1 optional unset
+             optional, not set: SENTRY_DSN
+  ok       fallback    0 set, 2 optional unset
+             optional, not set: CSL_API_KEY, ESIGN_QUALIFIED_KINDS
+  ci       ci          4 name(s), checked by the pipeline, not here
+  env:check: nothing required is missing for the dev tier

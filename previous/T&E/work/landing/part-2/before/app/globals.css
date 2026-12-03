@@ -1,0 +1,925 @@
+@import "tailwindcss";
+/* tw-animate-css: the enter/exit keyframes shadcn's overlays are written against. */
+@import "tw-animate-css";
+
+/* ===========================================================================
+   THE THEME IS SHADCN'S, NEUTRAL, LIGHT AND DARK — 19 Sep 2026, founder decision.
+
+   app/tokens.css is deleted. What was in it was a hand-tuned palette: a structural blue,
+   a cool-tinted dark ground, a green, a red, a ghost, a three-tier grey, an elevation
+   scale and a set of colour-mix edges. It was measured and it was consistent and it was
+   OURS — and that was the problem. The look now comes from the components installed from
+   21st.dev, and a component only inherits a look it recognises. Pointing shadcn's
+   vocabulary at our palette (which is what the old `@theme inline` block did, and what
+   scripts/debrand-ui.ts did after every install) meant every component arrived and was
+   quietly repainted into a house style nobody chose twice.
+
+   So this is the stock `neutral` base colour, exactly as `shadcn init` writes it for
+   Tailwind v4: the same oklch values shadcn's own registry serves
+   (https://ui.shadcn.com/r/colors/neutral.json, read, not remembered). No brand hue, no
+   blue surface, no alias for an old token name. A component installed from the catalog now
+   looks the way its author made it look.
+
+   TWO EXCEPTIONS, and both are truth claims rather than style.
+
+     · `--signal`, the amber that means `sourceKind === 'transacted'` and nothing else
+       (CLAUDE.md rule 7, ADR-07).
+     · `--up` / `--down` / `--flat`, which mean DIRECTION and nothing else — the sign of a
+       delta, after rounding at the precision it is printed at (lib/fmt/direction.ts).
+       Founder decision 4, 22 Sep 2026, ADR-0008. Until then this comment said delta green
+       and red "come from components/ui/badge-delta.tsx as shipped"; they did not — that file
+       painted `increase` in plain foreground — so there was no green anywhere in the
+       product. Flat is grey, never yellow: yellow on a number is the provenance claim above.
+       `--flat` is `--muted-foreground` written out, byte for byte, on purpose. `--down` is
+       NOT `--destructive`: a direction is not a state. No `-foreground` pairs, because a
+       direction is an ink and never a filled surface.
+
+   Every value in both exceptions is measured by tests/unit/lib/contrast.test.ts, in all
+   three palettes, rather than asserted here.
+
+   Dark is the ground and the choice is stamped on <html> as `data-theme` from the
+   `te-theme` cookie, server-side, so there is no flash (lib/theme.ts). `system` stamps
+   nothing and follows the operating system.
+=========================================================================== */
+
+/* shadcn's `dark:` variant, against this app's stamp instead of shadcn's `.dark` class.
+   Two arms, because `system` is a real state here: an explicit dark stamp, and no stamp at
+   all under an operating system that asked for dark. */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) { @slot; }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]):not([data-theme="dark"]), :root:not([data-theme="light"]):not([data-theme="dark"]) *) { @slot; }
+  }
+}
+
+/* shadcn's `data-checked:` / `data-unchecked:` variants, for Radix instead of Base UI.
+   The catalog's radio, checkbox and switch (components/ui/{radio-group,checkbox,switch}.tsx)
+   style their selected state with `data-checked:`, which Tailwind compiles to `[data-checked]`;
+   Radix stamps `data-state="checked"` and never `data-checked`, so the selected fill never
+   painted and a chosen option looked exactly like an unchosen one. These two redefine the
+   variants to match either spelling (also under `not-` and `group-*:`), so the catalog files
+   stay verbatim (rule 16). `:is` keeps the specificity of the single attribute selector. */
+@custom-variant data-checked {
+  &:is([data-state="checked"], [data-checked]) { @slot; }
+}
+@custom-variant data-unchecked {
+  &:is([data-state="unchecked"], [data-unchecked]) { @slot; }
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+
+  /* THE ONE EXCEPTION. Amber = transacted, and nothing else, ever (ADR-07). Two values
+     because one cannot clear 4.5:1 on both a white and a near-black ground; both are
+     measured by tests/unit/lib/contrast.test.ts rather than asserted here. */
+  --signal: oklch(0.52 0.12 75);
+
+  /* DIRECTION (ADR-0008). 5.54 / 5.85 / 4.73 on the page, measured by contrast.test.ts;
+     `--flat` on `--muted` is the stock 4.34 miss, which is why badge-delta draws neutral
+     on no surface at all. */
+  --up: oklch(0.50 0.15 150);
+  --down: oklch(0.53 0.20 27);
+  --flat: oklch(0.556 0 0);
+
+  /* SURFACES, ACCENT AND IDENTITY (v4.2, ADR-0010, proposed). The default set is direction
+     "a", Entity first: the chrome stays the stock neutral, re-stepped into four surfaces and
+     ringed where two panels meet; the accent is the stock --primary pair written out; the
+     only new chroma is the six provider identity hues, all in the cool half of the wheel,
+     because the warm half already means down (27°), transacted (75°) and up (150°).
+     The identity hues colour CONTENT only — a dot beside a name, a chart's marks — never a
+     container's edge (founder, 23 Sep 2026: "these colorful things around those things are
+     AI-slope, dont use them anymore never"). Directions B and C were removed the same day:
+     both put a chromatic accent on edges (current chip, tab underline, row rail). Each value
+     here is measured by tests/unit/lib/contrast.test.ts, light, dark and print. */
+  --surface-plane: oklch(0.984 0 0);
+  --surface-panel: oklch(1 0 0);
+  --surface-band: oklch(0.99 0 0);
+  --surface-raised: oklch(0.984 0 0);
+  --panel-ring: oklch(0.87 0 0);
+  /* THE LOCATION FILL (Round 4 · D2, 11 Oct 2026). `--accent-ui` marks WHERE YOU ARE — the
+     current rail item, page tab, settings section, step, bottom-bar capsule — as a light grey
+     fill with the page's own ink on it, not a dark slab: the dark slab was the loudest thing on
+     every page and said "selected value" when it meant "you are here". A chosen VALUE (a
+     toggle, radio, checkbox, switch, a pressed filter chip) keeps the solid `bg-primary`.
+     WCAG 1.4.11 is carried by `aria-current`, the weight (500) and the ink, not by the fill's
+     edge contrast; ink on fill and the step from the hover fill are measured in
+     tests/unit/lib/contrast.test.ts ("the location fill"). */
+  --accent-ui: oklch(0.925 0 0);
+  --accent-ui-foreground: oklch(0.145 0 0);
+  --accent-ui-soft: oklch(0.984 0 0);
+  /* State groups (founder, 23 Sep 2026, option a; ADR-0010 §7): the FILL and INK of a <StateChip>
+     and nothing else — never an edge (ADR-0010 §0). One hue per group: the open states 330°
+     (in progress a pale pill, needs you the same colour solid), done 210°, refused 33°. Values
+     computed and validated in contrast.test.ts (separation from the truth colours, the
+     identities, the grey chip and the accent; AA text on fill). */
+  --state-progress: oklch(0.93 0.055 330);
+  --state-progress-foreground: oklch(0.29 0.13 330);
+  --state-action: oklch(0.29 0.13 330);
+  --state-action-foreground: oklch(0.985 0 0);
+  --state-done: oklch(0.925 0.05 210);
+  --state-done-foreground: oklch(0.38 0.063 210);
+  --state-refused: oklch(0.89 0.055 33);
+  --state-refused-foreground: oklch(0.375 0.137 33);
+  /* The fixed order is the enum's (domain/enums.ts INSTRUMENT_KIND): neighbours in it are
+     validated apart, so anything that shows several identities shows them in this order. */
+  --identity-azure_ptu: oklch(0.62 0.15 290);
+  --identity-openai_gc: oklch(0.635 0.105 197);
+  --identity-vertex_gsu: oklch(0.45 0.15 322);
+  --identity-bedrock_pt: oklch(0.53 0.155 260);
+  --identity-anthropic_pt: oklch(0.65 0.105 355);
+  --identity-neocloud_top: oklch(0.625 0.14 241);
+
+  /* Layout, not palette: the document width, the gutter and the reading measure. These
+     are not colours and have nowhere else to live. */
+  --measure: 1240px;
+  --measure-wide: 1720px;
+  --gutter: clamp(16px, 2.5vw, 32px);
+  --text-measure: 68ch;
+
+  /* THE LANDING STAGE (the landing rebuild, part 1c, 16 Oct 2026: the founder's "openhome-literal"
+     first screen). The hero is a dark island in BOTH themes — openhome's stage, measured at #0e0e15
+     — so its five values are written once, here, and no theme block redefines them. Only the
+     landing reads them: the hero's stage (components/landing/hero-scene.tsx), its header
+     (components/landing/landing-header.tsx) and its figure (components/landing/index-chart.tsx);
+     house TSX names them through `var()` and never types a colour.
+       0 · the ground: the house dark ground (`--background` in dark), neutral;
+       1 · the ink: the house dark foreground, near-white;
+       2 · the brand's light tint: the reversed lockup's mark (public/brand/lockup-open-reversed.svg,
+           #6FB3D6 measured as oklch) — the bars and line of the index chart, a data mark and never an
+           edge (tests/perimeter/no-coloured-edges.test.ts names it in HUED);
+       3 · a faint neutral: it lit the LED matrix's off pixels until the canvas chart replaced the
+           matrix (16 Oct 2026); since part 1g (17 Oct 2026) the hero chart's doji candles;
+       4 · the muted ink: the house dark muted foreground (7.6:1 on the ground; the ink is 19.0:1);
+           since part 1g also the hero chart's falling candles — the founder bans red on that chart
+           ("the red candles can be understood as negative effect by our users"), so a fall there is
+           this neutral, never `--down` (components/landing/index-chart.tsx CHART_INKS). */
+  --landing-stage-0: oklch(0.145 0 0);
+  --landing-stage-1: oklch(0.985 0 0);
+  --landing-stage-2: oklch(0.735 0.086 232);
+  --landing-stage-3: oklch(0.62 0 0);
+  --landing-stage-4: oklch(0.708 0 0);
+}
+
+[data-theme="dark"] {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+
+  --signal: oklch(0.79 0.13 78);
+
+  --up: oklch(0.792 0.209 152);
+  --down: oklch(0.73 0.18 25);
+  --flat: oklch(0.708 0 0);
+
+  --surface-plane: oklch(0.145 0 0);
+  --surface-panel: oklch(0.205 0 0);
+  --surface-band: oklch(0.228 0 0);
+  --surface-raised: oklch(0.26 0 0);
+  --panel-ring: oklch(0.32 0 0);
+  /* The location fill, dark (Round 4 · D2): one step above the hover fill (--muted 0.269), with
+     the page's light ink on it. Replaces AM-W1-4's mid grey 0.55, which read as a value. */
+  --accent-ui: oklch(0.34 0 0);
+  --accent-ui-foreground: oklch(0.985 0 0);
+  --accent-ui-soft: oklch(0.3 0 0);
+  /* State groups, dark: the deep FILL carries the hue, the ink is its light step. */
+  --state-progress: oklch(0.23 0.07 330);
+  --state-progress-foreground: oklch(0.8 0.13 330);
+  --state-action: oklch(0.8 0.13 330);
+  --state-action-foreground: oklch(0.25 0.02 330);
+  --state-done: oklch(0.36 0.06 210);
+  --state-done-foreground: oklch(0.82 0.065 210);
+  --state-refused: oklch(0.38 0.135 33);
+  --state-refused-foreground: oklch(0.81 0.027 33);
+  --identity-azure_ptu: oklch(0.53 0.15 290);
+  --identity-openai_gc: oklch(0.655 0.108 197);
+  --identity-vertex_gsu: oklch(0.57 0.15 322);
+  --identity-bedrock_pt: oklch(0.66 0.15 260);
+  --identity-anthropic_pt: oklch(0.53 0.105 355);
+  --identity-neocloud_top: oklch(0.57 0.125 241);
+}
+
+/* `system`: no stamp, follow the operating system. Same values as above — duplicated
+   rather than aliased, because an alias for a theme name is the thing this file exists to
+   stop. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.922 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.556 0 0);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.488 0.243 264.376);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.556 0 0);
+    --signal: oklch(0.79 0.13 78);
+    --up: oklch(0.792 0.209 152);
+    --down: oklch(0.73 0.18 25);
+    --flat: oklch(0.708 0 0);
+    --surface-plane: oklch(0.145 0 0);
+    --surface-panel: oklch(0.205 0 0);
+    --surface-band: oklch(0.228 0 0);
+    --surface-raised: oklch(0.26 0 0);
+    --panel-ring: oklch(0.32 0 0);
+    --accent-ui: oklch(0.34 0 0);
+    --accent-ui-foreground: oklch(0.985 0 0);
+    --accent-ui-soft: oklch(0.3 0 0);
+    /* State groups, dark: the deep FILL carries the hue, the ink is its light step. */
+    --state-progress: oklch(0.23 0.07 330);
+    --state-progress-foreground: oklch(0.8 0.13 330);
+    --state-action: oklch(0.8 0.13 330);
+    --state-action-foreground: oklch(0.25 0.02 330);
+    --state-done: oklch(0.36 0.06 210);
+    --state-done-foreground: oklch(0.82 0.065 210);
+    --state-refused: oklch(0.38 0.135 33);
+    --state-refused-foreground: oklch(0.81 0.027 33);
+    --identity-azure_ptu: oklch(0.53 0.15 290);
+    --identity-openai_gc: oklch(0.655 0.108 197);
+    --identity-vertex_gsu: oklch(0.57 0.15 322);
+    --identity-bedrock_pt: oklch(0.66 0.15 260);
+    --identity-anthropic_pt: oklch(0.53 0.105 355);
+    --identity-neocloud_top: oklch(0.57 0.125 241);
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-mono: var(--font-data), ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* `text-signal`, `border-signal`, `bg-signal`. Provenance: transacted, nothing else. */
+  --color-signal: var(--signal);
+
+  /* `text-up`, `text-down`, `text-flat`. Direction, nothing else (ADR-0008) — never a state
+     (`Badge` variants), never an action (`Button`), never provenance (amber). */
+  --color-up: var(--up);
+  --color-down: var(--down);
+  --color-flat: var(--flat);
+
+  /* Surfaces and the one accent (ADR-0010): `bg-surface-plane` · `bg-surface-panel` ·
+     `bg-surface-band` · `bg-surface-raised` · `ring-panel-ring` / `border-panel-ring` ·
+     `border-accent-ui`, `bg-accent-ui`, `text-accent-ui-foreground`, `bg-accent-ui-soft`.
+     Since Round 4 (D2) the accent means LOCATION — the current nav item, tab, section or step —
+     and nothing else; a chosen value is `bg-primary`. */
+  --color-surface-plane: var(--surface-plane);
+  --color-surface-panel: var(--surface-panel);
+  --color-surface-band: var(--surface-band);
+  --color-surface-raised: var(--surface-raised);
+  --color-panel-ring: var(--panel-ring);
+  --color-accent-ui: var(--accent-ui);
+  --color-accent-ui-foreground: var(--accent-ui-foreground);
+  --color-accent-ui-soft: var(--accent-ui-soft);
+
+  /* Provider identity (ADR-0010). The underscore in the enum code makes these awkward as
+     utilities, and an identity is never painted without its name beside it, so the one way
+     to draw one is components/app/identity.tsx (`IdentityMark`, `identityVar`). */
+  --color-identity-azure_ptu: var(--identity-azure_ptu);
+  --color-identity-openai_gc: var(--identity-openai_gc);
+  --color-identity-vertex_gsu: var(--identity-vertex_gsu);
+  --color-identity-bedrock_pt: var(--identity-bedrock_pt);
+  --color-identity-anthropic_pt: var(--identity-anthropic_pt);
+  --color-identity-neocloud_top: var(--identity-neocloud_top);
+
+  /* `motion-safe:animate-marquee-x|y` — kevingirelli/marquee #35200 (components/ui/marquee.tsx),
+     its registry item's `cssVars.theme` and `css` written as shipped (Round 3 · Stage 10, the
+     landing's published band). The track sets `--marquee-copies` and its own duration inline;
+     `motion-safe:` means no animation at all under reduced motion (docs/ui-rules.md §5). */
+  --animate-marquee-x: marquee-x 20s linear infinite;
+  --animate-marquee-y: marquee-y 20s linear infinite;
+  @keyframes marquee-x {
+    to { transform: translate3d(calc(-100% / var(--marquee-copies)), 0, 0); }
+  }
+  @keyframes marquee-y {
+    to { transform: translate3d(0, calc(-100% / var(--marquee-copies)), 0); }
+  }
+}
+
+/* ---- TYPE ROLES (Round 4 · polish system §1.1, 11 Oct 2026) ------------------------------
+   Seven roles, each a size with its own leading, so `text-<role>` sets both and a page never
+   pairs a size with a hand-picked line height again. Apple's ladder, cut to what this product
+   prints:
+
+     caption   12/16  hints, stamps, chip text, footers
+     footnote  13/18  labels (500), secondary lines, meta
+     body      14/20  body copy, cells, nav, row titles (500)
+     callout   15/22  h2 (500), landing paragraphs
+     headline  17/24  landing card titles
+     title     20/26  h1 (600)
+     display   24/30  .kpi, a sheet's hero number, landing h2
+
+   `text-body` and the rest are utilities (Tailwind reads `--text-*` and
+   `--text-*--line-height` from @theme). A `leading-*` equal to the role's own is deleted where
+   a role is applied; an override (`text-callout/6`) is allowed only in components/landing/**
+   and /method. The base layer below reads the same variables for bare elements, which is why
+   the block is `static`: every variable is emitted whether or not a utility uses it. Applied
+   across screen code by Round 4's lane Y (scripts/codemods/type-roles.ts, run once and kept);
+   tests/perimeter/house-style.test.ts rule 9 holds it. The class merger learns the same seven
+   names from lib/cn.ts — add a role here and there, or a catalog `text-sm` survives beside it
+   (tests/unit/lib/cn.test.ts reads this block). */
+@theme static {
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-footnote: 13px;
+  --text-footnote--line-height: 18px;
+  --text-body: 14px;
+  --text-body--line-height: 20px;
+  --text-callout: 15px;
+  --text-callout--line-height: 22px;
+  --text-headline: 17px;
+  --text-headline--line-height: 24px;
+  --text-title: 20px;
+  --text-title--line-height: 26px;
+  --text-display: 24px;
+  --text-display--line-height: 30px;
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+:root:not([data-theme="light"]):not([data-theme="dark"]) { color-scheme: light dark; }
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  body { @apply bg-background text-foreground; }
+
+  /* ---- type, 19 Sep 2026 ------------------------------------------------
+     The founder's scale. 14px base; page title 20; section title 15; labels 13 muted,
+     sentence case; chart axis 12. Nothing above 30px in the app. No uppercase tracking
+     except <kbd>. Where a 21st.dev component dictates its own type, its own type wins —
+     these are for the pages around it. */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: var(--font-body), system-ui, sans-serif;
+    /* The body role, 14/20 (Round 4 §1.1). Was 14/1.55 (21.7px): a fraction of a pixel per
+       line that no row height in the product was built on. */
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+    /* Proportional figures in a price column is the fastest way to look amateur to a
+       market participant. Global, not per-component. */
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The roles (Round 4 §1.1): h1 title 20/26, h2 callout 15/22, h3 body 14/20, h4 footnote 13/18. */
+  h1 { font-size: var(--text-title); font-weight: 600; line-height: var(--text-title--line-height); letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+  h2 { font-size: var(--text-callout); font-weight: 500; line-height: var(--text-callout--line-height); margin: 0; }
+  h3 { font-size: var(--text-body); font-weight: 600; line-height: var(--text-body--line-height); margin: 0; }
+  h4 { font-size: var(--text-footnote); font-weight: 600; line-height: var(--text-footnote--line-height); margin: 0; @apply text-muted-foreground; }
+
+  /* THE FOLD MARKER (Round 4 §1.6). The browser's disclosure triangle is a glyph whose size,
+     colour and position no stylesheet controls, and it differs per engine. It goes; a
+     <details> draws <FoldChevron> (components/app/fold.tsx) before its summary text instead —
+     a muted chevron that turns a quarter when the fold opens. */
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+
+  p { margin: 0 0 12px; max-width: var(--text-measure); }
+
+  /* Links carry no underline (founder, 24 Sep 2026: "You are banned to use them in any place of design"). A link in running text is <InlineLink> (components/app/inline-link.tsx): weight 500 and a trailing arrow, both visible at rest, so colour is never the only cue (WCAG 1.4.1). tests/perimeter/no-underlines.test.ts. */
+
+  /* The house focus ring, in `--foreground` (24 Sep 2026). It was `--ring`, which is 2.59:1
+     on white — below the 3:1 WCAG 1.4.11 asks of a focus indicator. Foreground is 19.79:1 in
+     light and 17.16:1 in dark, and neutral; with underlines gone it is the only keyboard cue
+     a link has, so it has to be one you can see. `summary` is in the list because the `*`
+     rule above recolours the browser's own ring on a disclosure to `ring/50`, about 1.6:1.
+     A catalog control that says `outline-none` beats this layer: see THE CATALOG'S FOCUS
+     at the end of this file. */
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
+  textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+    @apply outline-2 outline-foreground;
+    outline-offset: 2px;
+    border-radius: var(--radius-md);
+  }
+
+  hr { border: 0; @apply border-t border-border; margin: 0; }
+  table { border-collapse: collapse; }
+  /* Numbers are Geist Sans in tabular figures (AM-W1-1, 24 Sep 2026): the digits align without
+     mono, and mono money was the loudest "AI terminal" signal on the page. */
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  kbd { @apply font-mono; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+}
+
+@layer components {
+  /* ---- .catalog — where our type rules stop, 20 Sep 2026 -----------------------------
+     Rule 6 says the look comes from the components installed from 21st.dev, and rule 16
+     says they are installed unmodified. The `@layer base` block above quietly contradicts
+     both: it styles bare elements, so it reaches inside every installed component and
+     restyles the parts the author left unclassed. Five rules do it.
+
+       h1..h4 { font-size; weight; margin } a bare heading is resized, and h4 recoloured
+       p { max-width: 68ch; margin }        a paragraph inside a card is clamped
+       body { font-size: 14px }             anything unsized inherits 14 instead of 16
+       body { font-variant-numeric }        every figure is tabular whether or not asked
+       :focus-visible { border-radius }     a square control rounds while focused
+
+     (On the 14px: `rem` is relative to <html>, which sets no size, so Tailwind's `text-*`
+     were never affected — 1rem is 16px here as everywhere. What inherits is what moves.)
+
+     A component cannot keep a look it is not allowed to keep. So `.catalog` hands the
+     subtree back to the author: `revert` drops our declaration and lets the browser's own
+     value stand, which is what the component was written against.
+
+     IT GOES ON THE WRAPPER, NEVER ON THE COMPONENT. `components/app/*` and
+     `components/charts/*` apply it; nothing in `components/ui/**` is edited to carry it,
+     because adding an attribute to a catalog file is the edit rule 16 forbids.
+
+     `.label`, `.mut`, `.kpi` and the figure classes still win inside it — they are class
+     selectors in a later layer, and every number still arrives through <Figure>, which sets
+     its own `tabular-nums`.
+
+     The sixth rule, the `.catalog` link revert, is gone with the base link rule it answered
+     (24 Sep 2026): its `revert` restored the BROWSER's underline, not the author's, and
+     underlines are banned everywhere. */
+  .catalog { font-size: 16px; font-variant-numeric: normal; }
+  .catalog :is(h1, h2, h3, h4) {
+    font-size: revert; font-weight: revert; line-height: revert;
+    letter-spacing: revert; margin: revert; color: revert;
+  }
+  .catalog p { max-width: none; margin: revert; }
+  .catalog :focus-visible { border-radius: revert; }
+
+  /* The measured column. <Shell> applies it. */
+  .wrap { max-width: var(--measure); margin: 0 auto; padding: 0 var(--gutter); width: 100%; }
+  .wrap-wide { max-width: var(--measure-wide); margin: 0 auto; padding: 0 var(--gutter); width: 100%; }
+
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px;
+    padding: 0; margin: -1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+
+  /* A label names a field; it does not rank it. 13px, muted, SENTENCE CASE — the
+     uppercase-tracked register is retired everywhere but <kbd>. */
+  .label { font-size: var(--text-footnote); font-weight: 500; line-height: var(--text-footnote--line-height); margin: 0; @apply text-muted-foreground; }
+  .mut { @apply text-muted-foreground; }
+  .mono { @apply font-mono; }
+
+  /* The KPI number. The founder's scale (B6) says 28px; `efferd/efferd-dashboard-2` — the
+     component the same instruction says the look comes from — sets `text-2xl font-semibold
+     tabular-nums`, which is 24. Measured against /dev/reference and matched to the
+     component, because B6 begins "where a component does not dictate it" and this one does.
+     It is still the only size above 20px in the app. */
+  /* The display role, 24/30 (Round 4 §1.1). */
+  .kpi { font-size: var(--text-display); font-weight: 600; line-height: var(--text-display--line-height); font-variant-numeric: tabular-nums; margin: 0; }
+
+  /* ---- the provenance popover -------------------------------------------
+     19 Sep 2026. Provenance stopped being inline ink and became a popover. CSS ONLY:
+     <Figure> is a server component rendered by tests/golden through renderToStaticMarkup,
+     outside any provider, so a client island would make the golden bytes depend on a
+     hydration id — and this package's standard is that a disclosure opens with JavaScript
+     off.
+
+     Opens on hover (pointer, after 300ms), on focus-within (keyboard: the trigger and the
+     method link inside are both focusable) and on tap (a tap focuses the <button>;
+     components/figure/provenance-dismiss.tsx makes Safari do so too). */
+  /* The panel is positioned against the FIGURE ROW, not against the trigger: anchored to
+     the trigger it started at the right-hand end of a wide value and ran off the right
+     edge. `.prov` itself stays unpositioned so it resolves to `.prov-anchor`. */
+  .prov-anchor { position: relative; }
+  .prov { display: inline-flex; align-items: baseline; }
+
+  /* THE TRIGGER IS THE NUMBER (24 Sep 2026, ADR-0005 amendment). Its reset is inline in
+     provenance.tsx, so with no stylesheet it is a plain number; this adds the radius and a
+     neutral fill on hover and focus ("selection is a fill"). */
+  .prov-trigger { border-radius: var(--radius-sm); transition: background-color 120ms ease; }
+  .prov:hover > .prov-trigger, .prov:focus-within > .prov-trigger { background-color: var(--accent) !important; }
+  /* ON THE FILL, MUTED INK TURNS FOREGROUND. A dash, n/a or a suppressed value is
+     `--muted-foreground`, and on the `--accent` fill that is 4.34:1 in light, under the 4.5
+     text floor; foreground is 18.15:1 (light) and 14.48:1 (dark). The trigger itself too, for
+     a number or a column header that inherits a muted colour. Amber keeps its hue: it is
+     5.15:1 on the fill in light and 7.71:1 in dark, and it is a truth claim (ADR-07).
+     `!important` beats the trigger's inline `color: inherit` and the muted utilities inside
+     it; it is the same bargain as the fill above. */
+  .prov:is(:hover, :focus-within) > .prov-trigger,
+  .prov:is(:hover, :focus-within) > .prov-trigger :is([data-tone="none"], .text-muted-foreground) {
+    color: var(--foreground) !important;
+  }
+  /* THE NUMBER STAYS TEXT. It is a <button> now, and Chromium starts no selection inside a
+     button: measured 24 Sep 2026, a double-click, a triple-click and a drag that begins on
+     the number all selected nothing, so a trader could not copy a price. `user-select: text`
+     gives that back (a drag that begins beside the number always worked). The second rule
+     keeps the hidden half of the name out of it: without it a Chromium double-click copied
+     "1,250,000.50Provenance" and a Firefox triple-click "$1,250,000.50 Provenance". A single
+     click still focuses the button and opens the panel. */
+  .prov-trigger { -webkit-user-select: text; user-select: text; }
+  .prov-trigger [data-provenance-label] { -webkit-user-select: none; user-select: none; }
+
+  /* THE CLOSED PANEL IS NOT DECLARED HERE, AND THAT IS DELIBERATE (19 Sep 2026).
+
+     Its geometry is an inline style in components/figure/provenance.tsx. It moved there
+     after the row came back inline under every figure on the dev server: the markup was
+     right and the stylesheet in the page was older than `.prov-panel`, so the panel had no
+     rules at all and simply printed itself. A rule in CLAUDE.md must not be revocable by a
+     stylesheet failing to arrive, and the safe failure is a fact the reader has to ask for.
+
+     So the closed state is in the markup and the rules below OPEN it. `!important` here
+     beats that inline style and nothing else — it is not a specificity war between these
+     rules, and no new rule should reach for it for any other reason. */
+  .prov:hover > .prov-panel,
+  .prov:focus-within > .prov-panel {
+    width: max-content !important; max-width: min(380px, 90vw); height: auto !important;
+    margin-top: 6px !important; padding: 8px 10px !important; overflow: visible !important;
+    clip-path: inset(-24px) !important; white-space: normal !important;
+    border-width: 1px !important; border-style: solid !important;
+    border-radius: var(--radius-md);
+    line-height: 1.6; font-size: 12px;
+    @apply border-border bg-popover text-popover-foreground shadow-lg font-sans;
+  }
+  /* The open clip is `inset(-24px)` and never `none`: it must stay an `inset()` so it
+     interpolates with the closed `inset(50%)` (the hover delay below is a transition on it),
+     and the negative inset keeps `shadow-lg` and the bridge unclipped.
+
+     A hover waits 300ms, so a pointer crossing a row of numbers does not flash panels.
+     Focus and tap never wait. Closing is immediate (the closed state has no transition). */
+  .prov:hover > .prov-panel { transition: clip-path 0s linear 300ms; }
+  .prov:focus-within > .prov-panel { transition-delay: 0s; }
+  /* The 6px gap between the number and its panel, bridged so the pointer can reach the
+     panel (WCAG 2.2 SC 1.4.13 "hoverable"). */
+  .prov-panel::before { content: ''; position: absolute; inset-inline: 0; bottom: 100%; height: 8px; }
+  /* ESCAPE (WCAG 2.2 SC 1.4.13 "dismissible"). The pointer is still over the number after
+     Escape, so `:hover` is still true and only the stylesheet can suppress it. The flag is
+     set on <html> by components/figure/provenance-dismiss.tsx and cleared on the next
+     pointer move or keystroke. Specificity (0,4,0) against (0,3,0) and `!important` on
+     both, so this wins; and it repeats the closed geometry rather than saying
+     `display:none`, because the panel must stay in the accessibility tree dismissed for
+     the same reason it stays in it closed. */
+  [data-prov-dismissed] .prov:hover > .prov-panel,
+  [data-prov-dismissed] .prov:focus-within > .prov-panel {
+    width: 1px !important; height: 1px !important; padding: 0 !important; margin: 0 !important;
+    overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important;
+    border-width: 0 !important; box-shadow: none; background: transparent;
+    transition: none !important;
+  }
+
+  /* Printed, the popover is the row again — paper cannot be hovered, and a collapsed fact
+     on paper is a fact removed. The report sets density="full" and does not rely on this. */
+  @media print {
+    .prov-panel {
+      position: static !important; width: auto !important; height: auto !important;
+      overflow: visible !important; clip-path: none !important; white-space: normal !important;
+      border-width: 0 !important; padding: 0 !important; display: inline !important;
+      box-shadow: none; background: transparent;
+    }
+    /* The trigger holds the value now: hiding it would print pages without numbers. */
+    .prov-trigger { background: none !important; padding: 0 !important; margin: 0 !important; }
+  }
+
+  /* THE FIGURE TONE, and what is left of it (19 Sep 2026).
+
+     There were three tones and a 2px coloured bar down the left of every figure. The bar
+     is gone and so is the accent tone: a number is plain inherited text in the foreground
+     colour, so it takes the typography of whatever component it is sitting in — which is
+     the whole point of a figure that can be dropped into a stat card from the catalog.
+
+     AMBER SURVIVES, alone, because it is the one tone that is a claim about the data and
+     not about the layout: `sourceKind === 'transacted'` (ADR-07). */
+  [data-tone="signal"] { @apply text-signal; }
+  [data-tone="none"] { @apply text-muted-foreground; }
+
+  /* ---- shimmer ----------------------------------------------------------
+     A loading frame that does not move reads as a broken page rather than a busy one. The
+     reduced-motion block at the end of this file stops it for anyone who asked the
+     operating system to. */
+  .shimmer { position: relative; overflow: hidden; @apply bg-muted; }
+  .shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background-image: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--foreground) 6%, transparent) 50%, transparent 100%);
+    animation: te-shimmer 1.8s ease-in-out infinite;
+  }
+  @keyframes te-shimmer { 100% { transform: translateX(100%) } }
+
+  /* Applied by class where a utility cannot reach. */
+  .r { border-radius: var(--radius); }
+}
+
+/* ---- THE CATALOG'S FOCUS, FLOORED (24 Sep 2026) --------------------------------------
+   The catalog Button and Item say `outline-none` and mark focus with `ring-ring/50` over a
+   1px `border-ring`: about 1.6:1 and 2.59:1 against white, under the 3:1 WCAG 1.4.11 asks of
+   a focus indicator. `outline-none` is a utility, and utilities beat the house rule in
+   `@layer base`, so that rule never reached them. Since the underlines went, focus is the
+   only keyboard cue a link-shaped Button or Item has.
+
+   So this rule is UNLAYERED, which is the one way a stylesheet outranks a utility without
+   `!important`: a 2px outline in `--foreground`, 2px out, the house rule's own values. It
+   adds a mark and changes nothing the author drew — the ring still shows, in the gap. Two
+   selectors per part: `data-slot`, and the catalog's own `group/button` / `group/item` class,
+   because a Button inside a Radix trigger's `asChild` (the inbox bell's SheetTrigger) takes
+   the trigger's `data-slot` and keeps its classes. Against every ground token in both
+   palettes the lowest is 18.15:1 in light (`--muted`/`--accent`) and 13.06:1 in dark
+   (`--accent-ui-soft`; 14.48:1 on `--muted`/`--accent`); rendered in Chromium and Firefox it
+   computes to `solid 2px`, offset 2px, 19.8:1 / 18.97:1 on the page (the Button's own
+   `transition-all` eases it in over 150ms). Neutral: not a coloured edge. */
+:is([data-slot="button"], [data-slot="item"], .group\/button, .group\/item):focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
+
+/* The same mark on every other catalog control whose own focus ring is under 3:1 (24 Sep
+   2026, the round-2 verification): form fields, the select trigger, switches, checkboxes,
+   radios, toggles, tab triggers, the resizable handle — each `outline-none` with a
+   `ring-ring/50` or a 1px `border-ring` (≈1.6:1 and 2.59:1 against white). A text field keeps
+   its outline tight (offset 0) so it reads as the field's own frame, not a second box. */
+:is([data-slot="input"], [data-slot="textarea"], [data-slot="command-input"]):focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 0;
+}
+:is([data-slot="select-trigger"], [data-slot="switch"], [data-slot="checkbox"], [data-slot="radio-group-item"], [data-slot="toggle"], [data-slot="tabs-trigger"], [data-slot="resizable-handle"]):focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
+/* A highlighted menu or list item (keyboard focus in a dropdown, a select's list, the ⌘K
+   palette) is a `bg-muted` wash of ≈1.1:1 — invisible. It gets the outline too, inside the
+   item so the popover never clips it. */
+:is([data-slot="dropdown-menu-item"], [data-slot="dropdown-menu-checkbox-item"], [data-slot="dropdown-menu-radio-item"], [data-slot="dropdown-menu-sub-trigger"], [data-slot="select-item"]):focus-visible,
+[data-slot="command-item"][data-selected="true"] {
+  outline: 2px solid var(--foreground);
+  outline-offset: -2px;
+}
+
+/* ---- NO BLUR BEHIND A SHEET (Wave 1, AM-W1-9 / DESIGN-DIRECTION §2.6, 24 Sep 2026) --------
+   The stock overlay (components/ui/sheet.tsx, not edited — rule 16) frosts the whole page
+   behind every sheet with `backdrop-blur-xs`. The list behind a record sheet is the context
+   the reader came from, so it stays legible: glass is on the never list. The stock
+   `bg-black/10` dim stays. UNLAYERED, like the focus floor above, because that is the one way
+   a stylesheet outranks a utility without `!important`. */
+[data-slot="sheet-overlay"] {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Reduced motion: every transition and animation collapses. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.001ms !important; animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
+}
+
+
+/* The landing's h1 letters light up (components/landing/lit-letters.tsx; part 1c, 16 Oct 2026).
+   openhome's headline reveal, measured: each letter from no opacity, no colour and a 30 px glow to
+   solid, 0.5 s on a quad-in curve, each at its own `--lit-delay` (a seeded shuffle, 0.02 s apart,
+   from 0.3 s since part 1h). The rule lives inside `no-preference`, so under reduced motion there is no animation
+   at all and the title is solid at once. */
+@keyframes landing-lit {
+  from { opacity: 0; color: transparent; text-shadow: 0 0 30px var(--landing-stage-1); }
+  to { opacity: 1; color: var(--landing-stage-1); text-shadow: 0 0 0 transparent; }
+}
+@keyframes landing-enter {
+  from { opacity: 0; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .landing-lit > span > span {
+    animation: landing-lit 0.5s cubic-bezier(.55, .085, .68, .53) both;
+    animation-delay: var(--lit-delay);
+  }
+  /* The room's other lines arrive with the letters (part 1h, 17 Oct 2026): held at nothing (`both`) until their
+     `--enter-delay`, then 0.6 s up and in. Reduced motion: no rule here, so they are simply there. */
+  .landing-enter {
+    animation: landing-enter 0.6s cubic-bezier(.2, .7, .2, 1) both;
+    animation-delay: var(--enter-delay, 0ms);
+  }
+}
+
+/* The landing hero's first scroll (components/landing/hero-scene.tsx; part 1e, 16 Oct 2026). One gesture,
+   scrubbed by the scroll position and reversible, after openhome's M1 (work/landing/references/DIGEST.md §3):
+   nothing scales as a layer; the chart travels into the index tile's slot while the words hand off around it.
+   Every value is a function of ONE variable, `--p`, the eased progress (0 … 1) that
+   components/landing/use-scroll-progress.ts writes on the section, with the chart's measured move (`--mx`,
+   `--my`: the slot's top-left corner less the band's; `--ms`: the slot's width over the band's). No keyframes,
+   no transition: a frame shows exactly the position. Only the scroll tree carries `.landing-hero`; the static
+   tree (reduced motion) has none of these rules. */
+.landing-hero {
+  --p: 0;
+  --mx: 0px;
+  --my: 0px;
+  --ms: 1;
+}
+/* The text (the room and the band's caption): out by 0.4, rising 24 px; then hidden outright, so Request
+   access cannot be focused or clicked behind the tiles. */
+.landing-hero-fade {
+  opacity: clamp(0, 1 - var(--p) / 0.4, 1);
+  translate: 0 calc(var(--p) * -24px);
+}
+.landing-hero[data-landing-text-hidden] .landing-hero-fade {
+  visibility: hidden;
+  pointer-events: none;
+}
+/* The chart: its top-left corner from the band's to the slot's, one uniform scale; transform only, so the
+   canvas inside is never resized by the move. */
+.landing-hero-chart {
+  transform-origin: 0 0;
+  transform: translate(calc(var(--mx) * var(--p)), calc(var(--my) * var(--p))) scale(calc(1 + (var(--ms) - 1) * var(--p)));
+}
+/* The tiles: from 0.45, one after another (`--i` 0 … 3, 0.06 apart, each 0.35 long, so the last is whole at
+   0.98), rising 32 px. The index tile (`--i` 0) only fades: its slot is where the chart lands. */
+.landing-hero-tile {
+  --tile: clamp(0, (var(--p) - 0.45 - var(--i, 0) * 0.06) / 0.35, 1);
+  opacity: var(--tile);
+  translate: 0 calc((1 - var(--tile)) * 32px);
+}
+.landing-hero-tile[data-landing-tile="index"] {
+  translate: none;
+}
+.landing-hero[data-landing-morph="moving"] .landing-hero-chart {
+  will-change: transform;
+}
+/* The hero band's top fade (part 1g, 17 Oct 2026: the band is the stage's backdrop and the words stand over it). In
+   both trees, so outside `.landing-hero`; on ONE element, the chart's moving wrapper (components/landing/hero-scene.tsx)
+   — a mask, not a filter. It sits INSIDE the move on purpose: a mask clips to its own element's box, so on the band's
+   static frame it would cut the chart off on its way up into the index tile; on the wrapper it travels with the chart.
+   The band's top 30 % fades in from the ground. The series' high sits at 40 % of the band
+   (lib/landing/chart-geometry.ts PLOT_TOP, held under Request access), so today no candle reaches into the fade: it is
+   the band's soft top, not a dimmer on the data. */
+.landing-band-fade {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 30%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 30%);
+}
+.landing-hero[data-landing-morph="moving"] :is(.landing-hero-fade, .landing-hero-tile) {
+  will-change: opacity, translate;
+}
+
+/* ---------------------------------------------------------------------------
+   PRINT. The buyer is a finance signatory who prints things. Light is forced regardless
+   of the screen theme, the chrome is dropped, links expand to their href.
+
+   The fourth selector (v4.2, 23 Sep 2026) is the `system` scope. Without it the screen's
+   system-dark block — `:root:not([data-theme="light"]):not([data-theme="dark"])`, 0-3-0 —
+   outranked this one (0-2-0 at most), so a reader with no stamp under an operating system
+   set to dark printed dark inks. Listed here it is 0-3-0 and later, so paper wins.
+--------------------------------------------------------------------------- */
+@media print {
+  :root, :root[data-theme="dark"], :root[data-theme="light"], :root:not([data-theme="light"]):not([data-theme="dark"]) {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.44 0 0);
+    --border: oklch(0.82 0 0);
+    --signal: oklch(0.45 0.11 75);
+    --up: oklch(0.45 0.14 150);
+    --down: oklch(0.45 0.19 27);
+    --flat: oklch(0.44 0 0);
+    /* The state red on paper (23 Sep 2026, re-verification #9). Without it a reader with the
+       dark theme stamped printed the dark red (0.704) on white — 2.89:1. A print step like the
+       other print inks, 0.03 lighter than the print --down so a refusal is never a direction
+       (contrast.test.ts holds |ΔL| ≥ 0.02): 7.16:1 on the page, 6.57:1 on --muted. */
+    --destructive: oklch(0.48 0.2 27.325);
+    /* The default set on paper: surfaces flatten to white, the ring darkens to the print
+       border, the accent and the identities take their light steps. */
+    --surface-plane: oklch(1 0 0);
+    --surface-panel: oklch(1 0 0);
+    --surface-band: oklch(1 0 0);
+    --surface-raised: oklch(1 0 0);
+    --panel-ring: oklch(0.82 0 0);
+    --accent-ui: oklch(0.925 0 0);
+    --accent-ui-foreground: oklch(0.145 0 0);
+    --accent-ui-soft: oklch(1 0 0);
+    /* On paper a state is its word: every state token is ink on white (no print hue clears the
+       print truth inks at a readable lightness). And the grey chip gets its print pair — without
+       it a neutral chip printed 0.985 on white, 1.04:1, under a dark stamp. */
+    --state-progress: oklch(1 0 0);
+    --state-progress-foreground: oklch(0.145 0 0);
+    --state-action: oklch(1 0 0);
+    --state-action-foreground: oklch(0.145 0 0);
+    --state-done: oklch(1 0 0);
+    --state-done-foreground: oklch(0.145 0 0);
+    --state-refused: oklch(1 0 0);
+    --state-refused-foreground: oklch(0.145 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --identity-azure_ptu: oklch(0.62 0.15 290);
+    --identity-openai_gc: oklch(0.635 0.105 197);
+    --identity-vertex_gsu: oklch(0.45 0.15 322);
+    --identity-bedrock_pt: oklch(0.53 0.155 260);
+    --identity-anthropic_pt: oklch(0.65 0.105 355);
+    --identity-neocloud_top: oklch(0.625 0.14 241);
+  }
+  @page { margin: 18mm 16mm 22mm; }
+  html, body { background: var(--background) !important; }
+  [data-shell-chrome], [data-theme-switch] { display: none !important; }
+  main a[href^='http']::after { content: ' (' attr(href) ')'; font-size: 8.5pt; word-break: break-all; }
+  table, figure { break-inside: avoid; }
+  h2, .label { break-after: avoid; }
+}
+

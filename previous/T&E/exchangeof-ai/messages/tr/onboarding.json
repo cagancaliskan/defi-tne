@@ -1,0 +1,263 @@
+{
+  "shell": {
+    "title": "Katılım",
+    "saveOnly": "Kaydet",
+    "saved": "Kaydedildi.",
+    "backTo": "← {step}",
+    "submitting": "Kaydediliyor…",
+    "failed": "Bu kaydedilemedi. Bu adımda hiçbir şey değişmedi. Aşağıdaki referansı bildirin."
+  },
+  "profile": {
+    "title": "Kuruluş künyesi",
+    "legalName": "Yasal unvan",
+    "registrationNumber": "Sicil numarası",
+    "taxId": "Vergi kimlik numarası",
+    "jurisdiction": "Tescil ülkesi",
+    "taxResidency": "Vergi mukimliği",
+    "residencyHint": "Posta adresi değil, mukimlik. Türkiye'de mukim iki kuruluş arasındaki devir Türk lirası cinsinden olur. Bu yüzden bu alan bir ürün kısıtıdır.",
+    "addressHeading": "Tescilli adres",
+    "addressLine1": "Adres satırı",
+    "addressLine2": "Adres satırı (devam)",
+    "addressCity": "Şehir",
+    "addressPostal": "Posta kodu",
+    "addressCountry": "Ülke",
+    "corporateDomain": "Kurumsal alan adı",
+    "timezone": "Birincil saat dilimi",
+    "timezoneHint": "Pazartesi sabahki özet ve her SLA sayacının yerel görünümü için kullanılır. Sayılar hiçbir zaman yerelleştirilmez.",
+    "framework": "Raporlama çerçevesi",
+    "frameworkHint": "Kiralama değerlendirmesinin hangi standarda göre yazıldığı.",
+    "residencyRequiredTitle": "Vergi mukimliği zorunlu",
+    "residencyRequired": "Mukimlik, mutabakat para birimi kuralını ve taranacak yaptırım listelerini belirler. Adresten çıkarılamaz.",
+    "personal": {
+      "title": "Bilgileriniz",
+      "legalName": "Kimliğinizdeki tam adınız",
+      "dob": "Doğum tarihi",
+      "nationality": "Uyruk",
+      "address": "Ev adresi",
+      "residence": "Yaşadığınız ülke",
+      "taxScheme": "Vergi numarası türü",
+      "taxSchemes": {
+        "tr_tckn": "T.C. kimlik numarası",
+        "tr_vkn": "Vergi kimlik numarası",
+        "tr_ykn": "Yabancı kimlik numarası",
+        "eu_vat": "AB KDV numarası",
+        "national_tax_id": "Ülkenizin vergi numarası"
+      },
+      "taxId": "Vergi numarası",
+      "taxIdHintTr": "T.C. vatandaşları T.C. kimlik numaralarını kullanır.",
+      "taxIdInvalid": "Bu numara geçerli değil. Kontrol edip yeniden deneyin.",
+      "dobInvalid": "Doğum tarihinizi girin.",
+      "tradingName": "Ticari unvan (isteğe bağlı)",
+      "choose": "Birini seçin"
+    }
+  },
+  "kyb": {
+    "title": "Şirket doğrulaması",
+    "current": "Mevcut kademe",
+    "refresh": "Yenileme",
+    "submit": "Bu kademeyi incelemeye sun",
+    "bankOwnNameQuestion": "Şirketinizin kendi adına açılmış banka hesabı",
+    "yes": "Evet",
+    "no": "Hayır",
+    "submitted": "Sunuldu. Dosya uyum biriminde.",
+    "sla": "Bir kademe {days} iş günü içinde karara bağlanır.",
+    "statusPending": "İncelemede",
+    "statusCleared": "Geçti",
+    "statusFailed": "Reddedildi",
+    "statusExpired": "Süresi doldu",
+    "declinedReason": "Gerekçe",
+    "tiers": {
+      "t0": {
+        "name": "Okuyucu",
+        "collects": "Kuruluş, sicil numarası, e-posta alan adı ya da sicil ve kimlik kontrolü, yaptırım taraması.",
+        "refresh": "Yıllık, ayrıca gecelik fark taraması."
+      },
+      "t1": {
+        "name": "Masa",
+        "collects": "Okuyucu kademesinin topladığı her şey, ayrıca sicil kaydı, yöneticiler, imza yetkisi ve vergi kimlik numarası.",
+        "refresh": "Yıllık, ayrıca olay tetiklemeli."
+      },
+      "t2": {
+        "name": "Satış için doğrulanmış",
+        "collects": "Masa kademesinin topladığı her şey, ayrıca tescil tarihi, mali tablolar ve D-U-N-S numarası. Kuruluşun kendi adına ve kendi ülkesinde açılmış bir banka hesabı da istenir. Tarama eşiği ve üzerinde payı olan nihai faydalanıcılar yaptırım ve siyasi nüfuz listelerine karşı taranır. İmza atan kişiyle görüntülü kontrol yapılır. Olumsuz haber taraması da yapılır.",
+        "refresh": "Yıllık; ayrıca nihai faydalanıcı, ödeme adresi ya da ülke değişikliğinde ve her ters ibrazda."
+      },
+      "t3": {
+        "name": "Katkı veren",
+        "collects": "Satış için doğrulanmış kademenin topladığı her şey, ayrıca adı konmuş sorumlu bildirimci. Karşılıklı imzalanmış davranış kuralları ve pozisyon açıklama taahhüdü de gerekir.",
+        "refresh": "Yıllık, ayrıca üç ayda bir teyit."
+      }
+    },
+    "bankNote": "Banka hesabı, şirketin kendi adına ve kendi ülkesinde açılmış olmalıdır. Aktarıcıların büyük bölümünü tek başına eleyen denetim budur. Aktarıcı, iddia ettiği ülkede bankacılık kimliği olan bir tüzel kişi tutmaz.",
+    "documentsHeading": "Belgeler",
+    "documentKind": "Belge",
+    "documentUpload": "Ekle",
+    "documentAttached": "Eklendi",
+    "documentHash": "İçerik özeti",
+    "documentMissing": "Henüz eklenmedi",
+    "uboAdd": "Nihai faydalanıcı ekle",
+    "uboAdded": "Nihai faydalanıcı eklendi.",
+    "uboName": "Ad soyad",
+    "uboShare": "Pay oranı (%)",
+    "uboCountry": "İkamet ülkesi",
+    "uboPep": "Siyasi nüfuz sahibi",
+    "uboThreshold": "Tarama, {threshold} ve üzeri pay için geçerlidir. Sahibin adı saklanmaz, yalnızca tek yönlü bir özeti tutulur; önemli olan kayıt taramanın kendisidir.",
+    "uboEmpty": "Henüz nihai faydalanıcı kaydedilmedi.",
+    "livenessBody": "{org} adına imza atan kişiyle kısa bir video kontrolü.",
+    "livenessStart": "Kontrolü başlat",
+    "livenessPassed": "Geçti",
+    "livenessFailed": "Geçemedi",
+    "incorporationBody": "Tescil yaşı bir kapı değil, bir risk girdisidir. Son {days} gün içinde tescil edilmiş bir şirket daha düşük bir satış tavanıyla girer. Ayrıca o kadar temiz günü geride bırakana dek {collateral} teminat notu taşır.",
+    "incorporatedAt": "Tescil",
+    "capNote": "Genç şirketler için satış tavanı",
+    "collateralNote": "Genç kuruluş teminat notu",
+    "profileFirst": "Önce kayıtlı adresi ekleyin. Şirket doğrulaması o olmadan başlayamaz.",
+    "livenessBodySelf": "Beyan ettiğiniz kişi olduğunuzu gösteren kısa bir video kontrolü.",
+    "personal": {
+      "title": "Kimlik doğrulama",
+      "idHeading": "Kimliğiniz",
+      "idBody": "Kimlik belgenizi doğrulama sağlayıcımızla kontrol ederiz.",
+      "idKind": "Belge",
+      "idKinds": {
+        "national_id": "Kimlik kartı",
+        "passport": "Pasaport",
+        "residence_permit": "İkamet izni"
+      },
+      "idCountry": "Veren ülke",
+      "pep": "Önemli bir kamu görevinde bulunuyor musunuz ya da bulundunuz mu?",
+      "statementHeading": "Kendi adına işlem beyanı",
+      "ownAccount": "Kendi adıma hareket ediyorum. Bu hesabın ve buradaki işlemlerimin başka sahibi ya da kontrol edeni yok.",
+      "statementTick": "Bu beyanı onaylıyorum.",
+      "statementSign": "Beyanı imzala",
+      "statementDone": "Bu beyanı imzaladınız.",
+      "tickFirst": "İmzalamak için kutuyu işaretleyin.",
+      "submit": "İncelemeye gönder",
+      "submitted": "Gönderildi. Kontrol edip size yazarız.",
+      "detailsFirst": "Önce bilgilerinizi ekleyin.",
+      "detailsFirstAction": "Bilgilerinizi ekleyin",
+      "statementFirst": "Önce yukarıdaki beyanı imzalayın.",
+      "livenessBody": "Kimlikteki kişinin siz olduğunuzu gösteren kısa bir video kontrolü.",
+      "bank": "Kendi adınıza banka hesabı",
+      "status": "Durum"
+    },
+    "livenessConsent": "Kimliğimi doğrulamak için yüzümün video ile kontrol edilmesini kabul ediyorum.",
+    "vendor": {
+      "continueBody": "Bir adım kaldı: kontrolü doğrulama sayfasında tamamlayın.",
+      "continue": "Doğrulamaya devam et",
+      "checking": "Kontrol ediliyor…",
+      "checkingBody": "Gönderdiklerinizi kontrol ediyoruz. Şu an bir şey yapmanız gerekmiyor.",
+      "livenessConsented": "Teşekkürler. Şimdi video kontrolünü açın.",
+      "livenessOpen": "Video kontrolünü aç",
+      "livenessOpenBody": "Doğrulama sayfasında açılır. Bu sayfayı telefonunuzda açıp oradan da devam edebilirsiniz.",
+      "livenessChecking": "Video kontrol ediliyor…",
+      "livenessFailedBody": "Video kontrolü geçmedi. Dosya uyum biriminde.",
+      "livenessMail": "Bağlantıyı telefonuma gönder",
+      "livenessMailSending": "Gönderiliyor…",
+      "livenessMailSent": "E-postanıza gönderildi. Telefonunuzda açın."
+    }
+  },
+  "providers": {
+    "title": "Sağlayıcı hesapları",
+    "add": "Sağlayıcı hesabı ekle",
+    "provider": "Sağlayıcı",
+    "externalId": "Dış hesap tanımlayıcısı",
+    "externalIdHint": "Sağlayıcının bu hesap için kullandığı kiracı, kuruluş, ödeyen ya da faturalama profili tanımlayıcısı.",
+    "displayName": "Görünen ad",
+    "verified": "Sahiplik doğrulandı",
+    "unverified": "Henüz doğrulanmadı",
+    "empty": "Henüz sağlayıcı hesabı kaydedilmedi — alıcının, devrin tanımlanacağı hesaba sahip olması gerekir.",
+    "remove": "Kaldır",
+    "removeTitle": "Bu sağlayıcı hesabı kaldırılsın mı?",
+    "removeConsequence": "Hesap bu listeden çıkar ve alıma uygunluğa artık sayılmaz. Devir bunun gibi bir hesaba tanımlanır; sonuncusunu kaldırmak, tanımlanacak yer bırakmaz. Kaldırma kayda geçer ve hesap yeniden eklenebilir.",
+    "removeCancel": "Kalsın",
+    "removed": "Kaldırıldı.",
+    "kinds": {
+      "openai": "OpenAI",
+      "anthropic": "Anthropic",
+      "google_vertex": "Google Vertex AI",
+      "aws_bedrock": "Amazon Bedrock",
+      "azure_foundry": "Azure AI Foundry",
+      "mistral": "Mistral AI",
+      "groq": "Groq",
+      "deepseek": "DeepSeek",
+      "together": "Together AI",
+      "litellm": "LiteLLM",
+      "openrouter": "OpenRouter",
+      "portkey": "Portkey",
+      "helicone": "Helicone",
+      "manual_csv": "Elle yükleme"
+    }
+  },
+  "payout": {
+    "title": "Ödeme hesabı",
+    "holder": "Hesap sahibi",
+    "holderHint": "Kuruluş künyesindeki yasal unvanla aynı olmalıdır.",
+    "country": "Hesap ülkesi",
+    "currency": "Para birimi",
+    "reference": "Hesap referansı",
+    "referenceHint": "Yalnızca son karakterler saklanır. Numaranın tamamı bu sisteme hiç girmez.",
+    "add": "Hesabı ekle",
+    "firstAddNote": "İlk hesap için ikinci bir onaylayan gerekmez. Sonraki her değişiklik iki kişi gerektirir ve şirket doğrulamasını yeniden açar.",
+    "holdNote": "Yeni bir hesaba yapılan ilk ödeme {hours} saat bekletilir.",
+    "changeRequested": "Değişiklik uyum biriminde ve adı konmuş ikinci bir onaylayıcı bekliyor.",
+    "onFile": "Bu adres zaten kayıtlı. Hiçbir şey değişmedi.",
+    "mismatchTitle": "Hesap sahibi eşleşmiyor",
+    "mismatch": "Hesap sahibi ya da hesabın ülkesi kayıtlı kuruluşla eşleşmiyor. Hesap eklenmedi ve uyuşmazlık kaydedildi.",
+    "mismatchRemedy": "Kayıttaki yasal unvanı kontrol edin",
+    "fourEyesRemedy": "Bekleyen değişiklik taleplerini görün"
+  },
+  "acknowledgements": {
+    "title": "Taahhütler",
+    "lede": "Her metnin bir sürümü vardır. İmzalamak; sürümü, anı, imzanın geldiği adresi ve belgeyi kaydeder.",
+    "sign": "İmzala",
+    "signed": "İmzalandı",
+    "version": "Sürüm",
+    "kinds": {
+      "finality": {
+        "name": "Kesinlik",
+        "body": "Bir dilim gerçekleştikten sonra geri alınamaz. Çıkışlar gerçekleşmeden önce vardır, sonrasında yoktur; gerçekleşmeden sonra çare bir talep hakkıdır, geri dönüş değil.",
+        "bodyPersonal": "Bir devir teslim edildikten sonra geri alınamaz. Teslimden önce hâlâ çekilebilirim. Teslimden sonra çarem bir talep hakkıdır, geri dönüş değil."
+      },
+      "telemetry_licence": {
+        "name": "Telemetri lisansı",
+        "body": "Ağırlıkların hesaplanabilmesi için kuruluşun kendi kayıtlı hacimlerinin toplulaştırılmış ve kimliksizleştirilmiş kullanımı. Taraf düzeyinde hiçbir şey yayımlanmaz ve taraf düzeyinde hiçbir şey ileriye lisanslanmaz.",
+        "bodyPersonal": "Exchange of AI kayıtlı hacimlerimi başkalarınınkiyle birleştirerek ve adım olmadan kullanabilir. Bunlar endeks ağırlıklarının hesaplanmasına yardım eder. Yalnızca bana ait hiçbir şey yayımlanmaz veya başkasına lisanslanmaz."
+      },
+      "marketing_constraints": {
+        "name": "Pazarlama kısıtları",
+        "body": "Bir devrin kuruluşun kendi materyallerinde nasıl anlatılabileceği: fiyat üzerinden iddia yok, gelecekteki değere dair vaat yok, kapasiteyi alınıp satılabilir bir varlık gibi anlatmak yok.",
+        "bodyPersonal": "Bir devri kendi materyallerimde anlatırken fiyata dayalı bir iddiada bulunmam. Gelecekte bir değer vaat etmem. Kapasiteyi alım satım konusu bir varlık gibi anlatmam."
+      },
+      "mirror_intermediation_ban": {
+        "name": "Ayna aracılık yasağı",
+        "body": "Burada elde edilen kapasite alıcının kendi tüketimi içindir. Dönüp onu yeniden teklife çıkaran kuruluş mekândan çıkarılır.",
+        "bodyPersonal": "Burada edindiğim kapasiteyi kendi kullanımım için aldığımı taahhüt ederim. Onu bir başkasına sunmayacağım. Sunarsam Exchange of AI'dan çıkarılırım."
+      },
+      "contributor_code": {
+        "name": "Katkı veren davranış kuralları",
+        "body": "Yalnızca katkı verenler için. Bir bildirimin nasıl yapıldığı, sorumlusunun kim olduğu ve bildirimcinin kendi pozisyonu hakkında neyin açıklanması gerektiği."
+      },
+      "imbalance_terms": {
+        "name": "Dengesizlik koşulları",
+        "body": "İnşa edilmeyen standartlaştırılmış mekân için ayrılmıştır. Taahhütler kütüğü eksiksiz olsun diye metin burada kayıtlıdır."
+      },
+      "sanction_ladder": {
+        "name": "Yaptırım merdiveni",
+        "body": "İhlalde sırasıyla ne olduğu: gözlem, uyarı, geçici kısıt, sıralamada düşürme, askıya alma, çıkarma. Bir basamağın kaldırılması adı konmuş iki kişi gerektirir."
+      },
+      "audit_right": {
+        "name": "Denetim hakkı",
+        "body": "Listelenen her şeyin arkasındaki köken kanıtını inceleme hakkı ve o kanıtı saklama süresi boyunca tutma yükümlülüğü."
+      }
+    },
+    "instrument": "Metin"
+  },
+  "refusals": {
+    "identity_reverification_pending": "Şirket bilgileriniz değişti ve yeniden inceleniyor. İnceleme bitene kadar ödeme hesabı eklenemez ya da değiştirilemez.",
+    "profile_locked_use_settings": "Şirketiniz doğrulandı. Bu bilgileri, yeniden incelendikleri Ayarlar bölümünden değiştirin.",
+    "kyb_in_review": "Bilgileriniz inceleniyor. İnceleme bitince değiştirebilirsiniz."
+  },
+  "remedy": {
+    "openSettings": "Kuruluş ayarlarını açın"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "vendor": "gcp",
+  "scenario": "export-day",
+  "recordedOn": "2026-10-12",
+  "apiVersion": null,
+  "source": "SYNTHETIC: hand-written by lane L10 (12 Oct 2026) from the vendor's public API reference, never recorded. Stage H (F24) replaces it with a sandbox recording via scripts/record-vendor.ts.",
+  "interactions": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "https://sts.googleapis.com/v1/token",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": "{\"access_token\": \"ya29.contract-federated\", \"issued_token_type\": \"urn:ietf:params:oauth:token-type:access_token\", \"token_type\": \"Bearer\", \"expires_in\": 3599}"
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/te-connector@te-platform.iam.gserviceaccount.com:generateAccessToken",
+        "headers": {
+          "authorization": "[SCRUBBED]"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": "{\"accessToken\": \"ya29.contract-bq\", \"expireTime\": \"2026-10-12T09:15:00Z\"}"
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "https://bigquery.googleapis.com/bigquery/v2/projects/te-platform/queries",
+        "headers": {
+          "authorization": "[SCRUBBED]"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": "{\"kind\": \"bigquery#queryResponse\", \"jobComplete\": false, \"jobReference\": {\"projectId\": \"te-platform\", \"jobId\": \"job_contract_1\", \"location\": \"EU\"}}"
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://bigquery.googleapis.com/bigquery/v2/projects/te-platform/queries/job_contract_1?maxResults=10000&timeoutMs=20000&location=EU",
+        "headers": {
+          "authorization": "[SCRUBBED]"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": "{\"kind\": \"bigquery#getQueryResultsResponse\", \"jobComplete\": true, \"jobReference\": {\"projectId\": \"te-platform\", \"jobId\": \"job_contract_1\", \"location\": \"EU\"}, \"schema\": {\"fields\": [{\"name\": \"day\", \"type\": \"STRING\"}, {\"name\": \"sku_id\", \"type\": \"STRING\"}, {\"name\": \"sku\", \"type\": \"STRING\"}, {\"name\": \"project\", \"type\": \"STRING\"}, {\"name\": \"unit\", \"type\": \"STRING\"}, {\"name\": \"currency\", \"type\": \"STRING\"}, {\"name\": \"quantity\", \"type\": \"STRING\"}, {\"name\": \"cost\", \"type\": \"STRING\"}]}, \"totalRows\": \"2\", \"rows\": [{\"f\": [{\"v\": \"2026-10-01\"}, {\"v\": \"A1B2-C3D4\"}, {\"v\": \"Gemini 2.5 Pro Input Text\"}, {\"v\": \"acme-ai\"}, {\"v\": \"count\"}, {\"v\": \"USD\"}, {\"v\": \"3000000\"}, {\"v\": \"3.75\"}]}, {\"f\": [{\"v\": \"2026-10-01\"}, {\"v\": \"E5F6-0718\"}, {\"v\": \"Vertex AI Online Prediction n1-standard-4\"}, {\"v\": \"acme-ai\"}, {\"v\": \"hour\"}, {\"v\": \"USD\"}, {\"v\": \"24\"}, {\"v\": \"4.56\"}]}]}"
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "https://bigquery.googleapis.com/bigquery/v2/projects/te-platform/queries",
+        "headers": {
+          "authorization": "[SCRUBBED]"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": "{\"kind\": \"bigquery#queryResponse\", \"jobComplete\": true, \"jobReference\": {\"projectId\": \"te-platform\", \"jobId\": \"job_contract_2\", \"location\": \"EU\"}, \"schema\": {\"fields\": [{\"name\": \"earliest\", \"type\": \"STRING\"}]}, \"totalRows\": \"1\", \"rows\": [{\"f\": [{\"v\": \"2026-08-20\"}]}]}"
+      }
+    }
+  ]
+}

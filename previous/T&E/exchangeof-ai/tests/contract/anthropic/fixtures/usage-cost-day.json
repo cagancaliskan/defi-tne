@@ -1,0 +1,47 @@
+{
+  "vendor": "anthropic",
+  "scenario": "usage-cost-day",
+  "recordedOn": "2026-10-12",
+  "apiVersion": "2023-06-01",
+  "source": "SYNTHETIC: hand-written by lane L10 (12 Oct 2026) from the vendor's public API reference, never recorded. Stage H (F24) replaces it with a sandbox recording via scripts/record-vendor.ts.",
+  "interactions": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.anthropic.com/v1/organizations/usage_report/messages?starting_at=2026-10-01T00%3A00%3A00Z&ending_at=2026-10-02T00%3A00%3A00Z&bucket_width=1d&limit=31&group_by%5B%5D=model&group_by%5B%5D=workspace_id",
+        "headers": {
+          "x-api-key": "[SCRUBBED]",
+          "anthropic-version": "2023-06-01"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_contract"
+        },
+        "body": "{\"data\": [{\"starting_at\": \"2026-10-01T00:00:00Z\", \"ending_at\": \"2026-10-02T00:00:00Z\", \"results\": [{\"model\": \"claude-sonnet-4-20250514\", \"workspace_id\": \"wrkspc_contract\", \"uncached_input_tokens\": 120000, \"cache_read_input_tokens\": 40000, \"cache_creation\": {\"ephemeral_5m_input_tokens\": 10000, \"ephemeral_1h_input_tokens\": 0}, \"output_tokens\": 30000}]}], \"has_more\": false, \"next_page\": null}"
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.anthropic.com/v1/organizations/cost_report?starting_at=2026-10-01T00%3A00%3A00Z&ending_at=2026-10-02T00%3A00%3A00Z&limit=31&group_by%5B%5D=workspace_id&group_by%5B%5D=description",
+        "headers": {
+          "x-api-key": "[SCRUBBED]",
+          "anthropic-version": "2023-06-01"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_contract"
+        },
+        "body": "{\"data\": [{\"starting_at\": \"2026-10-01T00:00:00Z\", \"ending_at\": \"2026-10-02T00:00:00Z\", \"results\": [{\"currency\": \"USD\", \"amount\": \"36\", \"workspace_id\": \"wrkspc_contract\", \"description\": \"Claude Sonnet 4 Usage - Input Tokens\", \"cost_type\": \"tokens\", \"model\": \"claude-sonnet-4-20250514\", \"token_type\": \"uncached_input_tokens\"}, {\"currency\": \"USD\", \"amount\": \"45\", \"workspace_id\": \"wrkspc_contract\", \"description\": \"Claude Sonnet 4 Usage - Output Tokens\", \"cost_type\": \"tokens\", \"model\": \"claude-sonnet-4-20250514\", \"token_type\": \"output_tokens\"}, {\"currency\": \"USD\", \"amount\": \"1.2\", \"workspace_id\": \"wrkspc_contract\", \"description\": \"Claude Sonnet 4 Usage - Cache Read\", \"cost_type\": \"tokens\", \"model\": \"claude-sonnet-4-20250514\", \"token_type\": \"cache_read_input_tokens\"}]}], \"has_more\": false, \"next_page\": null}"
+      }
+    }
+  ]
+}

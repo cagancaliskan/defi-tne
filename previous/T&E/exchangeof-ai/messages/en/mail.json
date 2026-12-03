@@ -1,0 +1,349 @@
+{
+  "waitlist": {
+    "received": {
+      "subject": "We have your request, {name}",
+      "body": "Hello {name},\n\nWe have received the request from {company} to use Exchange of AI. A person reviews every request and confirms who is asking before approval. You will hear from us by email either way.\n\nFirst, confirm your email address with this link. It works once, for one day.\n{verifyUrl}\n\nIf you did not ask for this, ignore this message and do not use the link.\n\nExchange of AI"
+    },
+    "approved": {
+      "subject": "Your access is approved",
+      "body": "Hello {name},\n\nYour access has been approved. Sign in and open your organisation here:\n{inviteUrl}\n\nExchange of AI"
+    },
+    "declined": {
+      "subject": "About your access request",
+      "body": "Hello {name},\n\nWe cannot approve the request at this time. Reason: {reason}\n\nYou may reply to this message with more information and we will look again.\n\nExchange of AI"
+    },
+    "declineReason": {
+      "incomplete": "The request is missing information we need.",
+      "not_eligible": "The request does not meet the venue's admission rules.",
+      "cannot_confirm": "We could not confirm who is asking."
+    }
+  },
+  "lead": {
+    "received": {
+      "subject": "We have your message, {name}",
+      "body": "Hello {name},\n\nThank you for {kind}. A person at Exchange of AI reads every one, and we will be in touch by email.\n\nThere is nothing else to do for now. If you did not write to us, ignore this message.\n\nExchange of AI"
+    },
+    "invite": {
+      "subject": "Request access to Exchange of AI",
+      "body": "Hello {name},\n\nThank you for getting in touch. When you are ready, request access here:\n{signupUrl}\n\nWe review every request, and you will hear from us by email either way.\n\nExchange of AI"
+    }
+  },
+  "invitation": {
+    "sent": {
+      "subject": "{inviterName} invited you to {orgName}",
+      "body": "{inviterName} invited you to join {orgName} on Exchange of AI as {role}.\n\nAccept the invitation:\n{inviteUrl}\n\nThe invitation is valid for two days. If it has expired, ask {inviterName} for a new one.\n\nExchange of AI never asks for your password by email. If you didn't expect this message, you can ignore it."
+    }
+  },
+  "password": {
+    "reset": {
+      "subject": "Reset your password",
+      "body": "Hello {name},\n\nUse this link to set a new password. The link works once and stops working an hour after this message was sent.\n{resetUrl}\n\nIf you did not ask for this, ignore this message; your password has not changed.\n\nExchange of AI never asks for your password by email."
+    }
+  },
+  "kyb": {
+    "decision": {
+      "subject": "Verification decision for {orgName}",
+      "body": "The verification review for {orgName} is complete.\n\nTier: {tier}\nOutcome: {outcome}\nNext step: {nextStep}"
+    }
+  },
+  "credential": {
+    "rotation_due": {
+      "subject": "Rotate the {provider} credential for {accountName}",
+      "body": "The read-only credential for {accountName} ({provider}) was last rotated at {rotatedAt}. Our policy asks for rotation on a fixed schedule. Create a new read-only key in the provider console, update it in your secret store, and revoke the old one. We never hold the key itself."
+    }
+  },
+  "alert": {
+    "strand_risk_opened": {
+      "subject": "Capacity likely to go unused: {commitment}",
+      "body": "{commitment} may leave {value} unused at expiry. Observed {observedAt}.\n\nThis is an early estimate. Open the commitment to see the range and the last day to act."
+    },
+    "strand_risk_critical": {
+      "subject": "Capacity very likely to go unused: {commitment}",
+      "body": "{commitment} is close to expiry with a high probability of being left partly unused. Projected unused value: {value}. Last day to act: {lockDate}.\n\nThis message is copied to the finance role."
+    },
+    "strand_lock_imminent": {
+      "subject": "The last day to act is near: {commitment}",
+      "body": "After {lockDate}, increased consumption can no longer recover the projected unused value of {commitment} ({value}).\n\nThis alert is sent once; the weekly digest keeps the position in view."
+    },
+    "commitment_expiring": {
+      "subject": "{commitment} — {bucket}",
+      "body": "{commitment} ends on {endsOn} ({bucket}). Remaining value: {value}.\n\nWhere the bucket names the Azure reservation exchange policy date, it is that policy date, not the end of the term."
+    },
+    "run_rate_break": {
+      "subject": "Run rate outside the forecast band: {workload}",
+      "body": "The seven-day run rate for {workload} is {value}, outside the forecast band (observed {observedAt}). The forecast will be recomputed on the next nightly run."
+    },
+    "price_change_detected": {
+      "subject": "List price change: {model}",
+      "body": "The published list rate for {model} moves from {oldValue} to {newValue}, effective {effectiveFrom}. Open the price page for the effect on your own mix, committed and on-demand shown separately."
+    },
+    "ingest_stale": {
+      "subject": "No successful data run for {provider}",
+      "body": "The source {provider} has had no successful run since {lastSuccessAt}. Figures that depend on it are not current. Our operations team has been paged."
+    },
+    "substitution_signal": {
+      "subject": "Possible substitution: {model}",
+      "body": "Usage billed as {model} shows a signal that another model or provider may be serving it (served by {servedProvider}; drift {value}). This is a signal to check, not a finding."
+    }
+  },
+  "digest": {
+    "weekly": {
+      "subject": "Weekly summary",
+      "body": "Your AI commitments for the week {periodStart} – {periodEnd}.\n\n{headline}\n\nPanel position: {decile}\n\nThe full summary and the week's one recommended action are under Reports."
+    }
+  },
+  "recon": {
+    "blocked_month": {
+      "subject": "Reconciliation blocked for {month}",
+      "body": "The usage for {month} differs from the stated invoice total by {value}, beyond the {band} band. Report generation for this data is blocked until the difference is explained or the data is corrected."
+    }
+  },
+  "consent": {
+    "request": {
+      "subject": "Consent requested: reassignment {sliceRef}",
+      "body": "{sellerName} asks for the provider's written consent to reassign {units} of {instrument} to {buyerName} (reference {sliceRef}).\n\nThe slice schedule is attached to the request. Nothing moves without the consent of the authority on your register."
+    },
+    "schedule_attached": {
+      "subject": "Slice schedule for {sliceRef}",
+      "body": "The slice schedule {documentName} for reassignment {sliceRef} is attached to the consent request."
+    },
+    "received": {
+      "subject": "Consent received: {sliceRef}",
+      "body": "{providerName} consented to reassignment {sliceRef} at {consentedAt}. Funds are collected from the buyer now; execution follows."
+    },
+    "refused": {
+      "subject": "Consent refused: {sliceRef}",
+      "body": "{providerName} refused consent for reassignment {sliceRef}. Reason given: {reason}. No funds were collected."
+    },
+    "recorded_by_carve_out": {
+      "subject": "Consent recorded under the carve-out: {sliceRef}",
+      "body": "Consent to reassignment {sliceRef} ({units} of {instrument}) is recorded. It falls under the standing carve-out {providerName} signed on {signedOn}. No answer is needed.\n\nIf this transfer is outside the carve-out, tell T&E."
+    }
+  },
+  "quote": {
+    "revealed": {
+      "subject": "Quotes revealed: {rfqRef}",
+      "body": "The deadline for request {rfqRef} has passed and the sealed quotes are open. They are binding until {validUntil}."
+    }
+  },
+  "funds": {
+    "collected": {
+      "subject": "Funds collected: {sliceRef}",
+      "body": "{value} was collected for reassignment {sliceRef} at {collectedAt}."
+    }
+  },
+  "payout": {
+    "sent": {
+      "subject": "Payout sent: {sliceRef}",
+      "body": "{value} was paid out for reassignment {sliceRef} at {paidAt}. Our fee is invoiced separately and never netted from a payout."
+    },
+    "refunded": {
+      "subject": "Refund issued: {sliceRef}",
+      "body": "{value} was refunded for reassignment {sliceRef}. Reason: {reason}."
+    }
+  },
+  "fee": {
+    "invoice_issued": {
+      "subject": "Invoice {invoiceNumber}",
+      "body": "Invoice {invoiceNumber} for {value} ({currency}) is issued and due at {dueAt}."
+    }
+  },
+  "execution": {
+    "failed": {
+      "subject": "Execution failed: {sliceRef}",
+      "body": "{providerName} reported that reassignment {sliceRef} could not be executed. Reason: {reason}. The buyer's funds are refunded."
+    }
+  },
+  "four_eyes": {
+    "requested": {
+      "subject": "Second approval needed: {kind}",
+      "body": "{requestedBy} asks for a second approval of {kind} on {subjectRef}. The person who asked cannot approve it."
+    },
+    "approved": {
+      "subject": "Approved by a second person: {kind}",
+      "body": "{approvedBy} approved {kind} on {subjectRef}."
+    }
+  },
+  "halt": {
+    "notice": {
+      "subject": "Notice: {scope} halted",
+      "body": "At {haltedAt} a halt was placed on {scope}.\n\n{whatItMeans}\n\nThe halt stays in place until two of our staff lift it."
+    }
+  },
+  "report": {
+    "link_issued": {
+      "subject": "Report link: {reportName}",
+      "body": "A private link to {reportName} was created. Anyone holding it can open the report until {expiresAt}.\n{url}"
+    },
+    "link_revoked": {
+      "subject": "Report link revoked: {reportName}",
+      "body": "The link to {reportName} was revoked at {revokedAt} and no longer opens the report."
+    }
+  },
+  "security": {
+    "new_sign_in": {
+      "subject": "New sign-in to your Exchange of AI account",
+      "body": "Hello {name},\n\nYour account was signed in to from {device} at {time}.\n\nIf this wasn't you, open Exchange of AI yourself and go to Account, then Security.\n\nExchange of AI never asks for your password by email."
+    },
+    "password_changed": {
+      "subject": "Your Exchange of AI password was changed",
+      "body": "Hello {name},\n\nThe password of your account was changed at {time}.\n\nIf this wasn't you, open Exchange of AI yourself and reset your password from the sign-in page.\n\nExchange of AI never asks for your password by email."
+    },
+    "sessions_ended": {
+      "subject": "Sessions on your Exchange of AI account were ended",
+      "body": "Hello {name},\n\nAt {time}, your account was signed out on one or more browsers or devices.\n\nIf this wasn't you, open Exchange of AI yourself and go to Account, then Security.\n\nExchange of AI never asks for your password by email."
+    },
+    "two_step_changed": {
+      "subject": "Two-step sign-in changed on your account",
+      "body": "Hello {name},\n\nThe two-step sign-in settings of your account were changed at {time}.\n\nIf this wasn't you, open Exchange of AI yourself and go to Account, then Security.\n\nExchange of AI never asks for your password by email."
+    },
+    "password_attempts": {
+      "subject": "Wrong passwords entered on your account",
+      "body": "Hello {name},\n\nA wrong password or code was entered several times while confirming a sensitive step on your account, most recently at {time}. Confirming is paused for a few minutes.\n\nIf this wasn't you, open Exchange of AI yourself and go to Account, then Security.\n\nExchange of AI never asks for your password by email."
+    },
+    "account_suspended": {
+      "subject": "Your Exchange of AI account is suspended",
+      "body": "Hello {name},\n\nYour account was suspended at {time}, and every session on it was signed out.\n\nIf you think this is a mistake, ask your organisation's owner or Exchange of AI support.\n\nExchange of AI never asks for your password by email."
+    },
+    "member_invited": {
+      "subject": "New invitation to {orgName}",
+      "body": "Hello {name},\n\n{actorName} invited {memberEmail} to join {orgName} at {time}.\n\nIf you don't recognise this, open Exchange of AI yourself and check the members of {orgName}.\n\nExchange of AI never asks for your password by email."
+    },
+    "member_joined": {
+      "subject": "{memberName} joined {orgName}",
+      "body": "Hello {name},\n\n{memberName} accepted an invitation and joined {orgName} at {time}.\n\nIf you don't recognise this, open Exchange of AI yourself and check the members of {orgName}.\n\nExchange of AI never asks for your password by email."
+    },
+    "member_removed": {
+      "subject": "{memberName} was removed from {orgName}",
+      "body": "Hello {name},\n\n{actorName} removed {memberName} from {orgName} at {time}.\n\nIf you don't recognise this, open Exchange of AI yourself and check the members of {orgName}.\n\nExchange of AI never asks for your password by email."
+    },
+    "member_role_changed": {
+      "subject": "A role changed in {orgName}",
+      "body": "Hello {name},\n\n{actorName} changed the role of {memberName} in {orgName} at {time}.\n\nIf you don't recognise this, open Exchange of AI yourself and check the members of {orgName}.\n\nExchange of AI never asks for your password by email."
+    },
+    "owner_changed": {
+      "subject": "The owners of {orgName} changed",
+      "body": "Hello {name},\n\nAt {time}, {actorName} changed whether {memberName} is an owner of {orgName}.\n\nIf you don't recognise this, open Exchange of AI yourself and check the members of {orgName}.\n\nExchange of AI never asks for your password by email."
+    },
+    "payout_change_requested": {
+      "subject": "Payout account change requested for {orgName}",
+      "body": "Hello {name},\n\n{actorName} asked at {time} to change the account {orgName} is paid into. The change takes effect only after a second person approves it.\n\nIf you don't recognise this, open Exchange of AI yourself and go to Account, then Security.\n\nExchange of AI never asks for your password by email."
+    },
+    "payout_change_applied": {
+      "subject": "Payout account changed for {orgName}",
+      "body": "Hello {name},\n\nThe account {orgName} is paid into was changed at {time}.\n\nIf you don't recognise this, open Exchange of AI yourself and go to Account, then Security.\n\nExchange of AI never asks for your password by email."
+    },
+    "org_identity_changed": {
+      "subject": "Company details changed for {orgName}",
+      "body": "Hello {name},\n\n{actorName} changed the company details of {orgName} at {time}.\n\nIf you don't recognise this, open Exchange of AI yourself and go to Account, then Security.\n\nExchange of AI never asks for your password by email."
+    },
+    "impersonation_started": {
+      "subject": "Exchange of AI support opened an account in {orgName}",
+      "body": "Hello {name},\n\nAt {time}, Exchange of AI support opened the account of {memberName} in {orgName} to look at it. Support can read but cannot change, sign or approve anything. The reason given: {supportReason}\n\nIf you did not expect this, open Exchange of AI yourself and go to Account, then Security.\n\nExchange of AI never asks for your password by email."
+    },
+    "buyer_confirmation_changed": {
+      "subject": "The price confirmation rule changed at {orgName}",
+      "body": "Hello {name},\n\nAt {time}, {actorName} changed whether the desk waits for {orgName} to confirm the price and units before asking the provider.\n\nIf you don't recognise this, open Exchange of AI yourself and check Settings, then People.\n\nExchange of AI never asks for your password by email."
+    }
+  },
+  "audit": {
+    "anchor": {
+      "subject": "Exchange of AI audit trail: fingerprint for your records",
+      "body": "Hello,\n\nAt {time} the Exchange of AI audit trail held {chains} chains. The fingerprint of their latest entries is:\n\n{digest}\n\nThe latest entry of each chain, which the fingerprint covers:\n\n{heads}\n\nKeep this message. With it, anyone can check later that no entry recorded before this time was changed or removed.\n\nYou receive it because you hold a compliance role or are the named auditor. Exchange of AI never asks for your password by email."
+    }
+  },
+  "authority": {
+    "granted": {
+      "subject": "Authority given at {orgName}",
+      "body": "{byName} gave {memberName} this authority at {orgName}: {authority}.\n\nIt takes effect on their next page. If you did not expect this, sign in and check Settings › Members."
+    },
+    "revoked": {
+      "subject": "Authority taken away at {orgName}",
+      "body": "{byName} took this authority away from {memberName} at {orgName}: {authority}.\n\nOffers, prices and documents already signed stay valid."
+    }
+  },
+  "terms_check": {
+    "confirmed": {
+      "subject": "Terms checked: {commitment}",
+      "body": "We checked the terms of {commitment} against its Order Form. They match."
+    },
+    "returned": {
+      "subject": "Terms not confirmed: {commitment}",
+      "body": "We could not confirm the terms of {commitment}. Sign in to see why."
+    }
+  },
+  "transfer": {
+    "matched": {
+      "subject": "The desk found a seller for {instrument}",
+      "body": "Hello {name}. The desk found a seller for {instrument} {audience, select, personal {for you} other {for your company}}. It asks the provider next; when the provider approves, the total is collected. You can see the transfer in Exchange of AI."
+    },
+    "confirm_requested": {
+      "subject": "Confirm the price and units for {instrument}",
+      "body": "Hello {name}. The desk found a seller for {instrument}. Open Exchange of AI yourself and confirm the price and units by {dueAt}. If {audience, select, personal {you do not confirm} other {nobody confirms}} by then, the transfer ends and nothing is charged."
+    },
+    "confirm_due": {
+      "subject": "The time to confirm {instrument} ends soon",
+      "body": "Hello {name}. The time to confirm the price and units for {instrument} ends at {dueAt}. If {audience, select, personal {you do not confirm} other {nobody confirms}}, the transfer ends and nothing is charged."
+    },
+    "confirm_lapsed": {
+      "subject": "The transfer of {instrument} ended",
+      "body": "Hello {name}. {audience, select, personal {You did not confirm the price and units for {instrument} in time} other {Nobody confirmed the price and units for {instrument} in time}}, so the transfer ended. Nothing was charged."
+    },
+    "ended_before_consent": {
+      "subject": "The transfer of {instrument} ended",
+      "body": "Hello {name}. The buyer did not go ahead with the transfer of {instrument}, so it ended before the provider was asked. Your units are back on offer."
+    }
+  },
+  "auth": {
+    "verify_email": {
+      "subject": "Confirm your email address",
+      "body": "Hello {name},\n\nConfirm your email address with this link. It works once, for one day.\n{verifyUrl}\n\nIf you did not ask for this, ignore this message.\n\nExchange of AI"
+    }
+  },
+  "want": {
+    "offered": {
+      "subject": "{instrument} is on offer",
+      "body": "Hello {name},\n\n{instrument} is on offer in Exchange of AI. You asked us to tell you.\n\nSee it here:\n{url}\n\nTo stop these emails, turn off \"Tell me when this is offered\" on the Market.\n\nExchange of AI"
+    },
+    "asked": {
+      "subject": "A buyer asked for prices on {instrument}",
+      "body": "Hello {name},\n\nA buyer asked for prices on {instrument} in Exchange of AI. You asked us to tell you.\n\nSee it here:\n{url}\n\nTo stop these emails, turn it off in \"Capacities you follow\" on the Market.\n\nExchange of AI"
+    }
+  },
+  "prices": {
+    "confirm": {
+      "subject": "Confirm your weekly prices email",
+      "body": "Hello,\n\nYou asked for the published Exchange of AI prices by email on the Mondays when new prices are published. Confirm it with this link. It works once, for two days.\n{confirmUrl}\n\nIf you did not ask for this, ignore this message. You will get nothing more.\n\nExchange of AI"
+    },
+    "weekly": {
+      "subject": "Exchange of AI prices: week of {weekOf}",
+      "body": "The published prices for the week of {weekOf}.\n\n{seriesLines}\n\nSee all prices and how each is built:\n{url}\n\nYou get this email because you asked for it. To stop it, use this link:\n{unsubscribeUrl}\n\nExchange of AI"
+    }
+  },
+  "two_step": {
+    "recovery_started": {
+      "subject": "Two-step recovery started on your account",
+      "body": "Hello {name},\n\nA recovery of two-step sign-in was started on your account at {time}. Two-step sign-in turns off at {doneAt}.\n\nIf this was you, there is nothing to do. If it was not you, cancel it with this link:\n{cancelUrl}\n\nExchange of AI never asks for your password by email."
+    },
+    "recovery_done": {
+      "subject": "Two-step sign-in was turned off on your account",
+      "body": "Hello {name},\n\nAfter the recovery you started, two-step sign-in was turned off on your account at {time}.\n\nSign in with your password, then turn two-step sign-in on again. If this wasn't you, open Exchange of AI yourself and go to Account, then Security.\n\nExchange of AI never asks for your password by email."
+    },
+    "recovery_cancelled": {
+      "subject": "Two-step recovery cancelled on your account",
+      "body": "Hello {name},\n\nThe recovery of two-step sign-in on your account was cancelled at {time}. Two-step sign-in stays on.\n\nIf this wasn't you, open Exchange of AI yourself and go to Account, then Security.\n\nExchange of AI never asks for your password by email."
+    }
+  },
+  "payment": {
+    "action_required": {
+      "subject": "Confirm the payment for {instrument}",
+      "body": "Hello {name}. Your bank asks you to confirm the payment for {instrument} before it is collected. Open Exchange of AI yourself and confirm it with your bank; nothing else is charged.\n{url}"
+    }
+  },
+  "identity": {
+    "liveness_link": {
+      "subject": "Your video check link",
+      "body": "Hello {name}. Open this link on your phone to do the video check. Sign in when asked: the link opens nothing for anyone else.\n{url}"
+    }
+  }
+}

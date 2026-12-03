@@ -1,0 +1,7 @@
+21:35:46 tsc exit 0
+21:35:47 db:e2e:create exit 0
+21:35:47 EN specs: e2e/journeys/budgets.spec.ts e2e/journeys/a11y.spec.ts e2e/journeys/smoke.spec.ts e2e/journeys/full-lifecycle.spec.ts e2e/journeys/index.spec.ts e2e/journeys/market-happy.spec.ts e2e/journeys/charts.spec.ts e2e/journeys/viewport.spec.ts e2e/journeys/workspace.spec.ts e2e/journeys/solo.spec.ts e2e/journeys/market-seller.spec.ts e2e/journeys/activity.spec.ts e2e/journeys/rfq.spec.ts e2e/journeys/wants.spec.ts e2e/journeys/buyer-confirm.spec.ts e2e/journeys/try-book.spec.ts e2e/journeys/register.spec.ts e2e/journeys/commitment-form.spec.ts e2e/journeys/spend.spec.ts e2e/journeys/reports.spec.ts e2e/journeys/report.spec.ts e2e/journeys/terms-check.spec.ts e2e/journeys/settings.spec.ts e2e/journeys/account-security.spec.ts e2e/journeys/authority.spec.ts e2e/journeys/desk.spec.ts e2e/journeys/desk-enquiries.spec.ts e2e/journeys/compliance.spec.ts e2e/journeys/admin.spec.ts e2e/journeys/bootstrap.spec.ts e2e/journeys/provider.spec.ts e2e/journeys/halt.spec.ts e2e/journeys/staff-header.spec.ts
+22:30:24 EN exit 1
+22:47:37 TR exit 1
+22:47:37 3100 free
+22:47:37 done

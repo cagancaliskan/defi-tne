@@ -1,0 +1,184 @@
+{
+  "title": "Yöntem",
+  "lede": "Bu üründeki her rakamın nasıl hesaplandığı: formül, parametreleri, her sürümün neyi basitleştirdiği ve bu basitleştirmenin rakamı hangi yönde saptırdığı. Bir endeks izahnamesinin dürüst hâli — buradaki hiçbir şey bir sonuç vaadi değildir.",
+  "contents": "İçindekiler",
+  "stamp": "Parametreler {at} itibarıyla yürürlükte olduğu gibi",
+  "parameters": "Parametreler",
+  "formula": "Formül",
+  "thresholds": "Eşikler",
+  "bias": "Neyi basitleştirdiği ve her sapmanın yönü",
+  "source": "Külliyat",
+  "anchors": "Diğer referanslar",
+  "anchorsLede": "Diğer sayfaların taşıdığı yöntem bağlantıları için kısa notlar.",
+  "dtok": {
+    "title": "normalize edilmiş tokenlar",
+    "lede": "Bir kullanım satırı üzerinde çalışan tek bir saf fonksiyon, sağlayıcı tokenlarını dTok'a çevirir; böylece milyon dTok başına fiyat sağlayıcılar ve karışımlar arasında karşılaştırılabilir olur. Önbellekten okumalar hesap biriminde bir girdi tokenının onda biri sayılır; teslim edilen token tanılaması onları tam ağırlıkla sayar ve ikisinin oranı önbellek verimliliğidir.",
+    "weights": "Faturalama sınıfına göre temel ağırlıklar; çıktı sınıfları derecenin çıktı oranını alır.",
+    "invariance": "Sağlama: {ratio} çıktı-girdi oranıyla fiyatlanan bir model, girdi/çıktı karışımı ne olursa olsun aynı $/M dTok değerini verir. Böyle bir modelde karışımla oynayan dTok başına fiyat bir bulgu değil, bir hatadır.",
+    "simplification": {
+      "s1": {
+        "what": "Derece ölçümden değil, model adlarının sabit bir eşlemesinden gelir.",
+        "consequence": "Bir derece anlaşmazlığı veri sorunu değil, yapılandırma değişikliğidir.",
+        "bias": "Yok, ama bir görüştür."
+      },
+      "s2": {
+        "what": "Referans tokenleştirici ile yeniden sayım yok; referans miktar boştur.",
+        "consequence": "İkame tespiti ve tokenleştiriciler arası karşılaştırma yok.",
+        "bias": "Tek bir sağlayıcı içinde yok."
+      },
+      "s3": {
+        "what": "Kaynağın ayırmadığı yerde akıl yürütme tokenları görünür çıktıya katılır.",
+        "consequence": "{rho} akıl yürütme sınırı hiçbir zaman devreye girmez.",
+        "bias": "Görünür çıktıyı fazla gösterir; hiçbir şeyi eksik göstermez."
+      },
+      "s4": {
+        "what": "Sağlayıcı göstermediğinde önbelleğe yazma süresi beş dakikalık ağırlığa ({w5m}) varsayılır.",
+        "consequence": "Ayrıntı verildiğinde kesin; diğerlerinde varsayım.",
+        "bias": "Bir saatlik önbellek iş yüklerinde dTok'u o sınıfın {share} kadarına varan oranda eksik gösterir."
+      },
+      "s5": {
+        "what": "Bağlam katmanı her zaman kısadır: günlük toplamlar istek başına bağlamı ayırt edemez.",
+        "consequence": "{mult} uzun bağlam çarpanı hiç uygulanmaz.",
+        "bias": "Uzun bağlamlı trafikte dTok'u eksik, dolayısıyla $/M dTok'u fazla gösterir."
+      },
+      "s6": {
+        "what": "Görüntü, ses ve konteyner-saat satırları dTok taşımaz.",
+        "consequence": "Maliyetleri sayılır; dTok'ları sayılmaz.",
+        "bias": "Çok kipli iş yüklerinde $/M dTok'u fazla gösterir."
+      }
+    }
+  },
+  "strand": {
+    "title": "atıl kalma tahmini",
+    "lede": "Sürenin kalanındaki kümülatif tüketime kapalı biçimli normal yaklaşım: simülasyon yok, tohum yok, deterministik. Ana çıktılar bitişte kullanılmadan kalacak beklenen değer ve kilit tarihidir — tüketimi artırarak artık geri kazanılamayacağı ilk tarih. Atıl kalma olasılığı hesaplanır ama ana rakam yapılmaz, çünkü doygunluğa ulaşır.",
+    "unbacktested": "Geriye dönük test edilmedi. Gerçekleşen sonuçlarla karşılaştırılarak sınanmadı ve onu basan her rapor bunu aynı sözcükle söyler.",
+    "refusal": "Asgari geçmişin altında tahmin çalışmayı reddeder: gözlenen ve gereken çalışma hızlarını yan yana basar, dolar tutarı basmaz.",
+    "weakness": {
+      "w1": {
+        "title": "Sağa çarpık bir büyüklükte Gauss kuyrukları",
+        "text": "Günlük harcama kabaca log-normaldir; normal yaklaşım yukarı yönlü tüketimi eksik, dolayısıyla hızlı büyüyen hesaplarda atıl kalmayı fazla gösterir. Sapma satış anlatısının lehinedir; bu yüzden basılır."
+      },
+      "w2": {
+        "title": "L = {l} elle konmuş bir sabittir",
+        "text": "Haftalık döngünün öz ilişkisinin yerini tutar. İlk değişiklik, her biri {days} günlük en az {tenants} kiracı olduğunda: kiracı başına {lags} gecikme üzerinden {formula} olarak tahmin etmek."
+      },
+      "w3": {
+        "title": "Atıl kalma olasılığı doygunluğa ulaşır",
+        "text": "Kalan tutarla beklenen tüketim arasındaki fark ufukla birlikte büyürken belirsizlik yalnızca karekökü kadar büyür; bu yüzden olasılık çoğu taahhütte sıfıra ya da bire yakın durur. Bir hata değil aritmetik — ve ana rakam olmamasının nedeni."
+      },
+      "w4": {
+        "title": "Haftalık mevsimsellik yok",
+        "text": "{min} gün ve üzeri ufuklarda zararsız; tahminin zaten gizlendiği yaklaşık {short} günün altında önemli."
+      },
+      "w5": {
+        "title": "Sıçrama süreci yok",
+        "text": "Bir lansman ya da fiyat değişikliği modellenmez. Yerine, girişte kaydedilen bir adım değişikliği kullanılır; bu, gerçekten bilinen değişiklikleri kapsar."
+      },
+      "w6": {
+        "title": "Soğuk başlangıç havuzlaması yok",
+        "text": "{min} günlük geçmişin altında model çalışmayı reddeder ve yalnızca çalışma hızlarını basar."
+      },
+      "w7": {
+        "title": "Atama varsayılır",
+        "text": "Kullanım kaynağı başına bir taahhüt; birden çok taahhüt arasında tüketim sırası henüz modellenmez."
+      },
+      "w8": {
+        "title": "Geriye dönük test edilmedi",
+        "text": "Sayfada, bu sözcükle söylenir."
+      }
+    }
+  },
+  "spread": {
+    "title": "taahhüt oranı ve liste fiyatı",
+    "lede": "Müşterinin kendi kullanımından ve yayımlanmış fiyat listelerinden beş çıktı: gerçekleşen taahhüt oranı; aynı geçmiş karışımın bugünkü listeyle yeniden fiyatlanması; sağlayıcılar arasında listede en düşük eşdeğer derece; hâlâ borçlu olunan birimler; ve duyurulan liste fiyatı değişikliklerinin müşterinin kendi karışımına etkisi, taahhütlü ve isteğe bağlı pay olarak ayrılmış.",
+    "basis": "Liste fiyatı karşılaştırması, piyasa endeksi değil. Dayanağın {share} fazlası yayımlanmış veya modellenmiş oranlardan oluştuğu sürece dolar cinsinden fark gizlenir ve dayanak karışımının aynen yazılışının yanında gri basılır.",
+    "ladder": "Yayımlanmış oranların yerini nasıl alacağı: önce sağlayıcı onaylı, karşı imzalı masa işlemi; sonra girişte kaydedilen onaylı sipariş formu oranları; yeterli kiracı katkı verdiğinde anonim panel medyanları; en son platform teklifleri ve gerçekleşen işlemler.",
+    "words": "Fark bir oran karşılaştırmasıdır. Bir muhasebe sonucu değildir ve müşterinin neyi kayda alması gerektiğini söylemez."
+  },
+  "corridor": {
+    "title": "corridor — bir dilimin işlem görebileceği fiyat aralığı",
+    "lede": "Her dilimin, hiçbir işlem gerçekleşmeden önce bir tavanı ve tabanı vardır. Alıcı, eşdeğer birimler için sağlayıcıya liste fiyatından ödeyeceğinden fazlasını toplamda ödemez; satıcı, ücretler düşüldükten sonra en iyi alternatifinden azını kabul etmez. Fiyatlar işaretlidir: taahhüt oranı listenin üzerindeyse tavan negatif olabilir ve satıcı yükümlülüğü devralması için alıcıya öder.",
+    "empty": "Boş koridor — tabanın tavanın üzerinde olması — reddedilir. Lansman ücret muafiyeti bunu hiçbir zaman aşmaz."
+  },
+  "screen": {
+    "title": "screen — listelemede fiyat taraması",
+    "lede": "Tek karşılaştırma ölçütü liste oranı eşdeğeri olduğu sürece iki kırmızı koşul uygulanır: listenin taban oranının altında ya da satıcının kendi onaylı oranının belirli bir payının altında bir fiyat. Endekse karşı yeşil, sarı ve kırmızı bantlar yalnızca işaretlenmemiş bir seri oluştuğunda uygulanır.",
+    "floor": "Liste oranı eşdeğerinin bu payının altında kırmızı",
+    "ownLimb": "Satıcının kendi onaylı oranının bu payının altında kırmızı",
+    "green": "Endeksin bu payında veya üzerinde yeşil",
+    "amber": "Endeksin bu payından itibaren sarı",
+    "review": "Sarı bekletmeler {hours} iş saati içinde incelenir.",
+    "counter": "Pencere içindeki kırmızı denemeler: önce kaynak yeniden denetimi, sonra askıya alma."
+  },
+  "ref": {
+    "title": "referans noktaları ve yayım",
+    "lede": "Bir seri noktası yalnızca arkasında yeterli sayıda bağımsız işlem olduğunda yayımlanır. Eşiğin altında endeks değil, değerlendirme olarak etiketlenir. İlişkili taraf satırları ve incelemede tutulan satırlar saymadan önce çıkarılır.",
+    "nTx": "Asgari işlem",
+    "nPairs": "Asgari karşı taraf çifti",
+    "pairShare": "Tek bir çiftin azami payı",
+    "contributorShare": "Tek bir katkı verenin azami payı",
+    "outlier": "Son işaretlenmemiş noktadan bundan fazla uzak noktalar incelemeye alınır.",
+    "revision": "Bir nokta, yayımından sonraki {hours} saat içinde bir kez düzeltilebilir.",
+    "assessment": "Eşiğin altında: değerlendirme."
+  },
+  "fees": {
+    "title": "fees — üç ücret motoru",
+    "lede": "Başarı hâlinde satıcı nominal değerin bir payını öder; alıcı, alıcıya dönük bir güvence yoksa hiçbir şey ödemez. Ücret oranları kurucu girdileridir ve kesinleşene kadar tahmin olarak gösterilir.",
+    "desk": "Masa: satıcının nominal değerden payı",
+    "rfq": "Teklif talebi: satıcının nominal değerden payı",
+    "guaranteeSeller": "Güvenceli ilan: satıcı payı",
+    "guaranteeBuyer": "Güvenceli ilan: alıcı payı",
+    "providerShare": "Sağlayıcı payı hiçbir zaman satıcı ücretinin bu kısmını aşmaz ve yalnızca yerel derinlikte uygulanır.",
+    "deskMin": "Masa başarı ücreti, en düşük oran",
+    "deskMax": "Masa başarı ücreti, en yüksek oran",
+    "waiver": "Lansman muafiyetleri",
+    "recompute": "Bağımsız yeniden hesaplama bundan fazla farklıysa fatura engellenir."
+  },
+  "lease": {
+    "title": "muhasebe taraması",
+    "lede": "Her taahhüt için, bir kapasite taahhüdünün {standard} kapsamında kiralamaya mı hizmete mi benzediğine dair hızlı bir tarama. Token, işlem hacmi, ön ödemeli ve kapasite taahhütleri hizmet olarak taranır; ayrılmış ya da adı belirli donanım muhakeme gerektirir. Tarama tek başına hiçbir zaman kiralama sonucu vermez.",
+    "draft": "Her karar, adı belirli bir kişi gözden geçirene kadar taslaktır ve başlamamış taahhüt dışa aktarımı yalnızca gözden geçirilmiş satırları okur. Bir muhasebe sonucu değildir."
+  },
+  "ingest": {
+    "title": "on doğrulama kontrolü",
+    "lede": "Her yükleme, bir satır saklanmadan önce başlık eşleşmesinden beyan edilen faturayla ay toplamı mutabakatına kadar on kontrolden sırayla geçer. Aynı dosyanın yeniden yüklenmesi hiçbir şey eklemez.",
+    "pass": "Bu fark içindeki bir ay geçer.",
+    "warn": "Bu farka kadar uyarır; üzerinde ay rapor üretimini engeller."
+  },
+  "reconciliation": {
+    "title": "reconciliation — üç ayak",
+    "lede": "Defter, ödeme kuruluşu ve sağlayıcının kendi faturalama gözlemi karşı taraf başına karşılaştırılır. {value} üzerindeki bir fark ikinci derece bir olay açar ve o karşı tarafın bir sonraki ödemesini engeller."
+  },
+  "candles": {
+    "heading": "Bir mum nasıl oluşur",
+    "lede": "Mumlar, çubuklar ve aralık alanı yalnızca Hafta ve Ay periyodunda çizilir, çünkü her gün tek bir değer yayımlanır. Her biri, o hafta ya da ayda yayımlanan günlerden ekranınızda hesaplanır: ilk yayımlanan günde açılır, son yayımlanan günde kapanır; en yüksek ve en düşük yayımlanan güne uzanır. Haftalık ya da aylık bir değer yayımlanmaz.",
+    "rules": "Yayımlanmış günü olmayan bir hafta ya da ay gösterilmez. Tek bir yayımlanmış gün yatay bir işaret olarak çizilir. Değerlendirme günü içeren bir mum gridir; diğerleri yalnızca yöne göre renklenir. Henüz bitmemiş bir hafta ya da ay daha açık çizilir. Bir mum hiçbir zaman bir yöntem değişikliğini ya da askıya almayı aşmaz: hafta ya da ay orada bölünür."
+  },
+  "software": {
+    "heading": "Yazılım bildirimleri",
+    "lede": "Bu sitedeki grafikler aşağıdaki yazılımla, lisansı altında çizilir.",
+    "creator": "Geliştiren",
+    "licence": "Lisans",
+    "notice": "Atıf bildirimi"
+  },
+  "anchor": {
+    "register-commitment": "Taahhüt koşulları, her birinin okunduğu maddeyle girilir ve bir rapor kullanmadan önce ikinci bir kişi tarafından onaylanır.",
+    "attestation": "Listelenen bir taahhüdün kalan birimleri listeleme, eşleşme, onay talebi anında ve her gün sağlayıcıdan yeniden sorgulanır; kesin bir başarısızlık listelemeyi askıya alır.",
+    "consent": "Bir devir, sicildeki yetkiliden sağlayıcının yazılı onayını gerektirir; fonlar onay anında tahsil edilir.",
+    "evidence": "Kanıt paketi onay belgesini, karşı imzayı ve uygulama teyidini içerir; bir kayıt için paketin tam olması gerekir.",
+    "facts": "Külliyattan alıntılanan rakamlar kaynaklarını ve bir kaynak etiketini taşır; tahminler tahmin olarak etiketlenir.",
+    "lifecycle": "İlan tekliftir; eşleşmeden itibaren yaşam döngüsünü dilim taşır ve uygulamadan sonra çıkış yoktur.",
+    "market": "Devir piyasası mevcut taahhütlerin onaylı devirlerine aracılık eder; hiçbir zaman asıl taraf olarak pozisyon almaz. Pano sayıları, damgalanan anda fiyatı ilan edilmiş satış ilanlarını ve açık talepleri sayar; bir sayı hiçbir tarafı adlandırmaz.",
+    "rfq": "Teklifler son tarihe kadar kapalıdır ve açıldıkları andan itibaren belirtilen geçerlilik süresince bağlayıcıdır.",
+    "desk-friday-v0": "Haftalık masa rakamları, haftanın kendi satırları üzerinden sayım ve toplamlardır ve okundukları anla damgalanır.",
+    "desk-manual-input": "Bir kişinin yazdığı masa girdileri elle girilmiş olarak etiketlenir ve kimin girdiğini taşır.",
+    "compliance-overview-v0": "Uyum sayıları, özetledikleri kuyruklardan damgalanan anda okunur.",
+    "compliance-kyb-v0": "KYB seviyeleri bir kuruluşun neler yapabileceğini belirler; karar, inceleyeniyle birlikte kaydedilir.",
+    "compliance-waitlist-v0": "Bekleme listesi rakamları, damgalanan anda duruma göre kayıtları sayar.",
+    "stepper": "Çok adımlı akışlar, bir sonraki adım açılmadan önce her adımı sunucuda doğrular.",
+    "market-activity-v0": "Sağlayıcı başına haftalık uygulanan devirler; gece yenilemesinde sayılır."
+  },
+  "meta": {
+    "description": "Her rakamın nasıl hesaplandığı: formül, parametreleri ve neyi basitleştirdiği."
+  }
+}

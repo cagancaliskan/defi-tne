@@ -1,0 +1,173 @@
+{
+  "title": "Exchange of AI",
+  "tagline": "Finans ve platform ekipleri, kişiler ve küçük şirketler ile yapay zekâ sağlayıcıları için.",
+  "lede": "Kullanmayacağınız yapay zekâ taahhüdünü devredin.",
+  "never": "Bir devrin asla tarafı olmayız; anahtar ya da para tutmayız.",
+  "requestAccess": "Erişim talep et",
+  "published": "<date></date> tarihinde yayımlandı",
+  "publishedEmpty": "Henüz hiçbir serinin yayımlanmış bir günü yok.",
+  "bandLabel": "Bugün yayımlanan değerler",
+  "seeAllPrices": "Tüm fiyatlar",
+  "howBuilt": "Fiyatlar nasıl oluşur",
+  "colName": "Seri",
+  "colValue": "Değer",
+  "colAsOf": "Fiyat günü",
+  "colState": "Durum",
+  "how": {
+    "title": "Bir devir nasıl işler",
+    "offer": {
+      "title": "Teklif edin",
+      "line": "Taahhüdü seçin ve fiyatınızı belirleyin."
+    },
+    "buy": {
+      "title": "Biri satın alır",
+      "line": "Alıcı tek ekranda öder."
+    },
+    "consent": {
+      "title": "Sağlayıcı yazılı olarak onaylar",
+      "line": "Yapay zekâ sağlayıcısına imzalaması için bir mektup göndeririz."
+    },
+    "delivered": {
+      "title": "Teslim edilir, sonra ödenir",
+      "line": "Lisanslı bir ödeme kuruluşu satıcıya öder."
+    },
+    "frames": {
+      "offer": {
+        "screen": "Satış",
+        "button": "Teklif ver"
+      },
+      "buy": {
+        "screen": "Satın al",
+        "payWith": "Şununla öde",
+        "card": "Kart",
+        "button": "Satın al"
+      },
+      "consent": {
+        "screen": "Sağlayıcı portalı",
+        "button": "İmzala"
+      },
+      "paid": {
+        "screen": "Para",
+        "payout": "Ödeme"
+      }
+    }
+  },
+  "who": {
+    "title": "Kimler için",
+    "people": {
+      "name": "Kişiler ve tek kişilik şirketler",
+      "line": "Yapay zekâyı kendi işiniz için mi kullanıyorsunuz? Kalanı satabilirsiniz.",
+      "link": "Kendi adınıza katılın"
+    },
+    "teams": {
+      "name": "Finans ve platform ekipleri",
+      "line": "İhtiyaç duymayacağınız taahhüdü devredin ya da hemen kapasite alın.",
+      "link": "Şirket olarak katılın"
+    },
+    "providers": {
+      "name": "Yapay zekâ sağlayıcıları",
+      "line": "Yazılı evetiniz olmadan hiçbir devir ilerlemez.",
+      "link": "Sağlayıcı olarak kaydolun"
+    }
+  },
+  "neverDo": {
+    "title": "Asla yapmadıklarımız",
+    "money": "Paranızı asla tutmayız.",
+    "keys": "Anahtarlarınızı ya da kredilerinizi asla istemeyiz ve saklamayız.",
+    "consent": "Sağlayıcının yazılı onayı olmadan hiçbir şey hareket etmez.",
+    "price": "Sizin yerinize asla fiyat belirlemeyiz.",
+    "fees": "Ücretler"
+  },
+  "questions": {
+    "title": "Sorular",
+    "allowed": {
+      "q": "Sağlayıcım buna izin veriyor mu?",
+      "a": "Yalnızca yazılı onayıyla. Mektubu biz göndeririz; imzalayana kadar hiçbir şey hareket etmez."
+    },
+    "money": {
+      "q": "Parayı kim tutar?",
+      "a": "Lisanslı bir ödeme kuruluşu tutar. Satıcıya teslimattan sonra ödenir. Parayı asla biz tutmayız."
+    },
+    "cost": {
+      "q": "Ücreti ne kadar?",
+      "a": "Satıcı, devir tamamlanınca bir pay öder. Öncesinde hiçbir ücret alınmaz."
+    },
+    "person": {
+      "q": "Bir kişi katılabilir mi?",
+      "a": "Evet. Kaydolurken şirket yerine “Yalnızca ben” seçeneğini seçin."
+    },
+    "prices": {
+      "q": "Fiyatlar nereden gelir?",
+      "a": "Tamamlanan devirlerden; her biri endekse işlenir. Yöntem sayfası her fiyatın nasıl oluştuğunu gösterir."
+    }
+  },
+  "closing": {
+    "title": "Kullanmayacağınız taahhüdü getirin.",
+    "prices": {
+      "sentence": "Yeni yayımlanan fiyatları pazartesi günleri e-postayla alın.",
+      "emailLabel": "E-posta adresiniz",
+      "submit": "Fiyatları bana haftalık e-postayla gönderin",
+      "working": "Gönderiliyor…",
+      "invalid": "Bu geçerli bir e-posta adresi değil.",
+      "checkInbox": "Gelen kutunuzu kontrol edin",
+      "checkInboxBody": "Adres geçerliyse bir bağlantı yolda. Onaylamak için ona basın.",
+      "note": "Haftada bir e-posta. İstediğiniz zaman durdurun."
+    },
+    "fees": "Satıcılar yalnızca bir devir tamamlanınca pay öder.",
+    "feesLink": "Ücretler"
+  },
+  "notReady": "Başvurmaya hazır değil misiniz?",
+  "joinWaitlist": "Bekleme listesine katılın",
+  "header": {
+    "home": "exchangeof.ai, ana sayfa",
+    "nav": {
+      "prices": "Fiyat endeksi"
+    }
+  },
+  "hero": {
+    "title": "Kullanmayacağınızı devredin.",
+    "figureLabel": "Fiyat endeksi, gün gün çizilmiş.",
+    "figure": {
+      "latest": "Son değer",
+      "series": "OpenAI kapasitesi, dolar olarak",
+      "line": "Kullanmayacağınızı satabilir, başkasının fazlasını alabilirsiniz.",
+      "marks": {
+        "offered": "Teklif edildi",
+        "bought": "Alındı",
+        "approved": "Onaylandı",
+        "sold": "Satıldı"
+      }
+    },
+    "lede": "Kullanmadığınız yapay zekâ kapasitesini satabilir ya da fazlası olandan alabilirsiniz."
+  },
+  "tiles": {
+    "sample": "Örnek",
+    "index": {
+      "title": "Fiyat endeksi"
+    },
+    "consent": {
+      "title": "Sağlayıcı onayı",
+      "line": "Sağlayıcının yazılı onayı olmadan hiçbir şey hareket etmez."
+    },
+    "ticket": {
+      "title": "Bir devir"
+    },
+    "quotes": {
+      "title": "Teklifler ve anlaşılan fiyatlar"
+    },
+    "yourProvider": "Sağlayıcınız",
+    "providers": {
+      "title": "El değiştirenler",
+      "line": "Bu sağlayıcılardaki ayrılmış kapasite ve asgari taahhütler.",
+      "more": "ve diğerleri",
+      "names": {
+        "openai": "OpenAI",
+        "anthropic": "Anthropic",
+        "azure": "Microsoft Azure",
+        "bedrock": "Amazon Bedrock",
+        "vertex": "Google Vertex AI",
+        "elevenlabs": "ElevenLabs"
+      }
+    }
+  }
+}

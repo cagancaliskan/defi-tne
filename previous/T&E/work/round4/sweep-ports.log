@@ -1,0 +1,2 @@
+$ tsx scripts/ports.ts 3100
+  ports: 3100 free

@@ -1,0 +1,6 @@
+11:12:52 tsc exit 0
+11:12:52 EN specs: e2e/journeys/budgets.spec.ts e2e/journeys/a11y.spec.ts e2e/journeys/passkey.spec.ts e2e/journeys/recovery.spec.ts e2e/journeys/register.spec.ts e2e/journeys/auth.spec.ts e2e/journeys/account-security.spec.ts e2e/journeys/settings.spec.ts e2e/journeys/landing.spec.ts e2e/journeys/compliance.spec.ts e2e/journeys/halt.spec.ts e2e/journeys/provider.spec.ts e2e/journeys/index.spec.ts e2e/journeys/desk.spec.ts e2e/journeys/smoke.spec.ts e2e/journeys/personal.spec.ts e2e/journeys/activity.spec.ts e2e/journeys/full-lifecycle.spec.ts e2e/journeys/market-seller.spec.ts e2e/journeys/market-happy.spec.ts e2e/journeys/workspace.spec.ts
+11:47:35 EN exit 1
+12:08:36 TR exit 1
+12:08:36 3100 free
+12:08:36 done

@@ -1,0 +1,6 @@
+{
+  "_note": "The empty amber slot. It ships with n: 0 and value: null and stays that way until a real brokered transaction exists. BUILD.md §19: 'Filling the amber slot so the section isn't empty' is named as the most likely and most costly temptation in the build. The empty slot is the argument — it says visually that no index is published, which is doc 11 Part 2.3 turned into design. When the first print exists, change these two values and nothing else.",
+  "value": null,
+  "n": 0,
+  "observedAt": "2026-08-28T00:00:00Z"
+}

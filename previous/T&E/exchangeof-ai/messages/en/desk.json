@@ -1,0 +1,759 @@
+{
+  "nav": {
+    "deals": "Deals",
+    "providers": "Providers",
+    "today": "Today",
+    "transfers": "Transfers",
+    "rates": "Rates",
+    "reports": "Reports",
+    "instrumentRules": "Instrument rules"
+  },
+  "guard": {
+    "signInRequired": "Sign in with a staff account to open the desk.",
+    "signIn": "Sign in",
+    "permissionDenied": "Your role does not include the desk. The attempt is recorded."
+  },
+  "states": {
+    "dealPlay": {
+      "internal_realloc": "internal reallocation",
+      "azure_exchange": "Azure reservation exchange",
+      "vertex_scope_change": "Vertex scope change",
+      "openai_gc_repoint": "OpenAI GC re-pointing",
+      "renegotiation": "renegotiation support",
+      "consented_reassignment": "consented reassignment"
+    },
+    "leadSide": {
+      "seller": "seller",
+      "buyer": "buyer"
+    },
+    "recoveryKind": {
+      "reallocated": "moved to another team in the group",
+      "exchanged": "swapped with the provider for another reservation",
+      "scope_changed": "the commitment's scope was rewritten",
+      "repointed": "pointed at a different workload",
+      "renegotiated": "the contract was reopened and re-signed",
+      "reassigned": "handed to another organisation with consent"
+    },
+    "consentStatus": {
+      "standing": "the provider has already said yes",
+      "obtainable": "the provider answers case by case",
+      "unknown": "never asked — no answer on file"
+    },
+    "integrationDepth": {
+      "consented": "moves only on the provider's written yes",
+      "partner": "the provider's partner programme carries it",
+      "native": "the provider moves it themselves"
+    },
+    "priceMode": {
+      "desk": "the desk negotiates with both sides",
+      "rfq": "buyers bid sealed, the seller picks one",
+      "posted": "the seller names a price and holds it"
+    },
+    "marketForm": {
+      "assignment": "one named seller hands it to one named buyer",
+      "standardised": "traded as an interchangeable contract"
+    },
+    "comparatorKind": {
+      "list_rate_equivalent": "list-rate equivalent",
+      "index": "published index"
+    },
+    "leadStatus": {
+      "open": "nobody has reached out yet",
+      "contacted": "reached out, waiting on an answer",
+      "converted": "became a deal",
+      "declined": "said no"
+    },
+    "consentRequestState": {
+      "sent": "the letter is with the provider",
+      "responded": "the provider has written back",
+      "expired": "the provider never answered in time"
+    },
+    "listingState": {
+      "intake": "Draft",
+      "attested": "Ownership checked",
+      "kyb_cleared": "Company verified",
+      "consent_precheck": "Approval checked",
+      "listed": "On offer",
+      "rejected": "Rejected",
+      "withdrawn": "Withdrawn",
+      "expired": "Expired"
+    },
+    "sliceState": {
+      "matched": "Buyer found",
+      "consent_requested": "Waiting for provider",
+      "consented": "Provider approved",
+      "executed": "Delivered",
+      "settled": "Paid to seller",
+      "printed": "Complete",
+      "withdrawn": "Withdrawn",
+      "expired": "Expired",
+      "refused": "Refused by provider",
+      "failed_execution": "Provider couldn't deliver",
+      "refunded": "Refunded"
+    },
+    "rateBasis": {
+      "list": "the price the provider publishes",
+      "committed": "the price under a signed commitment",
+      "promotional": "a temporary price, not the standing one",
+      "derived": "worked out from other rows, not quoted"
+    },
+    "consentChannel": {
+      "email": "sent to the named person by email",
+      "portal": "filed in the provider's own portal",
+      "mail": "posted on paper"
+    },
+    "consentOutcome": {
+      "accepted": "the provider agreed in writing",
+      "refused": "the provider said no in writing"
+    },
+    "severity": {
+      "sev1": "critical",
+      "sev2": "high",
+      "sev3": "low"
+    },
+    "billingClass": {
+      "input_uncached": "input, not cached",
+      "input_cache_write_5m": "input, five-minute cache write",
+      "input_cache_write_1h": "input, one-hour cache write",
+      "input_cache_read": "input, cache read",
+      "output_visible": "output",
+      "output_reasoning": "reasoning output",
+      "embedding_input": "embedding input",
+      "image_input": "image input",
+      "audio_second": "audio, per second",
+      "tool_call_metered": "metered tool call",
+      "container_hour": "container, per hour"
+    },
+    "cohort": {
+      "desk_brokered_reassignment": "desk-brokered reassignment"
+    }
+  },
+  "friday": {
+    "title": "Weekly review",
+    "weeklyFour": "Last four weeks",
+    "monthlyFillRate": "fill rate",
+    "monthlyTimeToFill": "time to fill",
+    "monthlyBuySellRatio": "buy/sell ratio",
+    "monthlyQuoteDispersion": "quote dispersion",
+    "monthlyHoursToClose": "hours to close, trend",
+    "monthlyCostToOnboard": "cost to onboard, trend",
+    "monthlyMembersVsVolume": "members vs. volume",
+    "monthlyTwoSidedCoverage": "two-sided coverage per RFQ",
+    "saveRow": "Save",
+    "monthlyPendingHeading": "Not measured yet"
+  },
+  "registerOps": {
+    "title": "Register ops"
+  },
+  "leads": {
+    "sellersTitle": "Seller leads",
+    "buyersTitle": "Buyer leads",
+    "instrument": "Instrument",
+    "status": "status",
+    "source": "source",
+    "owner": "owner",
+    "note": "Note",
+    "addNote": "Add note",
+    "openDeal": "Open deal",
+    "empty": "No open leads on this side."
+  },
+  "deals": {
+    "title": "Deals",
+    "detailTitle": "Deal",
+    "owner": "owner",
+    "baselineForecast": "forecast row",
+    "baselineSignedAt": "countersigned at",
+    "freezeBaseline": "Freeze baseline",
+    "generateBaseline": "Generate baseline document",
+    "baselineIncomplete": "Not frozen: the forecast row, the countersigned document and the sign date must all be present before engagement.",
+    "playbookEligible": "eligible",
+    "playbookIneligible": "not eligible",
+    "recoveryKind": "kind",
+    "recoveryAmount": "amount",
+    "recoveryEvidence": "evidence",
+    "recoveryOccurredOn": "occurred on",
+    "feeRate": "fee rate",
+    "feeRecovered": "recovered",
+    "feeAmount": "fee",
+    "recomputeBlocked": "Recompute differs from the invoiced fee by more than the threshold — invoicing is blocked until this is resolved.",
+    "invoiceCurrency": "currency",
+    "handoffNotice": "≥ {value} — desk-lead hand-off",
+    "closeLost": "Close lost",
+    "columns": {
+      "identified": "Identified",
+      "qualified": "Qualified",
+      "baseline_frozen": "Baseline signed",
+      "engaged": "In progress",
+      "provider_submitted": "With the provider",
+      "provider_approved": "Provider agreed",
+      "realised": "Recovered",
+      "closed_lost": "Closed, nothing recovered"
+    },
+    "empty": "No engagement is on the board — a deal starts from a seller lead.",
+    "notFound": "No deal under this reference. It may have been closed, or the link may be stale.",
+    "noRecovery": "No recovery event recorded on this deal yet.",
+    "noInvoice": "No invoice issued on this deal yet.",
+    "recoveryUnconfirmed": "Waiting for a second staff member. It does not count toward the fee yet.",
+    "recoveryConfirmed": "confirmed",
+    "baselineFrozen": "Countersigned. The baseline and the fee terms no longer change.",
+    "views": {
+      "deals": "Deals",
+      "sellers": "Seller leads",
+      "buyers": "Buyer leads",
+      "enquiries": "Enquiries"
+    },
+    "col": {
+      "customer": "Customer",
+      "play": "What we are doing",
+      "stage": "Stage",
+      "next": "Next step",
+      "owner": "Owner",
+      "instrument": "Instrument",
+      "likelyUnused": "Likely unused",
+      "status": "Status"
+    },
+    "next": {
+      "generate": "Make the baseline document from the frozen forecast.",
+      "freeze": "Freeze the baseline before asking the provider.",
+      "recover": "Record what the customer recovered.",
+      "confirm": "A second person confirms the recovery.",
+      "invoice": "The fee is due. Issue the invoice.",
+      "realised": "Realised on {date}.",
+      "lost": "Closed as lost on {date}."
+    },
+    "action": {
+      "recover": "Record a recovery",
+      "confirm": "Confirm the recovery",
+      "invoice": "Issue the invoice"
+    },
+    "more": {
+      "closeLost": "Close as lost…"
+    },
+    "fold": {
+      "baseline": "Baseline",
+      "playbook": "Playbook",
+      "recoveries": "Recoveries",
+      "fee": "Fee and invoice",
+      "history": "History"
+    },
+    "lead": {
+      "suggest": "Suggest for a listing"
+    }
+  },
+  "pipeline": {
+    "title": "Transfers",
+    "state": "state",
+    "precheck": "Ask if the provider can consent",
+    "reject": "Reject",
+    "rejectReason": "reason"
+  },
+  "matching": {
+    "title": "Matching",
+    "instrument": "instrument",
+    "agreedPrice": "agreed, signed price",
+    "units": "units",
+    "noCandidates": "No candidate buyer meets the same-instrument, KYB, payment-method and NDA bar yet.",
+    "notFound": "No listing under this reference.",
+    "buyerConfirms": "This buyer confirms price and units before you ask the provider."
+  },
+  "consents": {
+    "title": "Consents",
+    "detailTitle": "Consent request",
+    "authority": "authority",
+    "channel": "channel",
+    "state": "state",
+    "send": "Send",
+    "recordResponse": "Record written response",
+    "responseDocument": "response document",
+    "notFound": "No consent request under this reference.",
+    "providerDocument": "the provider's written answer, as received",
+    "providerDocumentHint": "A response is recorded only with the provider's own document attached.",
+    "buyerDeclined": "The buyer declined: {reason}.",
+    "declineReason": {
+      "price": "the price",
+      "units": "the units",
+      "timing": "the timing",
+      "other": "something else",
+      "none": "no reason given"
+    },
+    "recordedByCarveOut": "Recorded under the provider's standing carve-out. No answer is needed.",
+    "carveOutLetterNote": "The provider gets a notice, not a request."
+  },
+  "executions": {
+    "title": "Execution",
+    "opProvisioned": "provisioned",
+    "opBillingReattributed": "billing re-attributed",
+    "opObligationNetted": "obligation netted",
+    "buyerProviderRef": "buyer's provider-side reference",
+    "confirm": "Record confirmation",
+    "failedPath": "Report failed execution",
+    "statementAmount": "amount the provider bills the buyer",
+    "statementUnits": "units billed"
+  },
+  "authorities": {
+    "title": "People who can consent",
+    "provider": "provider",
+    "instrument": "instrument",
+    "role": "role",
+    "active": "active",
+    "deactivate": "Deactivate",
+    "empty": "Nobody is on the consent-authority register yet — a consent letter needs a named person.",
+    "confirm": "Confirm this contact",
+    "channelEvidence": "document showing how the channel was established",
+    "letterTo": "Letters go to {email}."
+  },
+  "providers": {
+    "title": "Providers",
+    "detailTitle": "Provider",
+    "provider": "provider",
+    "offerLadder": "offer ladder",
+    "rungOffered": "offered",
+    "rungDeclined": "declined",
+    "contacts": "contacts",
+    "carveOuts": "carve-outs",
+    "carveOutStatus": {
+      "proposed": "drafted, nobody has signed it",
+      "signed": "the named authority has signed it",
+      "applied": "already written into the instrument rule"
+    },
+    "rung": "rung",
+    "role": "role",
+    "relationshipStrength": "relationship strength",
+    "empty": "No provider is on the record yet.",
+    "notFound": "No provider record under this name.",
+    "logRung": "Log this rung",
+    "unNeverList": "Take off the never-list",
+    "stageExit": {
+      "a_to_b": "Ready to consent per transfer",
+      "b_to_c": "Ready for standing approval"
+    },
+    "views": {
+      "providers": "Providers",
+      "people": "People who can consent"
+    },
+    "col": {
+      "takesPart": "How it takes part",
+      "price": "Price",
+      "people": "People",
+      "updated": "Last update",
+      "person": "Person",
+      "scope": "May consent to",
+      "state": "State",
+      "provider": "Provider"
+    },
+    "people": {
+      "add": "Add a person",
+      "confirm": "Confirm…",
+      "needsSecond": "Needs a second person",
+      "confirmed": "Confirmed",
+      "deactivate": "Deactivate…",
+      "allInstruments": "all instruments",
+      "letterTo": "Letters go to {email}.",
+      "domainUnknown": "This address is not on a known {provider} domain.",
+      "evidence": "Open the evidence",
+      "confirmTitle": "Confirm {person} for {provider}?",
+      "confirmConsequence": "The desk may then send consent letters to this person.",
+      "confirmSubmit": "Confirm"
+    },
+    "sheet": {
+      "logUpdate": "Log an update",
+      "rules": "Rules",
+      "rulesNote": "Operations changes these rules.",
+      "neverListed": "Never listed"
+    },
+    "log": {
+      "contact": "Record a contact",
+      "neverList": "Mark as never listed…",
+      "phaseExit": "Record a stage exit…",
+      "ladder": "Change the offer ladder…",
+      "carveOut": "Propose a carve-out…"
+    }
+  },
+  "instruments": {
+    "title": "Instruments",
+    "provider": "provider",
+    "instrument": "instrument",
+    "region": "region",
+    "priceMode": "price mode",
+    "integrationDepth": "integration depth",
+    "changeMode": "Change how this is priced",
+    "empty": "No instrument-region rule is on file yet."
+  },
+  "reference": {
+    "provider": "provider",
+    "instrument": "instrument",
+    "source": "source",
+    "region": "region",
+    "empty": "No row on this reference card yet."
+  },
+  "reconciliation": {
+    "title": "Reconciliation",
+    "lede": "Three-way breaks per counterparty; a break above the threshold blocks that counterparty's next settlement.",
+    "status": "status"
+  },
+  "renewals": {
+    "title": "Renewals",
+    "provider": "provider",
+    "instrument": "instrument",
+    "empty": "No renewal observation has been recorded yet."
+  },
+  "shared": {
+    "cancel": "Cancel",
+    "submitting": "Submitting…",
+    "genericError": "Something did not complete. Try again, or ask for the audit reference below.",
+    "founderInput": "Not final",
+    "done": "Recorded. It is in the audit trail.",
+    "invalidHint": "Some answers were not accepted — the fields below say which.",
+    "refusedGeneric": "This did not go through. The rule below is what stopped it.",
+    "refusedPermission": "Your role does not include this action, so nothing was written.",
+    "refusedImpersonation": "You are acting as another person, so nothing on the desk is done in their name. Nothing was written, and the attempt is recorded.",
+    "openSecurity": "Open Account security"
+  },
+  "confirm": {
+    "rejectTitle": "Turn this listing away?",
+    "rejectConsequence": "The listing stops here. It cannot be attested, prechecked or listed afterwards, and the seller has to start a new one. The reason you typed goes to the seller and to the audit trail.",
+    "closeLostTitle": "Close this deal as lost?",
+    "closeLostConsequence": "The deal leaves the board for good — no further stage, no invoice, no recovery event. Picking it up again means opening a new deal from the lead.",
+    "deactivateTitle": "Take this name off the register?",
+    "deactivateConsequence": "No new consent letter can be addressed to this person. Letters already sent still stand. To use the name again, someone has to add it to the register afresh.",
+    "failedExecutionTitle": "Report this execution as failed?",
+    "failedExecutionConsequence": "The slice leaves the lifecycle at failed_execution and the buyer's money is refunded. It cannot be executed afterwards — the two sides would have to match again.",
+    "neverListTitle": "Put this provider on the never-list?",
+    "neverListConsequence": "While the flag stands, no new listing naming this provider can reach the market. Listings already live are not withdrawn.",
+    "applyCarveOutTitle": "Put this signed carve-out into effect?",
+    "applyCarveOutConsequence": "The provider's currently-effective rule rows flip to the carved-out consent status. A proposal is applied once and never again.",
+    "freezeBaselineTitle": "Freeze this baseline?",
+    "freezeBaselineConsequence": "The forecast row and the countersigned document become the fixed starting figure for every fee on this deal. It cannot be re-frozen or pointed at another forecast.",
+    "issueInvoiceTitle": "Issue this invoice?",
+    "issueInvoiceConsequence": "The success fee is billed at the rate and the recovered amount shown above. An issued invoice is not withdrawn — a correction is a new document."
+  },
+  "fields": {
+    "provider": "provider",
+    "instrument": "instrument",
+    "instrumentOptional": "instrument, if this authority covers only one",
+    "personName": "name",
+    "role": "role",
+    "email": "email",
+    "channelIndependent": "the channel was established independently",
+    "channelNotVerified": "the channel is not verified yet",
+    "channelQuestion": "how the channel was established",
+    "relationshipStrength": "relationship strength, weakest to strongest",
+    "ceilingUsd": "ceiling offered, in USD",
+    "rung": "ladder rung",
+    "outcome": "outcome",
+    "reason": "reason",
+    "carveOut": "class to carve out",
+    "priceMode": "how this is priced",
+    "triggerFacts": "the facts behind the change",
+    "model": "model",
+    "class": "class",
+    "region": "region",
+    "unit": "unit",
+    "rate": "rate",
+    "currency": "currency",
+    "rateBasis": "what kind of rate this is",
+    "base": "base currency",
+    "quote": "quote currency",
+    "rateDate": "the day this rate applies",
+    "source": "source",
+    "dataClass": "data class",
+    "cohort": "cohort",
+    "asOf": "as of",
+    "treatedRate": "renewal rate, treated group",
+    "controlRate": "renewal rate, control group",
+    "nTreated": "how many in the treated group",
+    "nControl": "how many in the control group",
+    "evidence": "evidence"
+  },
+  "refusals": {
+    "authority_second_person": "Another staff member has to confirm this contact.",
+    "authority_evidence_required": "Attach the document that shows how the channel to this person was established.",
+    "invoice_nothing_new": "Nothing new to invoice since the last invoice.",
+    "baseline_frozen": "The baseline is signed and can no longer change.",
+    "recovery_second_person": "Another staff member has to confirm this recovery.",
+    "recovery_currency_mismatch": "Record the recovery in the currency of the baseline.",
+    "evidence_too_large": "This document is too large. Attach a smaller file.",
+    "consent_needs_document": "Attach the provider's written consent before recording it.",
+    "fx_rate_missing": "There is no dated currency rate on file to bill this fee in the customer's currency yet. Try again once the day's rate is in.",
+    "refusal_needs_document": "Attach the provider's written refusal before recording it.",
+    "second_person_required": "A second person has to record this step.",
+    "mfa_required": "Your role needs two-step sign-in. Turn it on to continue.",
+    "trading_prohibition_stale": "Sign the trading prohibition on your account page to continue.",
+    "not_found": "That record could not be found. Reload the page and pick it again.",
+    "authority_unlisted": "This person is no longer on the consent-authority register, so they cannot be confirmed.",
+    "stage_not_forward": "A deal moves forward one stage at a time, and a closed deal does not move again.",
+    "baseline_incomplete": "The baseline is not signed yet. Generate its document and wait for the customer to countersign it.",
+    "evidence_required": "A recovery needs its evidence. Add the link to the document that shows it.",
+    "recompute_blocked": "The independent recompute does not agree with this fee, so no invoice was issued. Check the deal in reconciliation first.",
+    "class_refused": "This instrument’s market form is closed to desk changes, so nothing was changed.",
+    "carve_out_not_signed": "This carve-out is not signed yet. It goes into effect only once the named authority signs it.",
+    "carve_out_already_applied": "This carve-out is already in effect.",
+    "carve_out_no_instrument_rule": "This provider has no instrument rule in effect for the carve-out to change.",
+    "overlapping_validity": "This window overlaps an existing row for the same key. Close that row first, or pick other dates.",
+    "evidence_not_opened": "Open the evidence before you confirm.",
+    "authority_changed": "This entry changed after you opened it. Look again, then confirm.",
+    "step_up_required": "Confirm it's you first.",
+    "authority_review_pending": "This account still waits for the authority review. Compliance decides within two business days.",
+    "carve_out_not_covering": "The provider's standing carve-out does not cover this transfer. Ask for consent in the usual way.",
+    "not_built": "This is not available yet."
+  },
+  "today": {
+    "title": "Today",
+    "row": {
+      "title": "{seller} · {instrument}",
+      "titleSlice": "{seller} → {buyer} · {instrument}",
+      "check": "New offer. Check that the capacity exists.",
+      "ask": "Ask {provider} whether it can consent.",
+      "match": "Ready for a buyer.",
+      "matchReadyOne": "Ready for a buyer. One buyer is ready.",
+      "matchReady": "Ready for a buyer. {n} buyers are ready.",
+      "confirmWait": "The buyer confirms price and units first.",
+      "letter": "Send {provider} the consent letter.",
+      "noPerson": "No one at {provider} can consent yet.",
+      "answer": "{provider} has not answered yet.",
+      "deliver": "{provider} approved. Record the delivery.",
+      "payout": "Delivered. The payout did not go out on its own. Pay the seller.",
+      "held": {
+        "payout_held": "Payout on hold until {time}.",
+        "payout_heldNoTime": "Payout on hold.",
+        "recon_break_open": "A reconciliation break blocks this payout.",
+        "halt_open": "Payouts here are paused by a halt.",
+        "party_suspended": "This seller cannot be paid now. Compliance is reviewing it.",
+        "dispute_open": "The payment is disputed with the processor. The payout waits until it is settled.",
+        "dispute_lost": "The dispute was lost and the bank took the money back. Settle this transfer by hand.",
+        "payee_account_missing": "The seller has no payout account yet.",
+        "payee_payouts_disabled": "The receiving party cannot receive payouts yet. It completes its account first.",
+        "settlement_missing": "The buyer's payment is not recorded yet.",
+        "other": "This payout is blocked."
+      },
+      "proof": "Paid. Complete the proof pack.",
+      "printWait": "Waiting for the index to accept the proof.",
+      "deal": "Next: {step}.",
+      "dealTitle": "{customer} · {provider} deal",
+      "leadsTitle": "New seller leads",
+      "leadsOne": "One company will likely leave capacity unused.",
+      "leads": "{n} companies will likely leave capacity unused.",
+      "breaksTitle": "Reconciliation",
+      "breaksOne": "One open break blocks payouts.",
+      "breaks": "{n} open breaks block payouts.",
+      "authorityTitle": "Person who can consent · {provider}",
+      "authority": "Added by {name}. A second person confirms it.",
+      "letterRetry": "The letter to {provider} did not go out on its own. Send it.",
+      "proofRefused": "Paid. The automatic proof was refused. Complete it.",
+      "statementTitle": "Broker statement",
+      "statement": "Sign the broker statement. Proofs of posted offers are sealed under it.",
+      "statementOne": "Sign the broker statement. One proof waits for it.",
+      "statementMany": "Sign the broker statement. {n} proofs wait for it.",
+      "statementRenew": "The broker statement ends {time}. Sign the next one."
+    },
+    "action": {
+      "check": "Check capacity",
+      "ask": "Ask provider",
+      "match": "Match a buyer",
+      "letter": "Send letter",
+      "addPerson": "Add a person",
+      "answer": "Record answer",
+      "deliver": "Record delivery",
+      "payout": "Pay out",
+      "proof": "Complete proof",
+      "statement": "Sign statement"
+    },
+    "sheet": {
+      "description": "One transfer, from offer to proof.",
+      "noBuyer": "no buyer yet",
+      "next": {
+        "check": "Check that the seller holds this capacity.",
+        "ask": "Ask {provider} whether it can consent, then record the answer.",
+        "match": "Pick a ready buyer. Allowed {low} to {high}.",
+        "confirmWait": "The buyer confirms price and units by {date}.",
+        "letter": "Send the letter to {person} at {provider}.",
+        "answer": "Record {provider}'s written answer.",
+        "deliver": "Record the delivery {provider} confirmed.",
+        "payout": "Pay {seller}. The processor sends the money.",
+        "proof": "Complete the proof pack for the index."
+      },
+      "match": {
+        "buyer": "Buyer",
+        "tier": "Verified to",
+        "limit": "Limit left",
+        "notReadyOne": "Why one buyer is not ready",
+        "notReady": "Why {n} buyers are not ready",
+        "confirmTitle": "Match {buyer}?",
+        "confirm": "The buyer is told. The provider is asked next.",
+        "confirmWait": "The buyer confirms price and units within {days} business days.",
+        "units": "Units",
+        "submit": "Match"
+      },
+      "answer": {
+        "approved": "Provider approved",
+        "refused": "Provider refused…"
+      },
+      "payout": {
+        "confirmTitle": "Pay out {amount} to {seller}?",
+        "confirm": "The processor pays now. This cannot be undone."
+      },
+      "refreeze": {
+        "action": "Re-freeze the settled price…",
+        "hint": "The signed copy of the settled price can no longer be read back.",
+        "reason": "Why, in your words",
+        "confirmTitle": "Re-freeze the settled price?",
+        "confirm": "A new copy replaces the unreadable one and names it. Both sides sign the new copy."
+      },
+      "fold": {
+        "buyerChecks": "Buyer checks"
+      }
+    }
+  },
+  "transfers": {
+    "title": "Transfers",
+    "views": {
+      "open": "Open",
+      "ended": "Ended"
+    },
+    "col": {
+      "transfer": "Transfer",
+      "units": "Units",
+      "status": "Status",
+      "next": "Next step",
+      "when": "When",
+      "endedAs": "Ended as"
+    },
+    "empty": "No transfer is open.",
+    "emptyEnded": "No transfer has ended yet."
+  },
+  "rates": {
+    "title": "Rates",
+    "views": {
+      "list": "List rates",
+      "models": "Model prices",
+      "fx": "FX rates"
+    },
+    "history": "Show history",
+    "add": "Add a rate",
+    "col": {
+      "inForce": "In force from",
+      "source": "Source",
+      "pair": "Pair",
+      "date": "Date",
+      "input": "Input, per million tokens",
+      "output": "Output, per million tokens",
+      "instrument": "Instrument",
+      "region": "Region",
+      "rate": "Rate",
+      "model": "Model",
+      "provider": "Provider"
+    }
+  },
+  "reports": {
+    "title": "Reports",
+    "views": {
+      "weekly": "Weekly review",
+      "reconciliation": "Reconciliation",
+      "renewals": "Renewals",
+      "registers": "Customer registers"
+    },
+    "weekly": {
+      "head": "Week of {week} · {days} days to the filing target",
+      "update": "Update this week's numbers",
+      "col": {
+        "thisWeek": "This week",
+        "lastWeek": "Last week",
+        "now": "Now",
+        "toDate": "To date"
+      },
+      "groupFiling": "Getting to the filing",
+      "groupTransfers": "Transfers now",
+      "groupConsent": "Provider consent to date",
+      "customersConnected": "Customers connected",
+      "monthly": "Monthly figures",
+      "monthlyHint": "{measured} measured, {pending} not yet",
+      "saved": "Saved at {time}.",
+      "emailsSent": "Emails sent",
+      "callsHeld": "Calls held",
+      "reportsDelivered": "Reports delivered",
+      "deliveredOrLater": "Delivered or later",
+      "requestsSent": "Requests sent",
+      "answersReceived": "Answers received",
+      "medianDays": "Median days to consent",
+      "paidTransfers": "Transfers paid out",
+      "providersPaid": "Providers with a paid-out transfer",
+      "lastWeekLabel": "Last week",
+      "lastWeekNone": "Last week: not saved"
+    },
+    "reconciliation": {
+      "resolved": "Show resolved",
+      "allClear": "Every run matches. Nothing is open."
+    },
+    "renewals": {
+      "record": "Record a renewal"
+    },
+    "registers": {
+      "allClear": "Every customer's billing data is up to date.",
+      "alerts": "Internal alerts",
+      "col": {
+        "problem": "Problem",
+        "since": "Since"
+      },
+      "problem": {
+        "noData": "No billing data has arrived yet.",
+        "mismatch": "Some months do not match the invoices."
+      }
+    },
+    "col": {
+      "week": "Week",
+      "provider": "Provider",
+      "faceValue": "Face value",
+      "cohort": "Cohort",
+      "withDesk": "With the desk",
+      "withoutDesk": "Without the desk"
+    },
+    "statement": {
+      "title": "Broker statement",
+      "open": "Broker statement",
+      "text": "T&E acted as broker, never as principal, in every transfer it arranged: it never bought, sold or held the capacity, and it never held the money. This statement holds for ninety days from the moment it is signed.",
+      "inForce": "Signed by {name} on <date></date>. In force until <until></until>.",
+      "none": "No statement is in force. Proofs of posted offers wait until one is signed.",
+      "renew": "Signing now starts a new ninety days.",
+      "sign": "Sign the statement",
+      "signing": "Signing…",
+      "onlyLead": "The desk lead signs it."
+    }
+  },
+  "enquiries": {
+    "title": "Enquiry",
+    "empty": "No enquiries yet.",
+    "col": {
+      "received": "Received",
+      "name": "Name",
+      "company": "Company",
+      "wants": "Wants",
+      "status": "Status"
+    },
+    "wants": {
+      "buy": "Buy",
+      "sell": "Sell",
+      "both": "Both",
+      "provider": "Provider",
+      "question": "Question"
+    },
+    "status": {
+      "new": "New",
+      "invited": "Invited",
+      "handled": "Handled"
+    },
+    "kind": {
+      "waitlist": "Waitlist",
+      "contact": "Contact"
+    },
+    "email": "Email",
+    "message": "Message",
+    "language": "Language",
+    "invite": "Invite to apply",
+    "markHandled": "Mark handled",
+    "note": "Note",
+    "invitedBy": "Invited by {name}",
+    "handledBy": "Handled by {name}",
+    "invited": "Invitation sent.",
+    "handled": "Marked handled."
+  }
+}

@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en" data-theme="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exchange of AI — the price of compute</title>
+<meta name="description" content="We measure committed AI capacity: what a company contracted, when it expires, and how much will go unused.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ---------- tokens: light is the base, dark overrides ---------- */
+:root{
+  --bg:#fdfdfc; --panel:#f6f6f4; --fg:#16202a; --mut:#5a6874; --line:#e2e6ea; --hair:#eceff2;
+  --accent:#1B4D6B; --signal:#8A5A00; --critical:#9E1B2A; --ok:#1F5F44;
+  --ghost:#c3cbd2;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --bg:#0f1519; --panel:#151d23; --fg:#e8edf1; --mut:#8fa0ad; --line:#232e36; --hair:#1b242b;
+  --accent:#6FB3D6; --signal:#E3A93C; --critical:#E8737F; --ok:#6BC49B;
+  --ghost:#39454e;
+}}
+:root[data-theme="dark"]{
+  --bg:#0f1519; --panel:#151d23; --fg:#e8edf1; --mut:#8fa0ad; --line:#232e36; --hair:#1b242b;
+  --accent:#6FB3D6; --signal:#E3A93C; --critical:#E8737F; --ok:#6BC49B;
+  --ghost:#39454e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font:400 16px/1.65 "IBM Plex Sans",-apple-system,system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased; font-variant-numeric:tabular-nums;
+}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+section{padding:72px 0}
+h2{font:500 13px/1.4 "IBM Plex Mono",monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);margin:0 0 26px}
+p{margin:0 0 20px;max-width:62ch}
+.mut{color:var(--mut)}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 32%,transparent)}
+a:hover{border-bottom-color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+hr{border:0;border-top:1px solid var(--line);margin:0}
+
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);
+    backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--hair)}
+.nav-in{max-width:860px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;color:var(--accent);margin-right:auto}
+.brand svg{height:18px;width:auto}
+.brand .wm{font:500 16px/1 "IBM Plex Sans",sans-serif;letter-spacing:-.005em}
+.brand .d{color:var(--mut);font-weight:400}
+.tsw{display:flex;border:1px solid var(--line);border-radius:2px;overflow:hidden;font:400 11px/1 "IBM Plex Mono",monospace}
+.tsw button{appearance:none;background:none;border:0;color:var(--mut);padding:7px 9px;cursor:pointer;letter-spacing:.06em}
+.tsw button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
+.tsw button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+/* ---------- hero ---------- */
+.hero{padding:86px 0 62px}
+.kicker{font:400 12px/1.5 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 30px}
+h1{font:400 clamp(25px,4vw,36px)/1.32 Newsreader,Georgia,serif;letter-spacing:-.012em;margin:0 0 42px;max-width:19ch;text-wrap:balance}
+.form{border:1px solid var(--line);background:var(--panel);border-radius:3px;overflow:hidden}
+.frow{display:flex;align-items:baseline;gap:14px;padding:15px 20px;border-bottom:1px solid var(--hair);
+      font:400 13.5px/1.5 "IBM Plex Mono",monospace}
+.frow:last-child{border-bottom:0}
+.fn{color:var(--mut);flex:0 0 18px}
+.fl{flex:1 1 auto;min-width:0}
+.fv{color:var(--ghost);white-space:nowrap;letter-spacing:.02em}
+.cur{display:inline-block;width:.62em;height:1.05em;background:var(--accent);vertical-align:-.16em;opacity:0}
+.frow.on .cur{opacity:1;animation:blink .9s steps(1,end) infinite}
+.frow.on .fv{color:var(--mut)}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.verdict{margin:26px 0 0;font:400 15.5px/1.6 "IBM Plex Sans",sans-serif;color:var(--fg);opacity:0;transition:opacity .5s}
+.verdict.on{opacity:1}
+.verdict b{font-weight:500}
+
+/* ---------- dispersion ---------- */
+.plot{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:22px 20px;overflow-x:auto}
+.plot pre{margin:0;font:400 12px/1.42 "IBM Plex Mono",monospace;color:var(--accent);white-space:pre}
+.plot .lbl{display:flex;justify-content:space-between;gap:14px;margin-top:14px;
+  font:400 11px/1.4 "IBM Plex Mono",monospace;color:var(--mut);letter-spacing:.04em}
+.sig{color:var(--signal)}
+.prov{margin-top:12px;font:400 11.5px/1.5 "IBM Plex Mono",monospace;color:var(--mut)}
+
+/* ---------- facts ---------- */
+.facts{display:grid;gap:0;border-top:1px solid var(--line)}
+.fact{display:grid;grid-template-columns:34px 1fr;gap:18px;padding:22px 0;border-bottom:1px solid var(--hair)}
+.fact .n{font:400 12px/1.7 "IBM Plex Mono",monospace;color:var(--mut)}
+.fact p{margin:0}
+
+/* ---------- method ---------- */
+.lede{font:400 clamp(18px,2.4vw,21px)/1.55 Newsreader,Georgia,serif;max-width:30ch;margin:0 0 30px}
+.steps{border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:100px 1fr;gap:20px;padding:19px 0;border-bottom:1px solid var(--hair);align-items:baseline}
+.step dt{font:500 12px/1.5 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.step dd{margin:0;color:var(--mut)}
+@media(max-width:600px){.step{grid-template-columns:1fr;gap:6px}}
+
+/* ---------- number slot ---------- */
+.slot{border:1px dashed var(--ghost);border-radius:3px;padding:30px 24px;text-align:center}
+.slot .big{font:400 clamp(28px,6vw,52px)/1.1 "IBM Plex Mono",monospace;color:var(--signal);letter-spacing:-.01em}
+.slot .cap{margin-top:14px;font:400 12px/1.6 "IBM Plex Mono",monospace;color:var(--mut);letter-spacing:.04em}
+
+/* ---------- ask ---------- */
+.ask{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:30px 26px}
+.askrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+input[type=email]{flex:1 1 260px;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:2px;
+  color:var(--fg);padding:12px 14px;font:400 14px/1.4 "IBM Plex Mono",monospace}
+input[type=email]:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:var(--accent)}
+button.go{background:var(--accent);color:var(--bg);border:0;border-radius:2px;padding:12px 22px;cursor:pointer;
+  font:500 14px/1.4 "IBM Plex Sans",sans-serif}
+button.go:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fine{margin-top:14px;font-size:13px;color:var(--mut)}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:32px 0 46px;
+  font:400 12.5px/1.7 "IBM Plex Mono",monospace;color:var(--mut)}
+.frow2{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .verdict{opacity:1}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <span class="brand">
+      <svg viewBox="0 0 16 14" aria-hidden="true"><g fill="currentColor"><rect x="0" y="0" width="9" height="3.4"/><rect x="0" y="5.3" width="16" height="3.4"/><rect x="0" y="10.6" width="11" height="3.4"/></g></svg>
+      <span class="wm">exchangeof<span class="d">.ai</span></span>
+    </span>
+    <div class="tsw" role="group" aria-label="Colour theme">
+      <button data-t="light" aria-pressed="false">LIGHT</button>
+      <button data-t="dark"  aria-pressed="false">DARK</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- 1 · HERO -->
+<section class="hero"><div class="wrap">
+  <p class="kicker">Committed AI capacity — measured</p>
+  <h1>Four numbers your finance team does not have.</h1>
+
+  <div class="form" id="form" aria-label="Four unanswered questions">
+    <div class="frow" data-i="0"><span class="fn mono">1</span><span class="fl">Committed AI spend, all providers</span><span class="fv">$ ______<span class="cur"></span></span></div>
+    <div class="frow" data-i="1"><span class="fn mono">2</span><span class="fl">Expiry date of the nearest tranche</span><span class="fv">______<span class="cur"></span></span></div>
+    <div class="frow" data-i="2"><span class="fn mono">3</span><span class="fl">Projected consumption against it</span><span class="fv">$ ______<span class="cur"></span></span></div>
+    <div class="frow" data-i="3"><span class="fn mono">4</span><span class="fl">Projected stranded value, and the date it dies</span><span class="fv">$ ______ / ______<span class="cur"></span></span></div>
+  </div>
+
+  <p class="verdict" id="verdict"><b>Almost nobody can fill this in.</b> It is not a competence problem — the data is not published anywhere.</p>
+</div></section>
+
+<hr>
+
+<!-- 2 · DISPERSION -->
+<section><div class="wrap">
+  <h2>The same hardware, two prices</h2>
+  <div class="plot">
+    <pre id="plot" aria-label="Price dispersion for identical H100 capacity"></pre>
+    <div class="lbl"><span>$2.19 /GPU-hr</span><span class="sig" id="disp">—</span><span>$11.06 /GPU-hr</span></div>
+  </div>
+  <p class="prov">H100 80GB, on-demand, observed across providers · <span id="stamp">—</span> · based on published rates from 9 providers</p>
+  <p class="mut" style="margin-top:22px">Two companies buying identical capacity can pay five times apart and neither can tell. In every market that works, that gap closes because somebody publishes the price. Nobody publishes this one.</p>
+</div></section>
+
+<hr>
+
+<!-- 3 · WHY -->
+<section><div class="wrap">
+  <h2>Why the four lines stay blank</h2>
+  <div class="facts">
+    <div class="fact"><span class="n">01</span><p>No provider discloses whether unused committed capacity rolls over or is forfeited. The contract says what you owe, never what you lose.</p></div>
+    <div class="fact"><span class="n">02</span><p>Utilisation visibility is broken across every provider. Reserved throughput bills by the hour whether it is called or not.</p></div>
+    <div class="fact"><span class="n">03</span><p>It arrives in a billing export as spend. Never as waste. There is no line item for capacity that expired unused.</p></div>
+  </div>
+</div></section>
+
+<hr>
+
+<!-- 4 · METHOD -->
+<section><div class="wrap">
+  <h2>What we do</h2>
+  <p class="lede">We build the price of compute.</p>
+  <dl class="steps">
+    <div class="step"><dt>Register</dt><dd>Read-only across a company's AI spend. Produces the four numbers above, in writing, with the method attached.</dd></div>
+    <div class="step"><dt>Desk</dt><dd>Where a commitment is going to expire unused, we restructure it with the provider or place it with a counterparty who needs the capacity. Fee on value recovered.</dd></div>
+    <div class="step"><dt>Index</dt><dd>Every closed transaction is one observation. Enough of them, from enough unrelated parties, and a reference price exists.</dd></div>
+  </dl>
+  <p class="mut" style="margin-top:26px">The order matters and it is not the obvious one. A venue with no price is an empty room. A price with no venue is still a price — and other people's contracts can settle against it.</p>
+</div></section>
+
+<hr>
+
+<!-- 5 · THE NUMBER -->
+<section><div class="wrap">
+  <h2>The number, when we have it</h2>
+  <div class="slot">
+    <div class="big" id="slot">$ —</div>
+    <div class="cap">measured across <span id="nco">0</span> companies · not yet published</div>
+  </div>
+  <p class="mut" style="margin-top:22px">We will publish this with the sample count beside it, the date it was measured, and the method that produced it. A figure without those three things is an opinion.</p>
+</div></section>
+
+<hr>
+
+<!-- 6 · ASK -->
+<section><div class="wrap">
+  <div class="ask">
+    <p style="margin:0;font:400 19px/1.5 Newsreader,Georgia,serif">Read my AI bill.</p>
+    <p class="mut" style="margin:12px 0 0">Read-only access to your billing, scoped to cost and usage, revocable in one click. Thirty days. You get the four numbers in writing. No obligation, mutual NDA if you want one.</p>
+    <form class="askrow" id="ask" novalidate>
+      <input type="email" name="email" placeholder="work email" aria-label="Work email" required>
+      <button class="go" type="submit">Send</button>
+    </form>
+    <p class="fine" id="askmsg">We reply by hand, usually the same day.</p>
+  </div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap"><div class="frow2">
+  <span>Istanbul</span>
+  <span>Token and Exchange</span>
+  <span><a href="mailto:hello@exchangeof.ai">hello@exchangeof.ai</a></span>
+</div></div></footer>
+
+<script>
+(function(){
+  "use strict";
+  var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- theme ---- */
+  var root=document.documentElement, btns=[].slice.call(document.querySelectorAll('.tsw button'));
+  function paint(t){ btns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.t===t)); }); }
+  try{ var saved=localStorage.getItem('eoa-theme'); if(saved){ root.setAttribute('data-theme',saved); paint(saved);} }catch(e){}
+  btns.forEach(function(b){ b.addEventListener('click',function(){
+    var t=b.dataset.t; root.setAttribute('data-theme',t); paint(t);
+    try{ localStorage.setItem('eoa-theme',t); }catch(e){}
+  });});
+
+  /* ---- hero: a cursor tries each field and gives up ---- */
+  var rows=[].slice.call(document.querySelectorAll('.frow')), verdict=document.getElementById('verdict');
+  if(RM){ verdict.classList.add('on'); }
+  else{
+    var i=0;
+    function step(){
+      rows.forEach(function(r){ r.classList.remove('on'); });
+      if(i<rows.length){ rows[i].classList.add('on'); i++; setTimeout(step, 1150); }
+      else{ verdict.classList.add('on'); }
+    }
+    setTimeout(step, 700);
+  }
+
+  /* ---- dispersion plot: ASCII scatter, drawn, then held ---- */
+  var LO=2.19, HI=11.06, W=58, ROWS=5;
+  var pts=[2.19,2.40,2.75,2.99,3.10,3.45,3.89,4.17,4.50,5.20,5.95,6.40,7.10,7.99,8.60,9.40,10.20,11.06];
+  function col(v){ return Math.round((v-LO)/(HI-LO)*(W-1)); }
+  function frame(n){
+    var g=[]; for(var r=0;r<ROWS;r++){ g.push(new Array(W).fill(' ')); }
+    for(var k=0;k<n && k<pts.length;k++){
+      var c=col(pts[k]), r=(k*7+3)%ROWS;
+      if(g[r][c]===' ') g[r][c]='·'; else { var rr=(r+1)%ROWS; g[rr][c]='·'; }
+    }
+    var out=g.map(function(row){ return '  '+row.join(''); });
+    out.push('  '+'─'.repeat(W));
+    return out.join('\n');
+  }
+  var plot=document.getElementById('plot'), disp=document.getElementById('disp');
+  var stamp=document.getElementById('stamp');
+  function setStamp(){
+    var d=new Date(), M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    stamp.textContent=d.getUTCDate()+' '+M[d.getUTCMonth()]+' '+d.getUTCFullYear()+' '+
+      String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0')+' UTC';
+  }
+  setStamp();
+  if(RM){ plot.textContent=frame(pts.length); disp.textContent='5.05× dispersion'; }
+  else{
+    var n=0, io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(!e.isIntersecting) return; io.disconnect();
+        (function tick(){
+          plot.textContent=frame(n);
+          if(n<=pts.length){ n++; setTimeout(tick, 90); }
+          else{ disp.textContent='5.05× dispersion'; }
+        })();
+      });
+    },{threshold:.35});
+    io.observe(plot);
+  }
+
+  /* ---- the number slot stays honest: no fake counter ---- */
+  /* when the real figure exists, set these two and delete this comment */
+  var MEASURED=null, COMPANIES=0;
+  if(MEASURED!==null){
+    document.getElementById('slot').textContent='$'+MEASURED.toLocaleString('en-US');
+    document.getElementById('nco').textContent=COMPANIES;
+  }
+
+  /* ---- ask ---- */
+  document.getElementById('ask').addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var v=(this.email.value||'').trim();
+    var msg=document.getElementById('askmsg');
+    if(!/^[^@\s]+@[^@\s.]+\.[^@\s]+$/.test(v)){ msg.textContent='That address does not look complete.'; return; }
+    window.location.href='mailto:hello@exchangeof.ai?subject='+encodeURIComponent('Read my AI bill')+
+      '&body='+encodeURIComponent('From: '+v+'\n\n');
+    msg.textContent='Opening your mail client.';
+  });
+})();
+</script>
+</body>
+</html>

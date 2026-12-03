@@ -1,0 +1,33 @@
+{
+  "areas": {
+    "register": "Register",
+    "market": "Market",
+    "desk": "Desk",
+    "compliance": "Compliance",
+    "index": "Index",
+    "provider": "Provider",
+    "admin": "Admin",
+    "regulator": "Regulator"
+  },
+  "groups": {
+    "register": "Register",
+    "dev": "Dev"
+  },
+  "items": {
+    "home": "Home",
+    "method": "Method",
+    "devComponents": "Component gallery",
+    "devReference": "Reference wall",
+    "login": "Sign in",
+    "signup": "Sign up",
+    "requestAccess": "Request access"
+  },
+  "customer": {
+    "home": "Home",
+    "commitments": "Commitments",
+    "market": "Market",
+    "prices": "Prices",
+    "spend": "Spend",
+    "reports": "Reports"
+  }
+}

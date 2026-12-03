@@ -1,0 +1,102 @@
+[
+  {
+    "green": true,
+    "commands": [
+      {
+        "command": "CONFIRM_DB_RESET=1 pnpm db:reset --scenario=walkthrough (initial)",
+        "pass": true,
+        "summary": "All 14 walkthrough preconditions 'ok' (clock pinned to CLOCK_EPOCH, amber hold 2h, Lakeshore RFQ 30h, report link 13 days, first-payout hold 6h, Series A 4/0 prints, Northwind Azure PTU verified, Lakeshore eligibility rows, Azure consent inbox, waitlist 1 pending, payout second-signer pending, Anadolu Enerji kyb_cleared, TR↔TR match, Northwind listing at listed)."
+      },
+      {
+        "command": "pnpm typecheck",
+        "pass": true,
+        "summary": "pnpm gen + next typegen + tsc --noEmit: clean, exit 0."
+      },
+      {
+        "command": "pnpm lint",
+        "pass": true,
+        "summary": "0 errors, 1 pre-existing eslint warning (react-hooks/incompatible-library in components/app/data-table.tsx re: TanStack Table useReactTable) — not a new finding."
+      },
+      {
+        "command": "pnpm lint:copy",
+        "pass": true,
+        "summary": "clean — 895 files, 75 strings, 5 patterns, 26 allowlist rows."
+      },
+      {
+        "command": "pnpm lint:fmt",
+        "pass": true,
+        "summary": "clean — 860 files."
+      },
+      {
+        "command": "pnpm lint:enums",
+        "pass": true,
+        "summary": "clean — 961 files."
+      },
+      {
+        "command": "pnpm lint:tokens",
+        "pass": true,
+        "summary": "clean — 457 files."
+      },
+      {
+        "command": "pnpm lint:schema",
+        "pass": true,
+        "summary": "clean — 50 migrations."
+      },
+      {
+        "command": "pnpm test",
+        "pass": true,
+        "summary": "156 test files passed, 1 skipped (DB-gated describeDb block, expected under vitest.config.ts with no DB env); 1734 tests passed, 4 skipped. Error-level log lines in output are expected negative-path assertions (redaction, missing-idempotency-key tests), not failures."
+      },
+      {
+        "command": "pnpm test:db",
+        "pass": true,
+        "summary": "28 test files passed, 612 tests passed, 0 failed."
+      },
+      {
+        "command": "pnpm test:golden",
+        "pass": true,
+        "summary": "22/22 passed on the plain run and 22/22 again under LC_ALL=tr_TR.UTF-8 (44 total assertions) — includes the report byte-fixture and mail-catalogue checks that a prior wave-4 run had reported failing; now clean."
+      },
+      {
+        "command": "pnpm test:perimeter",
+        "pass": true,
+        "summary": "30 test files passed, 338 tests passed, 0 failed — includes tests/perimeter/loading-states.test.ts, which now carries app/r/[id]/page.tsx in its EXEMPT map with a documented reason (no loading.tsx by design, to avoid committing 200 before token validation) rather than failing."
+      },
+      {
+        "command": "pnpm build",
+        "pass": true,
+        "summary": "next build (Turbopack) compiled successfully, typechecked, generated all ~140 routes; only warnings were expected Better Auth dev-secret-strength notices."
+      },
+      {
+        "command": "pnpm exec playwright test --project=en --project=tr",
+        "pass": true,
+        "summary": "524 tests: 502 passed, 22 skipped (route entries with no seeded seat or no page of their own, e.g. onboarding.root/settings.root/dev-only/outside APIs — by design in e2e/routes.ts), 0 failed. Runtime 26.7 minutes, one worker. Includes full-lifecycle.spec.ts's 14 sub-steps (the walkthrough as an E2E journey) passing in both locales, the full a11y/keyboard sweep passing (previously-reported axe violations on /login, the report link, /index/oversight, /desk/consents/new no longer reproduce), and every previously-reported failure cluster (compliance.spec.ts sign-in race, admin demo-switch env check, waitlist self-refusal, malformed-invitation 500) now passing."
+      },
+      {
+        "command": "pnpm walkthrough",
+        "pass": true,
+        "summary": "Printed the current page order against the freshly-reset DB; all 4 parked clocks and Series A prints/published counts matched the seeded walkthrough baseline, confirming the DB was back in pristine state after the Playwright run (full-lifecycle.spec.ts's own before/after resets did their job)."
+      },
+      {
+        "command": "GET-crawl of all 18 walkthrough steps (both /en and /tr) plus the malformed-invitation known-gap check, signed in per step via POST /api/auth/sign-in/email with the seeded password",
+        "pass": true,
+        "summary": "76 requests total (38 URLs × 2 locales): every one answered 200 with no refusal banner (role=\"alert\" text) in the rendered body. A batch of 8 requests hit transient curl connection errors (status 000, not server errors) on the first pass; retried individually and all returned 200 — not a server-side dead end."
+      },
+      {
+        "command": "CONFIRM_DB_RESET=1 pnpm db:reset --scenario=walkthrough (final)",
+        "pass": true,
+        "summary": "All 14 walkthrough preconditions 'ok' again, DB left in the walkthrough scenario as required."
+      }
+    ],
+    "failing": [],
+    "walkthrough_dead_ends": [],
+    "servers_left_running": [
+      "3000 (node/next-server, founder's live next dev — pre-existing at session start, untouched; the child next-server worker PID changed mid-session, which is normal Next.js dev hot-restart behavior, but the parent 'next dev --port 3000' process (started 5:19PM, before this session) is the same one throughout)",
+      "5432 (com.docker, Postgres — pre-existing, untouched)",
+      "4321 (node, founder's unrelated preview — pre-existing, untouched, per task description)",
+      "7000 (ControlCenter — macOS system listener, pre-existing)",
+      "56705 (rapportd — macOS system listener, pre-existing)",
+      "44960 (figma_agent — pre-existing, unrelated to this task)"
+    ]
+  }
+]

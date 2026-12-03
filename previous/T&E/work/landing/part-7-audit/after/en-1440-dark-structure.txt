@@ -1,0 +1,53 @@
+header: top 0 height 56 (0.06 screens)
+section[hero]: top 0 height 1710 (1.90 screens)
+section[how]: top 1710 height 2700 (3.00 screens)
+section[who]: top 4410 height 2129 (2.37 screens)
+section[closing]: top 6667 height 720 (0.80 screens)
+footer: top 7387 height 87 (0.10 screens)
+--- headings ---
+H1 "Transfer what you won't use.Transfer what you won't use."
+H2 "How a transfer worksHow a transfer works"
+H3 "Offer it"
+H3 "Someone buys it"
+H3 "The provider says yes in writing"
+H3 "Delivered, then paid"
+H2 "Who it is for"
+H3 "People and one-person companies"
+H3 "Finance and platform teams"
+H3 "AI providers"
+H2 "Transfer the AI commitment you won't use."
+--- links & buttons in order ---
+a "Skip to content" → #main [] y=-1
+a "" → /en [] y=6
+a "How a transfer works" → #how [] y=6
+a "Price index" → /en/series [] y=6
+a "Who it is for" → #who [] y=6
+a "Sign in" → /en/login [ghost] y=6
+a "Request access" → /en/signup [default] y=493
+a "Offer it" → #how-step-offer [] y=2052
+a "Someone buys it" → #how-step-buy [] y=2136
+a "The provider says yes in writing" → #how-step-consent [] y=2188
+a "Delivered, then paid" → #how-step-delivered [] y=2240
+a "Request access" → /en/signup [secondary] y=2304
+a "Join as yourself" → /en/signup?kind=personal [secondary] y=5038
+a "Join as a company" → /en/signup?kind=company [secondary] y=5514
+a "Enrol as a provider" → /en/contact?about=provider [secondary] y=6337
+a "Request access" → /en/signup [secondary] y=7149
+a "Join the waitlist →" → /en/contact?about=waitlist [] y=7149
+a "Fees →" → /en/method#fees [] y=7217
+a "Sign in" → /en/login [] y=7426
+a "Price index" → /en/series [] y=7426
+a "Method" → /en/method [] y=7426
+a "Contact" → /en/contact [] y=7426
+a "Privacy" → /en/legal/privacy [] y=7426
+a "Terms" → /en/legal/terms [] y=7426
+a "Cookies" → /en/legal/cookies [] y=7426
+a "KVKK" → /en/legal/kvkk [] y=7426
+a "Türkçe" → /tr [] y=7442
+--- prose per section (words) ---
+hero: 114 words: "<style>.landing-hero{height:auto!important}.landing-hero [data-landing-stage]{position:relative!important;height:auto!important}.landing-hero [data-landing-hero-layer]{position:relative!important;height:auto!important}.l…"
+how: 94 words: "<style>.landing-how{height:auto!important}.landing-how [data-landing-how-stage]{position:relative!important;height:auto!important}.landing-how .landing-how-line{grid-template-rows:1fr!important}.landing-how .landing-lit>…"
+who: 105 words: "<style>[data-landing-section=who] .landing-rise{opacity:1!important;animation:none!important}[data-landing-section=who] [data-landing-frame-chosen]{background-color:var(--primary)!important;color:var(--primary-foreground…"
+closing: 25 words: "Transfer the AI commitment you won't use.Request accessNot ready to apply? Join the waitlist →Sellers pay a share only when a transfer completes. Fees →…"
+--- totals --- scrollHeight 7474 (8.3 screens), nodes 573, images 2, canvases 1
+console: clean

@@ -1,0 +1,22 @@
+-- 1012 · the webhook process job (Round 4 · Part 3 · Stage A, lane L0 governance; plan "PART 3",
+-- Migrations: one job kind per file, all created by L0 so no lane races on enum order). Owner
+-- I-admin (the 10xx ops range: job kinds), written for L2.
+--
+-- WHAT THIS FILE DOES. One job-kind slot for `webhook_process` (`lib/jobs/webhook-process.ts`), so
+-- it is queued, recorded in ops.job_run and run by `pnpm clock advance` like every other job
+-- (ADR-17). Schedule in vercel.json: every five minutes (`*/5 * * * *`). The job is the webhook
+-- inbox's worker: it processes the rows of `ops.webhook_event` (1300) that the route handler stored
+-- but the inline `after()` pass did not finish, calls each area's handler through
+-- `lib/webhooks/registry.ts` (idempotent, re-fetching the vendor's object), backs off with
+-- `next_attempt_at`, and raises a Sev-3 dead letter after eight attempts. Until L2 webhooks, mail,
+-- chat, pager fills it, the registry's stub returns a zero summary with `detail.pending`.
+--
+-- Appended, never inserted: it follows 1011's `outbox_dispatch` (tests/db/enums.test.ts compares
+-- label ORDER). ONE value per migration. The value is not used in this file, so the migration's own
+-- transaction is enough. No table or column is added; the Drizzle enum mirror
+-- (lib/db/schema/enums.ts) carries the new label. Idempotent.
+--
+-- FRESH vs LIVE: needs only 0003 (ops.job_kind) and 1011; on a live database it appends one label
+-- and touches no row. The tables the job reads arrive with 1300 (`ops.webhook_event`).
+
+ALTER TYPE ops.job_kind ADD VALUE IF NOT EXISTS 'webhook_process';

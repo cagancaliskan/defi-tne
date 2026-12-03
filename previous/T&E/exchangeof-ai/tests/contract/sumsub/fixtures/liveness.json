@@ -1,0 +1,71 @@
+{
+  "vendor": "sumsub",
+  "scenario": "liveness",
+  "recordedOn": "2026-10-12",
+  "apiVersion": null,
+  "source": "SYNTHETIC: hand-written by lane L4 (12 Oct 2026) from Sumsub's public API reference, never recorded. Stage E (F21) replaces it with a sandbox recording via scripts/record-vendor.ts.",
+  "interactions": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "https://api.sumsub.com/resources/applicants?levelName=person-t2",
+        "headers": {
+          "accept": "application/json",
+          "x-app-token": "[SCRUBBED]",
+          "x-app-access-ts": "[SCRUBBED]",
+          "x-app-access-sig": "[SCRUBBED]",
+          "content-type": "application/json"
+        },
+        "body": "{\"externalUserId\": \"liveness-check-3\", \"type\": \"individual\", \"fixedInfo\": {\"firstName\": \"Dana\", \"lastName\": \"Whitfield\"}}"
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": "{\"id\": \"64dd00112233445566778899\", \"externalUserId\": \"liveness-check-3\", \"levelName\": \"person-t2\", \"type\": \"individual\", \"review\": {\"reviewStatus\": \"init\"}}"
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "https://api.sumsub.com/resources/sdkIntegrations/levels/-/websdkLink",
+        "headers": {
+          "accept": "application/json",
+          "x-app-token": "[SCRUBBED]",
+          "x-app-access-ts": "[SCRUBBED]",
+          "x-app-access-sig": "[SCRUBBED]",
+          "content-type": "application/json"
+        },
+        "body": "{\"levelName\": \"person-t2\", \"userId\": \"liveness-check-3\", \"ttlInSecs\": 1800, \"lang\": \"tr\"}"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": "{\"url\": \"https://in.sumsub.com/websdk/p/sbx_uni_liveness0123\"}"
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.sumsub.com/resources/applicants/64dd00112233445566778899/one",
+        "headers": {
+          "accept": "application/json",
+          "x-app-token": "[SCRUBBED]",
+          "x-app-access-ts": "[SCRUBBED]",
+          "x-app-access-sig": "[SCRUBBED]"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": "{\"id\": \"64dd00112233445566778899\", \"review\": {\"reviewStatus\": \"completed\", \"reviewResult\": {\"reviewAnswer\": \"GREEN\"}}}"
+      }
+    }
+  ]
+}

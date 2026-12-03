@@ -1,0 +1,12 @@
+# Exchange of AI — security contact
+# https://exchangeof.ai/security
+
+Contact: mailto:cagan@cagancaliskan.com
+Expires: 2027-08-27T00:00:00.000Z
+Preferred-Languages: en, tr
+Canonical: https://exchangeof.ai/.well-known/security.txt
+Policy: https://exchangeof.ai/security
+
+# No PGP key is published yet. site-plan-v2 §7 asks for one; it is a launch item rather
+# than a shipped capability, and we would rather not list a key we cannot yet receive mail
+# against. When one exists this file will carry an Encryption: line.

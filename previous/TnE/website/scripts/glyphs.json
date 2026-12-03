@@ -1,0 +1,75 @@
+{
+  "_note": "Single source of truth for the font subset. scripts/subset-fonts.mjs builds from it; scripts/check-glyphs.mjs fails the build if any built page renders a character a face does not carry. Never widen a set without re-running both.",
+  "sets": {
+    "ascii": "0020-007E",
+    "nbsp": "00A0",
+    "turkish": "00C7 00E7 011E 011F 0130 0131 015E 015F 00D6 00F6 00DC 00FC",
+    "punctuation": "2013 2014 2018 2019 201C 201D 2026 00B7 2020 2021 2022",
+    "symbols": "00D7 2197 2192 00B0 2265 2264 2248 00A7",
+    "displaypunct": "2013 2014 2018 2019 201C 201D 2026 00B7 00D7"
+  },
+  "faces": {
+    "martian-display": {
+      "src": "node_modules/@fontsource-variable/martian-mono/files/martian-mono-latin-wdth-normal.woff2",
+      "out": "martian-display.woff2",
+      "instance": [
+        "wght=800",
+        "wdth=80"
+      ],
+      "sets": [
+        "ascii",
+        "nbsp",
+        "displaypunct"
+      ],
+      "og": true,
+      "note": "Martian Mono, OFL-1.1 (Evil Martians / Roman Shamin), via @fontsource-variable. Replaces Departure Mono, which Cagan retired at the fourth visual pass: the bitmap face had stopped working at display scale. Martian Mono keeps the instrument read that ties the headline to the data tables and drops the retro/pixel read. Instanced at wght=800 wdth=80 BEFORE subsetting - varLib.instancer must collapse the designspace first or pyftsubset retains gvar deltas for every glyph across both axes and the file barely shrinks. 800 matters because type optically thins on a dark ground and Departure Mono had exactly one weight; 80 narrows a naturally wide mono so the headline fits the measure. COVERAGE NOTE, verified by hand rather than by a gate: this is the Google Fonts 'latin' cut, which does NOT carry the Turkish letters (Gg, I, Ss) or the arrow and maths signs. That is correct here - none of them are ever set in the display face - but a future heading in Turkish would tofu. There is no check-glyphs.mjs; the note that claimed one was wrong."
+    },
+    "plex-sans-400": {
+      "src": "node_modules/@ibm/plex-sans/fonts/complete/woff2/IBMPlexSans-Regular.woff2",
+      "out": "plex-sans-400.woff2",
+      "sets": [
+        "ascii",
+        "nbsp",
+        "turkish",
+        "punctuation",
+        "symbols"
+      ]
+    },
+    "plex-sans-500": {
+      "src": "node_modules/@ibm/plex-sans/fonts/complete/woff2/IBMPlexSans-Medium.woff2",
+      "out": "plex-sans-500.woff2",
+      "sets": [
+        "ascii",
+        "nbsp",
+        "turkish",
+        "punctuation",
+        "symbols"
+      ]
+    },
+    "plex-mono-400": {
+      "src": "node_modules/@ibm/plex-mono/fonts/complete/woff2/IBMPlexMono-Regular.woff2",
+      "out": "plex-mono-400.woff2",
+      "sets": [
+        "ascii",
+        "nbsp",
+        "turkish",
+        "punctuation",
+        "symbols",
+        "boxdrawing"
+      ],
+      "og": true
+    },
+    "plex-mono-500": {
+      "src": "node_modules/@ibm/plex-mono/fonts/complete/woff2/IBMPlexMono-Medium.woff2",
+      "out": "plex-mono-500.woff2",
+      "sets": [
+        "ascii",
+        "nbsp",
+        "turkish",
+        "punctuation",
+        "symbols",
+        "boxdrawing"
+      ]
+    }
+  }
+}

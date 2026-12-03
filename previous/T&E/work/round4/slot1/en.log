@@ -1,0 +1,2793 @@
+[WebServer] $ tsx scripts/ports.ts 3100
+[WebServer] $ pnpm gen && next build
+[WebServer] $ tsx scripts/merge-messages.ts && tsx scripts/gen-barrels.ts
+[WebServer] Turbopack build encountered 1 warning:
+[WebServer] ./lib/jobs/audit.ts:274:15
+[WebServer] Warning: Dynamic filesystem access causes tracing of the whole project
+[WebServer]   272 |   if (!isProductionEnv(env)) return { ok: true, dir: configured ?? '.data/audit-ship' }
+[WebServer]   273 |   if (configured === null) return { ok: false, reason: 'unset_in_production', dir: null }
+[WebServer] > 274 |   const abs = resolve(configured)
+[WebServer]       |               ^^^^^^^^^^^^^^^^^^^
+[WebServer]   275 |   const temporary = [resolve(tmp), '/tmp', '/var/tmp', '/dev/shm'].some((t) => abs === t ...
+[WebServer]   276 |   if (temporary) return { ok: false, reason: 'temporary_directory', dir: configured }
+[WebServer]   277 |   return { ok: true, dir: configured }
+[WebServer] 
+[WebServer] Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+[WebServer] This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+[WebServer] This can slow down deployments or lead to failures when size limits are exceeded.
+[WebServer] To resolve this, you can
+[WebServer] - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+[WebServer] - only use them in development, or
+[WebServer] - opt out by adding an ignore comment to the highlighted call: path.resolve(/*turbopackIgnore: true*/ ...), or
+[WebServer] - remove them.
+[WebServer] 
+[WebServer] Import traces:
+[WebServer]   App Route:
+[WebServer]     ./lib/jobs/audit.ts
+[WebServer]     ./lib/jobs/registry.ts
+[WebServer]     ./lib/jobs/runner.ts
+[WebServer]     ./app/api/jobs/[kind]/route.ts
+[WebServer] 
+[WebServer]   Server Component:
+[WebServer]     ./lib/jobs/audit.ts
+[WebServer]     ./lib/jobs/registry.ts
+[WebServer]     ./lib/queries/admin/jobs.ts
+[WebServer]     ./lib/queries/staff/admin.ts
+[WebServer]     ./lib/queries/staff/work-queue.ts
+[WebServer]     ./app/[locale]/(staff)/compliance/page.tsx
+[WebServer] 
+[WebServer] 
+[WebServer] $ next start -p 3100
+
+Running 435 tests using 1 worker
+
+  ✓    1 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: landing (1.3s)
+  ✓    2 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: login (1.0s)
+  ✓    3 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: register overview (1.6s)
+  ✓    4 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: commitments (1.5s)
+  ✓    5 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: verify mode (1.6s)
+  ✓    6 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: spend (1.5s)
+  ✓    7 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: reports (1.4s)
+  ✓    8 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: report link (1.5s)
+  ✓    9 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: connect a source (1.5s)
+  ✓   10 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: settings (1.4s)
+  ✓   11 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: sell (one screen) (1.4s)
+  ✓   12 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: matching (1.5s)
+  ✓   13 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: desk today (1.4s)
+  ✓   14 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: buyer matches (1.5s)
+  ✓   15 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: buy sheet (1.4s)
+  ✓   16 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: provider inbox (1.1s)
+  ✓   17 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: provider consent (1.5s)
+  ✓   18 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: clock (1.2s)
+  ✓   19 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: provider request (engineer) (8.8s)
+  ✓   20 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: money (1.5s)
+  ✓   21 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: money (TRY) (1.5s)
+  ✓   22 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: history (1.4s)
+  ✓   23 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: compliance to do (1.5s)
+  ✓   24 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: transfers (precheck) (1.2s)
+  ✓   25 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: inputs (9.5s)
+  ✓   26 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: series A (1.5s)
+  ✓   27 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: public series (1.0s)
+  ✓   28 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: governance (1.5s)
+  ✓   29 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: regulator (1.5s)
+  ✓   30 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: desk deals (1.4s)
+  ✓   31 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: a deal (9.5s)
+  ✓   32 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: providers (1.4s)
+  ✓   33 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: a provider (1.4s)
+  ✓   34 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: rates (1.1s)
+  ✓   35 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: weekly review (1.2s)
+  ✓   36 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: members (1.2s)
+  ✓   37 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: a member (1.5s)
+  ✓   38 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: records (1.1s)
+  ✓   39 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: organisations (1.1s)
+  ✓   40 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: admin rules (1.4s)
+  ✓   41 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: audit (1.3s)
+  ✓   42 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: series (1.4s)
+  ✓   43 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: a published day (1.6s)
+  ✓   44 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: your record (1.4s)
+  ✓   45 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: market (buyer, request instrument) (1.5s)
+  ✓   46 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: market (buyer, posted instrument) (1.5s)
+  ✓   47 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: market (buyer, the Ask sheet) (1.4s)
+  ✓   48 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: market (seller) (1.4s)
+  ✓   49 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: market (trader) (1.5s)
+  ✓   50 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: market (owner, no grant) (1.4s)
+  ✓   51 [en] › e2e/journeys/a11y.spec.ts:210:9 › a11y — axe on the walkthrough pages › axe: market, a transfer sheet open (1.5s)
+  ✓   52 [en] › e2e/journeys/a11y.spec.ts:234:7 › a11y — keyboard › the command palette opens with ⌘K / Ctrl+K, traps focus, and Escape closes it (1.3s)
+  ✓   53 [en] › e2e/journeys/a11y.spec.ts:252:7 › a11y — keyboard › the command palette trigger is reachable by Tab and opens the dialog with Enter (1.8s)
+  ✓   54 [en] › e2e/journeys/a11y.spec.ts:273:7 › a11y — keyboard › the Sell screen: Tab reaches the tick and "Put it on offer" (1.2s)
+  ✓   55 [en] › e2e/journeys/a11y.spec.ts:295:7 › a11y — keyboard › the provenance popover opens on Tab and its panel is in the tree while closed (1.2s)
+  ✓   56 [en] › e2e/journeys/a11y.spec.ts:361:7 › a11y — keyboard › Escape dismisses a HOVER-opened provenance popover without moving the pointer (1.6s)
+  ✓   57 [en] › e2e/journeys/a11y.spec.ts:393:9 › a11y — keyboard › focus is visible on every Tab stop: sell (one screen) (1.1s)
+  ✓   58 [en] › e2e/journeys/a11y.spec.ts:393:9 › a11y — keyboard › focus is visible on every Tab stop: matching (1.2s)
+  ✓   59 [en] › e2e/journeys/a11y.spec.ts:393:9 › a11y — keyboard › focus is visible on every Tab stop: clock (1.0s)
+  ✓   60 [en] › e2e/journeys/a11y.spec.ts:393:9 › a11y — keyboard › focus is visible on every Tab stop: inputs (838ms)
+  ✓   61 [en] › e2e/journeys/a11y.spec.ts:417:9 › a11y — the bottom bar at 390 › the bottom bar at 390 is a labelled nav of ≥44px links: register (1.5s)
+  ✓   62 [en] › e2e/journeys/a11y.spec.ts:417:9 › a11y — the bottom bar at 390 › the bottom bar at 390 is a labelled nav of ≥44px links: market (1.5s)
+  ✓   63 [en] › e2e/journeys/a11y.spec.ts:460:7 › a11y — no bar where no menu entry owns the page (D1) at 390 › /settings at 390 as the owner: no bottom bar, the back link visible, axe clean (1.4s)
+  ✓   64 [en] › e2e/journeys/a11y.spec.ts:550:7 › a11y — the Market, by keyboard › the views are Tab stops and Enter follows them; ← → never leave the strip in a trap (1.4s)
+  ✓   65 [en] › e2e/journeys/a11y.spec.ts:573:7 › a11y — the Market, by keyboard › the rows of "Your transfers" are one Tab stop; ↓ End Home move, Enter opens the sheet, Escape returns focus to the row (1.1s)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓   66 [en] › e2e/journeys/a11y.spec.ts:602:7 › a11y — the Market, by keyboard › a pasted sheet URL: Escape closes it and focus goes to the inbox bell or main (1.2s)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓   67 [en] › e2e/journeys/admin.spec.ts:166:7 › admin › staff-ops-admin lands on Health: broken things only, the rest said once, and Run a job asks first (1.3s)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓   68 [en] › e2e/journeys/admin.spec.ts:199:7 › admin › audit: the nightly verdict says every chain on the seed verifies, and one chain checks on request (2.8s)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓   69 [en] › e2e/journeys/admin.spec.ts:240:7 › admin › test tools: a test-world flag toggles and is reflected on the next load (1.0s)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓   70 [en] › e2e/journeys/admin.spec.ts:253:7 › admin › job runs: one row per job, and "Run now…" asks first, then runs it (1.0s)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓   71 [en] › e2e/journeys/admin.spec.ts:271:7 › admin › clock: the preview names real job kinds, and advancing moves the clock (1.1s)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓   72 [en] › e2e/journeys/admin.spec.ts:287:7 › admin › test tools: the sent mail shows a real queued message (962ms)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓   73 [en] › e2e/journeys/admin.spec.ts:295:7 › admin › organisations: search first, by POST — nothing before a search, too short says so, one recorded search of at most twenty, and no URL carries the query (4.1s)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓   74 [en] › e2e/journeys/admin.spec.ts:345:7 › admin › orgs: suspend then restore round-trips in the organisation sheet (3.8s)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓   75 [en] › e2e/journeys/admin.spec.ts:382:7 › admin › orgs and people: a control that can only refuse is not drawn (3.9s)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓   76 [en] › e2e/journeys/admin.spec.ts:406:7 › admin › people: searched for by POST, masked, and one address shown with a reason (2.6s)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓   77 [en] › e2e/journeys/admin.spec.ts:448:7 › admin › regulator: five read-only views with every zero, a CSV per view, and refused on every /admin page (4.0s)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓   78 [en] › e2e/journeys/admin.spec.ts:490:7 › admin › impersonation: the strip names the person, spends no colour, keeps the workspace fitted, stays in view, and Stop returns the admin (5.1s)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓   79 [en] › e2e/journeys/auth.spec.ts:97:7 › sign-in › signs a seeded owner in and lands them inside the application (403ms)
+[WebServer] 2026-10-11T16:36:51.701Z WARN [Better Auth]: Invalid password
+[WebServer] 2026-10-11T16:36:51.980Z WARN [Better Auth]: User not found
+  ✓   80 [en] › e2e/journeys/auth.spec.ts:108:7 › sign-in › gives one message for a wrong password, and never says whether the account exists (702ms)
+  ✓   81 [en] › e2e/journeys/auth.spec.ts:161:7 › open signup → waitlist (founder decision "Signup") › a company on a free-mail address is asked its registration number — the registry path, never a refusal (754ms)
+  ✓   82 [en] › e2e/journeys/auth.spec.ts:179:7 › open signup → waitlist (founder decision "Signup") › lands a corporate address in the waitlist with the decision clock on the page (1.2s)
+  ✓   83 [en] › e2e/journeys/auth.spec.ts:200:7 › open signup → waitlist (founder decision "Signup") › the declaration is required: unticked, the form says so at the box and files nothing (276ms)
+  ✓   84 [en] › e2e/journeys/auth.spec.ts:218:7 › open signup → waitlist (founder decision "Signup") › sign-up sets no session cookie, for a new address or one that already has an account (1.4s)
+  ✓   85 [en] › e2e/journeys/auth.spec.ts:260:7 › the phone sign-up fits one screen (D3) › a company, a company on a free-mail address, and a person — each on one 390×760 screen (989ms)
+  ✓   86 [en] › e2e/journeys/auth.spec.ts:287:7 › the waitlist page › shows the domain challenge and the decision clock, and nothing about the entity screen (779ms)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓   87 [en] › e2e/journeys/auth.spec.ts:309:7 › the seeded session › shows a customer owner one menu — Home, Commitments, Market, Prices, Spend — and no area switcher (836ms)
+  ✓   88 [en] › e2e/journeys/auth.spec.ts:324:7 › the seeded session › shows the Anadolu Enerji buyer Home, Market and Prices only (1.2s)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓   89 [en] › e2e/journeys/auth.spec.ts:348:9 › the seeded session › shows a team Trader the menu of its experience, and no Reports (796ms)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓   90 [en] › e2e/journeys/auth.spec.ts:348:9 › the seeded session › shows a one-person company the menu of its experience, and no Reports (807ms)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓   91 [en] › e2e/journeys/auth.spec.ts:348:9 › the seeded session › shows a personal account the menu of its experience, and no Reports (780ms)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓   92 [en] › e2e/journeys/auth.spec.ts:364:7 › the seeded session › renders what each role can do from the code that enforces it (812ms)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓   93 [en] › e2e/journeys/auth.spec.ts:386:7 › setup in Settings › /onboarding/kyb lands on the verify sheet over Company (812ms)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓   94 [en] › e2e/journeys/auth.spec.ts:394:7 › setup in Settings › states the 24-hour hold where a payout destination is added or changed (894ms)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓   95 [en] › e2e/journeys/auth.spec.ts:403:7 › setup in Settings › Agreements lists every text, and one opens as its legal act (908ms)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓   96 [en] › e2e/journeys/auth.spec.ts:418:7 › the information barrier (GOV3) › refuses a desk seat at the index area and names the rule (741ms)
+  ✓   97 [en] › e2e/journeys/auth.spec.ts:445:9 › what the signed-out pages always say (§4.4: the legal line, never a party) › /login: the legal line in the page's footer, and no aside (151ms)
+  ✓   98 [en] › e2e/journeys/auth.spec.ts:445:9 › what the signed-out pages always say (§4.4: the legal line, never a party) › /signup: the legal line in the page's footer, and no aside (431ms)
+  ✓   99 [en] › e2e/journeys/auth.spec.ts:445:9 › what the signed-out pages always say (§4.4: the legal line, never a party) › /forgot: the legal line in the page's footer, and no aside (147ms)
+  ✓  100 [en] › e2e/journeys/auth.spec.ts:445:9 › what the signed-out pages always say (§4.4: the legal line, never a party) › /waitlist: the legal line in the page's footer, and no aside (191ms)
+  ✓  101 [en] › e2e/journeys/auth.spec.ts:453:7 › what the signed-out pages always say (§4.4: the legal line, never a party) › /: "never a party" in the hero, and the legal line in the footer (432ms)
+  ✓  102 [en] › e2e/journeys/auth.spec.ts:496:9 › the customer surfaces (integrity §2.3) › refuses a provider seat at settings — the verify sheet included — and records the attempt (1.2s)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓  103 [en] › e2e/journeys/auth.spec.ts:496:9 › the customer surfaces (integrity §2.3) › refuses a desk seat at settings — the verify sheet included — and records the attempt (1.2s)
+  ✓  104 [en] › e2e/journeys/auth.spec.ts:521:7 › the number contract across locales (PRD §2.11) › renders the decision clock as the same string in this locale as in the other (439ms)
+  ✓  105 [en] › e2e/journeys/budgets.spec.ts:125:7 › the measure is live › FIXTURE_HTML gives the pinned numbers, and a page with no name and no marker is air (70ms)
+  ✓  106 [en] › e2e/journeys/budgets.spec.ts:146:7 › the measure is live › FIXTURE_DELTA_HTML: a mark inside [data-delta] is not a series hue, the series mark still is (44ms)
+  ✓  107 [en] › e2e/journeys/budgets.spec.ts:153:7 › the measure is live › FIXTURE_CHROME_HTML: the shell chrome inside <main> is counted and found (44ms)
+
+BUDGETS · en · 66 pages · 56 sheets · 308 measurements · 67 failing · 0 held as debt
+✗ P09 series · OUT · 1440 · chips 2 > 0
+✗ P09 series · OUT · 390 · chips 2 > 0
+✗ P09 series · BO · 1440 · chips 2 > 0
+✗ P09 series · BO · 390 · chips 2 > 0
+✗ P09t series · BO · 1440 · controls 43 > 14 · 1 tab strip(s) where the template has none · codes on screen: openai_gc
+✗ P09t series · BO · 390 · codes on screen: openai_gc
+✗ P11 register.commitments · OWN · 1440 · prose words 30 > 20
+✗ P11 register.commitments · OWN · 390 · prose words 30 > 20
+✗ P11a register.commitments#view:accounting · FO · 1440 · prose words 27 > 20 · fold table200: 53 px past 200 px
+✗ P11a register.commitments#view:accounting · FO · 390 · prose words 27 > 20
+✗ P13 register.commitmentNew · FO · 1440 · prose words 26 > 25
+✗ P13 register.commitmentNew · FO · 390 · prose words 26 > 25
+✗ P14 register.commitmentEdit · FO · 1440 · controls 13 > 9
+✗ P14 register.commitmentEdit · FO · 390 · controls 11 > 9
+✗ P15 register.spend · ENG · 1440 · fold table200: 37 px past 200 px
+✗ P15 register.spend · FO · 1440 · fold table200: 37 px past 200 px
+✗ P15p register.spend#tab:price · FO · 1440 · fold table200: 37 px past 200 px
+✗ P17 market.root · SO · 1440 · controls outside the rows 7 > 6 · codes on screen: dc50d15e-08e9-4b80-8904-d1a34afb7c89
+✗ P17 market.root · SO · 390 · controls outside the rows 7 > 6 · codes on screen: dc50d15e-08e9-4b80-8904-d1a34afb7c89
+✗ P17 market.root · BO · 1440 · controls outside the rows 9 > 6
+✗ P17 market.root · BO · 390 · controls outside the rows 9 > 6
+✗ P17 market.root · BO · 1440 · controls outside the rows 7 > 6
+✗ P17 market.root · BO · 390 · controls outside the rows 7 > 6
+✗ P17 market.root · SOLO · 1440 · controls outside the rows 10 > 6
+✗ P17 market.root · SOLO · 390 · controls outside the rows 10 > 6
+✗ P17m market.root#tab:money · OWN · 1440 · controls outside the rows 7 > 6
+✗ P17m market.root#tab:money · OWN · 390 · controls outside the rows 7 > 6
+✗ P18 market.transferNew · SO · 1440 · filled 0, not exactly 1
+✗ P18 market.transferNew · SO · 390 · filled 0, not exactly 1
+✗ P20s settings.root#tab:security · OWN · 1440 · codes on screen: weekly_digest | report_run
+✗ P20s settings.root#tab:security · OWN · 390 · codes on screen: weekly_digest | report_run
+✗ P22 desk.transfers · DESK · 1440 · controls outside the rows 3 > 2
+✗ P26 desk.reports · CEO · 1440 · table 2: 5 columns > 3
+✗ P26 desk.reports · OFIN · 1440 · table 2: 5 columns > 3
+✗ P26 desk.reports · DL · 1440 · table 2: 5 columns > 3
+✗ P31 admin.orgs · OPS · 1440 · controls outside the rows 5 > 4 · filled 2 > 0
+✗ P31 admin.orgs · OPS · 390 · controls outside the rows 5 > 4 · filled 2 > 0
+✗ P31p admin.orgs#tab:people · OPS · 1440 · controls outside the rows 5 > 4 · filled 2 > 0
+✗ P31p admin.orgs#tab:people · OPS · 390 · controls outside the rows 5 > 4 · filled 2 > 0
+✗ P32 admin.rules · OPS · 1440 · controls outside the rows 5 > 3 · filled 1 > 0
+✗ P32 admin.rules · OPS · 390 · controls outside the rows 5 > 3 · filled 1 > 0
+✗ P35 index.seriesList · IA · 1440 · controls outside the rows 1 > 0 · filled 1 > 0
+✗ P35 index.seriesList · IA · 390 · controls outside the rows 1 > 0 · filled 1 > 0
+✗ P37 index.rules · IA · 1440 · prose words 7 > 0
+✗ P37 index.rules · IA · 390 · prose words 7 > 0
+✗ P40 provider.briefing · AO · 1440 · name ≠ place: the lit menu entry reads "Briefing", the h1 "Unused-capacity briefing"
+✗ A2 account.security · DESK · 1440 · prose words 51 > 40
+✗ A2 account.security · DESK · 390 · prose words 51 > 40
+✗ A4 index.series · IA · 1440 · fold action: 159 px past the first screen
+✗ A4 index.series · IA · 390 · fold action: 337 px past the viewport's bottom
+✗ S05 market.root#sheet:activity · BO · 1440 · a tab carries a count (12 weeks | 26 weeks | 52 weeks): 3 > 0
+✗ S05 market.root#sheet:activity · BO · 390 · a tab carries a count (12 weeks | 26 weeks | 52 weeks): 3 > 0
+✗ S07b market.root#sheet:buy · BO · 1440 · measuring air: 0 [data-template="flow"] (found: none)
+✗ S07b market.root#sheet:buy · BO · 390 · measuring air: 0 [data-template="flow"] (found: none)
+✗ S13e settings.root#edit:details · OWN · 1440 · controls in the content column 13 > 12
+✗ S13e settings.root#edit:details · OWN · 390 · fold action: 652 px past the viewport's bottom
+✗ S16e settings.root#sheet:department · OWN · 1440 · filled 0, not exactly 1 (and no [data-sheet-next] / [data-sheet-nothing] sentence)
+✗ S16e settings.root#sheet:department · OWN · 390 · filled 0, not exactly 1 (and no [data-sheet-next] / [data-sheet-nothing] sentence)
+✗ S22 settings.root#sheet:payout · OWN · 390 · fold sticky: 143 px past the viewport's bottom
+✗ S27b compliance.root#sheet:kyb · HC · 1440 · controls before the first fold 9 > 8 · filled 2 > 1 · filled 2, not exactly 1 (and no [data-sheet-next] / [data-sheet-nothing] sentence)
+✗ S27b compliance.root#sheet:kyb · HC · 390 · controls before the first fold 9 > 8 · filled 2 > 1 · filled 2, not exactly 1 (and no [data-sheet-next] / [data-sheet-nothing] sentence)
+✗ S31 provider.root#sheet:request · AO · 1440 · fold action: 58 px past the first screen
+✗ S31 provider.root#sheet:request · AO · 390 · fold action: 424 px past the viewport's bottom
+✗ S31a provider.root#sheet:request:slice · AO · 1440 · fold action: 58 px past the first screen
+✗ S31a provider.root#sheet:request:slice · AO · 390 · fold action: 424 px past the viewport's bottom
+✗ S44 index.series#sheet:day · IA · 1440 · chips before the first fold 2 > 1
+✗ S44 index.series#sheet:day · IA · 390 · chips before the first fold 2 > 1
+TOTALS (primary seats, en, 1440)      now   ceiling    plan   24 Sep
+  controls                              346      500     500      994
+  words                                4839     6500    6500    17280
+  chips                                  90      400     400     1273
+lower TOTALS.ceilings.controls to 364 (measured 346, ceiling 500)
+lower TOTALS.ceilings.words to 5081 (measured 4839, ceiling 6500)
+lower TOTALS.ceilings.chips to 95 (measured 90, ceiling 400)
+
+  ✘  108 [en] › e2e/journeys/budgets.spec.ts:180:7 › budgets › every page and sheet inside its budget, as the seats that act, at 1440 and 390 (7.5m)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓  109 [en] › e2e/journeys/compliance.spec.ts:181:7 › compliance › a compliance seat lands on To do: one list of link rows, no decision in a row (863ms)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓  110 [en] › e2e/journeys/compliance.spec.ts:198:7 › compliance › a /contact message is not compliance's: it is no row of To do (1.1s)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓  111 [en] › e2e/journeys/compliance.spec.ts:222:7 › compliance › approve the waitlist applicant in her sheet, once her domain is proved (1.6s)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓  112 [en] › e2e/journeys/compliance.spec.ts:266:7 › compliance › the owner asks for a payout change, and a compliance officer approves and applies exactly that (3.1s)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓  113 [en] › e2e/journeys/compliance.spec.ts:326:7 › compliance › clear the company check the payout change re-opened, in its sheet, so the queue closes (1.1s)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓  114 [en] › e2e/journeys/compliance.spec.ts:359:7 › compliance › a halt restore: asked, returned with a reason, asked again, then approved and applied by a second person (5.5s)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓  115 [en] › e2e/journeys/compliance.spec.ts:439:7 › compliance › sanctions: a near-miss asks for its written disposition, and no finding (781ms)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓  116 [en] › e2e/journeys/compliance.spec.ts:458:7 › compliance › the terms check lists only the sell terms (1.8s)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓  117 [en] › e2e/journeys/compliance.spec.ts:486:7 › compliance › the officers read counts, never names: a case sheet refuses them with the REF (1.1s)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓  118 [en] › e2e/journeys/compliance.spec.ts:516:7 › compliance — Records and Members (W6) › head_compliance: Records opens on Screening, six views, a CSV per view, the tuning form on Rule changes only (1.3s)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓  119 [en] › e2e/journeys/compliance.spec.ts:538:7 › compliance — Records and Members (W6) › ops_admin: Records is Halts alone, named by it; another view is the REF with one audit row (853ms)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓  120 [en] › e2e/journeys/compliance.spec.ts:559:7 › compliance — Records and Members (W6) › the Halt… sheet opens over Records › Halts (V12) (774ms)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓  121 [en] › e2e/journeys/compliance.spec.ts:567:7 › compliance — Records and Members (W6) › Members: no search box, a row opens the file, parts are links, and what waits links to To do (1.3s)
+  ✓  122 [en] › e2e/journeys/desk-enquiries.spec.ts:65:5 › a message sent signed out from /contact is a new row of Deals › Enquiries (899ms)
+  ✓  123 [en] › e2e/journeys/desk-enquiries.spec.ts:112:5 › Invite to apply: one lead.invite mail with the plain sign-up page, and the row reads Invited (639ms)
+  ✓  124 [en] › e2e/journeys/desk-enquiries.spec.ts:143:5 › Mark handled, with a note: the message is closed and nothing is left to press (11.6s)
+  ✓  125 [en] › e2e/journeys/full-lifecycle.spec.ts:230:7 › the 20-minute walkthrough › 1 · Northwind's owner: register, the Act by line, the report and its PDF, a pasted key refused (3.1s)
+  ✓  126 [en] › e2e/journeys/full-lifecycle.spec.ts:262:7 › the 20-minute walkthrough › 2 · Northwind's Trader: Sell on one screen, a forward date refused, a posted offer listed (1.3s)
+  ✘  127 [en] › e2e/journeys/full-lifecycle.spec.ts:288:7 › the 20-minute walkthrough › 3 · Anadolu Enerji's Buyer: Buy in one sheet; the letter goes to Azure at once, the buyer its sender (5.5s)
+  -  128 [en] › e2e/journeys/full-lifecycle.spec.ts:340:7 › the 20-minute walkthrough › 4 · the buyer reads its transfer at consent_requested, in Open
+  -  129 [en] › e2e/journeys/full-lifecycle.spec.ts:358:7 › the 20-minute walkthrough › 5 · Azure's consent authority consents in the request sheet; the funds are collected
+  -  130 [en] › e2e/journeys/full-lifecycle.spec.ts:379:7 › the 20-minute walkthrough › 6 · ops admin: Test tools › Clock +4 days (four business days), every due job runs
+  -  131 [en] › e2e/journeys/full-lifecycle.spec.ts:385:7 › the 20-minute walkthrough › 7 · Azure's provisioning engineer records the delivery
+  -  132 [en] › e2e/journeys/full-lifecycle.spec.ts:403:7 › the 20-minute walkthrough › 8 · ops admin: +1 day — the payout, the fee apart from it, and the proof pack sealed by the job
+  -  133 [en] › e2e/journeys/full-lifecycle.spec.ts:485:7 › the 20-minute walkthrough › 9 · compliance: approve and apply the owner's payout-destination change
+  -  134 [en] › e2e/journeys/full-lifecycle.spec.ts:522:7 › the 20-minute walkthrough › 10 · index admin: Accept and print the pack, record Series A's calculation, and publish it
+  -  135 [en] › e2e/journeys/full-lifecycle.spec.ts:571:7 › the 20-minute walkthrough › 11 · public /series/A: based on n transactions from m counterparties, ref-v0, the clock stamp
+  -  136 [en] › e2e/journeys/full-lifecycle.spec.ts:608:7 › the 20-minute walkthrough › 12 · oversight queue and the regulator landing
+  -  137 [en] › e2e/journeys/full-lifecycle.spec.ts:622:7 › the 20-minute walkthrough › 13 · the TR↔TR match: TRY in the TRY book, with the USD reference
+  -  138 [en] › e2e/journeys/full-lifecycle.spec.ts:659:7 › the 20-minute walkthrough › 14 · compliance (walkthrough step 9, continued): approve the Anadolu Enerji listing precheck and the waitlist entry
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓  139 [en] › e2e/journeys/halt.spec.ts:72:7 › Halt… › head of compliance halts every payout from the header; the list leads with it (1.5s)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓  140 [en] › e2e/journeys/halt.spec.ts:110:7 › Halt… › a bookmarked /compliance/halts?sheet=halt-new lands on Records › Halts with the form open (V12) (785ms)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓  141 [en] › e2e/journeys/halt.spec.ts:118:7 › Halt… › ops_admin holds one scope: no radio, one sentence says what stops (1.2s)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓  142 [en] › e2e/journeys/halt.spec.ts:127:7 › Halt… › an officer is never offered one seller’s payouts (1.2s)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓  143 [en] › e2e/journeys/halt.spec.ts:139:7 › Halt… › the desk has no Halt… (754ms)
+  ✓  144 [en] › e2e/journeys/home.spec.ts:72:7 › Home, per seat › sign-in lands on Home — the engineer on Spend (22.4s)
+  ✓  145 [en] › e2e/journeys/home.spec.ts:91:9 › Home, per seat › owner: one list, one count, one button a row, one filled button (624ms)
+  ✓  146 [en] › e2e/journeys/home.spec.ts:91:9 › Home, per seat › trader: one list, one count, one button a row, one filled button (540ms)
+  ✓  147 [en] › e2e/journeys/home.spec.ts:91:9 › Home, per seat › signing: one list, one count, one button a row, one filled button (552ms)
+  ✓  148 [en] › e2e/journeys/home.spec.ts:91:9 › Home, per seat › finance: one list, one count, one button a row, one filled button (529ms)
+  ✓  149 [en] › e2e/journeys/home.spec.ts:91:9 › Home, per seat › buyer: one list, one count, one button a row, one filled button (522ms)
+  ✓  150 [en] › e2e/journeys/home.spec.ts:130:7 › Home, per seat › owner: every alert row is an open group; the data-sources group yields to the stale-sources row (551ms)
+  ✓  151 [en] › e2e/journeys/home.spec.ts:150:7 › Home, per seat › finance: the accounting-review row exactly when an accounting check waits (529ms)
+  ✓  152 [en] › e2e/journeys/home.spec.ts:170:7 › Home, per seat › engineer: nothing needs them — the heading row and one way on (506ms)
+  ✓  153 [en] › e2e/journeys/home.spec.ts:188:9 › Home, the fold and the bottom bar › 1440×810, rail open: the list starts high and its first row and button are on the first screen (550ms)
+  ✓  154 [en] › e2e/journeys/home.spec.ts:188:9 › Home, the fold and the bottom bar › 1440×810, rail collapsed: the list starts high and its first row and button are on the first screen (543ms)
+  ✓  155 [en] › e2e/journeys/home.spec.ts:211:7 › Home, the fold and the bottom bar › 390×760: the first row sits above the bottom bar, nothing scrolls sideways, the bar is the menu (703ms)
+  ✓  156 [en] › e2e/journeys/home.spec.ts:244:9 › Home, accessibility › axe: Home as owner (946ms)
+  ✓  157 [en] › e2e/journeys/home.spec.ts:244:9 › Home, accessibility › axe: Home as trader (889ms)
+  ✓  158 [en] › e2e/journeys/home.spec.ts:244:9 › Home, accessibility › axe: Home as signing (821ms)
+  ✓  159 [en] › e2e/journeys/home.spec.ts:244:9 › Home, accessibility › axe: Home as buyer (825ms)
+  ✓  160 [en] › e2e/journeys/home.spec.ts:254:7 › Home, accessibility › axe: a commitment page carries the back link to Commitments (1.0s)
+  ✓  161 [en] › e2e/journeys/home.spec.ts:266:7 › Home, accessibility › axe: Home with the bell open — the same rows, all outline (1.1s)
+  ✓  162 [en] › e2e/journeys/index.spec.ts:86:7 › index › the public series page shows n, counterparties, methodology and the UTC stamp — never a party (460ms)
+  ✓  163 [en] › e2e/journeys/index.spec.ts:120:7 › index › the publication API carries every field and methodology_version; history is licence-gated (58ms)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓  164 [en] › e2e/journeys/index.spec.ts:142:7 › index › the administrator takes the intake and Series A through the threshold card (3.3s)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓  165 [en] › e2e/journeys/index.spec.ts:226:7 › index › oversight rejects a methodology proposal with minutes, and the rejection is listed (3.2s)
+  ✓  166 [en] › e2e/journeys/index.spec.ts:262:7 › index › Today: the administrator’s list, a pack opened as a sheet, and Return asks why first (794ms)
+  ✓  167 [en] › e2e/journeys/index.spec.ts:300:7 › index › Today: an oversight member’s list counts the oversight rows, never the pack (782ms)
+  ✓  168 [en] › e2e/journeys/index.spec.ts:308:7 › index › a desk seat opening /index meets the barrier, named and audited (788ms)
+  ✓  169 [en] › e2e/journeys/index.spec.ts:377:7 › the intake hold — an auto-checked trade is held, and released once the commitment is verified › a saved term re-opens the reservation's check, and the Trader sells it on the automatic check (2.1s)
+  ✘  170 [en] › e2e/journeys/index.spec.ts:405:7 › the intake hold — an auto-checked trade is held, and released once the commitment is verified › bought, consented, delivered, paid and sealed (20.2s)
+  -  171 [en] › e2e/journeys/index.spec.ts:451:7 › the intake hold — an auto-checked trade is held, and released once the commitment is verified › the index administrator accepts the pack: the print is recorded and HELD, reason commitment_unverified
+  -  172 [en] › e2e/journeys/index.spec.ts:470:7 › the intake hold — an auto-checked trade is held, and released once the commitment is verified › the Trader verifies the reservation, and the listing_advance job releases the held print
+  ✓  173 [en] › e2e/journeys/landing.spec.ts:87:7 › / — the landing page, signed out › seven sections in order, and the hero is an h1 (233ms)
+  ✓  174 [en] › e2e/journeys/landing.spec.ts:101:7 › / — the landing page, signed out › (a) every request while it loads and is read goes to the app's own origin (1.2s)
+  ✓  175 [en] › e2e/journeys/landing.spec.ts:117:7 › / — the landing page, signed out › (a) the first-party beacon: one "view" when it opens, one "band" when the band is half seen (254ms)
+  ✓  176 [en] › e2e/journeys/landing.spec.ts:139:7 › / — the landing page, signed out › (b) the band runs when seen and untouched, and pauses on hover and on focus (373ms)
+  ✓  177 [en] › e2e/journeys/landing.spec.ts:169:7 › / — the landing page, signed out › (b) every item is ONE link holding its data; no button inside a link (469ms)
+  ✓  178 [en] › e2e/journeys/landing.spec.ts:193:7 › / — the landing page, signed out › (d) the first screen: exactly one filled button, in the hero, and at most five controls (215ms)
+  ✓  179 [en] › e2e/journeys/landing.spec.ts:235:7 › / — the landing page, signed out › (f) each section below the hero holds at most one button, at most 30 words of prose, and no chip (184ms)
+  ✓  180 [en] › e2e/journeys/landing.spec.ts:273:7 › / — the landing page, signed out › (f) "how": four steps, each naming its state in one word, with no chip and no number (228ms)
+  ✓  181 [en] › e2e/journeys/landing.spec.ts:292:7 › / — the landing page, signed out › (f) the questions are house folds, closed on arrival (220ms)
+  ✓  182 [en] › e2e/journeys/landing.spec.ts:305:7 › / — the landing page, signed out › (g) the provider door points at the contact page's provider state; prices at /series; the method and the fees at the method (472ms)
+  ✓  183 [en] › e2e/journeys/landing.spec.ts:328:7 › / — the landing page, signed out › (g) the provider door opens the provider page (1.1s)
+  ✓  184 [en] › e2e/journeys/landing.spec.ts:338:7 › / — the landing page, signed out › (h) the page never says what the plan forbids (186ms)
+  ✓  185 [en] › e2e/journeys/landing.spec.ts:402:7 › / under prefers-reduced-motion: reduce › (b) the band is a still hand-scroll box: data-landing-band="static", no animation anywhere in it (197ms)
+  ✓  186 [en] › e2e/journeys/landing.spec.ts:424:7 › / under prefers-reduced-motion: reduce › the stacked steps do not scale (reduced motion keeps the cards still) (204ms)
+  ✓  187 [en] › e2e/journeys/landing.spec.ts:464:7 › / — one set of numbers, two languages › (c) the number strings in [data-landing-data] are identical in EN and TR for the same series (825ms)
+  ✓  188 [en] › e2e/journeys/landing.spec.ts:472:7 › / — one set of numbers, two languages › (c) a number is never in a sentence: outside [data-landing-data] the page draws no digit (174ms)
+  ✓  189 [en] › e2e/journeys/landing.spec.ts:497:7 › / at 390 › (e) the document never scrolls sideways, at the top and read to the bottom (1.4s)
+  ✓  190 [en] › e2e/journeys/landing.spec.ts:506:7 › / at 390 › (e) the one filled button is on the first screen, and the band is no taller than 56 px an item (469ms)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓  191 [en] › e2e/journeys/market-happy.spec.ts:78:7 › market — the happy path, match to print › the desk sees the consent requests it sent (1.7s)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓  192 [en] › e2e/journeys/market-happy.spec.ts:108:9 › market — the happy path, match to print › the buyer (Anadolu Enerji) sees its transfer waiting on the provider (1.7s)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓  193 [en] › e2e/journeys/market-happy.spec.ts:108:9 › market — the happy path, match to print › the seller (Northwind's Trader) sees the same transfer from its side (1.7s)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✘  194 [en] › e2e/journeys/market-happy.spec.ts:233:7 › Buy — a posted offer bought from its sheet › offer A refused at an ask it does not carry (⌘↵ in the Units field), then offer B: no stale refusal (6.1s)
+  -  195 [en] › e2e/journeys/market-happy.spec.ts:266:7 › Buy — a posted offer bought from its sheet › the total for the units reads the same in /en and /tr, for the whole lot
+  -  196 [en] › e2e/journeys/market-happy.spec.ts:288:7 › Buy — a posted offer bought from its sheet › Buy offer A: the sheet posts the ask it showed and the agreed total, becomes the transfer sheet, and A leaves the offers
+  -  197 [en] › e2e/journeys/market-happy.spec.ts:322:7 › Buy — a posted offer bought from its sheet › before the agreement the Buy sheet holds no billing value
+  -  198 [en] › e2e/journeys/market-happy.spec.ts:353:7 › Buy — a posted offer bought from its sheet › the pledge section signs one text and writes one audit row
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓  199 [en] › e2e/journeys/rfq.spec.ts:52:7 › rfq — asked for live, sealed until the deadline › the buyer asks for prices on openai_gc; the request is open, with no quote and no price (1.1s)
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓  200 [en] › e2e/journeys/rfq.spec.ts:104:7 › matches — every slice from matched on, either side › Bosphorus sees its TR↔TR match at the matched state, with no dead end into the record (1.4s)
+  ✓  201 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › home · / (2.0s)
+  ✓  202 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › contact · /contact (1.3s)
+  -  203 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › joinWaitlist · /contact?about=waitlist
+  -  204 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › forProviders · /contact?about=provider
+  ✓  205 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › auth.login · /login (1.3s)
+  ✓  206 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › auth.signup · /signup (1.6s)
+  ✓  207 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › auth.waitlist · /waitlist (1.4s)
+  ✓  208 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › auth.invite · /invite/:token (1.3s)
+  ✓  209 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › auth.forgot · /forgot (1.3s)
+  ✓  210 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › auth.reset · /reset/:token (1.3s)
+  ✓  211 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › auth.resetLegacy · /reset (1.3s)
+  ✓  212 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › auth.verifyEmail · /verify/:token (1.3s)
+  ✓  213 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › auth.mfa · /mfa (1.3s)
+  ✓  214 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › account.security · /account/security (1.3m)
+  ✓  215 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › account.confirm · /account/confirm (2.7s)
+  ✓  216 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › method · /method (1.7s)
+  ✓  217 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.root · /register (3.3s)
+  ✓  218 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.commitments · /register/commitments (3.3s)
+  ✓  219 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.commitmentNew · /register/commitments/new (2.6s)
+  ✓  220 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.commitment · /register/commitments/:id (3.2s)
+  ✓  221 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.commitmentEdit · /register/commitments/:id/edit (2.8s)
+  ✓  222 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.reports · /register/reports (3.4s)
+  -  223 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.commitmentTerm · /register/commitments/:id/edit?term=:term
+  -  224 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.verifyMode · /register/commitments/:id?verify=1
+  -  225 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.accounting · /register/commitments?view=accounting
+  ✓  226 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.spend · /register/spend (13.7s)
+  -  227 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.spendView · /register/spend?view=:v
+  -  228 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.spendBy · /register/spend?by=:by
+  -  229 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.spendGroup · /register/spend?by=:by&sheet=group&key=:key
+  -  230 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.spendRules · /register/spend?sheet=rules
+  -  231 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.report · /register/reports?sheet=report&id=:id
+  -  232 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.weeklySummary · /register/reports?sheet=weekly&week=:week
+  -  233 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.generate · /register/reports?sheet=generate&kind=:kind
+  -  234 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.orderFormUpload · /register/commitments/order-form
+  -  235 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.commitmentOrderForm · /register/commitments/:id/order-form
+  ✓  236 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.commitmentsExport · /register/commitments/export (451ms)
+  ✓  237 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.accountingExport · /register/commitments/export/accounting (423ms)
+  ✓  238 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root · /settings (2.8s)
+  -  239 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.section · /settings?section=:s
+  ✓  240 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.auditExport · /settings/audit/export (416ms)
+  ✓  241 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.root · /market (3.0s)
+  ✓  242 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.transferNew · /market/transfers/new (2.8s)
+  ✓  243 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.evidence · /market/evidence/:packId (2.5s)
+  -  244 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.evidenceJson · /market/evidence/:packId/json
+  ✓  245 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.document · /market/documents/:id (2.7s)
+  ✓  246 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.export · /market/export (11.0s)
+  -  247 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.sheet · /market?sheet=:kind&id=:id
+  -  248 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.view · /market?view=:v
+  -  249 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.buy · /market?sheet=buy&id=:listingId
+  -  250 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.ask · /market?i=:i&sheet=ask
+  -  251 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.instrument · /market?i=:i
+  -  252 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.follow · /market?sheet=follow
+  ✓  253 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.root · /desk (2.3s)
+  ✓  254 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.reports · /desk/reports (2.4s)
+  -  255 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.sheet · /desk?sheet=:kind&id=:id
+  ✓  256 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.deals · /desk/deals (2.6s)
+  -  257 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.authorityEvidence · /desk/authorities/:id/evidence
+  ✓  258 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.providers · /desk/providers (2.3s)
+  ✘  259 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.transfers · /desk/transfers (3.7s)
+  ✓  260 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.rates · /desk/rates (2.3s)
+  -  261 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.transfer · /desk/transfers?sheet=transfer&id=:id
+  -  262 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.deal · /desk/deals?sheet=deal&id=:id
+  -  263 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.lead · /desk/deals?view=:view&sheet=lead&id=:id
+  -  264 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.provider · /desk/providers?sheet=provider&id=:p
+  -  265 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.enquiry · /desk/deals?view=enquiries&sheet=enquiry&id=:id
+  ✓  266 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.root · /compliance (2.9s)
+  -  267 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.sheet · /compliance?sheet=:kind&id=:id
+  -  268 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.haltNew · /compliance/records?view=halts&sheet=halt-new
+  -  269 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.haltSheet · /compliance/records?view=halts&sheet=halt&id=:id
+  -  270 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.termsOrderForm · /compliance/terms/:id/order-form
+  ✓  271 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.members · /compliance/members (2.6s)
+  ✓  272 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.records · /compliance/records (2.3s)
+  ✓  273 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.recordsExport · /compliance/records/export (509ms)
+  -  274 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.member · /compliance/members?sheet=member&id=:id
+  ✓  275 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › index.root · /index (13.1s)
+  -  276 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › index.sheet · /index?sheet=:kind&id=:id
+  ✓  277 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › index.seriesList · /index/series (2.6s)
+  ✓  278 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › index.series · /index/series/:id (3.2s)
+  -  279 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › index.publication · /index/series/:series?sheet=day&date=:date
+  ✓  280 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › index.inputs · /index/inputs (2.6s)
+  ✓  281 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › index.rules · /index/rules (2.9s)
+  ✓  282 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › index.governance · /index/governance (2.3s)
+  ✓  283 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › series · /series/:id (2.1s)
+  ✓  284 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › prices · /series (2.4s)
+  ✓  285 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › provider.root · /provider (2.4s)
+  -  286 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › provider.sheet · /provider?sheet=:kind&id=:id
+  ✓  287 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › provider.record · /provider/record (2.2s)
+  ✓  288 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › provider.briefing · /provider/briefing (2.4s)
+  ✓  289 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.root · /admin (2.9s)
+  ✓  290 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.orgs · /admin/orgs (2.4s)
+  ✓  291 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.audit · /admin/audit (2.6s)
+  ✓  292 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.rules · /admin/rules (2.5s)
+  ✓  293 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.tools · /admin/tools (12.7s)
+  ✓  294 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.auditExport · /admin/audit/export (365ms)
+  -  295 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.org · /admin/orgs?sheet=org&id=:id
+  -  296 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.person · /admin/orgs?view=people&sheet=person&id=:id
+  -  297 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.rule · /admin/rules?sheet=rule&id=:id
+  ✓  298 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › regulator · /regulator (2.4s)
+  -  299 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › dev.components · /dev/components
+  -  300 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › dev.reference · /dev/reference
+  ✓  301 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › outside.report · /r/:id (72ms)
+  ✓  302 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › outside.reportPdf · /api/r/:id/pdf (1.0s)
+  ✓  303 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › outside.reportCsv · /api/r/:id/csv (65ms)
+  ✓  304 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › outside.reportJson · /api/r/:id/json (59ms)
+  ✓  305 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › outside.indexPoint · /api/v1/index/:series/:date (55ms)
+  ✓  306 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › outside.indexHistory · /api/v1/index/:series/history (49ms)
+  ✓  307 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › outside.indexRestatements · /api/v1/index/restatements (40ms)
+  ✓  308 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › outside.jobs · /api/jobs/:kind (41ms)
+  -  309 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › outside.auth · /api/auth
+  ✓  310 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › outside.errorReference · /api/errors/:digest (481ms)
+  ✓  311 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › outside.regulatorCsv · /api/regulator/:view (44ms)
+  ✓  312 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.root#sheet:transfer · /market?sheet=transfer&id=:id (2.7s)
+  ✓  313 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.root#sheet:transfer:slice · /market?sheet=transfer&id=:id (2.4s)
+  ✓  314 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.root#sheet:request · /market?sheet=request&id=:id (2.4s)
+  ✓  315 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.root#sheet:transfer:bad-id · /market?sheet=transfer&id=bad-id (2.6s)
+  ✓  316 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.root#sheet:activity · /market?i=vertex_gsu&sheet=activity (2.6s)
+  ✓  317 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.root#sheet:ask · /market?i=openai_gc&sheet=ask (2.7s)
+  ✓  318 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.root#sheet:follow · /market?sheet=follow (2.8s)
+  ✓  319 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.root#sheet:buy · /market?sheet=buy&id=:listingId (2.7s)
+  ✓  320 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.root#sheet:buy:not-offered · /market?sheet=buy&id=:listingId (2.7s)
+  ✓  321 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.commitment#verify · /register/commitments/:id?verify=1 (2.8s)
+  ✓  322 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.commitments#view:accounting · /register/commitments?view=accounting (2.5s)
+  ✓  323 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.commitmentEdit#term · /register/commitments/:id/edit?term=committed_rate (2.3s)
+  ✓  324 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.spend#sheet:group · /register/spend?by=team&sheet=group&key=:key (2.6s)
+  ✓  325 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.spend#sheet:rules · /register/spend?sheet=rules (2.5s)
+  ✓  326 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.reports#sheet:report · /register/reports?sheet=report&id=:id (3.3s)
+  ✓  327 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.reports#sheet:weekly · /register/reports?sheet=weekly&week=:week (3.4s)
+  ✓  328 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.reports#sheet:generate · /register/reports?sheet=generate&kind=monthly (2.7s)
+  ✓  329 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#sheet:verify · /settings?section=company&sheet=verify (13.0s)
+  ✓  330 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#sheet:invite · /settings?section=people&sheet=invite (2.4s)
+  ✓  331 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#sheet:roles · /settings?section=people&sheet=roles (2.3s)
+  ✓  332 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#sheet:authority · /settings?section=people&sheet=authority (2.4s)
+  ✓  333 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#sheet:member:bad-id · /settings?section=people&sheet=member&id=bad-id (2.3s)
+  ✓  334 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#sheet:connect · /settings?section=connections&sheet=connect (2.5s)
+  ✓  335 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#sheet:upload · /settings?section=connections&sheet=upload (2.5s)
+  ✓  336 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#sheet:payout · /settings?section=payments&sheet=payout (2.4s)
+  ✓  337 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#sheet:payment-method · /settings?section=payments&sheet=payment-method (2.4s)
+  ✓  338 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#sheet:read:finality · /settings?section=agreements&sheet=read&id=finality (2.4s)
+  ✓  339 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#sheet:read:nda · /settings?section=agreements&sheet=read&id=nda (2.5s)
+  ✓  340 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#edit:details · /settings?section=company&edit=details (2.3s)
+  ✓  341 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#sheet:departments · /settings?section=people&sheet=departments (2.4s)
+  ✓  342 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#sheet:department · /settings?section=people&sheet=department&id=:id (2.3s)
+  ✓  343 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.root#sheet:transfer · /desk?sheet=transfer&id=:id (2.3s)
+  ✓  344 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.root#sheet:transfer:slice · /desk?sheet=transfer&id=:id (2.3s)
+  ✓  345 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.root#sheet:transfer:bad-id · /desk?sheet=transfer&id=bad-id (1.8s)
+  ✓  346 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.root#sheet:holds · /compliance?sheet=holds&id=:id (2.6s)
+  ✓  347 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.root#sheet:kyb · /compliance?sheet=kyb&id=:id (2.6s)
+  ✓  348 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.root#sheet:payouts · /compliance?sheet=payouts&id=:id (2.3s)
+  ✓  349 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › index.root#sheet:pack · /index?sheet=pack&id=:id (3.1s)
+  ✓  350 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › provider.root#sheet:request · /provider?sheet=request&id=:id (2.8s)
+  ✓  351 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › provider.root#sheet:request:slice · /provider?sheet=request&id=:id (2.8s)
+  ✘  352 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.transfers#sheet:transfer · /desk/transfers?sheet=transfer&id=:id (3.4s)
+  ✘  353 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.transfers#sheet:transfer:consent · /desk/transfers?sheet=transfer&id=:id (14.0s)
+  ✓  354 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.deals#sheet:lead · /desk/deals?view=sellers&sheet=lead&id=:id (2.3s)
+  ✓  355 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.members#sheet:member · /compliance/members?sheet=member&id=:id (2.2s)
+  ✓  356 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.orgs#sheet:person · /admin/orgs?view=people&sheet=person&id=:id (2.0s)
+  ✓  357 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.deals#sheet:enquiry · /desk/deals?view=enquiries&sheet=enquiry&id=:id (2.7s)
+  ✓  358 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.orgs#sheet:new-org · /admin/orgs?sheet=new-org (1.8s)
+  ✓  359 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.rules#sheet:new-rule · /admin/rules?sheet=new-rule (1.8s)
+  ✓  360 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › index.seriesList#sheet:new-series · /index/series?sheet=new-series (2.3s)
+  ✓  361 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › contact#about:waitlist · /contact?about=waitlist (1.4s)
+  ✓  362 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › contact#about:provider · /contact?about=provider (1.6s)
+  ✓  363 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.deals#sheet:deal · /desk/deals?sheet=deal&id=:id (2.2s)
+  ✓  364 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.providers#sheet:provider · /desk/providers?sheet=provider&id=azure_foundry (2.3s)
+  ✓  365 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.providers#sheet:provider:bad-id · /desk/providers?sheet=provider&id=no-such-provider (1.9s)
+  ✓  366 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.records#sheet:halt-new · /compliance/records?view=halts&sheet=halt-new (1.9s)
+  ✓  367 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.records#sheet:halt · /compliance/records?view=halts&sheet=halt&id=:id (2.8s)
+  ✓  368 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.orgs#sheet:org · /admin/orgs?sheet=org&id=:id (2.7s)
+  ✓  369 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › index.series#sheet:day · /index/series/:series?sheet=day&date=:date (3.0s)
+  ✓  370 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.rules#sheet:rule · /admin/rules?sheet=rule&id=:id (1.8s)
+  ✓  371 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.reports#sheet:statement · /desk/reports?sheet=statement (1.9s)
+  ✓  372 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.root#tab:open · /market?view=open (2.8s)
+  ✓  373 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.root#tab:history · /market?view=history (2.5s)
+  ✓  374 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › market.root#tab:money · /market?view=money (2.4s)
+  ✓  375 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.spend#tab:spend · /register/spend?view=spend (2.8s)
+  ✓  376 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › register.spend#tab:price · /register/spend?view=price (2.7s)
+  ✓  377 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#tab:company · /settings?section=company (2.5s)
+  ✓  378 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#tab:people · /settings?section=people (2.6s)
+  ✓  379 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#tab:connections · /settings?section=connections (13.4s)
+  ✓  380 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#tab:payments · /settings?section=payments (2.6s)
+  ✓  381 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#tab:agreements · /settings?section=agreements (2.6s)
+  ✓  382 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › settings.root#tab:security · /settings?section=security (2.5s)
+  ✘  383 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.transfers#tab:open · /desk/transfers?view=open (3.3s)
+  ✓  384 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.transfers#tab:ended · /desk/transfers?view=ended (1.9s)
+  ✓  385 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.deals#tab:deals · /desk/deals?view=deals (2.2s)
+  ✓  386 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.deals#tab:sellers · /desk/deals?view=sellers (2.2s)
+  ✓  387 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.deals#tab:buyers · /desk/deals?view=buyers (2.2s)
+  ✓  388 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.deals#tab:enquiries · /desk/deals?view=enquiries (2.5s)
+  ✓  389 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.providers#tab:providers · /desk/providers?view=providers (1.9s)
+  ✓  390 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.providers#tab:people · /desk/providers?view=people (2.5s)
+  ✓  391 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.rates#tab:list · /desk/rates?view=list (1.8s)
+  ✓  392 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.rates#tab:models · /desk/rates?view=models (2.1s)
+  ✓  393 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.rates#tab:fx · /desk/rates?view=fx (1.8s)
+  ✓  394 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.reports#tab:weekly · /desk/reports?view=weekly (2.0s)
+  ✓  395 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.reports#tab:reconciliation · /desk/reports?view=reconciliation (2.3s)
+  ✓  396 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.reports#tab:renewals · /desk/reports?view=renewals (1.9s)
+  ✓  397 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.reports#tab:registers · /desk/reports?view=registers (1.9s)
+  ✓  398 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.records#tab:screening · /compliance/records?view=screening (2.2s)
+  ✓  399 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.records#tab:decisions · /compliance/records?view=decisions (2.2s)
+  ✓  400 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.records#tab:penalties · /compliance/records?view=penalties (1.8s)
+  ✓  401 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.records#tab:halts · /compliance/records?view=halts (2.2s)
+  ✓  402 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.records#tab:limits · /compliance/records?view=limits (2.2s)
+  ✓  403 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › compliance.records#tab:rules · /compliance/records?view=rules (2.2s)
+  ✓  404 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.root#tab:needs · /admin?view=needs (2.4s)
+  ✓  405 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.root#tab:jobs · /admin?view=jobs (2.1s)
+  ✓  406 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.orgs#tab:orgs · /admin/orgs?view=orgs (1.7s)
+  ✓  407 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.orgs#tab:people · /admin/orgs?view=people (1.7s)
+  ✓  408 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.rules#tab:instruments · /admin/rules?view=instruments (2.1s)
+  ✓  409 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.rules#tab:features · /admin/rules?view=features (1.8s)
+  ✓  410 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.rules#tab:roles · /admin/rules?view=roles (2.1s)
+  ✓  411 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.audit#tab:chains · /admin/audit?view=chains (10.5s)
+  ✓  412 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.audit#tab:barrier · /admin/audit?view=barrier (2.1s)
+  ✓  413 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › admin.audit#tab:acting · /admin/audit?view=acting (1.7s)
+  ✓  414 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › index.inputs#tab:intake · /index/inputs?view=intake (2.2s)
+  ✓  415 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › index.inputs#tab:reference · /index/inputs?view=reference (2.6s)
+  ✓  416 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › regulator#tab:activity · /regulator?view=activity (1.7s)
+  ✓  417 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › regulator#tab:transfers · /regulator?view=transfers (2.1s)
+  ✓  418 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › regulator#tab:participants · /regulator?view=participants (2.1s)
+  ✓  419 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › regulator#tab:index · /regulator?view=index (2.3s)
+  ✓  420 [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › regulator#tab:halts · /regulator?view=halts (2.0s)
+  ✓  421 [en] › e2e/journeys/staff-header.spec.ts:59:9 › the staff header › headCompliance: Halt… is a link to the Halt… sheet (206ms)
+  ✓  422 [en] › e2e/journeys/staff-header.spec.ts:59:9 › the staff header › opsAdmin: Halt… is a link to the Halt… sheet (234ms)
+  ✓  423 [en] › e2e/journeys/staff-header.spec.ts:59:9 › the staff header › officerCeo: Halt… is a link to the Halt… sheet (243ms)
+  ✓  424 [en] › e2e/journeys/staff-header.spec.ts:59:9 › the staff header › desk: Halt… is not offered (523ms)
+  ✓  425 [en] › e2e/journeys/staff-header.spec.ts:59:9 › the staff header › indexAdmin: Halt… is not offered (204ms)
+  ✓  426 [en] › e2e/journeys/staff-header.spec.ts:79:7 › the staff header › the bell counts what the landing counts, and has no What changed fold (1.1s)
+  ✓  427 [en] › e2e/journeys/staff-header.spec.ts:110:7 › the staff rail › two areas: the switch sits at the top of the rail and lists the other; one area: no switch (769ms)
+  ✓  428 [en] › e2e/journeys/staff-header.spec.ts:132:7 › the staff rail › every drawn rail entry has its own icon (V9); the desk reads "Reports" (W6) (525ms)
+  ✓  429 [en] › e2e/journeys/staff-header.spec.ts:151:7 › the staff rail › a single-view entry is named by its view, and its page's h1 matches (V36) (630ms)
+  ✓  430 [en] › e2e/journeys/staff-header.spec.ts:171:7 › the staff rail › g then t goes to this area’s list (251ms)
+  -  431 [en] › e2e/journeys/viewport.spec.ts:113:7 › viewport › report what overflows, and by how much
+  ✓  432 [en] › e2e/journeys/viewport.spec.ts:391:7 › the Market holds the fold › what each seat is drawn is in the first screen, at both sizes, rail open and collapsed (23.2s)
+  ✓  433 [en] › e2e/journeys/wants.spec.ts:60:5 › the buyer follows azure_ptu from the capacity region: one switch, saved at once (698ms)
+  ✓  434 [en] › e2e/journeys/wants.spec.ts:79:5 › a new offer on it: one want.offered mail to the follower, naming no party (1.3s)
+  ✓  435 [en] › e2e/journeys/wants.spec.ts:95:5 › the bell and Home carry the notice; Got it stamps it seen and takes it away (1.1s)
+
+
+  1) [en] › e2e/journeys/budgets.spec.ts:180:7 › budgets › every page and sheet inside its budget, as the seats that act, at 1440 and 390 
+
+    Error: P09 series · OUT · 1440 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "chips 2 > 0",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P09 series · OUT · 390 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "chips 2 > 0",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P09 series · BO · 1440 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "chips 2 > 0",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P09 series · BO · 390 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "chips 2 > 0",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P09t series · BO · 1440 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Array []
+    + Array [
+    +   "controls 43 > 14",
+    +   "1 tab strip(s) where the template has none",
+    +   "codes on screen: openai_gc",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P09t series · BO · 390 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "codes on screen: openai_gc",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P11 register.commitments · OWN · 1440 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "prose words 30 > 20",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P11 register.commitments · OWN · 390 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "prose words 30 > 20",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P11a register.commitments#view:accounting · FO · 1440 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "prose words 27 > 20",
+    +   "fold table200: 53 px past 200 px",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P11a register.commitments#view:accounting · FO · 390 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "prose words 27 > 20",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P13 register.commitmentNew · FO · 1440 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "prose words 26 > 25",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P13 register.commitmentNew · FO · 390 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "prose words 26 > 25",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P14 register.commitmentEdit · FO · 1440 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "controls 13 > 9",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P14 register.commitmentEdit · FO · 390 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "controls 11 > 9",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P15 register.spend · ENG · 1440 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "fold table200: 37 px past 200 px",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P15 register.spend · FO · 1440 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "fold table200: 37 px past 200 px",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P15p register.spend#tab:price · FO · 1440 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "fold table200: 37 px past 200 px",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P17 market.root · SO · 1440 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "controls outside the rows 7 > 6",
+    +   "codes on screen: dc50d15e-08e9-4b80-8904-d1a34afb7c89",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P17 market.root · SO · 390 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "controls outside the rows 7 > 6",
+    +   "codes on screen: dc50d15e-08e9-4b80-8904-d1a34afb7c89",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P17 market.root · BO · 1440 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "controls outside the rows 9 > 6",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P17 market.root · BO · 390 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "controls outside the rows 9 > 6",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P17 market.root · BO · 1440 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "controls outside the rows 7 > 6",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P17 market.root · BO · 390 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "controls outside the rows 7 > 6",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P17 market.root · SOLO · 1440 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "controls outside the rows 10 > 6",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P17 market.root · SOLO · 390 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "controls outside the rows 10 > 6",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P17m market.root#tab:money · OWN · 1440 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "controls outside the rows 7 > 6",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P17m market.root#tab:money · OWN · 390 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "controls outside the rows 7 > 6",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P18 market.transferNew · SO · 1440 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "filled 0, not exactly 1",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P18 market.transferNew · SO · 390 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "filled 0, not exactly 1",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P20s settings.root#tab:security · OWN · 1440 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "codes on screen: weekly_digest | report_run",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P20s settings.root#tab:security · OWN · 390 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "codes on screen: weekly_digest | report_run",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P22 desk.transfers · DESK · 1440 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "controls outside the rows 3 > 2",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P26 desk.reports · CEO · 1440 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "table 2: 5 columns > 3",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P26 desk.reports · OFIN · 1440 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "table 2: 5 columns > 3",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P26 desk.reports · DL · 1440 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "table 2: 5 columns > 3",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P31 admin.orgs · OPS · 1440 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "controls outside the rows 5 > 4",
+    +   "filled 2 > 0",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P31 admin.orgs · OPS · 390 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "controls outside the rows 5 > 4",
+    +   "filled 2 > 0",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P31p admin.orgs#tab:people · OPS · 1440 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "controls outside the rows 5 > 4",
+    +   "filled 2 > 0",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P31p admin.orgs#tab:people · OPS · 390 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "controls outside the rows 5 > 4",
+    +   "filled 2 > 0",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P32 admin.rules · OPS · 1440 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "controls outside the rows 5 > 3",
+    +   "filled 1 > 0",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P32 admin.rules · OPS · 390 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "controls outside the rows 5 > 3",
+    +   "filled 1 > 0",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P35 index.seriesList · IA · 1440 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "controls outside the rows 1 > 0",
+    +   "filled 1 > 0",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P35 index.seriesList · IA · 390 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "controls outside the rows 1 > 0",
+    +   "filled 1 > 0",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P37 index.rules · IA · 1440 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "prose words 7 > 0",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P37 index.rules · IA · 390 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "prose words 7 > 0",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: P40 provider.briefing · AO · 1440 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "name ≠ place: the lit menu entry reads \"Briefing\", the h1 \"Unused-capacity briefing\"",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: A2 account.security · DESK · 1440 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "prose words 51 > 40",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: A2 account.security · DESK · 390 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "prose words 51 > 40",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: A4 index.series · IA · 1440 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "fold action: 159 px past the first screen",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: A4 index.series · IA · 390 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "fold action: 337 px past the viewport's bottom",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: S05 market.root#sheet:activity · BO · 1440 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "a tab carries a count (12 weeks | 26 weeks | 52 weeks): 3 > 0",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: S05 market.root#sheet:activity · BO · 390 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "a tab carries a count (12 weeks | 26 weeks | 52 weeks): 3 > 0",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: S07b market.root#sheet:buy · BO · 1440 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "measuring air: 0 [data-template=\"flow\"] (found: none)",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: S07b market.root#sheet:buy · BO · 390 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "measuring air: 0 [data-template=\"flow\"] (found: none)",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: S13e settings.root#edit:details · OWN · 1440 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "controls in the content column 13 > 12",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: S13e settings.root#edit:details · OWN · 390 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "fold action: 652 px past the viewport's bottom",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: S16e settings.root#sheet:department · OWN · 1440 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "filled 0, not exactly 1 (and no [data-sheet-next] / [data-sheet-nothing] sentence)",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: S16e settings.root#sheet:department · OWN · 390 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "filled 0, not exactly 1 (and no [data-sheet-next] / [data-sheet-nothing] sentence)",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: S22 settings.root#sheet:payout · OWN · 390 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "fold sticky: 143 px past the viewport's bottom",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: S27b compliance.root#sheet:kyb · HC · 1440 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Array []
+    + Array [
+    +   "controls before the first fold 9 > 8",
+    +   "filled 2 > 1",
+    +   "filled 2, not exactly 1 (and no [data-sheet-next] / [data-sheet-nothing] sentence)",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: S27b compliance.root#sheet:kyb · HC · 390 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Array []
+    + Array [
+    +   "controls before the first fold 9 > 8",
+    +   "filled 2 > 1",
+    +   "filled 2, not exactly 1 (and no [data-sheet-next] / [data-sheet-nothing] sentence)",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: S31 provider.root#sheet:request · AO · 1440 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "fold action: 58 px past the first screen",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: S31 provider.root#sheet:request · AO · 390 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "fold action: 424 px past the viewport's bottom",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: S31a provider.root#sheet:request:slice · AO · 1440 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "fold action: 58 px past the first screen",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: S31a provider.root#sheet:request:slice · AO · 390 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "fold action: 424 px past the viewport's bottom",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: S44 index.series#sheet:day · IA · 1440 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "chips before the first fold 2 > 1",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error: S44 index.series#sheet:day · IA · 390 · en
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "chips before the first fold 2 > 1",
+    + ]
+
+      188 |     const fail = (label: string, f: string[]) => {
+      189 |       const asserted = REPORT ? f.filter((x) => x.startsWith('measuring air') || x.startsWith('cannot be measured')) : f
+    > 190 |       expect.soft(asserted, label).toEqual([])
+          |                                    ^
+      191 |     }
+      192 |
+      193 |     for (const row of rows) {
+        at fail (/Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:190:36)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/budgets.spec.ts:256:11
+
+    Error Context: test-results/journeys-budgets-budgets-e-87ef3-ts-that-act-at-1440-and-390-en/error-context.md
+
+    Error Context: test-results/journeys-budgets-budgets-e-87ef3-ts-that-act-at-1440-and-390-en/error-context.md
+
+    Error Context: test-results/journeys-budgets-budgets-e-87ef3-ts-that-act-at-1440-and-390-en/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journeys-budgets-budgets-e-87ef3-ts-that-act-at-1440-and-390-en/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journeys-budgets-budgets-e-87ef3-ts-that-act-at-1440-and-390-en/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [en] › e2e/journeys/full-lifecycle.spec.ts:288:7 › the 20-minute walkthrough › 3 · Anadolu Enerji's Buyer: Buy in one sheet; the letter goes to Azure at once, the buyer its sender 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog').locator('[data-buy="4a1fccc1-2efa-4af4-97ca-7da3afcba0ea"]')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('dialog').locator('[data-buy="4a1fccc1-2efa-4af4-97ca-7da3afcba0ea"]') with timeout 5000ms
+      - waiting for getByRole('dialog').locator('[data-buy="4a1fccc1-2efa-4af4-97ca-7da3afcba0ea"]')
+
+
+      301 |     await open(page, `/${locale}${routes.market.buy(story.listingId!)}`)
+      302 |     const sheet = await openSheet(page)
+    > 303 |     await expect(sheet.locator(`[data-buy="${story.listingId}"]`)).toBeVisible()
+          |                                                                    ^
+      304 |     if ((await sheet.locator('[data-buy-step="pay"]').count()) > 0) await sheet.getByTestId('buy-last4').fill('4242')
+      305 |     if ((await sheet.locator('[data-legal-act="pledge"]').count()) > 0) await sheet.getByTestId('confirm-mirror_intermediation_ban').click()
+      306 |     // One press (walk loop 2, E5): the agreement, when the sheet still holds it, is accepted and
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/full-lifecycle.spec.ts:303:68
+
+    Error Context: test-results/journeys-full-lifecycle-th-598aa-t-once-the-buyer-its-sender-en/error-context.md
+
+    Error Context: test-results/journeys-full-lifecycle-th-598aa-t-once-the-buyer-its-sender-en/error-context.md
+
+    Error Context: test-results/journeys-full-lifecycle-th-598aa-t-once-the-buyer-its-sender-en/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journeys-full-lifecycle-th-598aa-t-once-the-buyer-its-sender-en/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journeys-full-lifecycle-th-598aa-t-once-the-buyer-its-sender-en/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [en] › e2e/journeys/index.spec.ts:405:7 › the intake hold — an auto-checked trade is held, and released once the commitment is verified › bought, consented, delivered, paid and sealed 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog').locator('[data-buy="aaab3f26-56af-4c86-ba7c-2e7aa447b650"]')
+    Expected: visible
+    Timeout: 20000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('dialog').locator('[data-buy="aaab3f26-56af-4c86-ba7c-2e7aa447b650"]') with timeout 20000ms
+      - waiting for getByRole('dialog').locator('[data-buy="aaab3f26-56af-4c86-ba7c-2e7aa447b650"]')
+
+
+      412 |     await buyer.goto(`/${locale}${routes.market.buy(held.listingId)}`)
+      413 |     const buy = buyer.getByRole('dialog')
+    > 414 |     await expect(buy.locator(`[data-buy="${held.listingId}"]`)).toBeVisible({ timeout: 20_000 })
+          |                                                                 ^
+      415 |     await buy.getByTestId('buy-submit').click()
+      416 |     await expect
+      417 |       .poll(async () => (held.sliceId = (await readDb(async (sql) => (await sql<{ id: string }[]>`SELECT id::text AS id FROM market.slice WHERE listing_id = ${held.listingId}::uuid`)[0]?.id)) ?? ''), { timeout: 30_000 })
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/index.spec.ts:414:65
+
+    Error Context: test-results/journeys-index-the-intake--26e5e-d-delivered-paid-and-sealed-en/error-context.md
+
+    Error Context: test-results/journeys-index-the-intake--26e5e-d-delivered-paid-and-sealed-en/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journeys-index-the-intake--26e5e-d-delivered-paid-and-sealed-en/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journeys-index-the-intake--26e5e-d-delivered-paid-and-sealed-en/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [en] › e2e/journeys/market-happy.spec.ts:233:7 › Buy — a posted offer bought from its sheet › offer A refused at an ask it does not carry (⌘↵ in the Units field), then offer B: no stale refusal 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByRole('dialog').locator('[data-buy="45d72c50-560f-4f45-b31f-59de98df1c67"]')
+    Expected: "confirm"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" getByRole('dialog').locator('[data-buy="45d72c50-560f-4f45-b31f-59de98df1c67"]') with timeout 5000ms
+      - waiting for getByRole('dialog').locator('[data-buy="45d72c50-560f-4f45-b31f-59de98df1c67"]')
+
+
+      237 |     await open(page, locale, routes.market.buy(book.listingA))
+      238 |     const sheet = await openSheet(page)
+    > 239 |     await expect(sheet.locator(`[data-buy="${book.listingA}"]`)).toHaveAttribute('data-buy-current', 'confirm')
+          |                                                                  ^
+      240 |     // W7 (w7-hold-line.md §5, §13.3): each Buy step is a T4 screen — the sweep cannot reach it without a posted offer.
+      241 |     await expectWithinBudget(page, 'flow', 'Buy · confirm')
+      242 |     await expect(sheet.locator('input[name="listingId"]')).toHaveValue(book.listingA)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/market-happy.spec.ts:239:66
+
+    Error Context: test-results/journeys-market-happy-Buy--b54be-en-offer-B-no-stale-refusal-en/error-context.md
+
+    Error Context: test-results/journeys-market-happy-Buy--b54be-en-offer-B-no-stale-refusal-en/error-context.md
+
+    Error Context: test-results/journeys-market-happy-Buy--b54be-en-offer-B-no-stale-refusal-en/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journeys-market-happy-Buy--b54be-en-offer-B-no-stale-refusal-en/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journeys-market-happy-Buy--b54be-en-offer-B-no-stale-refusal-en/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.transfers · /desk/transfers 
+
+    Error: /en/desk/transfers: a relative date outside <time datetime>
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "sent yesterday",
+    +   "sent yesterday",
+    + ]
+
+    Call Log:
+    - Timeout 1000ms exceeded while waiting on the predicate
+
+      238 |           await page.evaluate((g) => (g === null ? document.documentElement.removeAttribute('data-theme') : document.documentElement.setAttribute('data-theme', g)), ground)
+      239 |         }
+    > 240 |         await expect.soft(async () => expect(await relativeStrings(page), `${path}: a relative date outside <time datetime>`).toEqual([])).toPass({ timeout: 1_000 })
+          |                                                                                                                                            ^
+      241 |         expect.soft(errors.filter((e) => !/favicon/.test(e)), `${path}: console errors`).toEqual([])
+      242 |
+      243 |         const here = await figureStrings(page)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/smoke.spec.ts:240:140
+
+    Error Context: test-results/journeys-smoke-smoke-—-eve-95ea8--transfers-·-desk-transfers-en/error-context.md
+
+    Error Context: test-results/journeys-smoke-smoke-—-eve-95ea8--transfers-·-desk-transfers-en/error-context.md
+
+    Error Context: test-results/journeys-smoke-smoke-—-eve-95ea8--transfers-·-desk-transfers-en/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journeys-smoke-smoke-—-eve-95ea8--transfers-·-desk-transfers-en/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journeys-smoke-smoke-—-eve-95ea8--transfers-·-desk-transfers-en/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.transfers#sheet:transfer · /desk/transfers?sheet=transfer&id=:id 
+
+    Error: /en/desk/transfers?sheet=transfer&id=a8015dfe-e6f4-51dd-8d1d-2d15e9099f6c: a relative date outside <time datetime>
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "sent yesterday",
+    +   "sent yesterday",
+    + ]
+
+    Call Log:
+    - Timeout 1000ms exceeded while waiting on the predicate
+
+      238 |           await page.evaluate((g) => (g === null ? document.documentElement.removeAttribute('data-theme') : document.documentElement.setAttribute('data-theme', g)), ground)
+      239 |         }
+    > 240 |         await expect.soft(async () => expect(await relativeStrings(page), `${path}: a relative date outside <time datetime>`).toEqual([])).toPass({ timeout: 1_000 })
+          |                                                                                                                                            ^
+      241 |         expect.soft(errors.filter((e) => !/favicon/.test(e)), `${path}: console errors`).toEqual([])
+      242 |
+      243 |         const here = await figureStrings(page)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/smoke.spec.ts:240:140
+
+    Error Context: test-results/journeys-smoke-smoke-—-eve-9f4ce-nsfers-sheet-transfer-id-id-en/error-context.md
+
+    Error Context: test-results/journeys-smoke-smoke-—-eve-9f4ce-nsfers-sheet-transfer-id-id-en/error-context.md
+
+    Error Context: test-results/journeys-smoke-smoke-—-eve-9f4ce-nsfers-sheet-transfer-id-id-en/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journeys-smoke-smoke-—-eve-9f4ce-nsfers-sheet-transfer-id-id-en/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journeys-smoke-smoke-—-eve-9f4ce-nsfers-sheet-transfer-id-id-en/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.transfers#sheet:transfer:consent · /desk/transfers?sheet=transfer&id=:id 
+
+    Error: /en/desk/transfers?sheet=transfer&id=9111e81c-a088-488e-a17b-46175ad8d211: a relative date outside <time datetime>
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "sent yesterday",
+    +   "sent yesterday",
+    + ]
+
+    Call Log:
+    - Timeout 1000ms exceeded while waiting on the predicate
+
+      238 |           await page.evaluate((g) => (g === null ? document.documentElement.removeAttribute('data-theme') : document.documentElement.setAttribute('data-theme', g)), ground)
+      239 |         }
+    > 240 |         await expect.soft(async () => expect(await relativeStrings(page), `${path}: a relative date outside <time datetime>`).toEqual([])).toPass({ timeout: 1_000 })
+          |                                                                                                                                            ^
+      241 |         expect.soft(errors.filter((e) => !/favicon/.test(e)), `${path}: console errors`).toEqual([])
+      242 |
+      243 |         const here = await figureStrings(page)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/smoke.spec.ts:240:140
+
+    Error Context: test-results/journeys-smoke-smoke-—-eve-11d36-nsfers-sheet-transfer-id-id-en/error-context.md
+
+    Error Context: test-results/journeys-smoke-smoke-—-eve-11d36-nsfers-sheet-transfer-id-id-en/error-context.md
+
+    Error Context: test-results/journeys-smoke-smoke-—-eve-11d36-nsfers-sheet-transfer-id-id-en/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journeys-smoke-smoke-—-eve-11d36-nsfers-sheet-transfer-id-id-en/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journeys-smoke-smoke-—-eve-11d36-nsfers-sheet-transfer-id-id-en/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.transfers#tab:open · /desk/transfers?view=open 
+
+    Error: /en/desk/transfers?view=open: a relative date outside <time datetime>
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "sent yesterday",
+    +   "sent yesterday",
+    + ]
+
+    Call Log:
+    - Timeout 1000ms exceeded while waiting on the predicate
+
+      238 |           await page.evaluate((g) => (g === null ? document.documentElement.removeAttribute('data-theme') : document.documentElement.setAttribute('data-theme', g)), ground)
+      239 |         }
+    > 240 |         await expect.soft(async () => expect(await relativeStrings(page), `${path}: a relative date outside <time datetime>`).toEqual([])).toPass({ timeout: 1_000 })
+          |                                                                                                                                            ^
+      241 |         expect.soft(errors.filter((e) => !/favicon/.test(e)), `${path}: console errors`).toEqual([])
+      242 |
+      243 |         const here = await figureStrings(page)
+        at /Users/cagancaliskan/Desktop/T&E/exchangeof-ai/e2e/journeys/smoke.spec.ts:240:140
+
+    Error Context: test-results/journeys-smoke-smoke-—-eve-8da1d--·-desk-transfers-view-open-en/error-context.md
+
+    Error Context: test-results/journeys-smoke-smoke-—-eve-8da1d--·-desk-transfers-view-open-en/error-context.md
+
+    Error Context: test-results/journeys-smoke-smoke-—-eve-8da1d--·-desk-transfers-view-open-en/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journeys-smoke-smoke-—-eve-8da1d--·-desk-transfers-view-open-en/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journeys-smoke-smoke-—-eve-8da1d--·-desk-transfers-view-open-en/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Slow test file: [en] › e2e/journeys/budgets.spec.ts (7.5m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  8 failed
+    [en] › e2e/journeys/budgets.spec.ts:180:7 › budgets › every page and sheet inside its budget, as the seats that act, at 1440 and 390 
+    [en] › e2e/journeys/full-lifecycle.spec.ts:288:7 › the 20-minute walkthrough › 3 · Anadolu Enerji's Buyer: Buy in one sheet; the letter goes to Azure at once, the buyer its sender 
+    [en] › e2e/journeys/index.spec.ts:405:7 › the intake hold — an auto-checked trade is held, and released once the commitment is verified › bought, consented, delivered, paid and sealed 
+    [en] › e2e/journeys/market-happy.spec.ts:233:7 › Buy — a posted offer bought from its sheet › offer A refused at an ask it does not carry (⌘↵ in the Units field), then offer B: no stale refusal 
+    [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.transfers · /desk/transfers 
+    [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.transfers#sheet:transfer · /desk/transfers?sheet=transfer&id=:id 
+    [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.transfers#sheet:transfer:consent · /desk/transfers?sheet=transfer&id=:id 
+    [en] › e2e/journeys/smoke.spec.ts:141:9 › smoke — every route × seat × locale › desk.transfers#tab:open · /desk/transfers?view=open 
+  44 skipped
+  17 did not run
+  366 passed (27.3m)

@@ -1,0 +1,284 @@
+{
+  "eligibility": {
+    "kyb_tier": "Buying needs company verification at level {tier}. Continue onboarding to reach it.",
+    "kyb_tier_action": "Go to onboarding",
+    "provider_account": "Add a verified provider account of your own before you can receive a transfer.",
+    "provider_account_action": "Add a provider account",
+    "payment_method": "A verified payment method is needed before you can buy or accept a quote.",
+    "payment_method_action": "Add a payment method",
+    "mirror_ack": "The own-use pledge is signed at onboarding, before a buyer can trade.",
+    "mirror_ack_action": "Sign acknowledgements"
+  },
+  "browse": {
+    "seller": "Seller",
+    "region": "Region",
+    "unitsAvailable": "Units available",
+    "remainingTerm": "Remaining term",
+    "ask": "Posted price",
+    "providerBilling": "Provider billing",
+    "effectiveAllIn": "Total per unit",
+    "ndaToSeeTotal": "Sign the confidentiality agreement to see the total",
+    "corridor": "Allowed price range",
+    "ndaGateAction": "Accept the agreement",
+    "bidLift": "Buy",
+    "bidding": "Buying…",
+    "lifted": "Match created — see Matches for its consent status.",
+    "units": "Units",
+    "unitsHint": "Up to the units available. Part of a divisible offer can be bought.",
+    "submit": "Buy at this price",
+    "submitting": "Submitting…",
+    "kpiSoonestTransfer": "Soonest transfer-by"
+  },
+  "rfq": {
+    "new": "New request",
+    "deadline": "Quote deadline",
+    "quoteCount": "Quotes",
+    "state": "State",
+    "opened": "Opened",
+    "cancel": "Cancel",
+    "cancelling": "Cancelling…",
+    "cancelled": "Request cancelled.",
+    "cancelConfirmTitle": "Cancel this request",
+    "cancelConfirmConsequence": "The request closes for good. It cannot be reopened. A replacement is a new request with a new quote window. Sellers who already sealed a quote get nothing back for that work.",
+    "cancelKeep": "Keep the request open",
+    "transferBy": "Transfer by",
+    "region": "Region",
+    "dataClass": "Data class",
+    "units": "Units",
+    "sealed": "sealed",
+    "sealedNote": "Quotes are opaque until the deadline — the count is all that shows.",
+    "quotesTitle": "Quotes",
+    "quotesEmpty": "No quotes came in before the deadline.",
+    "price": "Price / unit",
+    "seller": "Seller (verification)",
+    "validUntil": "Valid until",
+    "quoteState": "State",
+    "accept": "Accept",
+    "accepting": "Accepting…",
+    "decline": "Decline",
+    "declining": "Declining…",
+    "accepted": "Accepted — a match was created.",
+    "declined": "Declined and logged.",
+    "declineConfirmTitle": "Decline this quote",
+    "declineConfirmConsequence": "The quote is refused and logged against this request. It cannot be accepted afterwards. The seller is not asked to price again.",
+    "declineKeep": "Leave it open",
+    "auditTrail": "Audit trail"
+  },
+  "rfqNew": {
+    "instrument": "Instrument",
+    "units": "Units",
+    "unitsHint": "At or above the instrument's minimum lot.",
+    "region": "Region",
+    "dataClass": "Data class",
+    "transferBy": "Transfer by (optional)",
+    "window": "Quote window, in hours",
+    "windowHint": "Sellers may send a sealed quote until this many hours from now. Quotes reveal at that moment. They stay binding for a further {validity} after that.",
+    "submit": "Ask for prices",
+    "submitting": "Opening…",
+    "created": "Request opened — sellers can now submit sealed quotes.",
+    "noInstruments": "No instrument is priced by price request right now.",
+    "consentCycle": "Typical consent cycle for this instrument",
+    "consentCycleNote": "The median of the consent cycles recorded against this instrument rule. Empty where none has been recorded yet.",
+    "minLot": "Minimum lot:"
+  },
+  "matchDetail": {
+    "retryFunding": "Retry funding",
+    "evidencePackLink": "View proof of transfer"
+  },
+  "paymentMethod": {
+    "title": "Payment method",
+    "empty": "No payment method on file yet.",
+    "status": "Status",
+    "verified": "Verified",
+    "unverified": "Added, not yet verified",
+    "verify": "Verify",
+    "verifying": "Verifying…",
+    "deactivate": "Remove",
+    "deactivating": "Removing…",
+    "addTitle": "Add a payment method",
+    "removed": "Payment method removed.",
+    "removeConfirmTitle": "Remove this payment method",
+    "removeConfirmConsequence": "It comes off file for good. To use it again, add it and verify it again. If it is your only verified method, you cannot buy or accept a quote. That stays so until another method is verified.",
+    "removeKeep": "Keep it on file",
+    "cardCapNote": "Card buyers are capped at {cap} a month until {days} clean days.",
+    "achFirst": "Wire and ACH carry no card cap and are preferred for larger amounts.",
+    "hop": "You add it on the payment processor’s own page, then come back here."
+  },
+  "nda": {
+    "title": "Confidentiality agreement",
+    "accepted": "Accepted",
+    "accept": "Accept the agreement",
+    "accepting": "Accepting…",
+    "acceptedNow": "Accepted. Your organisation now sees the provider billing on fixed-price offers.",
+    "version": "Version",
+    "body": "By accepting, your organisation agrees to hold the seller-side provider-billing figures shown on posted listings in confidence, and not to disclose them outside your organisation or use them for any purpose other than evaluating a transfer on this market.",
+    "bodyPersonal": "By accepting, I agree to keep the provider billing figures shown on offers private. I will not share them with anyone. I will use them only to judge a transfer here."
+  },
+  "refusals": {
+    "tier_required": "Buying needs a higher company verification level. Continue onboarding to reach it.",
+    "provider_account_unverified": "A verified provider account is required before trading.",
+    "payment_method_missing": "A verified payment method is required before this action.",
+    "payment_method_unverified": "This payment method has not passed verification.",
+    "payment_method_processor_mismatch": "Your payment method is with another payment processor. Add one for this offer.",
+    "mirror_acknowledgement_missing": "The own-use pledge has not been signed.",
+    "nda_not_accepted": "This figure is visible only after the confidentiality agreement is accepted.",
+    "instrument_not_rfq": "This instrument is arranged by the T&E desk — open a request to the desk instead.",
+    "instrument_not_posted": "No instrument is in posted mode yet.",
+    "future_delivery_refused": "A delivery date was present on this request. Delivery is always immediate — the field was refused and logged.",
+    "quotes_still_sealed": "Quotes are sealed until the deadline; only the count shows.",
+    "quote_not_revealed": "This quote has not been revealed yet.",
+    "quote_expired": "This quote's validity window has passed.",
+    "rfq_not_open": "This request is not open.",
+    "permission_denied": "Your role does not carry this permission.",
+    "impersonation_refused": "You are acting as another person, so nothing was done and the attempt is recorded. Only they can buy, ask for prices or accept a quote, in their own session.",
+    "no_active_organisation": "No active organisation is set on this session.",
+    "ask_changed": "The price changed after you opened this offer. Check the new price and try again.",
+    "quote_not_acceptable": "This price can no longer be accepted.",
+    "book_mismatch": "The offer's currency does not match where the two companies are based.",
+    "party_suspended": "Trading is paused for one of the companies in this transfer.",
+    "quote_price_red": "This price is too far below the market to be offered.",
+    "below_min_lot": "The quantity is below this offer's minimum lot.",
+    "mfa_required": "Your role needs two-step sign-in. Turn it on from your account page to continue.",
+    "trading_prohibition_stale": "Sign the trading prohibition on your account page to continue.",
+    "personal_texts_pending": "Personal accounts can buy once their agreements are final.",
+    "buyer_concentration": "Buying this would give you too large a share of this instrument this quarter.",
+    "attestation_failed": "The provider's records no longer confirm this offer, so it cannot be bought now.",
+    "price_outside_corridor": "This offer's price is outside the range a buyer can pay. Open the offer again to see it.",
+    "listing_not_listed": "This offer is no longer on sale.",
+    "authority_review_pending": "Buying waits for a review of who may act for this account. We decide within two business days."
+  },
+  "fallback": "Something went wrong. The error is logged; try again.",
+  "buy": {
+    "step": {
+      "signSelf": "Sign",
+      "pay": {
+        "title": "Payment method",
+        "why": "You need a verified payment method before buying.",
+        "added": "Your payment method is added. Verify it before buying.",
+        "verify": "Verify it"
+      },
+      "pledge": {
+        "why": "Sign once for your company before buying."
+      },
+      "nda": {
+        "why": "Sign once for your company to see the full price."
+      },
+      "sign": "Sign for {company}"
+    },
+    "blocked": {
+      "kyb_tierSelf": "Buying needs Buy verification. Apply for it first.",
+      "kyb_tierPersonal": "Buying needs an identity check. Start it first.",
+      "provider_accountSelf": "Buying needs a connected provider account. Connect it first.",
+      "kyb_tier": "Buying needs Buy verification. An owner or admin applies for it.",
+      "provider_account": "Buying needs a connected provider account. An owner or admin connects it.",
+      "link": {
+        "kyb_tier": "Apply",
+        "provider_account": "Connect it"
+      },
+      "buyer_concentration": "Buying this offer would take your share of this instrument over this quarter's limit. The limit starts again on {date}."
+    },
+    "onlyNames": "Only {names} can buy for {org}.",
+    "nobodyBuys": "Nobody can buy for {org} yet.",
+    "title": "Buy",
+    "description": "The offer, anything still missing, and the total.",
+    "capacity": "Capacity",
+    "onOffer": "On offer",
+    "seller": "Seller",
+    "price": "Price",
+    "total": "Total per unit",
+    "termLeft": "{days} days left",
+    "weak": "Weak ownership check",
+    "ndaGate": "Shown once you agree below. It is never above the provider's list rate.",
+    "priceDetails": "How the price is made",
+    "buyerFee": "Buyer fee per unit",
+    "providerBilling": "Provider billing per unit",
+    "range": "Allowed price range",
+    "rangeValue": "{floor} to {ceiling}",
+    "stepOf": "Before you buy · step {n} of {total}",
+    "act": {
+      "tick": "I have read this text."
+    },
+    "signed": "Signed.",
+    "confirm": {
+      "units": "Units",
+      "unitsHint": "Up to the units on offer.",
+      "unitsWhole": "This offer is sold whole: you buy all of its units.",
+      "totalFor": "Total for {units} {unit}",
+      "consequence": "The provider must approve this transfer. You pay when it does.",
+      "submit": "Buy",
+      "submitAgree": "Agree and buy",
+      "submitting": "Buying…",
+      "done": "Bought. Opening the transfer.",
+      "invalidUnits": "Enter the units, up to the units on offer."
+    },
+    "notOffered": "This offer is not on the market, or your company cannot see it.",
+    "own": "This is your company's own offer.",
+    "notPosted": "This offer is arranged by the T&E desk. Your desk contact handles it.",
+    "sheet": {
+      "pay": {
+        "why": "Add the card or account you pay with.",
+        "unverified": "{method} could not be verified. Add another one."
+      },
+      "pledge": {
+        "title": "Own-use pledge",
+        "tick": "I sign this pledge for {company}.",
+        "tickSelf": "I sign this pledge."
+      },
+      "nda": {
+        "tick": "I accept this agreement for {company}.",
+        "tickSelf": "I accept this agreement."
+      },
+      "readText": "Read the text",
+      "totalPending": "shown once you agree, never above the list rate",
+      "atMost": "You pay at most {total} ({units} × the {rate} list rate)."
+    }
+  },
+  "ask": {
+    "title": "Ask for prices",
+    "description": "Ask sellers for sealed prices on this capacity.",
+    "facts": "Sellers answer with sealed prices. You see them after your deadline.",
+    "notRfq": "{instrument} is arranged by the T&E desk. Your desk contact brings offers to you.",
+    "stepOf": "Before you ask · step {n} of {total}"
+  },
+  "activitySheet": {
+    "how": {
+      "posted": "Sellers post prices, and a buyer buys at the posted price.",
+      "rfq": "Buyers ask sellers for sealed prices.",
+      "desk": "Arranged by the T&E desk: the desk brings buyers and sellers together."
+    },
+    "consent": {
+      "obtainable": "The provider approves each transfer.",
+      "standing": "The provider allows these transfers in advance.",
+      "unknown": "The provider's approval rule is not known yet."
+    },
+    "listRate": "List rate",
+    "listRateDerived": "derived from a published rate",
+    "reference": "Published reference",
+    "referenceLink": "See the series",
+    "tooFew": "Too few transfers to chart yet.",
+    "unknown": "There is no activity to show for this capacity."
+  },
+  "request": {
+    "onlyBuyers": "Only people who can buy or sign for {org} open requests.",
+    "title": {
+      "mine": "{instrument} · asking for prices",
+      "theirs": "{instrument} · a buyer asks for a price"
+    },
+    "next": {
+      "sealed": "Prices stay sealed until {when}.",
+      "decide": "Accept a price or decline it before it lapses.",
+      "closed": "This request is closed.",
+      "send": "Send a sealed price before the deadline, {when}.",
+      "change": "Your price is in. You can change it until {when}.",
+      "passed": "The deadline has passed. Prices can no longer change."
+    },
+    "send": "Send a price",
+    "change": "Change your price",
+    "yourPrice": "Your price",
+    "otherPrices": "Other sellers' prices stay sealed from you.",
+    "fold": {
+      "details": "Details",
+      "more": "More"
+    }
+  }
+}

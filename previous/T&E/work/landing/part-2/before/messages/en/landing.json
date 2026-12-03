@@ -1,0 +1,136 @@
+{
+  "title": "Exchange of AI",
+  "tagline": "For finance and platform teams, people and small companies, and AI providers.",
+  "lede": "Transfer the AI commitment you won't use.",
+  "never": "We are never a party to a transfer, and never hold keys or money.",
+  "requestAccess": "Request access",
+  "published": "Published <date></date>",
+  "publishedEmpty": "No series has a published day yet.",
+  "bandLabel": "Today's published values",
+  "seeAllPrices": "See all prices",
+  "howBuilt": "How prices are built",
+  "colName": "Series",
+  "colValue": "Value",
+  "colAsOf": "As of",
+  "colState": "Status",
+  "how": {
+    "title": "How a transfer works",
+    "offer": {
+      "title": "Offer it",
+      "line": "Pick the commitment and set your price."
+    },
+    "buy": {
+      "title": "Someone buys it",
+      "line": "The buyer presses Buy and answers one sheet."
+    },
+    "consent": {
+      "title": "The provider says yes in writing",
+      "line": "We send the letter; they sign."
+    },
+    "delivered": {
+      "title": "Delivered, then paid",
+      "line": "The provider moves it; the seller is paid."
+    }
+  },
+  "who": {
+    "title": "Who it is for",
+    "people": {
+      "name": "People and one-person companies",
+      "line": "Sign-up asks whether it is a company or just you.",
+      "link": "Join as yourself"
+    },
+    "teams": {
+      "name": "Finance and platform teams",
+      "line": "Transfer a commitment you won't use, or buy capacity sooner.",
+      "link": "How a transfer works"
+    },
+    "providers": {
+      "name": "AI providers",
+      "line": "Nothing moves without your written consent.",
+      "link": "Enrol as a provider"
+    }
+  },
+  "neverDo": {
+    "title": "What we never do",
+    "money": "We never hold your money.",
+    "keys": "We never ask for or keep your keys or credits.",
+    "consent": "Nothing moves without the provider's written consent.",
+    "price": "We never name a price for you.",
+    "fees": "Fees"
+  },
+  "questions": {
+    "title": "Questions",
+    "allowed": {
+      "q": "Is it allowed by my provider?",
+      "a": "Only with their written consent. We send them the letter, and nothing moves until they sign."
+    },
+    "money": {
+      "q": "Who holds the money?",
+      "a": "A licensed payment provider holds it. The seller is paid after delivery. We never hold it."
+    },
+    "cost": {
+      "q": "What does it cost?",
+      "a": "The seller pays a share when a transfer completes. Nothing is charged before that."
+    },
+    "person": {
+      "q": "Can a person join?",
+      "a": "Yes. When you sign up, choose “Just me” instead of a company."
+    },
+    "prices": {
+      "q": "Where do prices come from?",
+      "a": "From completed transfers, entered in the index. The method page shows how each price is built."
+    }
+  },
+  "closing": {
+    "title": "Bring the commitment you won't use.",
+    "prices": {
+      "sentence": "Get new published prices by email on Mondays.",
+      "emailLabel": "Your email address",
+      "submit": "Email me the prices weekly",
+      "working": "Sending…",
+      "invalid": "That is not a well-formed email address.",
+      "checkInbox": "Check your inbox",
+      "checkInboxBody": "If the address is valid, a link is on its way. Press it to confirm.",
+      "note": "One email a week. Stop it any time."
+    }
+  },
+  "notReady": "Not ready for an account?",
+  "joinWaitlist": "Join the waitlist",
+  "header": {
+    "home": "exchangeof.ai, home",
+    "nav": {
+      "prices": "Prices"
+    }
+  },
+  "hero": {
+    "title": "Transfer what you won't use.",
+    "figureLabel": "The price index, drawn day by day.",
+    "figure": {
+      "latest": "Latest value",
+      "series": "OpenAI compute index",
+      "line": "Sell what you won't use, or buy at the published price.",
+      "marks": {
+        "offered": "Offered",
+        "bought": "Bought",
+        "approved": "Approved",
+        "sold": "Sold"
+      }
+    }
+  },
+  "tiles": {
+    "sample": "Sample",
+    "index": {
+      "title": "Price index"
+    },
+    "consent": {
+      "title": "Provider consent",
+      "line": "Nothing moves without the provider's written yes."
+    },
+    "ticket": {
+      "title": "A transfer"
+    },
+    "quotes": {
+      "title": "Asks and agreed prices"
+    }
+  }
+}

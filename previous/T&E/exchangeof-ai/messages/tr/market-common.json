@@ -1,0 +1,336 @@
+{
+  "nav": {
+    "money": "Para",
+    "newListing": "Kapasite sat",
+    "quotes": "Teklifler",
+    "nda": "Gizlilik sözleşmesi",
+    "activity": "Piyasa hareketleri"
+  },
+  "priceMode": {
+    "desk": "masa aracılığıyla",
+    "rfq": "Fiyat talebiyle",
+    "posted": "Sabit fiyat"
+  },
+  "marketForm": {
+    "assignment": "devir",
+    "standardised": "standart"
+  },
+  "integrationDepth": {
+    "consented": "onaylı",
+    "partner": "ortak",
+    "native": "yerleşik"
+  },
+  "consentStatus": {
+    "standing": "Sağlayıcı önceden onayladı",
+    "obtainable": "Sağlayıcı her devri ayrıca onaylar",
+    "unknown": "Sağlayıcıya henüz sorulmadı"
+  },
+  "attestationStrength": {
+    "strong": "güçlü",
+    "weak": "zayıf"
+  },
+  "economicStructure": {
+    "prepaid": "ön ödemeli — sağlayıcı ayrıca fatura kesmez",
+    "take_or_pay": "al ya da öde — sağlayıcı sahibine fatura keser"
+  },
+  "instrument": {
+    "azure_ptu": "Azure ayrılmış işlem kapasitesi",
+    "openai_gc": "OpenAI kapasite taahhüdü",
+    "vertex_gsu": "Vertex ayrılmış işlem kapasitesi",
+    "bedrock_pt": "Bedrock ayrılmış işlem kapasitesi",
+    "anthropic_pt": "Anthropic öncelik katmanı",
+    "neocloud_top": "neocloud al ya da öde"
+  },
+  "book": {
+    "usd_cross_border": "USD, sınır ötesi",
+    "try_domestic": "TRY, yurt içi"
+  },
+  "comparatorKind": {
+    "list_rate_equivalent": "liste fiyatı karşılığı",
+    "index": "yayımlanmış seri"
+  },
+  "quoteState": {
+    "sealed": "mühürlü",
+    "revealed": "açıldı",
+    "accepted": "kabul edildi",
+    "declined": "reddedildi",
+    "expired": "karşılanmadı"
+  },
+  "rfqState": {
+    "open": "açık",
+    "closed": "kapandı",
+    "cancelled": "iptal edildi"
+  },
+  "envelopeState": {
+    "sent": "gönderildi",
+    "signed": "imzalandı",
+    "countersigned": "tüm taraflarca imzalandı",
+    "declined": "reddedildi",
+    "unsigned": "zarf yok"
+  },
+  "documentKind": {
+    "baseline": "masa referans belgesi",
+    "desk_baseline": "masa referans belgesi",
+    "baseline_countersign": "masa referans belgesi",
+    "seller_slice_schedule": "Devir koşulları (satıcı)",
+    "slice_schedule": "Devir koşulları",
+    "slice_schedule_buyer": "Devir koşulları (alıcı)",
+    "buyer_slice_schedule": "Devir koşulları (alıcı)",
+    "acknowledgement": "beyan onayı",
+    "distress_attestation": "Fiyatın neden düşük olduğu (imzalı)",
+    "provenance_declaration": "kaynak beyanı",
+    "seller_probe_receipt": "hız sınırı yoklama makbuzu",
+    "seller_quote": "imzalı teklif",
+    "other": "belge",
+    "buyer_price_confirmation": "Fiyat ve miktar onayı",
+    "settled_price": "Takas fiyatı",
+    "execution_confirmation": "Gerçekleştirme onayı",
+    "consent_instrument": "Onay belgesi",
+    "buyer_order": "Alıcı siparişi",
+    "broker_statement": "Aracılık beyanı"
+  },
+  "exitMoney": {
+    "nothing_collected": "Hiçbir tutar tahsil edilmedi.",
+    "free": "Ücretsiz.",
+    "seller_pays_buyer_costs": "Satıcı, alıcının belgelenmiş masraflarını öder.",
+    "refund_in_full_no_fee": "Onayda tahsil edilen tutar tamamen iade edilir; ücret alınmaz.",
+    "no_fee": "Ücret alınmaz.",
+    "buyer_refunded_seller_no_fee": "Alıcıya tam iade yapılır; satıcı ücret ödemez; olay sağlayıcının kaydına işlenir."
+  },
+  "exitReason": {
+    "attestation_failed": "Sahiplik kontrolü başarısız",
+    "kyb_failed": "Şirket doğrulaması başarısız",
+    "class_refused_in_writing": "Devredilemez",
+    "authority_unknown": "Sağlayıcıda onay verebilecek kimse yok",
+    "stolen_inventory_red": "fiyat tabanı devre kesicisi",
+    "corridor_empty": "boş izin verilen fiyat aralığı",
+    "credit_broker": "kredi komisyoncusu",
+    "promotional": "promosyon envanteri",
+    "unverified_commitment": "doğrulanmamış taahhüt",
+    "under_120_days": "süre çalışma tabanının altında",
+    "withdrawn": "geri çekildi",
+    "expired": "Devir son tarihi geçti",
+    "refused": "Sağlayıcı yazılı olarak reddetti",
+    "failed_execution": "Sağlayıcı teslim edemedi",
+    "refunded": "Tamamı iade edildi",
+    "funding_lapsed": "Ödeme zamanında tahsil edilemedi",
+    "withdrawn_after_match": "Alıcı bulunduktan sonra geri çekildi"
+  },
+  "board": {
+    "offers": "Satış ilanları"
+  },
+  "workspace": {
+    "title": "Piyasa",
+    "instruments": "Enstrümanlar"
+  },
+  "chart": {
+    "title": "Haftalık uygulanan devirler",
+    "svgTitle": "Haftalık uygulanan devirler, {provider}",
+    "series": "Uygulanan devirler",
+    "ranges": {
+      "label": "Aralık",
+      "quarter": "Çeyrek",
+      "halfYear": "Yarım yıl",
+      "year": "Yıl"
+    },
+    "method": "Nasıl sayılır",
+    "partialWeek": "süren hafta",
+    "table": "Tablo olarak göster",
+    "tableLabel": "Haftalık uygulanan devirler ve değerleri",
+    "col": {
+      "week": "Hafta"
+    },
+    "empty": "Bu aralıkta {provider} üzerinde uygulanan devir yok."
+  },
+  "sheet": {
+    "notFound": "Bu devir yok ya da kuruluşunuz onu göremiyor.",
+    "request": {
+      "title": "Talep",
+      "description": "Talebin koşulları, teklifleri ve bundan sonra yapabilecekleriniz.",
+      "notFound": "Bu talep yok ya da kuruluşunuz onu göremiyor.",
+      "units": "Talep edilen birim",
+      "closedAt": "Kapandı"
+    },
+    "screenBasis": "Fiyat taramasının kaydettiği dayanak",
+    "corridorBasisFold": "Nasıl hesaplandı",
+    "screenBasisFold": "Fiyat kontrolü nasıl hesaplandı"
+  },
+  "activity": {
+    "valueIn": "{currency} cinsinden gerçekleşen değer",
+    "withheld": "Gösterilmiyor",
+    "withheldWeek": "Bu haftanın değeri gösterilmiyor: işlem yapan satıcı sayısı, satıcılardan birini belli etmeden göstermeye yetmiyor.",
+    "allWithheld": "Bu aralıktaki hiçbir haftada rakamları gösterecek kadar satıcı yok. Rakamlar, bir haftada en az beş farklı satıcı işlem yaptığında görünür. Hiçbir satıcının payı yüzde otuzu aşmamalıdır.",
+    "rule": "Bir hafta, adedini ve değerini yalnızca iki denetimi geçerse gösterir. En az beş farklı satıcı işlem yapmış olmalı. Hiçbir satıcının payı yüzde otuzu aşmamalı. İkisi de o hafta işlem gören her para biriminde geçerlidir. Değerler yuvarlanır. İçinde bulunulan hafta, kapandıktan sonra görünür.",
+    "perCurrency": "Değerler para birimi başına gösterilir; farklı para birimleri hiçbir zaman toplanmaz.",
+    "weekOf": "{date} haftası",
+    "lastWeek": "Son tam hafta",
+    "withheldIn": "{currency} gösterilmiyor",
+    "noneExecuted": "uygulanan devir yok",
+    "allWithheldShort": "Değerler gösterilmiyor: hiçbir haftada yeterli satıcı yok",
+    "countWithheld": "Bu haftanın adedi gösterilmiyor: işlem yapan satıcı sayısı, satıcılardan birini belli etmeden göstermeye yetmiyor.",
+    "openWeekValue": "İçinde bulunulan haftanın değeri hafta kapandıktan sonra görünür.",
+    "openWeekCount": "İçinde bulunulan haftanın adedi hafta kapandıktan sonra görünür."
+  },
+  "document": {
+    "unchanged": "Değişmedi: parmak izi eşleşiyor.",
+    "changed": "Dosyalandıktan sonra değişti."
+  },
+  "money": {
+    "usdRefMissing": "USD karşılığı yok",
+    "col": {
+      "transfer": "Devir",
+      "kind": "Tür",
+      "account": "Hesap",
+      "amount": "Tutar",
+      "date": "Tarih"
+    },
+    "kind": {
+      "fee": "T&E ücreti · {number}",
+      "feeWaived": "T&E ücreti alınmadı",
+      "reversal": "ters kayıt"
+    },
+    "debit": "Borç",
+    "credit": "Alacak",
+    "wouldHaveBeen": "olacaktı",
+    "onItsWay": "Size gelmekte olan",
+    "empty": "Henüz para hareketi yok."
+  },
+  "header": {
+    "sellTierSelf": "Satmak için Satış doğrulaması gerekir. Önce başvurun.",
+    "sellTierPersonal": "Satmak için kimlik doğrulaması gerekir. Önce başlatın.",
+    "sellPayoutPersonal": "Satmak için kendi adınıza bir ödeme hesabı gerekir.",
+    "sell": "Kapasite sat",
+    "sellTier": "Satmak için Satış doğrulaması gerekir. Bir hesap sahibi ya da yönetici başvurur.",
+    "sellFinality": "Satmadan önce kesinlik beyanını imzalayın.",
+    "sellPayout": "Satmak için şirketiniz adına bir ödeme hesabı gerekir.",
+    "sellSuspended": "Şirketinizin satışı askıya alındı.",
+    "fixPayout": "Ödeme hesabı ekle",
+    "prices": "Fiyatlar"
+  },
+  "capacity": {
+    "bookClosedSelf": "Satın almak için Alış doğrulaması gerekir. Önce başvurun.",
+    "bookClosedPersonal": "Satın almak için kimlik doğrulaması gerekir. Önce başlatın.",
+    "label": "Kapasite",
+    "select": "Kapasite seçin",
+    "how": {
+      "posted": "Satıcılar fiyat ilan eder.",
+      "rfq": "Satıcılardan fiyat isteyin. Fiyatlar son tarihinize kadar kapalı kalır.",
+      "desk": "Masa aracılığıyla. Masa irtibatınız: {name}.",
+      "deskUnnamed": "Masa aracılığıyla. Teklifleri size masa getirir."
+    },
+    "option": {
+      "posted": "Satıcılar fiyat ilan eder",
+      "rfq": "Satıcılardan fiyat istenir",
+      "desk": "Masa aracılığıyla"
+    },
+    "listRate": "Liste fiyatı",
+    "activity": "Hareketler",
+    "more": "Bu kapasiteyle ilgili diğer",
+    "ask": "Fiyat iste",
+    "bookClosed": "Satın almak için Alış doğrulaması gerekir. Bir hesap sahibi ya da yönetici başvurur.",
+    "none": "Şu anda satın alınabilecek kapasite yok."
+  },
+  "personalPending": "Kişisel hesaplar için alım ve satım, sözleşmeler kesinleşince açılır.",
+  "rows": {
+    "next": {
+      "awaitingBuyer": "Sıradaki adım alıcının onayı, son tarih {date}",
+      "awaitingYourCompany": "Şirketinizin onayı bekleniyor, son tarih {date}",
+      "until": "{date} tarihine kadar teklifte",
+      "closes": "Kapanış: {when}",
+      "sealedUntil": "Fiyatlar {when} tarihine kadar kapalı",
+      "desk": "Masa alıcı arıyor",
+      "checks": "Kontroller sürüyor",
+      "review": "{when} tarihine kadar incelemede",
+      "consentAsk": "Sıradaki adım: masa sağlayıcıya sorar",
+      "provider": "Sağlayıcı bekleniyor",
+      "delivery": "Sıradaki adım: sağlayıcı teslim eder",
+      "payout": "Sıradaki adım: satıcıya ödeme",
+      "proof": "Kanıt hazırlanıyor",
+      "ended": "Bitti: {when}"
+    },
+    "col": {
+      "transfer": "Devir",
+      "units": "Birim",
+      "status": "Durum",
+      "next": "Sıradaki"
+    },
+    "side": {
+      "selling": "satış",
+      "buying": "alış"
+    },
+    "name": {
+      "transfer": "{instrument} · {side}",
+      "myRequest": "{instrument} · fiyat isteniyor",
+      "priceRequest": "{instrument} · bir alıcı fiyat istiyor"
+    },
+    "short": {
+      "selling": "Satış",
+      "buying": "Alış",
+      "myRequest": "Fiyat isteniyor",
+      "priceRequest": "Bir alıcı fiyat istiyor"
+    },
+    "open": "{name} kaydını aç",
+    "empty": {
+      "open": "Açık bir şey yok.",
+      "openHistory": "Açık bir şey yok. Biten devirler Geçmiş'te.",
+      "history": "Henüz biten bir şey yok.",
+      "all": "Devirleriniz burada görünecek."
+    }
+  },
+  "offers": {
+    "label": "Teklifler",
+    "col": {
+      "seller": "Satıcı",
+      "units": "Birim",
+      "term": "Kalan süre",
+      "price": "Fiyat",
+      "total": "Birim başına toplam",
+      "ownership": "Sahiplik kontrolü",
+      "buy": "Satın al"
+    },
+    "ndaSentence": "Toplamlar, şirketiniz gizlilik sözleşmesini imzaladıktan sonra görünür.",
+    "tierAll": "Buradaki her satıcı sahiplik kontrolünden geçti.",
+    "weak": "Zayıf sahiplik kontrolü",
+    "yours": "Şirketinizin teklifi",
+    "buy": "Satın al",
+    "buyName": "Bu teklifi satın al",
+    "empty": "Şu anda {instrument} için teklif yok."
+  },
+  "whoActs": {
+    "both": "{org} adına {sellers} satış, {buyers} alım yapabilir.",
+    "sellOnly": "{org} adına {sellers} satış yapabilir. Henüz alım yapabilen kimse yok.",
+    "buyOnly": "{org} adına {buyers} alım yapabilir. Henüz satış yapabilen kimse yok.",
+    "none": "{org} adına henüz satış ya da alım yapabilen kimse yok.",
+    "choose": "Kimin yapacağını seçin"
+  },
+  "views": {
+    "label": "Devirleriniz",
+    "open": "Açık",
+    "history": "Geçmiş",
+    "money": "Para",
+    "more": "Diğer",
+    "export": {
+      "transfers": "Devirler (CSV)",
+      "requests": "Fiyat talepleri (CSV)",
+      "ledger": "Defter satırları (CSV)",
+      "payments": "Ödemeler (CSV)",
+      "fees": "Ücret faturaları (CSV)"
+    },
+    "documents": "İmzalı tüm belgeler"
+  },
+  "follow": {
+    "title": "Takip ettiğiniz kapasiteler",
+    "offered": "Satışa çıkınca bana haber ver",
+    "requested": "Fiyat istenince bana haber ver",
+    "saved": "Kaydedildi.",
+    "failed": "Kaydedilemedi. Yeniden deneyin.",
+    "notYours": "Satış için kapasite takibi, bu hesap adına satış yapabilen kişiler içindir.",
+    "refused": {
+      "instrument_not_open": "Bu kapasite piyasada açık değil; takip edilecek bir şey yok.",
+      "tier_required": "Satın almak için önce Alış doğrulaması gerekir.",
+      "impersonation_refused": "Bunu yalnızca kişinin kendisi değiştirebilir.",
+      "permission_denied": "Bunu burada değiştiremezsiniz.",
+      "not_found": "Bu bildirim artık yok."
+    }
+  }
+}

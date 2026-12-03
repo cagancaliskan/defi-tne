@@ -1,0 +1,39 @@
+== gen: pnpm gen
+   -> gen exit 0
+== lint-copy: pnpm lint:copy
+   -> lint-copy exit 0
+== lint-fmt: pnpm lint:fmt
+   -> lint-fmt exit 0
+== lint-enums: pnpm lint:enums
+   -> lint-enums exit 0
+== lint-tokens: pnpm lint:tokens
+   -> lint-tokens exit 0
+== lint-density: pnpm lint:density
+   -> lint-density exit 0
+== lint-schema: pnpm lint:schema
+   -> lint-schema exit 0
+== env-check: pnpm env:check
+   -> env-check exit 0
+== migration-lint: npx tsx scripts/migration-lint.ts
+   -> migration-lint exit 0
+== typecheck: pnpm typecheck
+   -> typecheck exit 0
+== eslint: pnpm lint
+   -> eslint exit 0
+== golden: pnpm test:golden
+   -> golden exit 0
+== contract-replay: pnpm test:contract
+   -> contract-replay exit 0
+== vitest-db: npx vitest run --config vitest.db.config.ts
+   -> vitest-db exit 1
+== db-e2e-create: pnpm db:e2e:create
+   -> db-e2e-create exit 0
+== e2e-all: env -u BUDGETS_REPORT npx playwright test --project=en --project=tr --project=a11y
+   -> e2e-all exit 1
+== reset: npx tsx /Users/cagancaliskan/Desktop/T&E/work/round3-gate/reset-e2e.ts
+   -> reset exit 0
+== vitest-unit: npx vitest run --config vitest.config.ts
+   -> vitest-unit exit 1
+== walkthrough-doc: pnpm exec tsx scripts/walkthrough.ts --e2e --write-doc
+   -> walkthrough-doc exit 0
+== done Sun Oct 18 16:50:44 +03 2026

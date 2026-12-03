@@ -1,0 +1,4 @@
+bill/BillingPeriodStartDate,lineItem/UsageStartDate,lineItem/UsageAccountId,lineItem/ProductCode,lineItem/UsageType,lineItem/ResourceId,lineItem/LineItemType,lineItem/UsageAmount,lineItem/UnblendedCost,lineItem/CurrencyCode,reservation/ReservationARN
+2026-08-01T00:00:00Z,2026-08-14T00:00:00Z,881234567890,AmazonBedrock,APN1-ModelInference:anthropic.claude-sonnet-5-20260722,,Usage,48213904,144.64,USD,
+2026-08-01T00:00:00Z,2026-08-14T00:00:00Z,881234567890,AmazonBedrock,APN1-ModelUnits:anthropic.claude-sonnet-5-20260722,arn:aws:bedrock:ap-northeast-1:881234567890:provisioned-model/pm-01,DiscountedUsage,24,412.80,USD,arn:aws:bedrock:ap-northeast-1:881234567890:reservation/res-01
+2026-08-01T00:00:00Z,2026-08-15T00:00:00Z,881234567890,AmazonBedrock,APN1-UnrecognisedMeter,,Usage,1000,2.50,USD,

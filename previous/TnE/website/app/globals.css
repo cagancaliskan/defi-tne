@@ -1,0 +1,1221 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* ===========================================================================
+   DARK IS THE CANONICAL RENDERING.
+
+   app/tokens.css is BUILD.md §4 verbatim and declares light as the base with dark behind
+   a media query. Those VALUES are settled and are not touched here — what changes is which
+   one you get when you have expressed no preference.
+
+   Three states still, and all three still work: an explicit choice stamps data-theme and
+   wins in both directions; with nothing stamped the ground is dark unless the system asks
+   for light. The light theme is complete, not an afterthought, and it is what prints.
+=========================================================================== */
+:root:not([data-theme='light']) {
+  --color-bg:#090d10; --color-panel:#111821; --color-sunk:#0c1115;
+  --color-fg:#e8edf1; --color-mut:#93a4b1; --color-faint:#6d7d8a;
+  --color-line:#1d2831; --color-hair:#151d24;
+  --color-accent:#6FB3D6; --color-signal:#E3A93C;
+  --color-critical:#E8737F; --color-ok:#6BC49B; --color-ghost:#38444e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    --color-bg:#fdfdfc; --color-panel:#f6f6f4; --color-sunk:#f0f0ed;
+    --color-fg:#16202a; --color-mut:#5a6874; --color-faint:#8593a0;
+    --color-line:#e2e6ea; --color-hair:#eceff2;
+    --color-accent:#1B4D6B; --color-signal:#8A5A00;
+    --color-critical:#9E1B2A; --color-ok:#1F5F44; --color-ghost:#c3cbd2;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Measure, rhythm and the rule system.
+
+   Rule weights and indents come off the mark's own geometry: three bars of 9 · 16 · 11 at
+   thickness 3.4 on a 16-unit field. Nobody notices consciously; the page reads as authored
+   rather than assembled.
+--------------------------------------------------------------------------- */
+:root {
+  --measure: 1240px;       /* the document width */
+  --gutter: clamp(20px, 4vw, 56px);
+  --text-measure: 62ch;
+  --rail: clamp(56px, 8vw, 116px);   /* the clause-number column */
+  --rule-sub: 68.75%;      /* 11/16 */
+  --rule-short: 56.25%;    /*  9/16 */
+  --radius: 2px;           /* BUILD.md §4: everywhere, no exceptions */
+  --bracket: 13px;         /* corner-bracket arm length */
+}
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-body), system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    /* doc 18 §Numbers r.1 — proportional figures in a price column is the fastest way to
+       look amateur to a market participant. Global, not per-component. */
+    font-variant-numeric: tabular-nums;
+    overflow-x: hidden;
+  }
+
+  /* ---- the display voice -------------------------------------------------
+     Departure Mono. Used ONLY at scale: h1, clause numbers, figures, the plot. A bitmap
+     face is illegible as body copy and unmistakable as a headline, which is the whole
+     point of having one. */
+  h1, .display {
+    font-family: var(--font-display), ui-monospace, monospace;
+    font-weight: 400;
+    font-size: clamp(38px, 8.2vw, 124px);
+    line-height: 0.94;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  h2, .label {
+    font-family: var(--font-data), ui-monospace, monospace;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.45;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-mut);
+    margin: 0;
+  }
+
+  p { margin: 0 0 20px; max-width: var(--text-measure); }
+  .mut { color: var(--color-mut); }
+  .mono { font-family: var(--font-data), ui-monospace, monospace; }
+
+  a {
+    color: var(--color-accent);
+    text-decoration: none;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-accent) 34%, transparent);
+    transition: border-color 140ms linear, color 140ms linear;
+  }
+  a:hover { border-bottom-color: var(--color-accent); }
+
+  a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: var(--radius);
+  }
+
+  ::selection { background: color-mix(in srgb, var(--color-accent) 26%, transparent); }
+  input { caret-color: var(--color-accent); }
+
+  hr { border: 0; border-top: 1px solid var(--color-line); margin: 0; }
+  table { border-collapse: collapse; }
+  .scroll-x { overflow-x: auto; }
+}
+
+@layer components {
+  .wrap { max-width: var(--measure); margin: 0 auto; padding: 0 var(--gutter); }
+
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px;
+    padding: 0; margin: -1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+
+  /* ---- corner brackets ---------------------------------------------------
+     Two L-shaped rules at opposing corners. The device says "this value has been
+     measured and framed" — it is the visual form of the <Figure> contract, and it is
+     why a figure on this site looks different from a number in a paragraph. */
+  .brackets { position: relative; }
+  .brackets::before, .brackets::after {
+    content: '';
+    position: absolute;
+    width: var(--bracket);
+    height: var(--bracket);
+    border: 1px solid var(--color-accent);
+    pointer-events: none;
+  }
+  .brackets::before { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+  .brackets::after { right: 0; bottom: 0; border-left: 0; border-top: 0; }
+  .brackets-signal::before, .brackets-signal::after { border-color: var(--color-signal); }
+}
+
+/* ---------------------------------------------------------------------------
+   The document grid.
+
+   A clause number in the margin and the content beside it — the marginalia of a technical
+   specification rather than the headings of a landing page. The numbers are now set at
+   display scale, which is the correction: the structure was right and the size was not.
+--------------------------------------------------------------------------- */
+.doc-masthead { border-bottom: 1px solid var(--color-line); background: var(--color-sunk); }
+.doc-masthead-in {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 10px var(--gutter);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  font-family: var(--font-data), monospace;
+  font-size: 11px;
+  line-height: 1.7;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-mut);
+}
+.doc-masthead-in > span:first-child { color: var(--color-fg); }
+.doc-masthead-in > span + span::before { content: '·'; margin-right: 18px; color: var(--color-line); }
+
+.doc-section { max-width: var(--measure); margin: 0 auto; padding: 0 var(--gutter); }
+.doc-rule { border-top: 1px solid var(--color-line); margin: 0; }
+.doc-grid {
+  display: grid;
+  grid-template-columns: var(--rail) 1fr;
+  gap: clamp(20px, 3vw, 48px);
+  padding: clamp(56px, 9vw, 128px) 0;
+}
+.doc-rail { position: relative; }
+.doc-body { min-width: 0; }
+
+/* The clause number, at display scale. This is the single biggest change from the first
+   pass, where it was 11px. */
+.doc-clause {
+  display: block;
+  font-family: var(--font-display), monospace;
+  font-size: clamp(26px, 3.6vw, 46px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--color-accent);
+}
+.doc-label-wide {
+  /* The rail label sits beside its clause number on one line in wide sections, so it must
+     not carry the rail's 15ch measure. A separate class rather than a utility override:
+     .doc-label is declared outside @layer and would win the cascade against one. */
+  font-family: var(--font-data), monospace;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-mut);
+  margin: 0;
+  max-width: none;
+}
+.doc-label {
+  font-family: var(--font-data), monospace;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-mut);
+  margin: 14px 0 0;
+  max-width: 15ch;
+}
+
+@media (max-width: 820px) {
+  .doc-grid { grid-template-columns: 1fr; gap: 0; padding: 56px 0; }
+  .doc-rail { display: flex; align-items: baseline; gap: 16px; margin-bottom: 26px; }
+  .doc-label { margin: 0; max-width: none; }
+}
+
+/* ---- full-width numbered rows -----------------------------------------
+   HydraDB's `02 ONTOLOGIES` treatment: a big number, a hairline, full measure. Used for
+   the three facts and the three steps, where the content genuinely is an ordered list. */
+.rows { border-top: 1px solid var(--color-line); }
+.row {
+  display: grid;
+  grid-template-columns: clamp(58px, 7vw, 104px) 1fr;
+  gap: clamp(18px, 3vw, 44px);
+  align-items: start;
+  padding: clamp(24px, 3.4vw, 44px) 0;
+  border-bottom: 1px solid var(--color-hair);
+}
+.row-n {
+  font-family: var(--font-display), monospace;
+  font-size: clamp(24px, 3.2vw, 42px);
+  line-height: 1;
+  color: var(--color-accent);
+}
+.row-k {
+  font-family: var(--font-data), monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  padding-top: 6px;
+}
+.row-b { margin: 0; max-width: var(--text-measure); color: var(--color-mut); }
+@media (max-width: 620px) {
+  .row { grid-template-columns: 1fr; gap: 10px; }
+}
+
+/* ---------------------------------------------------------------------------
+   MOTION. §10's two-event budget is overridden; the animate-away pattern is not.
+
+   Every animated element is server-rendered in its FINAL state. CSS hides it only once
+   <html data-js> confirms script is running, and public/motion.js reveals it on cue.
+   Reverse that and the page's argument disappears for anyone whose bundle failed — which
+   is exactly what the prototype did.
+--------------------------------------------------------------------------- */
+[data-animate] { opacity: 1; }
+html[data-js] [data-animate] { opacity: 0; transform: translateY(14px); }
+html[data-js] [data-animate].is-on {
+  opacity: 1;
+  transform: none;
+  transition: opacity 620ms cubic-bezier(.22,.61,.36,1), transform 620ms cubic-bezier(.22,.61,.36,1);
+}
+
+/* Act 0 — the load sequence. Covers the page, then leaves. Server-rendered ABSENT so a
+   no-JS visitor never sees a curtain that will not lift. */
+#boot {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  background: var(--color-bg);
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-data), monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-mut);
+}
+html[data-js][data-booting] #boot { display: flex; }
+/* The curtain COVERS the page; it does not hide it. An earlier version set
+   visibility:hidden on every sibling, which hid the document from anything measuring
+   during the first second — axe, Lighthouse, a link-preview crawler — and made the test
+   suite flake depending on which worker got there first. An opaque fixed overlay does the
+   same job visually and leaves the accessibility tree intact. */
+#boot .boot-in { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+#boot .boot-mark rect { opacity: 0; }
+#boot .boot-line { position: relative; min-height: 1.6em; }
+#boot .boot-ghost { visibility: hidden; }
+#boot .boot-typed { position: absolute; inset: 0; text-align: left; white-space: pre; }
+
+/* Act 1 — the hero cursor. Stepped, never eased: an eased curve reads as designed, a
+   mechanical counter reads as instrumentation. */
+.cursor {
+  display: inline-block;
+  width: 0.58em;
+  height: 1.02em;
+  vertical-align: -0.14em;
+  background: var(--color-accent);
+  opacity: 0;
+}
+[data-row].is-trying .cursor { opacity: 1; animation: blink 900ms steps(1, end) infinite; }
+[data-row].is-trying [data-blank] { color: var(--color-fg); }
+[data-row] [data-blank] { transition: color 200ms linear; }
+@keyframes blink { 0%, 49% { opacity: 1 } 50%, 100% { opacity: 0 } }
+
+@media (prefers-reduced-motion: reduce) {
+  /* Handled in CSS, never in JS, so it is correct before hydration AND correct when
+     script never arrives. Every act shows its final frame. */
+  html[data-js] [data-animate] { opacity: 1 !important; transform: none !important; }
+  html[data-js][data-booting] #boot { display: none !important; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  html { scroll-behavior: auto; }
+}
+
+/* ---------------------------------------------------------------------------
+   PRINT. §15.
+
+   The buyer is a finance signatory who prints things and carries them into meetings in a
+   folder, and the reference set — Platts, the Baltic Exchange, LBMA — all produce
+   documents designed to be printed. Light tokens are forced regardless of the screen
+   theme, the chrome is dropped, the plot is replaced by its data table, and every link
+   expands to its href so a printed page stays checkable.
+--------------------------------------------------------------------------- */
+@media print {
+  :root, :root[data-theme='dark'], :root:not([data-theme='light']) {
+    --color-bg: #ffffff;
+    --color-panel: #ffffff;
+    --color-sunk: #ffffff;
+    --color-fg: #16202a;
+    --color-mut: #3d4954;
+    --color-faint: #56636e;
+    --color-line: #b9c2c9;
+    --color-hair: #d6dce1;
+    --color-accent: #10394f;
+    --color-signal: #6b4600;
+    --color-ghost: #9aa5ad;
+  }
+
+  @page { margin: 18mm 16mm 22mm; }
+  html, body { background: #fff !important; }
+
+  nav, [data-theme-switch], [data-ask], .doc-masthead, #boot { display: none !important; }
+
+  /* The market table IS the artefact now — one component instead of a picture plus a
+     hidden table that had to agree with it. On paper it keeps every row and drops the
+     bars, which carry nothing the printed rate does not. */
+  .mkt th, .mkt td {
+    border-bottom: 1px solid var(--color-hair);
+    padding: 3pt 6pt 3pt 0;
+    text-align: left;
+  }
+
+  /* A printed page whose citations are invisible cannot be checked, and being checkable
+     is the product. */
+  main a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 8.5pt;
+    color: var(--color-mut);
+    word-break: break-all;
+  }
+  main a { border-bottom: 0 !important; text-decoration: underline; }
+
+  /* Display type at screen scale wastes a page. */
+  h1, .display { font-size: 26pt !important; line-height: 1.1 !important; }
+  .doc-clause, .row-n { font-size: 14pt !important; }
+  .doc-grid { grid-template-columns: 90px 1fr; padding: 16pt 0; break-inside: avoid; }
+  .doc-section { max-width: none; padding: 0; }
+  [data-animate] { opacity: 1 !important; transform: none !important; }
+  table, figure, blockquote, li, .row { break-inside: avoid; }
+  h2, h3, .doc-anchor, .doc-label { break-after: avoid; }
+}
+
+/* Anchored subsection headings on /method and in notes. */
+.doc-anchor {
+  font-family: var(--font-data), monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin: 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--color-line);
+  scroll-margin-top: 96px;
+}
+
+/* 2px radius everywhere, applied by class because §12's strict style-src blocks inline
+   style attributes — six radii were silently dropped that way on the first pass. */
+.r { border-radius: var(--radius); }
+
+/* ===========================================================================
+   INSTRUMENTS.
+
+   Four elements added because the page was, correctly, "too texty": nine blocks of prose
+   and one chart. The rule they all obey is that a non-text element on THIS site has to be a
+   READING, never an illustration — the whole claim is that we measure things other people
+   assert, and a decorative graphic would contradict the argument it decorates.
+
+   So: the matrix is the capture's falsifiability clause drawn; the schematic is the one
+   diagram here that carries no measurement and says so in its own caption; the flow is a
+   claim about order; the contact sheet is the filing itself. All four are server-rendered,
+   need no JavaScript, cost no third-party request, and print.
+=========================================================================== */
+
+/* ---- the disclosure matrix --------------------------------------------- */
+.pm {
+  width: 100%;
+  max-width: 880px;
+  min-width: 540px;
+  border-collapse: collapse;
+  font-family: var(--font-data), monospace;
+}
+.pm-rail {
+  text-align: left;
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  color: var(--color-fg);
+  padding: 0 22px 0 0;
+  white-space: nowrap;
+}
+.pm thead .pm-rail,
+.pm-head {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-mut);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-line);
+  vertical-align: bottom;
+}
+.pm-head { text-align: center; padding-left: 10px; padding-right: 10px; }
+.pm-head-t { display: block; margin: 0 auto; white-space: nowrap; }
+
+.pm-group th {
+  text-align: left;
+  font-family: var(--font-data), monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  padding: 20px 0 8px;
+}
+.pm tbody tr:not(.pm-group) th,
+.pm-cell { padding: 10px 0; border: 0; }
+.pm-cell { text-align: center; }
+.pm tbody tr:not(.pm-group) { transition: background 120ms linear; }
+.pm tbody tr:not(.pm-group):hover > * { background: color-mix(in srgb, var(--color-fg) 7%, transparent); }
+
+/* A filled mark and an open one. Drawn in CSS rather than set as a glyph: Departure Mono is
+   a bitmap face and its geometric coverage is not something to bet a data table on. */
+.pm-on, .pm-off {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: var(--radius);
+}
+.pm-on { background: var(--color-ok); }
+.pm-off { border: 1px solid var(--color-critical); opacity: 0.55; }
+
+.pm-cap, .cs-cap, .ev-cap {
+  margin: clamp(16px, 2.4vw, 26px) 0 0;
+  max-width: 74ch;
+  font-family: var(--font-data), monospace;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--color-mut);
+}
+.pm-cap-k { color: var(--color-fg); }
+
+/* ---- the commitment schematic ------------------------------------------ */
+.cs { margin: clamp(34px, 5vw, 64px) 0 0; }
+.cs-row { margin-bottom: clamp(18px, 2.6vw, 30px); }
+.cs-k {
+  font-family: var(--font-data), monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--color-mut);
+  margin-bottom: 9px;
+}
+.cs-bar {
+  display: block;
+  width: 100%;
+  height: clamp(30px, 4vw, 44px);
+  overflow: visible;
+}
+.cs-bought { fill: none; stroke: var(--color-accent); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.cs-tick { stroke: var(--color-accent); stroke-width: 1; opacity: 0.34; }
+.cs-idle { fill: var(--color-ghost); }
+.cs-called { fill: var(--color-accent); }
+/* Uniform, undivided, and a different value from either bar above it — the point of the
+   third bar is that it has no internal structure to read. */
+.cs-invoice { fill: color-mix(in srgb, var(--color-mut) 62%, var(--color-bg)); }
+
+.cs-punch {
+  margin: clamp(20px, 3vw, 34px) 0 0;
+  max-width: var(--text-measure);
+  color: var(--color-fg);
+}
+
+/* ---- the order of operations ------------------------------------------- */
+.fl { margin: 0 0 clamp(34px, 5vw, 60px); }
+.fl-line { display: flex; align-items: center; gap: 0; }
+
+.fl-node {
+  flex: 0 0 auto;
+  min-width: clamp(128px, 15vw, 186px);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-sunk);
+  padding: clamp(14px, 2vw, 20px) clamp(14px, 2vw, 22px);
+}
+.fl-node-empty { background: none; border-style: dashed; border-color: var(--color-ghost); }
+.fl-k {
+  display: block;
+  font-family: var(--font-display), monospace;
+  font-size: clamp(17px, 2.1vw, 26px);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+.fl-note, .fl-dash {
+  display: block;
+  margin-top: 10px;
+  font-family: var(--font-data), monospace;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--color-mut);
+}
+.fl-dash { font-size: 20px; line-height: 1.1; }
+
+.fl-leg {
+  flex: 1 1 0;
+  min-width: 84px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 0 clamp(10px, 1.6vw, 20px);
+}
+.fl-rule { display: block; border-top: 1px solid var(--color-line); }
+.fl-leg-t {
+  font-family: var(--font-data), monospace;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--color-mut);
+}
+
+@media (max-width: 760px) {
+  .fl-line { flex-direction: column; align-items: stretch; }
+  .fl-node { min-width: 0; }
+  .fl-leg { flex-direction: row; align-items: flex-start; gap: 14px; padding: 14px 0 14px 22px; }
+  .fl-rule { flex: 0 0 auto; align-self: stretch; border-top: 0; border-left: 1px solid var(--color-line); min-height: 34px; }
+}
+
+/* ---- the contact sheet -------------------------------------------------- */
+.ev { margin: clamp(26px, 4vw, 46px) 0 0; }
+.ev-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: clamp(10px, 1.5vw, 18px);
+}
+.ev-a { display: block; border-bottom: 0; }
+.ev-a:hover { border-bottom: 0; }
+
+/* Permanently desaturated, and that is a decision rather than a treatment. Thirteen vendor
+   pricing pages at full saturation is a parade of brand colour, which on a page like this
+   reads as a customer logo strip — banned outright by §1.5. Grey, it reads as what it is:
+   an archive of filings. Colour on hover would invite the same misreading, so there is none. */
+.ev-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  filter: grayscale(1) contrast(0.92);
+  opacity: 0.72;
+  transition: opacity 160ms linear, border-color 160ms linear;
+}
+.ev-a:hover .ev-img, .ev-a:focus-visible .ev-img { opacity: 1; border-color: var(--color-accent); }
+
+.ev-json {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 5;
+  border: 1px dashed var(--color-ghost);
+  border-radius: var(--radius);
+  background: var(--color-sunk);
+}
+.ev-json-t { font-family: var(--font-data), monospace; font-size: 17px; color: var(--color-mut); }
+
+.ev-k, .ev-t { display: block; font-family: var(--font-data), monospace; line-height: 1.45; }
+.ev-k { margin-top: 9px; font-size: 11px; color: var(--color-fg); }
+.ev-t { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-mut); }
+
+@media print {
+  /* The matrix and the schematic are the two new elements a printed page genuinely wants:
+     one is the panel's disclosure record, the other is the argument in one glance. The
+     contact sheet is thirteen photographs and belongs on screen. */
+  .ev-grid, .ev-cap { display: none !important; }
+  .pm { min-width: 0; font-size: 9pt; }
+  .pm-on { background: #10394f !important; }
+  .fl-line { break-inside: avoid; }
+  .cs, .pm, .fl { break-inside: avoid; }
+}
+
+/* ===========================================================================
+   PRESENTATION LAYER — §1.5 and §4 OVERRIDDEN, deliberately and on the record.
+
+   Cagan, three times: "fucking plain html looking" -> "too texty" -> "still too html, not
+   a sexy b2b and b2c service website". The cause was not that the rules were misapplied.
+   It is that §4 (five flat tokens, 2px radius, no shadows) and §1.5 (no gradients, no
+   depth, no hero) TOGETHER SPECIFY a well-typeset HTML document, which is exactly what
+   was being rejected. A fourth pass inside those rules would have produced the same page.
+
+   So depth, gradient, glow, grain and a real hero are in. What is NOT relaxed is anything
+   that carries a truth claim rather than a taste one, and the distinction is the whole
+   reason this is safe:
+
+     · amber still means transacted, and the empty slot is still empty
+     · no number reaches the DOM outside the capture and the <Figure> contract
+     · no customer logos, no testimonials, no fake counters, no savings percentage
+     · every route still renders complete with JavaScript disabled
+     · the copy denylist, the provenance chain and the corrections log are untouched
+
+   The register aimed at is Linear/Vercel/Lambda — near-black ground, one accent used with
+   confidence, real surfaces, film grain — and specifically NOT the aurora-gradient-and-
+   glowing-orb look, which remains the fastest way to become one of ten thousand 2026 AI
+   companies.
+=========================================================================== */
+
+:root {
+  --lift-1: 0 1px 0 rgba(255,255,255,.055) inset, 0 1px 2px rgba(0,0,0,.4);
+  --lift-2: 0 1px 0 rgba(255,255,255,.06) inset, 0 18px 40px -24px rgba(0,0,0,.85), 0 2px 8px rgba(0,0,0,.32);
+  --lift-3: 0 1px 0 rgba(255,255,255,.07) inset, 0 40px 80px -40px rgba(0,0,0,.9);
+  --r-sm: 3px;
+  --r-md: 8px;
+  --r-lg: 14px;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    --lift-1: 0 1px 2px rgba(16,32,42,.06);
+    --lift-2: 0 1px 0 rgba(255,255,255,.9) inset, 0 14px 34px -20px rgba(16,32,42,.22);
+    --lift-3: 0 1px 0 rgba(255,255,255,.9) inset, 0 34px 70px -36px rgba(16,32,42,.28);
+  }
+}
+:root[data-theme='light'] {
+  --lift-1: 0 1px 2px rgba(16,32,42,.06);
+  --lift-2: 0 1px 0 rgba(255,255,255,.9) inset, 0 14px 34px -20px rgba(16,32,42,.22);
+  --lift-3: 0 1px 0 rgba(255,255,255,.9) inset, 0 34px 70px -36px rgba(16,32,42,.28);
+}
+
+/* ---- film grain, page-wide ---------------------------------------------
+   One fixed layer of SVG turbulence at very low opacity. It is the single cheapest thing
+   that separates a page that looks rendered from a page that looks printed: flat CSS
+   colour is perfectly uniform, and nothing in the physical world is. Inlined as a data URI
+   so it stays same-origin, pointer-events none so it never intercepts a click. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.42;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme='dark']) body::after { opacity: 0.2; } }
+:root[data-theme='light'] body::after { opacity: 0.2; }
+
+/* ---- the hero ----------------------------------------------------------- */
+.hero {
+  /* THE HERO IS DARK IN BOTH THEMES, and that is a decision rather than an oversight.
+     The lattice is a WebGL program with a baked palette; re-authoring it per theme would
+     mean two shaders and two sets of tuning, and a light-ground version of a luminous dot
+     field is a worse object than the dark one. A dark hero above a light document is a
+     normal and deliberate composition — the references Cagan chose all do exactly this.
+
+     The tokens are re-declared on the element rather than referenced from the dark block,
+     so they hold under [data-theme='light'] too. `background` is set explicitly for the
+     same reason it is on <body>: without it the element is transparent, and axe would
+     compute this section's contrast against the LIGHT page ground while a human sees
+     white type on near-black. */
+  --color-bg: #090d10;
+  --color-panel: #111821;
+  --color-sunk: #0c1115;
+  --color-fg: #e8edf1;
+  --color-mut: #93a4b1;
+  --color-faint: #7d8d9a;
+  --color-line: #1d2831;
+  --color-hair: #151d24;
+  --color-accent: #6FB3D6;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  position: relative;
+  /* The nav is sticky and 64px tall, so a bare 100svh pushes the tape below the fold —
+     which is where it was, invisible, on the first pass. */
+  min-height: calc(100svh - 64px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  padding: clamp(110px, 15vh, 190px) var(--gutter) clamp(96px, 12vh, 150px);
+  isolation: isolate;
+  border-bottom: 1px solid var(--color-line);
+}
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -3;
+  display: block;
+  opacity: 0;
+  transition: opacity 900ms ease-out;
+}
+.hero-canvas.is-live { opacity: 1; }
+
+/* The ground the hero is composed on WITHOUT the canvas. Not a fallback in the apologetic
+   sense — it is a designed surface, and the shader is an enrichment on top of it. With JS
+   off, WebGL unavailable, or reduced-motion set, this is the hero. */
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(120% 82% at 50% 8%, color-mix(in srgb, var(--color-accent) 15%, transparent) 0%, transparent 62%),
+    radial-gradient(90% 60% at 78% 96%, color-mix(in srgb, var(--color-accent) 9%, transparent) 0%, transparent 70%),
+    linear-gradient(180deg, transparent 34%, var(--color-bg) 96%);
+}
+/* A single soft key light behind the headline, so the display type sits ON something. */
+.hero-glow {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  width: min(1100px, 96vw);
+  aspect-ratio: 2 / 1;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--color-bg) 92%, transparent) 0%, transparent 68%);
+}
+
+.hero-in { position: relative; width: 100%; max-width: var(--measure); margin: 0 auto; }
+
+.hero-h1 {
+  font-family: var(--font-display), ui-monospace, monospace;
+  font-size: clamp(30px, 6.4vw, 92px);
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  margin: 0;
+  max-width: 19ch;
+  text-wrap: balance;
+  /* A vertical wash across the display face: full-strength at the top, settling toward
+     muted at the baseline. One gradient, on one element. */
+  background: linear-gradient(174deg, var(--color-fg) 26%, color-mix(in srgb, var(--color-fg) 62%, var(--color-bg)) 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-lede {
+  margin: clamp(26px, 3.4vw, 40px) 0 0;
+  max-width: 56ch;
+  font-size: clamp(15px, 1.5vw, 19px);
+  line-height: 1.6;
+  color: var(--color-mut);
+}
+
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(30px, 4vw, 46px); }
+
+/* ---- buttons ------------------------------------------------------------ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 22px;
+  border-radius: var(--r-sm);
+  border: 1px solid transparent;
+  font-family: var(--font-data), monospace;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 140ms cubic-bezier(.2,.7,.3,1), box-shadow 180ms, background 180ms, border-color 180ms;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn-primary {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-accent) 96%, #fff) 0%, var(--color-accent) 100%);
+  color: #06222f;
+  border-color: color-mix(in srgb, var(--color-accent) 70%, #000);
+  box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 8px 24px -10px color-mix(in srgb, var(--color-accent) 62%, transparent);
+}
+.btn-primary:hover { box-shadow: 0 1px 0 rgba(255,255,255,.4) inset, 0 12px 32px -10px color-mix(in srgb, var(--color-accent) 78%, transparent); }
+.btn-ghost {
+  border-color: var(--color-line);
+  background: color-mix(in srgb, var(--color-panel) 70%, transparent);
+  color: var(--color-fg);
+  backdrop-filter: blur(8px);
+}
+.btn-ghost:hover { border-color: color-mix(in srgb, var(--color-accent) 55%, transparent); background: var(--color-panel); }
+a.btn, a.btn:hover { border-bottom-width: 1px; }
+
+/* ---- the tape ----------------------------------------------------------- */
+.tick {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  z-index: 2;
+  overflow: hidden;
+  border-top: 1px solid var(--color-line);
+  background: color-mix(in srgb, var(--color-bg) 76%, transparent);
+  backdrop-filter: blur(14px);
+  /* Fades at both ends so the loop seam is never the thing you look at. */
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.tick-track { display: flex; width: max-content; animation: tape 64s linear infinite; }
+.tick-set { display: flex; }
+.tick-i {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 13px 26px;
+  border-right: 1px solid var(--color-hair);
+  font-family: var(--font-data), monospace;
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+.tick-k { color: var(--color-mut); letter-spacing: 0.05em; }
+.tick-v { color: var(--color-accent); font-variant-numeric: tabular-nums; }
+.tick-none .tick-v { color: var(--color-faint); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; }
+@keyframes tape { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .tick-track { animation: none; } }
+
+/* ---- surfaces get depth ------------------------------------------------- */
+/* The corner-bracket device stays — it is the visual form of the <Figure> contract — but
+   the thing it frames is now a surface rather than a rectangle of background. */
+.brackets {
+  background: linear-gradient(168deg, color-mix(in srgb, var(--color-panel) 92%, var(--color-fg) 3%) 0%, var(--color-sunk) 100%);
+  border-radius: var(--r-md);
+  box-shadow: var(--lift-2);
+}
+.fl-node {
+  border-radius: var(--r-md);
+  background: linear-gradient(168deg, color-mix(in srgb, var(--color-panel) 94%, var(--color-fg) 4%) 0%, var(--color-sunk) 100%);
+  box-shadow: var(--lift-2);
+}
+.fl-node-empty { background: none; box-shadow: none; }
+.ev-json { border-radius: var(--r-md); }
+.ev-img { border-radius: var(--r-sm); }
+
+/* Section rules stop being 1px of flat line and become a hairline that catches light at
+   the left edge and dissolves at the right — the difference between a table border and a
+   drawn rule. */
+.doc-rule {
+  border-top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--color-accent) 46%, transparent) 0%, var(--color-line) 22%, var(--color-line) 74%, transparent 100%);
+}
+.rows { border-top-color: transparent; background-image: linear-gradient(90deg, color-mix(in srgb, var(--color-accent) 40%, transparent), var(--color-line) 30%, transparent); background-size: 100% 1px; background-repeat: no-repeat; }
+
+/* The clause number gets a soft halo, so the marginalia reads as lit rather than printed. */
+.doc-clause, .row-n {
+  text-shadow: 0 0 34px color-mix(in srgb, var(--color-accent) 46%, transparent);
+}
+
+/* The one amber moment on the site, finally lit. §19: the empty slot IS the argument, so
+   it is the most expensive-looking element on the page and it is still empty. */
+[data-tone='signal'], .brackets-signal {
+  box-shadow: var(--lift-3), 0 0 90px -30px color-mix(in srgb, var(--color-signal) 60%, transparent);
+}
+
+/* Glass nav. */
+nav {
+  backdrop-filter: blur(16px) saturate(140%);
+  background: color-mix(in srgb, var(--color-bg) 72%, transparent) !important;
+}
+
+@media print {
+  body::after, .hero-canvas, .hero-scrim, .hero-glow, .tick { display: none !important; }
+  .hero {
+    min-height: 0; padding: 0 0 12pt; border-bottom: 0;
+    background: #fff !important; color: #16202a !important;
+    --color-bg: #ffffff; --color-fg: #16202a; --color-mut: #3d4954;
+    --color-line: #b9c2c9; --color-hair: #d6dce1; --color-accent: #10394f;
+  }
+  .hero-h1 { color: #16202a !important; -webkit-text-fill-color: #16202a !important; background: none !important; }
+  .brackets, .fl-node { box-shadow: none !important; background: none !important; }
+  .doc-clause, .row-n { text-shadow: none !important; }
+  .btn { display: none !important; }
+}
+
+/* ===========================================================================
+   THE MODULE LAYER — the Binance register.
+
+   Cagan, fourth pass: "still AI slop except the hero part… as an example UI we can take
+   binance (except the landing page we must be providing those informations as special made
+   graphs and etc.)"
+
+   The body of this site was still a document: a clause number in the margin, prose at 62ch,
+   hairlines. That is the Platts register, it is correct for a published price assessment,
+   and it is unmistakably a document. Binance's screens are modules — a titled bar, a rule,
+   and dense data starting immediately. Those are different information architectures and
+   polish does not move one into the other.
+
+   WHAT IS TAKEN: the panel architecture, the stat strip, order-book depth bars, table
+   density, tabular figures everywhere, semantic colour, and a display register that comes
+   from WEIGHT rather than from a character face.
+
+   WHAT IS REFUSED: the gold. Binance's accent is a yellow on near-black, and that hue is
+   already spoken for — --color-signal means TRANSACTED, appears exactly once on this site,
+   and is the most load-bearing colour decision in the project. Taking Binance's gold as UI
+   furniture would put amber on buttons and borders and destroy the one thing it means. The
+   accent stays the brand's blue; green and red carry the semantics.
+=========================================================================== */
+
+/* ---- the rate ramp ------------------------------------------------------
+   Twelve buckets between --color-ok and --color-critical, each setting ONE custom
+   property, so the bar fill, the row rail and the rate text all read the same value.
+
+   Bucketed rather than continuous because §12's CSP forbids inline styles outright — the
+   build fails on any surviving `style=` — so a per-row colour cannot be an inline custom
+   property. Twelve steps across a four-fold range is finer than the eye resolves anyway.
+
+   Interpolated in oklch, and the two endpoints were chosen with near-equal lightness in
+   both themes (dark 65-75%, light ~35%), so the ramp holds its contrast the whole way
+   across instead of dipping through a pale yellow in the middle. */
+.ramp-0 { --ramp: color-mix(in oklch, var(--color-critical) 0%, var(--color-ok)); }
+.ramp-1 { --ramp: color-mix(in oklch, var(--color-critical) 9.09%, var(--color-ok)); }
+.ramp-2 { --ramp: color-mix(in oklch, var(--color-critical) 18.18%, var(--color-ok)); }
+.ramp-3 { --ramp: color-mix(in oklch, var(--color-critical) 27.27%, var(--color-ok)); }
+.ramp-4 { --ramp: color-mix(in oklch, var(--color-critical) 36.36%, var(--color-ok)); }
+.ramp-5 { --ramp: color-mix(in oklch, var(--color-critical) 45.45%, var(--color-ok)); }
+.ramp-6 { --ramp: color-mix(in oklch, var(--color-critical) 54.55%, var(--color-ok)); }
+.ramp-7 { --ramp: color-mix(in oklch, var(--color-critical) 63.64%, var(--color-ok)); }
+.ramp-8 { --ramp: color-mix(in oklch, var(--color-critical) 72.73%, var(--color-ok)); }
+.ramp-9 { --ramp: color-mix(in oklch, var(--color-critical) 81.82%, var(--color-ok)); }
+.ramp-10 { --ramp: color-mix(in oklch, var(--color-critical) 90.91%, var(--color-ok)); }
+.ramp-11 { --ramp: color-mix(in oklch, var(--color-critical) 100%, var(--color-ok)); }
+
+/* ---- the module panel --------------------------------------------------- */
+/* SEPARATED BY GUTTER, NOT BY BORDER. This is the load-bearing correction from reading
+   Binance's live product: their panels carry no stroke and no shadow. They are flat
+   #181A20 rectangles at 8px radius floating on a #0B0E11 canvas with a 4px gap, and the
+   separation comes entirely from the value step plus the negative space. Exactly seventeen
+   elements on their whole spot page paint a border, and every one of them is a header rule
+   INSIDE a panel. Bordered, shadowed cards are what a generic dark dashboard does. */
+.pnl {
+  border: 0;
+  border-radius: var(--r-md);
+  background: var(--color-panel);
+  overflow: hidden;
+}
+.pnl-h {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  /* 42px tall, 16px horizontal, one rule underneath — their panel-header geometry. */
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--color-line);
+}
+.pnl-t {
+  font-family: var(--font-data), monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--color-fg);
+}
+.pnl-m {
+  font-family: var(--font-data), monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-mut);
+  white-space: nowrap;
+}
+.pnl-b { padding: clamp(14px, 2vw, 20px) 16px; }
+.pnl-b-flush { padding: 0; }
+.pnl-b > p:last-child, .pnl-b > .rows:last-child { margin-bottom: 0; }
+.pnl-signal { box-shadow: var(--lift-3), 0 0 90px -30px color-mix(in srgb, var(--color-signal) 55%, transparent); }
+
+/* 4px gutter, as measured on their trading grid. */
+.pnl-row { display: grid; gap: 4px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.pnl + .pnl, .pnl + .pnl-row, .pnl-row + .pnl, .strip + .pnl { margin-top: 4px; }
+
+/* ---- the stat strip ----------------------------------------------------- */
+.strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 1px;
+  margin: 0;
+  background: var(--color-line);
+  border: 0;
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+.strip-i { padding: 12px 16px; background: var(--color-panel); }
+.strip-k {
+  font-family: var(--font-data), monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-mut);
+  margin: 0 0 2px;
+  white-space: nowrap;
+}
+.strip-v {
+  font-family: var(--font-display), ui-monospace, monospace;
+  font-size: clamp(15px, 1.7vw, 21px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--color-fg);
+  margin: 0;
+  white-space: nowrap;
+}
+.strip-v-lo { color: var(--color-ok); }
+.strip-v-hi { color: var(--color-critical); }
+.strip-v-out { color: var(--color-mut); }
+
+/* ---- the market table --------------------------------------------------- */
+.mkt-fig { margin: 0; }
+.mkt {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-family: var(--font-data), monospace;
+}
+.mkt-full { min-width: 940px; }
+
+/* Column labels: 12px, regular weight, tertiary colour, one rule under the head. */
+.mkt thead th {
+  text-align: left;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-mut);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-line);
+  white-space: nowrap;
+}
+.mkt-g th {
+  text-align: left;
+  font-family: var(--font-data), monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  padding: 20px 16px 8px;
+}
+/* ZERO ROW BORDERS — the single most copied-wrong detail of a dense financial table.
+   Binance's order book, market list and browse table all measure border-bottom-width: 0.
+   Row separation is line-height rhythm alone, and hover supplies a ROUNDED, INSET fill
+   rather than a full-bleed stripe, so a hovered row reads as a floating pill. */
+.mkt-r > *, .mkt-r > th { padding: 10px 16px; border: 0; }
+.mkt-r > * { transition: background 120ms linear; }
+.mkt-r:hover > * { background: color-mix(in srgb, var(--color-fg) 7%, transparent); }
+.mkt-r:hover > *:first-child { border-radius: var(--r-md) 0 0 var(--r-md); }
+.mkt-r:hover > *:last-child { border-radius: 0 var(--r-md) var(--r-md) 0; }
+
+/* The rail is the order-book tell: a short coloured stroke at the head of every row,
+   carrying the same ramp value as its bar. */
+.mkt-name { text-align: left; font-weight: 400; white-space: nowrap; }
+.mkt-name .mkt-rail {
+  display: inline-block;
+  width: 3px;
+  height: 14px;
+  margin-right: 11px;
+  border-radius: 2px;
+  vertical-align: -2px;
+  background: var(--color-accent);
+}
+.mkt-rail-none { background: var(--color-ghost); }
+.mkt-nm { font-size: 12px; line-height: 20px; color: var(--color-fg); }
+.mkt-sku { font-size: 12px; line-height: 20px; color: var(--color-mut); white-space: nowrap; }
+.mkt-dim { font-size: 12px; line-height: 20px; color: var(--color-mut); white-space: nowrap; }
+.mkt-num { font-variant-numeric: tabular-nums; }
+
+.mkt-barcell { width: 42%; min-width: 140px; }
+.mkt-bar { display: block; width: 100%; height: 10px; border-radius: 2px; overflow: hidden; }
+.mkt-bar-bg { fill: color-mix(in srgb, var(--color-fg) 6%, transparent); }
+.mkt-bar-fill { fill: var(--ramp); }
+.mkt-nobar {
+  display: block;
+  font-size: 12px;
+  line-height: 20px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-mut);
+}
+
+.mkt-rate {
+  text-align: right;
+  font-family: var(--font-display), ui-monospace, monospace;
+  font-size: clamp(13px, 1.4vw, 17px);
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--ramp, var(--color-fg));
+}
+.mkt-rate-none { color: var(--color-mut); }
+.mkt-r-out .mkt-nm, .mkt-r-out .mkt-sku { color: var(--color-mut); }
+
+.mkt-cap {
+  margin: 16px;
+  max-width: 78ch;
+  font-family: var(--font-data), monospace;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--color-mut);
+}
+.mkt-cap-k { color: var(--color-fg); font-weight: 500; }
+
+@media print {
+  .pnl { box-shadow: none !important; background: none !important; break-inside: avoid; }
+  .pnl-h { background: none !important; }
+  .mkt { min-width: 0; font-size: 9pt; }
+  .mkt-bar, .strip { display: none !important; }
+  .mkt-rate { color: #16202a !important; }
+}
+
+/* ---- module-mode sections ---------------------------------------------- */
+.mod { padding: clamp(48px, 7vw, 104px) 0; }
+.mod-h {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(12px, 1.8vw, 22px);
+  margin-bottom: clamp(22px, 3vw, 40px);
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--color-line);
+}
+.mod-n {
+  font-family: var(--font-display), ui-monospace, monospace;
+  font-size: clamp(20px, 2.4vw, 32px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--color-accent);
+  text-shadow: 0 0 30px color-mix(in srgb, var(--color-accent) 45%, transparent);
+}
+.mod-l {
+  font-family: var(--font-data), monospace;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-mut);
+  margin: 0;
+  max-width: none;
+}
+.mod-b > p { max-width: var(--text-measure); }
+.mod-lede {
+  margin: clamp(18px, 2.4vw, 28px) 0 0;
+  max-width: 72ch;
+  color: var(--color-mut);
+}
+@media print { .mod { padding: 16pt 0; } .mod-n { text-shadow: none !important; } }
+
+/* ---- key/value rows inside a panel -------------------------------------
+   The scope list on /security and the sub-processor rows are tabular in substance and were
+   already a two-column dl. Same density rules as the market table: no row borders, 12px,
+   rounded inset hover. */
+.kv { margin: 0; }
+.kv-r {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 20px;
+  align-items: baseline;
+  padding: 10px 0;
+  transition: background 120ms linear;
+}
+.kv-r:hover { background: color-mix(in srgb, var(--color-fg) 5%, transparent); border-radius: var(--r-md); }
+.kv-k {
+  font-family: var(--font-data), monospace;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+.kv-v {
+  margin: 0;
+  max-width: 68ch;
+  font-family: var(--font-data), monospace;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--color-mut);
+}
+@media (max-width: 720px) { .kv-r { grid-template-columns: 1fr; gap: 4px; } }

@@ -1,0 +1,5 @@
+05:24:33 tsc exit 0
+05:24:33 EN specs: e2e/journeys/auth.spec.ts e2e/journeys/settings.spec.ts e2e/journeys/account-security.spec.ts e2e/journeys/authority.spec.ts e2e/journeys/personal.spec.ts e2e/journeys/compliance.spec.ts e2e/journeys/admin.spec.ts e2e/journeys/market-happy.spec.ts e2e/journeys/workspace.spec.ts e2e/journeys/rfq.spec.ts e2e/journeys/buyer-confirm.spec.ts e2e/journeys/try-book.spec.ts e2e/journeys/halt.spec.ts e2e/journeys/market-seller.spec.ts e2e/journeys/smoke.spec.ts e2e/journeys/home.spec.ts
+05:42:51 EN exit 1
+05:42:51 3100 free
+05:42:51 done

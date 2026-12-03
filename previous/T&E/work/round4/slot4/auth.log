@@ -1,0 +1,54 @@
+[WebServer] $ tsx scripts/ports.ts 3100
+[WebServer] $ pnpm gen && next build
+[WebServer] $ tsx scripts/merge-messages.ts && tsx scripts/gen-barrels.ts
+[WebServer] Turbopack build encountered 1 warning:
+[WebServer] ./lib/jobs/audit.ts:274:15
+[WebServer] Warning: Dynamic filesystem access causes tracing of the whole project
+[WebServer]   272 |   if (!isProductionEnv(env)) return { ok: true, dir: configured ?? '.data/audit-ship' }
+[WebServer]   273 |   if (configured === null) return { ok: false, reason: 'unset_in_production', dir: null }
+[WebServer] > 274 |   const abs = resolve(configured)
+[WebServer]       |               ^^^^^^^^^^^^^^^^^^^
+[WebServer]   275 |   const temporary = [resolve(tmp), '/tmp', '/var/tmp', '/dev/shm'].some((t) => abs === t ...
+[WebServer]   276 |   if (temporary) return { ok: false, reason: 'temporary_directory', dir: configured }
+[WebServer]   277 |   return { ok: true, dir: configured }
+[WebServer] 
+[WebServer] Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+[WebServer] This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+[WebServer] This can slow down deployments or lead to failures when size limits are exceeded.
+[WebServer] To resolve this, you can
+[WebServer] - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+[WebServer] - only use them in development, or
+[WebServer] - opt out by adding an ignore comment to the highlighted call: path.resolve(/*turbopackIgnore: true*/ ...), or
+[WebServer] - remove them.
+[WebServer] 
+[WebServer] Import traces:
+[WebServer]   App Route:
+[WebServer]     ./lib/jobs/audit.ts
+[WebServer]     ./lib/jobs/registry.ts
+[WebServer]     ./lib/jobs/runner.ts
+[WebServer]     ./app/api/jobs/[kind]/route.ts
+[WebServer] 
+[WebServer]   Server Component:
+[WebServer]     ./lib/jobs/audit.ts
+[WebServer]     ./lib/jobs/registry.ts
+[WebServer]     ./lib/queries/admin/jobs.ts
+[WebServer]     ./lib/queries/staff/admin.ts
+[WebServer]     ./lib/queries/staff/work-queue.ts
+[WebServer]     ./app/[locale]/(staff)/compliance/page.tsx
+[WebServer] 
+[WebServer] 
+[WebServer] $ next start -p 3100
+
+Running 1 test using 1 worker
+
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+[WebServer] ⨯ Error: The destination stream closed early.
+[WebServer]     at ignore-listed frames {
+[WebServer]   digest: '3720226134'
+[WebServer] }
+  ✓  1 [en] › e2e/journeys/auth.spec.ts:394:7 › setup in Settings › states the 24-hour hold where a payout destination is added or changed (1.8s)
+
+  1 passed (52.7s)

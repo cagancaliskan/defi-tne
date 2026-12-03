@@ -1,0 +1,249 @@
+{
+  "doc": {
+    "title": "{tenant} — Yapay zekâ taahhüt raporu",
+    "tenantUnknown": "Kuruluş",
+    "legacy": "Bu çalışma, raporun tamamı dondurulmadan önce üretildi. Yalnızca ana rakam, sürümler ve tamlık kaydedildi; diğer bloklar bugünün verisiyle doldurulmak yerine boş bırakıldı.",
+    "footer": "Bu çalışmanın dondurulmuş sonuçlarından üretildi · input_hash {hash} · rakamlar her dilde en-US biçiminde",
+    "contents": "İçindekiler",
+    "downloads": "Makine ve baskı biçimleri",
+    "pdf": "PDF",
+    "csv": "CSV",
+    "json": "JSON",
+    "print": "Yazdır",
+    "confidential": "Özel bağlantı. Bağlantıya sahip olan herkes, süresi dolana ya da iptal edilene kadar bu raporu okuyabilir."
+  },
+  "figure": {
+    "n": "n = {n}",
+    "pairs": "{pairs} çift",
+    "complete": "{value} tam",
+    "method": "yöntem",
+    "draft": "TASLAK",
+    "suppressed": "GİZLENDİ",
+    "founderInput": "KURUCU GİRDİSİ",
+    "usdRef": "USD karşılığı {value}",
+    "provenance": "Kaynak bilgisi",
+    "sourceKind": {
+      "posted": "İlan edilen",
+      "transacted": "Gerçekleşen",
+      "quote": "Teklif",
+      "derived": "Türetilmiş",
+      "estimate": "Tahmin",
+      "assessment": "Değerlendirme"
+    }
+  },
+  "common": {
+    "none": "—"
+  },
+  "meta": {
+    "generated": "Üretildi",
+    "expires": "Bağlantının süresi doluyor",
+    "kind": "Tür",
+    "lang": "Dil"
+  },
+  "suppressed": {
+    "unknown": "Dolar tutarları gizlendi: bu verinin hiçbir ayı beyan edilen fatura toplamıyla mutabık kılınmadığı için dolar tutarı basılmıyor.",
+    "overBand": "Dolar tutarları gizlendi: {month} için mutabakat farkı {delta}, {band} eşiğinin üzerinde. Oranlar ve tarihler basılıyor; dolar tutarları basılmıyor."
+  },
+  "block0": {
+    "title": "Tek rakam",
+    "after": "tutarındaki taahhütlü yapay zekâ harcamasının kullanılmadan sona ermesi öngörülüyor.",
+    "band": "Aralık ({band})",
+    "lockPassed": "Tüketimi artırarak geri kazanılabilecek son tarih {date} idi.",
+    "lockAhead": "{date} tarihine kadar tüketimi artırarak hâlâ geri kazanılabilir.",
+    "lockNone": "Hiçbir taahhüt, süresi içinde kilit tarihine ulaşmıyor.",
+    "stamp": "{tenant} · {date} itibarıyla · {strand} · {dtok} · geriye dönük test edilmedi",
+    "afterSuppressed": "Taahhütlü yapay zekâ harcamasının bitişte kullanılmadan kalacağı öngörülen değer — veri mutabık olana kadar gizlendi."
+  },
+  "block1": {
+    "title": "Neyi ölçtük",
+    "lede": "Aşağıdaki her rakamın kaynağı.",
+    "window": "Tarih aralığı",
+    "days": "Kapsanan gün",
+    "completeness": "Tamlık",
+    "recon": "Beyan edilen faturalarla mutabakat",
+    "reconVerdict": "Mutabakat sonucu",
+    "reconMonth": "Mutabık kılınan ay",
+    "versions": "Yöntem sürümleri",
+    "noSources": "Bağlı kaynak yok.",
+    "missing": "{provider}: {days} gün eksik ({from} → {to}); hariç tutuldu, tahminle doldurulmadı."
+  },
+  "block2": {
+    "title": "Taahhüt durumunuz",
+    "lede": "Her taahhüt girildiği biçimde, her koşulun okunduğu maddeyle birlikte.",
+    "none": "Henüz taahhüt girilmedi.",
+    "clause": "{commitment} — {field}: “{quote}”",
+    "clausePage": "{commitment} — {field}: “{quote}” (sayfa {page})",
+    "wallTitle": "Bitiş duvarı — bitiş ayına göre taahhütlü USD",
+    "cliff": "Azure değişim politikası {date}",
+    "confirmBack": "Geri onay: yukarıdaki taahhüt toplamı kayıtlarımızla örtüşüyor. Ad ________ · Görev ________ · Tarih ________"
+  },
+  "block3": {
+    "title": "Tüketim ve gereken çalışma hızı",
+    "lede": "Bugüne kadarki kümülatif tüketim, bugünden itibaren tahmin yolu ve taahhüt tutarı. Çizgilerin ayrıldığı yer, taahhüdün kullanılmayacak kısmıdır.",
+    "observed": "Tüketilen",
+    "p50": "Tahmin yolu ({label})",
+    "amount": "Taahhüt tutarı",
+    "none": "Hiçbir taahhüdün tahmin için yeterli geçmişi yok.",
+    "suppressedPaths": "Kümülatif dolar yolları, diğer tüm dolar tutarlarıyla birlikte gizlendi."
+  },
+  "block4": {
+    "title": "Atıl kalma tahmini",
+    "lede": "Taahhüt başına, bitişte kullanılmadan kalacağı öngörülen değer, aralığı, tüketimin tükeneceği tarih ve bundan sonra tüketimle geri kazanılamayacak tarih.",
+    "none": "Henüz tahmin çalışmadı.",
+    "passed": "{date} (geçti)",
+    "method": "Yöntem {version} · kapalı biçimli normal yaklaşım · geriye dönük test edilmedi. Adı konmuş zayıflıklar:",
+    "ambiguity": "{commitment}: devir koşulları bilinmiyor — kayıp varsayımıyla ana rakam gösterildi ve belirsizliğin kendisi bulgudur."
+  },
+  "block5": {
+    "title": "Gerçekleşen etkin fiyat",
+    "lede": "Son {days} gün, tüketilen milyon dTok başına.",
+    "blended": "Harmanlanmış $/M dTok",
+    "cacheEfficiency": "Önbellek verimliliği (teslim edilen ÷ tüketilen)",
+    "committedShare": "Taahhüt kapsamında harcama",
+    "onDemandShare": "İsteğe bağlı fiyatlarla harcama",
+    "none": "Pencerede fiyatlanmış kullanım yok."
+  },
+  "block6": {
+    "title": "Fiyat konumu",
+    "basisLabel": "Liste fiyatı karşılaştırması, piyasa endeksi değil. Buradaki her referans oran bir sağlayıcının yayımlanmış liste fiyatıdır.",
+    "none": "Henüz fark hesaplanmadı.",
+    "blastCaption": "Duyurulan liste fiyatı değişikliklerinin kendi kullanım karışımınıza uygulanması",
+    "noBlast": "Duyurulan hiçbir liste fiyatı değişikliği son harcamanızı kapsamıyor.",
+    "bothEffects": "Fiyat artışı öngörülen atıl kalmayı azaltır ve maliyeti artırır — iki etki de gösteriliyor ve ikisi aynı karar değildir.",
+    "dollarInAppendix": "Dolar cinsinden fark burada gizlendi; yöntem ekinde, dayanak karışımının yanında gri olarak basılıyor."
+  },
+  "block7": {
+    "title": "Muhasebe taraması — TASLAK, GÖZDEN GEÇİRİLMEDİ",
+    "lede": "{standard} kapsamında taahhüt başına kiralama-veya-hizmet taraması. Muhasebe sonucu değildir; adı belirli bir kişi gözden geçirene kadar karar taslak kalır.",
+    "none": "Henüz taranan taahhüt yok.",
+    "reviewed": "gözden geçirildi {at}",
+    "draft": "TASLAK · gözden geçirilmedi",
+    "scheduleCaption": "Başlamamış taahhüt çizelgesi (iskontosuz), yalnızca gözden geçirilmiş satırlar",
+    "noSchedule": "Gözden geçirilmiş hiçbir taahhüt referans tarihinden sonra başlamıyor."
+  },
+  "block8": {
+    "title": "Ölçemediklerimiz",
+    "lede": "Adı konmuş boşluklar. Asla atlanmaz, asla yumuşatılmaz."
+  },
+  "block9": {
+    "title": "Yöntem eki",
+    "lede": "Ağırlıklar, formül, bilinen her sapmanın yönü ve bu raporun üretildiği girdilerin özeti.",
+    "biasCaption": "{version} basitleştirmeleri ve her sapmanın yönü",
+    "spreadCaption": "Dolar cinsinden fark, gri, hesaplandığı dayanak karışımının aynen yazılışının yanında",
+    "noSpread": "Fark satırı yok.",
+    "inputHash": "input_hash",
+    "versions": "Sürümler",
+    "unbacktested": "{version} geriye dönük test edilmedi: gerçekleşen sonuçlarla karşılaştırılarak sınanmadı.",
+    "greyed": "Sağlayıcı liste fiyatına göre hesaplanan dolar farkı, müşterinin kurtulmaya çalıştığı şeyle bir karşılaştırmadır; dayanağında yayımlanmış veya modellenmiş oranların payı eşiği aştığı sürece gizlenir."
+  },
+  "routes": {
+    "title": "Üç yol",
+    "restructure": "Taahhüdü sağlayıcıyla yeniden yapılandırmak.",
+    "reallocate": "Kapasiteyi şirket içinde, kullanabilecek bir ekibe ya da iş yüküne yeniden dağıtmak.",
+    "accept": "Kaybı kabul etmek ve kayda geçirmek.",
+    "note": "Eksiksiz olsun diye adı konmuştur. Bu rapor hiçbirini önermez ve hiçbirine fiyat biçmez."
+  },
+  "col": {
+    "provider": "Sağlayıcı",
+    "account": "Hesap",
+    "adapter": "Bağdaştırıcı",
+    "lastSuccess": "Son başarılı çalışma",
+    "commitment": "Taahhüt",
+    "kind": "Tür",
+    "amount": "Tutar",
+    "endsOn": "Süre sonu",
+    "rollover": "Devir",
+    "consumed": "Tüketilen",
+    "remaining": "Kalan",
+    "dataQuality": "Veri kalitesi",
+    "requiredPerDay": "Günlük gereken",
+    "observedPerDay": "Günlük gözlenen",
+    "p50": "Atıl ({label})",
+    "band": "Aralık ({band})",
+    "exhaustion": "Tükenme",
+    "lockDate": "Kilit tarihi",
+    "quality": "Tahmin kalitesi",
+    "daysObserved": "Gözlenen gün",
+    "effectiveRate": "$/M dTok",
+    "cost": "Maliyet",
+    "cacheEfficiency": "Önbellek verimliliği",
+    "realised": "Gerçekleşen taahhüt oranı",
+    "sameMix": "Aynı karışım liste",
+    "cheapest": "Listede en düşük eşdeğer",
+    "cheapestProvider": "En düşük sağlayıcı",
+    "model": "Model",
+    "effectiveFrom": "Geçerlilik",
+    "oldRate": "Önce",
+    "newRate": "Sonra",
+    "onDemandShare": "İsteğe bağlı pay",
+    "monthlyDelta": "Aylık",
+    "overageBasis": "Aşım dayanağı",
+    "verdict": "Tarama",
+    "framework": "Çerçeve",
+    "precedent": "Emsal",
+    "review": "Gözden geçirme",
+    "fiscalYear": "Yıl",
+    "billingClass": "Faturalama sınıfı",
+    "weight": "Ağırlık",
+    "simplification": "Basitleştirme",
+    "consequence": "Sonuç",
+    "bias": "Sapma",
+    "spreadTotal": "Fark (gri)",
+    "basisMix": "Dayanak karışımı",
+    "postedModelled": "Yayımlanmış veya modellenmiş"
+  },
+  "gloss": {
+    "recon": {
+      "pass": "geçer eşik içinde",
+      "warn": "uyarı eşiği",
+      "block": "engellendi",
+      "unknown": "mutabık kılınmadı"
+    },
+    "rollover": {
+      "forfeit": "bitişte yanar",
+      "rollover": "devreder",
+      "partial_rollover": "kısmen devreder",
+      "unknown": "belirtilmemiş"
+    },
+    "dataQuality": {
+      "unverified": "henüz onaylanmadı",
+      "verified": "ikinci bir kişi onayladı",
+      "derived": "türetilmiş"
+    },
+    "forecastQuality": {
+      "medium": "orta",
+      "low": "düşük",
+      "insufficient_history": "reddedildi — geçmiş yetersiz"
+    },
+    "verdict": {
+      "service": "hizmet sözleşmesi",
+      "judgement_required": "muhakeme gerekli",
+      "lease": "kiralama"
+    }
+  },
+  "gap": {
+    "reasoning_not_itemised": "Akıl yürütme token payı: kaynaklar ayrıca göstermiyor; görünür çıktıya katıldı, bu da görünür çıktıyı olduğundan fazla gösterir ve hiçbir şeyi eksik göstermez.",
+    "long_context_unresolved": "Uzun bağlam payı: günlük toplamlar istek başına bağlamı ayırt edemediği için uzun bağlam çarpanı hiç uygulanmaz — bu, dTok'u eksik ve dolayısıyla $/M dTok'u fazla gösterir.",
+    "cache_ttl_assumed": "Önbelleğe yazma süresi: sağlayıcı ayrıntı verdiğinde kesin; diğerlerinde beş dakikalık ağırlık varsayılır, bu da bir saatlik önbellek iş yüklerinde dTok'u eksik gösterir.",
+    "multimodal_no_dtok": "Görüntü, ses ve konteyner-saat satırları maliyet taşır ama dTok taşımaz; bu, çok kipli iş yüklerinde $/M dTok'u fazla gösterir.",
+    "missing_days": "{subject}: {detail} gün eksik ({from} → {to}); hariç tutuldu, tahminle doldurulmadı.",
+    "validation_failed": "{subject} · {from}: {detail} numaralı doğrulama kontrolü geçmedi.",
+    "forecast_refused": "{subject}: {detail} günlük geçmiş — tahmin asgari sürenin altında çalışmayı reddeder ve yalnızca çalışma hızlarını basar.",
+    "forecast_unverified": "{subject}: koşullar henüz ikinci bir kişi tarafından onaylanmadı.",
+    "no_list_price": "{subject}: bu karışımı kapsayan yayımlanmış liste fiyatı yok, bu yüzden aynı karışım karşılaştırması hesaplanmadı.",
+    "exit_cost_unknown": "{subject}: fesih ücreti belirtilmemiş, bu yüzden çıkış tavanı hesaplanmadı.",
+    "lease_unreviewed": "{subject}: muhasebe taraması gözden geçirilmedi; taslak kalır ve çizelgeye alınmaz.",
+    "recon_unknown": "Hiçbir ay beyan edilen fatura toplamıyla mutabık kılınmadı.",
+    "legacy_run_shape": "Bu çalışma dondurulmuş rapor biçiminden önce üretildi: ikinci ile yedinci arasındaki bloklar kaydedilmedi."
+  },
+  "page": {
+    "notFoundTitle": "Rapor açılamıyor",
+    "notFound": "Bu bağlantı bir rapor açmıyor. Süresi dolmuş, iptal edilmiş ya da eksik kopyalanmış olabilir. Paylaşan kişiden yeni bir bağlantı isteyin.",
+    "rateLimited": "Bu rapor için çok fazla istek geldi. Daha sonra yeniden deneyin.",
+    "rateLimitedTitle": "Rapor geçici olarak kullanılamıyor"
+  },
+  "suppressedReason": {
+    "recon_delta_over_band": "gizlendi: mutabakat eşiğin üzerinde",
+    "recon_delta_unknown": "gizlendi: mutabakat yok"
+  }
+}

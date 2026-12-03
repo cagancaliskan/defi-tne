@@ -1,0 +1,77 @@
+# Deploy — putting a commit on staging or production
+
+One page, for whoever ships (CONNECT LIST rows 1 and 2; ADR-0017 §3 decision 13; plan "PART 3", Platform). Written in
+Round 4 · Part 3 · Stage A (lane L8, 12 Oct 2026); first run in stage B, once the founder has the GitHub Environments
+(F11), the two Vercel projects (F12) and the two Neon projects (F13). No step puts a key in a file, a ticket or chat:
+every value goes into the GitHub Environment or the Vercel project it belongs to.
+
+## The shape
+
+`.github/workflows/deploy.yml` runs after `ci` passes on a push to `main` (production) or `staging` (staging):
+
+1. **Approval** — production only: the `production` GitHub Environment's required reviewer (the founder) approves the
+   job. Staging's environment has no reviewer and deploys by itself.
+2. **Expand, then contract** — `pnpm exec tsx scripts/migration-lint.ts --pending` reads which migrations the target has
+   not applied and refuses a drop, rename, retype or tightening that is not marked `-- contract-after: NNNN <why>` with
+   an expand step already applied. The old code runs on the new schema for minutes during a deploy and for longer after
+   a rollback: a migration may only take away what no shipped code uses.
+3. **Migrate** — `pnpm db:migrate` on the DIRECT endpoint as `app_migrator`; roles and passwords as the database owner
+   (`DATABASE_ADMIN_URL`). `sslmode=verify-full` is added by `lib/db/urls.ts`.
+4. **Build and deploy** — `vercel pull`, `vercel build --prod`, `vercel deploy --prebuilt --prod` (the CLI pinned by
+   version in the workflow; the job refuses to run while the pin is empty).
+5. **Smoke** — `pnpm exec tsx scripts/smoke.ts "$BETTER_AUTH_URL" --tier <tier>`: `/api/health` is `ok` in the right tier
+   at the checkout's migration head; `/en/login` renders with `connect-src 'self'`; the job routes refuse a caller without
+   the cron secret; `/` lands on a locale. A failed smoke fails the run: go to `rollback.md`.
+
+## Before the first deploy of a tier (once)
+
+1. **GitHub Environments** `staging` and `production` (F11). Production gets the founder as required reviewer and
+   "deployment branches: `main` only"; staging "`staging` only". Secrets in each: `VERCEL_TOKEN`, `VERCEL_ORG_ID`,
+   `VERCEL_PROJECT_ID` (that tier's project), `DATABASE_MIGRATOR_URL` and `DATABASE_ADMIN_URL` (that tier's Neon DIRECT
+   endpoint), `DB_PASSWORD_APP_LOGIN`, `DB_PASSWORD_APP_AUTH`, `DB_PASSWORD_APP_MIGRATOR` (each `openssl rand -hex 32`).
+   Variable (not secret): `BETTER_AUTH_URL`, the tier's public https origin.
+2. **Vercel project** (F12): region `fra1` is in `vercel.json`; the staging project's production branch is `staging`.
+   Paste the runtime variables into the project (Production environment): `APP_ENV` (`staging` or `production`),
+   `DATABASE_URL` (the POOLED endpoint as `app_login`), `DATABASE_AUTH_URL` (pooled, `app_auth`), the app secrets, every
+   `ADAPTER_*` switch said out loud (`mock` for a vendor not connected yet; production refuses `mock`), `SENTRY_DSN` when
+   F15 has it. Previews: Deployment Protection on; Neon's integration gives each preview its own branch, and
+   `lib/db/urls.ts` builds the preview's URLs from `PGHOST*` with the app's own roles — set the three `DB_PASSWORD_APP_*`
+   on the Preview environment too.
+3. **Check the names** (never the values) for the tier, from a shell that has the tier's variables:
+   `pnpm env:check --tier production`. Every line must be `ok` or `optional`.
+4. **Bootstrap the database** once, from a trusted machine with the tier's `DATABASE_ADMIN_URL`,
+   `DATABASE_MIGRATOR_URL` and `DB_PASSWORD_APP_*` in its environment:
+   `APP_ENV=production pnpm exec tsx scripts/db-bootstrap.ts --tier production --dry-run`, then without `--dry-run`.
+   It installs the extensions and the `tr_tr` collation, creates the roles and sets their passwords (refused when weak),
+   sets `app.env` on the database, migrates, and in production leaves no `mock` schema. It prints names and counts only.
+5. **Production only: the reference set**, once:
+   `SEED_SCENARIO=production CONFIRM_SEED_PRODUCTION=1 APP_ENV=production pnpm db:seed` — the instrument rules, the cited
+   list rates and price points, the licence tiers; no organisation, no person, no synthetic FX. Then
+   `pnpm te org create` for the first real organisation.
+6. **Confirm the Vercel CLI pin** in `deploy.yml` (`VERCEL_CLI_VERSION`, 63.1.2 as of 12 Oct 2026 from `npm view vercel
+   version`; re-pin to that day's version if it moved), commit, and push to `staging` first. The job refuses an empty pin.
+
+## Every deploy
+
+Merge to `staging`; watch the run; read the smoke line. Then merge `staging` into `main`; approve the production job when
+GitHub asks; read the smoke line; record the run id on CONNECT LIST rows 1 and 2 the first time.
+
+## The database pool on Vercel (why there is no `attachDatabasePool`)
+
+Decided 12 Oct 2026 (Round 4 · Part 3 · Stage A, the SEAMS lane, item 10; orchestrator decision, pending the founder's
+line): **`@vercel/functions` is not installed and `attachDatabasePool` is not called.** Its types (`@vercel/functions`
+3.9.11, `db-connections/index.d.ts`, read from the registry's published files, nothing installed) take a `DbPool` that is
+one of `PgPool | MySQLPool | MySQL2Pool | MariaDBPool | MongoDBPool | RedisPool | CassandraPool`, and it works by
+duck-typing the pool's EVENTS — `on('release', …)` with `options.idleTimeoutMillis` for `pg`, connection events for the
+others — to release idle clients before Fluid compute suspends the instance. Every member of those interfaces is
+optional, so postgres.js's `sql` handle would even type-check, but it emits none of those events: the call would attach
+to nothing and say nothing. So `lib/db/urls.ts` `poolOptions()` stays the stand-in: with `VERCEL=1` a pooled client is
+closed after 5 s idle (`idle_timeout`, 20 s elsewhere) and recycled after 300 s (`max_lifetime`), and the runtime and
+auth URLs go through Neon's `-pooler` endpoint. If the founder wants the literal call, the route is a `pg`-based pool
+for the runtime connection — a driver change, not a flag — and then `attachDatabasePool(pool)` in `lib/db/client.ts`
+under `VERCEL=1`.
+
+## What it never does
+
+It never runs `db:reset`, never seeds a demo scenario, never drops anything outside a reviewed contract migration, and
+never prints a variable's value.

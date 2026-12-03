@@ -1,0 +1,50 @@
+{
+  "vendor": "sumsub",
+  "scenario": "person-case",
+  "recordedOn": "2026-10-12",
+  "apiVersion": null,
+  "source": "SYNTHETIC: hand-written by lane L4 (12 Oct 2026) from Sumsub's public API reference, never recorded. Stage E (F21) replaces it with a sandbox recording via scripts/record-vendor.ts.",
+  "interactions": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "https://api.sumsub.com/resources/applicants?levelName=person-t1",
+        "headers": {
+          "accept": "application/json",
+          "x-app-token": "[SCRUBBED]",
+          "x-app-access-ts": "[SCRUBBED]",
+          "x-app-access-sig": "[SCRUBBED]",
+          "content-type": "application/json"
+        },
+        "body": "{\"externalUserId\": \"check-1\", \"type\": \"individual\", \"fixedInfo\": {\"firstName\": \"Deniz\", \"lastName\": \"Kaya\", \"dob\": \"1990-04-12\", \"country\": \"TUR\", \"nationality\": \"TUR\"}}"
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": "{\"id\": \"64a1b2c3d4e5f60718293a4b\", \"externalUserId\": \"check-1\", \"levelName\": \"person-t1\", \"type\": \"individual\", \"review\": {\"reviewStatus\": \"init\"}}"
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.sumsub.com/resources/applicants/64a1b2c3d4e5f60718293a4b/one",
+        "headers": {
+          "accept": "application/json",
+          "x-app-token": "[SCRUBBED]",
+          "x-app-access-ts": "[SCRUBBED]",
+          "x-app-access-sig": "[SCRUBBED]"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": "{\"id\": \"64a1b2c3d4e5f60718293a4b\", \"externalUserId\": \"check-1\", \"levelName\": \"person-t1\", \"type\": \"individual\", \"review\": {\"reviewStatus\": \"completed\", \"reviewDate\": \"2026-10-12 09:00:00\", \"reviewResult\": {\"reviewAnswer\": \"GREEN\"}}}"
+      }
+    }
+  ]
+}
