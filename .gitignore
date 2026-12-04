@@ -1,0 +1,19 @@
+node_modules/
+dist/
+build/
+.vite/
+coverage/
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+# hardhat
+contracts/cache/
+contracts/artifacts/
+contracts/types/
+contracts/coverage.json
+# local runtime state
+.tne/
+test-results/
+playwright-report/
