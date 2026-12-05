@@ -10,15 +10,17 @@ import { Link } from 'react-router-dom';
 import { isLocalChain } from '@tne/sdk';
 import { useHead, useLiveness, type Liveness } from '../../lib/chainQueries.js';
 import { useChainNow } from '../../lib/clock.js';
-import { clockText, countText, priceText, timeText } from '../../lib/format.js';
+import { clockText, countText, timeText } from '../../lib/format.js';
 import { GLOSSARY, type GlossaryKey } from '../../lib/glossary.js';
 import { OVERVIEW_KEYS } from '../../lib/market.js';
-import { boardRows, deliveringSellers, keyLabels, latestKeyBySeller, loadingRows, mapProviders, providersSignature } from '../../lib/overview.js';
+import { boardRows, deliveringSellers, keyLabels, latestKeyBySeller, loadingRows, mapProviders, providersSignature, recentBuys } from '../../lib/overview.js';
+import { demoAccountOf, shortDemoName } from '../../lib/demoAccounts.js';
+import { nameOf } from '../../lib/market.js';
 import { useGatewayProviders } from '../../lib/gatewayQueries.js';
 import { useProtocol, type DeployedProtocol } from '../../lib/protocol.js';
 import { useIndexTiles, useMarket, useNames, useProviders } from '../../lib/queries.js';
 import { useGatewayStatus } from '../../lib/services.js';
-import { isSnapshotChain } from '../../lib/snapshot.js';
+import { isDemoChain, isSnapshotChain } from '../../lib/snapshot.js';
 import { cx } from '../atlas/classes.js';
 import { HeroMap, type HeroMapProps, type MapProvider } from '../atlas/HeroMap.js';
 import { Arrow, Chevron, LinkArrow } from '../atlas/icons.js';
@@ -28,6 +30,7 @@ import { useReducedMotion } from '../atlas/useReducedMotion.js';
 import { ProtocolGate } from '../ProtocolGate.js';
 import { ErrorState } from '../States.js';
 import { Parts } from './Parts.js';
+import { RECENT_BUYS, RECENT_BUYS_RESERVE, RecentBuys } from './RecentBuys.js';
 import { usePeriodPrints, useTrades } from './queries.js';
 
 const HEADLINE = ['Compute from anywhere.', 'Priced in one place.'] as const;
@@ -114,17 +117,17 @@ function Terms() {
   );
 }
 
-/** What the two ways in say under their names, read from the chain (each part only when it was read). */
+/** What the ways in say under their names, read from the chain (each part only when it was read). */
 export interface WaysIn {
-  /** The lowest official value among the DGT keys ($/M dTok, base units). */
-  readonly from: bigint | null;
   /** Series that still trade. */
   readonly open: number | null;
 }
 
-/** The line under Buy compute: "from $0.619 /M dTok" (the lowest official value), else "20 series open", else what buying is. */
+/**
+ * The line under Buy compute: "20 series open", else what buying is. Never an index value: an official
+ * value is a published reference that no seller has to match, so it stays on the board.
+ */
 export function buyNote(w: WaysIn | undefined): string {
-  if (w?.from != null) return `from ${priceText(w.from)} /M dTok`;
   if (w?.open != null) return `${countText(w.open)} series open`;
   return 'graded hours in escrow';
 }
@@ -261,12 +264,29 @@ function HeroLive({ protocol }: { readonly protocol: DeployedProtocol }) {
   const prints = usePeriodPrints(protocol, now, tiles.data?.periodLength, labels, !recorded);
 
   const ways = useMemo((): WaysIn => {
-    const dgt = (tiles.data?.tiles ?? []).filter((t) => t.spec.kind === 'dgt' && t.official).map((t) => t.official!.value);
-    const from = dgt.length > 0 ? dgt.reduce((m, v) => (v < m ? v : m)) : null;
     const open = market.data ? market.data.rows.filter((r) => r.phase === 'trading' || r.phase === 'delivering').length : null;
-    return { from, open };
-  }, [tiles.data, market.data]);
+    return { open };
+  }, [market.data]);
   const seriesById = useMemo(() => new Map((market.data?.rows ?? []).map((r) => [r.id, r.series] as const)), [market.data]);
+  const tickers = useMemo(() => new Map((market.data?.rows ?? []).map((r) => [r.id, r.ticker] as const)), [market.data]);
+  // the buyer side: the newest primary fills, the buyer named only where the name is certain (registry
+  // metadata, or a seed demo account on a local chain or the Demo snapshot), never placed on the map
+  const buys = useMemo(
+    () =>
+      trades.data
+        ? recentBuys(
+            trades.data,
+            tickers,
+            (a) => {
+              const n = nameOf(names, chainId, a);
+              return n === undefined ? undefined : shortDemoName(n);
+            },
+            (a) => isDemoChain(chainId) && demoAccountOf(a) !== undefined,
+            RECENT_BUYS.rows,
+          )
+        : undefined,
+    [trades.data, tickers, names, chainId],
+  );
   const latestKey = useMemo(() => latestKeyBySeller(trades.data ?? [], seriesById), [trades.data, seriesById]);
   const delivering = useMemo(() => deliveringSellers(gatewayView.data, now), [gatewayView.data, now]);
   const printed = prints.data?.sellers;
@@ -312,6 +332,9 @@ function HeroLive({ protocol }: { readonly protocol: DeployedProtocol }) {
       providers={mapped}
       boardRows={tiles.isError ? NO_ROWS : BOARD_LABELS}
       board={board}
+      afterBoard={<RecentBuys chainId={chainId} explorer={protocol.explorer} buys={buys} error={trades.isError ? trades.error : undefined} onRetry={() => void trades.refetch()} />}
+      afterBoardHeight={RECENT_BUYS_RESERVE}
+      afterBoardGap={RECENT_BUYS.gap}
       variant={tiles.isError ? 'stacked' : 'auto'}
       caption={caption(first)}
       legendNote={legendNote}

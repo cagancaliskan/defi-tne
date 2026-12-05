@@ -28,6 +28,16 @@ export interface HeroMapProps {
   readonly board: ReactNode;
   /** Key labels of the board's rows, in board order. */
   readonly boardRows: readonly string[];
+  /**
+   * What sits right under the board (the Overview's "Recent buys"), apart from it: on the desktop map in
+   * the board's column, in the room `afterBoardHeight` keeps for it (gap included), so labels and flows
+   * keep clear of it; off the map right under the board.
+   */
+  readonly afterBoard?: ReactNode | undefined;
+  /** The room kept on the desktop map for `afterBoard`, the gap above it included (px). */
+  readonly afterBoardHeight?: number | undefined;
+  /** The gap between the board and `afterBoard` on the desktop map (px; clear of the board's corner ticks). */
+  readonly afterBoardGap?: number | undefined;
   /** Provenance in corner brackets: chain, block, chain time, how positions are found, "Mercator". */
   readonly caption: ReactNode;
   /** `auto`: desktop from 1280 px where it fits; `stacked`: never the desktop, the phone below 768 px. */
@@ -91,7 +101,7 @@ type LegendBox = { readonly x: number; readonly w: number; readonly h: number };
  * so their boxes can be measured first and the layout chosen from them (no flip-flopping between a
  * desktop that does not fit and a tablet that would).
  */
-export function HeroMap({ providers, board, boardRows, caption, variant = 'auto', children, notes, legendNote, recorded = false, providersRead, className }: HeroMapProps) {
+export function HeroMap({ providers, board, boardRows, afterBoard, afterBoardHeight = 0, afterBoardGap = 24, caption, variant = 'auto', children, notes, legendNote, recorded = false, providersRead, className }: HeroMapProps) {
   const [ref, width] = useElementWidth<HTMLDivElement>();
   const heroRef = useRef<HTMLDivElement | null>(null);
   const textRef = useRef<HTMLDivElement | null>(null);
@@ -102,11 +112,12 @@ export function HeroMap({ providers, board, boardRows, caption, variant = 'auto'
   const wantDesktop = variant === 'desktop' || (variant === 'auto' && width >= HERO_DESKTOP_MIN);
   // while the providers are read, the desktop keeps the room their inset takes, so nothing jumps when they arrive
   const reserveInset = providersRead?.state === 'loading' || providersRead?.state === 'error';
+  const belowBoard = afterBoard ? afterBoardHeight : 0;
   const desktop = useMemo(() => {
     if (!wantDesktop || width === 0 || boxes.text.length === 0) return null;
     const minHeight = Math.round(Math.min(720, Math.max(640, width * 0.46)));
-    return heroLayout({ width, height: minHeight, maxHeight: 1100, providers, boardRows, text: boxes.text, legend: boxes.legend ?? undefined, legendBottom: 20, measure: textWidth, reserveInset }, 'desktop');
-  }, [wantDesktop, width, boxes, providers, boardRows, fonts, reserveInset]);
+    return heroLayout({ width, height: minHeight, maxHeight: 1100, providers, boardRows, text: boxes.text, legend: boxes.legend ?? undefined, legendBottom: 20, measure: textWidth, reserveInset, belowBoard }, 'desktop');
+  }, [wantDesktop, width, boxes, providers, boardRows, fonts, reserveInset, belowBoard]);
   const mode = desktop ? 'desktop' : width === 0 ? 'pending' : variant === 'phone' || ((variant === 'auto' || variant === 'stacked') && width < 768) ? 'phone' : 'tablet';
   // from 1280 px the notes leave the column for a row under the map (decided on the width, so the column
   // measured for the desktop layout is the one the desktop shows)
@@ -174,6 +185,7 @@ export function HeroMap({ providers, board, boardRows, caption, variant = 'auto'
         {desktop?.board ? (
           <div className="absolute z-10" style={{ left: desktop.board.x, top: desktop.board.y, width: desktop.board.w }}>
             {withPorts(board, desktop.ports)}
+            {afterBoard ? <div style={{ marginTop: afterBoardGap }}>{afterBoard}</div> : null}
           </div>
         ) : null}
         {mode === 'desktop' ? column(legend, 'absolute right-0 bottom-0 left-0 pb-5') : null}
@@ -184,10 +196,10 @@ export function HeroMap({ providers, board, boardRows, caption, variant = 'auto'
       {mode === 'desktop' && listed.length > 0 ? column(<ProviderList providers={providers} listed={listed} visible recorded={recorded} />, 'mt-1') : null}
       {mode === 'desktop' && providersRead?.state === 'error' && readNote ? column(<div className="mt-4">{readNote}</div>) : null}
       {mode === 'desktop' && notes ? column(<div className="flex flex-col items-start gap-x-10 lg:flex-row lg:items-start lg:[&>*]:mt-0">{notes}</div>, 'mt-6') : null}
-      {mode === 'tablet' ? <TabletLayer width={width} providers={providers} boardRows={boardRows} board={offMap(board)} legend={legend} column={column} recorded={recorded} readError={providersRead?.state === 'error' ? readNote : null} /> : null}
-      {mode === 'phone' ? <PhoneLayer width={width} providers={providers} board={offMap(board)} legend={legend} recorded={recorded} read={providersRead} /> : null}
+      {mode === 'tablet' ? <TabletLayer width={width} providers={providers} boardRows={boardRows} board={offMap(board)} afterBoard={afterBoard} legend={legend} column={column} recorded={recorded} readError={providersRead?.state === 'error' ? readNote : null} /> : null}
+      {mode === 'phone' ? <PhoneLayer width={width} providers={providers} board={offMap(board)} afterBoard={afterBoard} legend={legend} recorded={recorded} read={providersRead} /> : null}
       {/* before the first measurement (and on the server): the board and the legend under the headline */}
-      {mode === 'pending' ? column(<div className="mt-8">{offMap(board)}<div className="mt-4">{legend}</div></div>) : null}
+      {mode === 'pending' ? column(<div className="mt-8">{offMap(board)}{afterBoard ? <div className="mt-4">{afterBoard}</div> : null}<div className="mt-4">{legend}</div></div>) : null}
       {/* the phone's visible list already names every provider */}
       {mode !== 'phone' ? <ProviderList providers={providers} listed={listed} visible={false} recorded={recorded} /> : null}
     </div>
@@ -572,6 +584,7 @@ function TabletLayer({
   providers,
   boardRows,
   board,
+  afterBoard,
   legend,
   column,
   recorded,
@@ -581,6 +594,7 @@ function TabletLayer({
   providers: readonly MapProvider[];
   boardRows: readonly string[];
   board: ReactNode;
+  afterBoard?: ReactNode;
   legend: ReactNode;
   column: (inner: ReactNode, extra?: string) => ReactNode;
   recorded: boolean;
@@ -621,6 +635,7 @@ function TabletLayer({
       {column(
         <>
           {board}
+          {afterBoard ? <div className="mt-4">{afterBoard}</div> : null}
           <div className="mt-4">
             {legend}
             <ProviderList providers={providers} listed={layout?.listed ?? []} visible recorded={recorded} />
@@ -712,6 +727,7 @@ export function PhoneLayer({
   width,
   providers,
   board,
+  afterBoard,
   legend,
   recorded,
   read,
@@ -719,6 +735,7 @@ export function PhoneLayer({
   width: number;
   providers: readonly MapProvider[];
   board: ReactNode;
+  afterBoard?: ReactNode;
   legend: ReactNode;
   recorded: boolean;
   read: HeroMapProps['providersRead'];
@@ -748,6 +765,7 @@ export function PhoneLayer({
         </figcaption>
       </figure>
       <div className="mt-8">{board}</div>
+      {afterBoard ? <div className="mt-4">{afterBoard}</div> : null}
     </div>
   );
 }

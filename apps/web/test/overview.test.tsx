@@ -18,6 +18,7 @@ import { glueAll, glueLast, Parts, partsOf } from '../src/components/overview/Pa
 import { HourBars } from '../src/components/atlas/HourBars.js';
 import { glueDots } from '../src/components/atlas/IndexBoard.js';
 import { withoutCaption } from '../src/components/overview/Hero.js';
+import { buyerText, buySeriesText, RecentBuys } from '../src/components/overview/RecentBuys.js';
 import { PhoneLayer } from '../src/components/atlas/HeroMap.js';
 import type { MapProvider } from '../src/components/atlas/heroLayout.js';
 import { parsePlace } from '../src/lib/geo.js';
@@ -43,7 +44,9 @@ import {
   pickStorySeries,
   printsIn,
   providersSignature,
+  recentBuys,
   recentTrades,
+  shortAddressText,
   shortSeries,
   storyFlow,
   storyHeadline,
@@ -576,10 +579,105 @@ describe('the Overview page', () => {
 });
 
 describe('the ways in on the hero', () => {
-  it('says what buying costs from the lowest official value, else how many series are open', async () => {
+  it('says how many series are open under Buy compute, never an index value as if it were an offer', async () => {
     const { buyNote } = await import('../src/components/overview/Hero.js');
-    assert.equal(buyNote({ from: 615_000n, open: 20 }), 'from $0.615 /M dTok');
-    assert.equal(buyNote({ from: null, open: 20 }), '20 series open');
+    assert.equal(buyNote({ open: 20 }), '20 series open');
+    assert.equal(buyNote({ open: null }), 'graded hours in escrow');
     assert.equal(buyNote(undefined), 'graded hours in escrow');
+    assert.ok(!buyNote({ open: 3 }).includes('$'));
+  });
+});
+
+describe('recent buys under the index board', () => {
+  const tickers = new Map<bigint, string>([[1n, 'DGT.G2.EUW.D2.H.2026-12-04T11']]);
+  const names = new Map<string, string>([[ADDR.atlas.toLowerCase(), 'Atlas Robotics']]);
+  const nameOfAddr = (a: Address): string | undefined => names.get(a.toLowerCase());
+  const demo = (a: Address): boolean => a.toLowerCase() === ADDR.atlas.toLowerCase();
+  const fills = [
+    trade({ blockNumber: 10n, logIndex: 0, lots: 6n, price: 621_000n }),
+    trade({ blockNumber: 12n, logIndex: 1, lots: 2n, price: 640_000n, buyer: ADDR.indie, transactionHash: `0x${'cd'.repeat(32)}` as Hex }),
+    trade({ blockNumber: 12n, logIndex: 3, lots: 1n, source: Source.Resale, buyer: ADDR.fjord }),
+    trade({ blockNumber: 11n, logIndex: 0, lots: 3n, seriesId: 7n }),
+    trade({ blockNumber: 9n, logIndex: 0, lots: 4n }),
+  ];
+
+  it('takes the newest primary fills only (no resale), newest first, at most three, with the price each traded at', () => {
+    const out = recentBuys(fills, tickers, nameOfAddr, demo, 3);
+    assert.deepEqual(
+      out.map((b) => [b.blockNumber, b.lots, b.price, b.ticker]),
+      [
+        [12n, 2n, 640_000n, 'DGT.G2.EUW.D2.H.2026-12-04T11'],
+        [11n, 3n, 621_000n, null],
+        [10n, 6n, 621_000n, 'DGT.G2.EUW.D2.H.2026-12-04T11'],
+      ],
+    );
+    // a name only where it is known; a known demo account is flagged, an unknown wallet is not
+    assert.deepEqual(out.map((b) => [b.name, b.demo]), [[null, false], ['Atlas Robotics', true], ['Atlas Robotics', true]]);
+    assert.equal(recentBuys([], tickers, nameOfAddr, demo).length, 0);
+    assert.equal(recentBuys(fills.filter((t) => t.source === Source.Resale), tickers, nameOfAddr, demo).length, 0);
+  });
+
+  it('names the series in plain words, else by number, and a buyer without a certain name by its short address', () => {
+    assert.equal(buySeriesText({ ticker: 'DGT.G2.EUW.D2.H.2026-12-04T11', seriesId: 1n }), 'Pulsar Flare · EU West');
+    assert.equal(buySeriesText({ ticker: null, seriesId: 7n }), 'Series #7');
+    assert.equal(shortAddressText(ADDR.indie), '0x1CBd…C9Ec');
+    assert.equal(buyerText({ name: null, buyer: ADDR.indie }), shortAddressText(ADDR.indie));
+    assert.equal(buyerText({ name: 'Atlas Robotics', buyer: ADDR.atlas }), 'Atlas Robotics');
+  });
+
+  const plate = (props: Parameters<typeof RecentBuys>[0]): string => renderToStaticMarkup(<RecentBuys {...props} />);
+
+  it('on Fuji: short addresses, no demo tag per row, the demo activity marked, each buy linked to its transaction', () => {
+    const buys = recentBuys(fills, tickers, () => undefined, () => false);
+    const out = plate({ chainId: 43113, explorer: 'https://testnet.snowtrace.io', buys });
+    const t = text(out);
+    assert.match(t, /^Recent buys Demo activity Primary sales at the price paid/);
+    assert.ok(t.includes('Demo activity'), t);
+    assert.ok(t.includes(shortAddressText(ADDR.indie)) && t.includes('2 lots') && t.includes('$0.640'), t);
+    assert.ok(t.includes('/M dTok'), t);
+    assert.ok(!/\bDemo\b(?! activity)/.test(t), 'no row claims a demo account on Fuji');
+    assert.equal((out.match(/href="https:\/\/testnet\.snowtrace\.io\/tx\/0x/g) ?? []).length, 3);
+    assert.ok(out.includes(`href="https://testnet.snowtrace.io/tx/0x${'cd'.repeat(32)}"`));
+    assert.match(out, /aria-label="Transaction of the buy in block 12, on the explorer"/);
+    // one sentence per buy for screen readers
+    assert.ok(t.includes(`2 lots of Pulsar Flare · EU West bought by ${shortAddressText(ADDR.indie)} at $0.640 per million dTok, block 12`), t);
+  });
+
+  it('on a local chain: the demo buyer by name with a Demo tag, the block in place of an explorer link', () => {
+    const buys = recentBuys(fills, tickers, nameOfAddr, demo);
+    const out = plate({ chainId: 31337, explorer: null, buys });
+    const t = text(out);
+    assert.ok(t.includes('Atlas Robotics Demo'), t);
+    assert.ok(t.includes('block 11'), t);
+    assert.ok(!out.includes('href='), 'no explorer on a local chain');
+  });
+
+  it('says plainly when nothing was bought, while it reads, and when the read failed', () => {
+    assert.match(text(plate({ chainId: 31337, buys: [] })), /No buys yet A buy shows here once someone fills a provider's listed lots on a series page\./);
+    assert.ok(text(plate({ chainId: 31337, buys: undefined })).endsWith('Reading chain 31337…'));
+    const err = plate({ chainId: 31337, buys: undefined, error: new Error('fetch failed'), onRetry: () => undefined });
+    assert.ok(err.includes('role="alert"') && text(err).includes('Could not read the trades'), err);
+  });
+
+  it('sits apart from the index board in the hero, after it, and the Buy compute tile stays', () => {
+    setSelectedChainId(31337);
+    const qc = createQueryClient();
+    const out = renderToStaticMarkup(
+      <WagmiProvider config={wagmiConfig} reconnectOnMount={false}>
+        <QueryClientProvider client={qc}>
+          <MemoryRouter>
+            <ToastProvider>
+              <OverviewPage />
+            </ToastProvider>
+          </MemoryRouter>
+        </QueryClientProvider>
+      </WagmiProvider>,
+    );
+    const board = out.indexOf('aria-label="Index · official values"');
+    const buys = out.indexOf('aria-labelledby="hero-recent-buys"');
+    assert.ok(board >= 0 && buys > board, 'the plate follows the board');
+    // the board's section is closed before the plate starts: the plate is not one of its rows
+    assert.ok(out.slice(board, buys).includes('</section>'));
+    assert.match(text(out), /Buy compute .*Sell capacity .*Read the index/);
   });
 });

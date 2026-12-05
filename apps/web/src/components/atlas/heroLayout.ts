@@ -230,6 +230,11 @@ export interface HeroInput {
   /** Board height when it is not the hero board of `boardRows` (a notice in its place). */
   readonly boardHeight?: number | undefined;
   /**
+   * Room kept under the board in its column (desktop): what sits under it (the Overview's "Recent buys"),
+   * the gap included. Labels, flows, symbols and the legend keep clear of it as of the board.
+   */
+  readonly belowBoard?: number | undefined;
+  /**
    * Keep the room of a crowded hub's inset although no provider is known yet (desktop): the providers are
    * being read, and the map must not grow under the reader when they arrive.
    */
@@ -524,7 +529,7 @@ function composeLayout(input: HeroInput, variant: 'desktop' | 'tablet', crowded:
   let inset: HeroInset | null = null;
   if (variant === 'desktop') {
     const max = input.maxHeight ?? input.height + 160;
-    const bh = input.boardHeight ?? boardHeight(boardRows.length);
+    const bh = (input.boardHeight ?? boardHeight(boardRows.length)) + (input.belowBoard ?? 0);
     const legendH = input.legend?.h ?? 72;
     for (let top = 72; top + bh + 16 <= max; top += 4) {
       const probe = viewWithParallel(width, max, BOARD_PARALLEL, top - NEATLINE);
@@ -538,7 +543,7 @@ function composeLayout(input: HeroInput, variant: 'desktop' | 'tablet', crowded:
       for (const h of [need, Math.max(need, Math.ceil(top + bh + BOARD_TICKS + 5 + legendH + legendBottom))]) {
         if (h > max) continue;
         const v = viewWithParallel(width, h, BOARD_PARALLEL, top - NEATLINE);
-        const b = placeBoard(v, free, outside, text, boardRows.length, top, input.boardHeight, legendAt(h));
+        const b = placeBoard(v, free, outside, text, boardRows.length, top, bh, legendAt(h));
         if (!b) continue;
         if (crowded) {
           // under the headline column, from its left edge to the gutter beside the board

@@ -36,6 +36,8 @@ import {
 } from '../src/lib/geo.js';
 import { HUB_CROP, heroLayout, labelSizes, mapName, phoneInsets, subLine, type MapProvider } from '../src/components/atlas/heroLayout.js';
 import { estimateTextWidth } from '../src/components/atlas/text.js';
+import { boardRowCentre } from '../src/components/atlas/IndexBoard.js';
+import { RECENT_BUYS_RESERVE } from '../src/components/overview/RecentBuys.js';
 import { decodeRuns, isLand, landDots } from '../src/components/atlas/landMask.js';
 import { LAND } from '../src/assets/atlas/land.js';
 import { locatorBounds, labelLines } from '../src/components/atlas/Locator.js';
@@ -216,6 +218,30 @@ describe('label placement', () => {
       if (p.place.hub === 'USE') assert.ok(l.symbols[i]!.x < l.board!.x);
       else assert.ok(l.symbols[i]!.x > l.board!.x + l.board!.w);
     }
+  });
+
+  it('keeps the room under the board for the recent buys at 1440: no label, symbol or legend in it', () => {
+    // the headline column as the app measures it at 1440 (kicker, headline, lede, ways in with the index link)
+    const text: Rect[] = [
+      { x: 64, y: 40, w: 396, h: 16 },
+      { x: 64, y: 76, w: 1050, h: 188 },
+      { x: 64, y: 288, w: 384, h: 88 },
+      { x: 64, y: 400, w: 384, h: 126 },
+    ];
+    const at = (belowBoard?: number) => heroLayout({ width: 1440, height: 662, maxHeight: 1100, providers: providers(), boardRows: BOARD_ROWS, text, legend: { x: 64, w: 1100, h: 50 }, legendBottom: 20, measure, belowBoard }, 'desktop');
+    const plain = at()!;
+    const l = at(RECENT_BUYS_RESERVE);
+    assert.ok(l?.board, 'the desktop composition still fits at 1440');
+    assert.equal(l.board.h, plain.board!.h + RECENT_BUYS_RESERVE);
+    assert.equal(l.board.x, plain.board!.x, 'the board keeps its meridian');
+    assert.equal(l.listed.length, 0, 'every provider keeps its label on the map');
+    for (const x of l.labels) if (x.box) assert.ok(!rectsOverlap(x.box, l.board), 'no label under the board or the plate');
+    for (const t of text) assert.ok(!rectsOverlap(t, l.board));
+    for (const s of l.symbols) assert.ok(!rectsOverlap({ x: s.x - s.r, y: s.y - s.r, w: 2 * s.r, h: 2 * s.r }, l.board));
+    // the legend stays below the plate and its corner ticks
+    assert.ok(l.height - 20 - 50 >= l.board.y + l.board.h);
+    // the flows still end at the board's rows, above the plate
+    for (const p of l.ports) assert.ok(boardRowCentre(p.row) < plain.board!.h);
   });
 
   it('keeps labels apart at 1024 (map under the headline), with leaders or the numbered list when crowded', () => {
