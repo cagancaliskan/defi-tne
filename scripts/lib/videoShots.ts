@@ -115,7 +115,7 @@ export function captions(f: CaptionFacts) {
     ],
     end: {
       title: 'Exchange of AI matches, Avalanche settles.',
-      lines: ['We are building the market for AI compute', 'github.com/mbalageyik/defi-tne-submission · testnet software, demo data'],
+      lines: ['We are building the market for AI compute', 'github.com/cagancaliskan/defi-tne · testnet software, demo data'],
     },
   };
 }

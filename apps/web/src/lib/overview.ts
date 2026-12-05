@@ -392,9 +392,12 @@ export function buyerLines(trades: readonly StoryTrade[], names: ReadonlyMap<str
 
 /** "14.4M dTok metered, 82.00% of what was sold" from the delivery reports. */
 export function deliveredText(story: Pick<SeriesStory, 'reports' | 'sellers'>): string {
+  const unreported = story.sellers.filter((s) => s.defaulted).length;
+  if (story.reports.length === 0 && unreported > 0) return 'No delivery report: settled as full delivery once the report grace ended';
   const served = story.reports.reduce((s, r) => s + r.servedDTok, 0n);
   const bps = deliveredBps(story.sellers);
-  return `${formatDTok(served, { compact: true })} metered, ${(bps / 100).toFixed(2)}% of what was sold`;
+  const metered = `${formatDTok(served, { compact: true })} metered, ${(bps / 100).toFixed(2)}% of what was sold`;
+  return unreported > 0 ? `${metered}; ${unreported} of ${story.sellers.length} sellers had no report and count as full delivery` : metered;
 }
 
 /** The settlement as SettlementFlow props: buyers (primary), sellers with their outcome, and who bought from whom. */

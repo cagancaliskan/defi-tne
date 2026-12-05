@@ -8,7 +8,8 @@ Real on Fuji: provider registration and qualification, collateral, asks, bids, p
 Assurance Fund deposits, the full Commitment Desk lifecycle and index publication: 14 verified contracts and the
 transactions in README section 3.2. Mocked or simulated: tUSDC stands in for USDC, the market participants are
 fictional demo accounts run by our seed script, desk consent is signed by a simulated authority, the attestor is
-one key, and delivery measurement plus seller settlement run on our local stack only (README section 13).
+one key, and delivery measurement plus settlement on a delivery report run on our local stack only; on Fuji, sellers
+have settled only by the grace rule, counted as full delivery (README section 13).
 
 **2. What is the biggest security risk, and how did you handle it?**
 Key concentration: on the testnet one Ops key holds the admin and governor roles and the attestor is a single

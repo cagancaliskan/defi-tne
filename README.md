@@ -16,15 +16,15 @@ Company: T&E (Token and Exchange). Testnet software, not audited. Continuing the
 | **Event** | DeFi Hackathon · 4Vision × Team1 Türkiye · 2–5 Dec 2026 · Arkhaus İstanbul |
 | **Challenge / track** | Trading & Liquidity (`trading`), Real-World Assets (`rwa`), DeFi Infrastructure & Risk (`infra`) |
 | **Short description** | AI compute is bought in advance by contract, with no standard unit, no recourse when a seller under-delivers and no transaction-based price. We built an order-book market for graded inference capacity (ERC-1155) with delivery-versus-payment escrow, seller collateral, an ERC-4626 assurance fund, a consent-gated desk for unused corporate AI commitments and an on-chain compute price index, deployed and source-verified on Avalanche Fuji. |
-| **Repository** | https://github.com/mbalageyik/defi-tne-submission (fork of [Zireaelst/defi-hackathon-template](https://github.com/Zireaelst/defi-hackathon-template)) |
-| **Live demo** | https://cagancaliskan.github.io/defi-tne/ (reads and writes the Fuji contracts below; connect Core or MetaMask on Fuji) |
+| **Repository** | https://github.com/cagancaliskan/defi-tne |
+| **Live demo** | https://app.exchangeof.ai (reads and writes the Fuji contracts below; connect Core or MetaMask on Fuji). A build of this repository's web app, served by GitHub Pages from [mbalageyik/exchangeof-ai-app](https://github.com/mbalageyik/exchangeof-ai-app); the same app also runs at https://cagancaliskan.github.io/defi-tne/, redeployed on every push to `main` |
 | **Demo video** | Not recorded yet: the team adds the public link here and in `hackathon.json` → `links.demoVideo` before submitting (script: [docs/DEMO-SCRIPT.md](docs/DEMO-SCRIPT.md)) |
 | **Pitch deck** | N/A (the pitch text is [docs/PITCH.md](docs/PITCH.md)) |
 | **Network** | Avalanche Fuji (43113) |
 | **L1 bonus claimed** | No. An L1 design and deploy workflow exist, but no L1 is running (section 3.3) |
 | **Tech stack** | Solidity 0.8.28, OpenZeppelin 5, Hardhat 3, TypeScript, viem, wagmi, React 19, Vite 7, Hono |
 | **Team** | Çağan Çalışkan, Mehmet Buğra Alageyik ([Team](#14-team)) |
-| **Status** | Partially working: trading, collateral, the assurance fund, the commitment desk and the index run on Fuji; delivery measurement and seller settlement run on the local stack only (section 13) |
+| **Status** | Partially working: trading, collateral, the assurance fund, the commitment desk and the index run on Fuji; delivery measurement and settlement on a delivery report run on the local stack only; on Fuji, sellers settle by the grace rule (section 13) |
 
 ## 2. Event partner technologies
 
@@ -139,26 +139,21 @@ onto it, but it has not been created, so no L1 bonus is claimed.
 ## 4. Built at the event
 
 - **First commit of the project:** 3 Dec 2026, 08:26:59 UTC (11:26 Istanbul), after kickoff ("Scaffold
-  Exchange of AI on Avalanche"). The commits dated 30 Nov 2026 and earlier in this repository's history are
-  the hackathon template's own commits (Zireaelst/defi-hackathon-template), which this repository is a fork of;
-  they hold no project code.
-- **How this repository's history was put together:** this is a GitHub fork of the official template. The
-  project history was merged into it with `git merge --allow-unrelated-histories` from
-  [github.com/mbalageyik/defi_tne](https://github.com/mbalageyik/defi_tne), so both the template commits and
-  the project commits are kept as they are (no rebase, no squash). mbalageyik/defi_tne is a copy of the team's
-  working repository [github.com/cagancaliskan/defi-tne](https://github.com/cagancaliskan/defi-tne).
-- **Earlier work, and one history rewrite we declare:** the working repository's first commit (3 Dec 2026,
-  07:34 UTC, "Add previous T&E work under previous/") added a `previous/` folder with the founders' earlier
-  research, logo files and a web prototype of the off-chain business, all made before the event. When the
-  history was copied to mbalageyik/defi_tne, GitHub push protection blocked it because files inside
-  `previous/` looked like secrets (sample payment-provider fixtures and a token string). With the owner's
-  consent the `previous/` folder was removed from every commit of that copy. As a result that copy, and this
-  repository, do not contain the `previous/` commit or the merge commit that joined it ("Merge the hackathon
-  build: Atlas redesign, Fuji and L1 readiness, demo video, handoff"); the other commits have new hashes but
-  the same content, authors and dates. The unmodified history, including `previous/`, is still in
-  github.com/cagancaliskan/defi-tne. Nothing from `previous/` runs in this project: the only files taken over
-  are the logo files (`apps/web/public/brand/*.svg` and `apps/web/public/favicon.ico`). All contracts were
-  written and deployed after kickoff.
+  Exchange of AI on Avalanche: workspace, spec, Solidity interfaces, DGT math, test library"). Every commit of
+  this repository is dated after kickoff (2 Dec 2026, 16:00 UTC); nothing was rebased, squashed or rewritten.
+- **Earlier work, declared:** the repository's oldest commit (3 Dec 2026, 07:34 UTC, `62d36ec`, "Add previous
+  T&E work under previous/") added a `previous/` folder with the founders' earlier research, logo files and a
+  web prototype of the off-chain business, all made before the event. The project commits were built on top of
+  it, and `previous/` stayed in the tree next to the build. Nothing from `previous/` runs in this project; the only files
+  taken over are the logo files (`apps/web/public/brand/*.svg` and `apps/web/public/favicon.ico`). The folder was removed from the tree on
+  5 Dec (`25e8427`, merged in PR #2) and stays readable in the history. All contracts were written and deployed
+  after kickoff.
+- **Template:** this repository is not a GitHub fork of
+  [Zireaelst/defi-hackathon-template](https://github.com/Zireaelst/defi-hackathon-template); its files
+  (`AGENTS.md`, `QA.md`, `hackathon.json`, `hackathon.schema.json`, `scripts/check-submission.mjs`, the MCP
+  configs and this README layout) were copied in on 5 Dec (`25e8427`). A fork of the template with the same
+  project, [github.com/mbalageyik/defi-tne-submission](https://github.com/mbalageyik/defi-tne-submission), was
+  prepared on 4 Dec and is no longer updated; this repository is the one submitted.
 - **Open-source libraries / starter kits:** [OpenZeppelin Contracts 5.6.1](https://github.com/OpenZeppelin/openzeppelin-contracts),
   [Hardhat 3](https://hardhat.org) with `hardhat-toolbox-viem`, [solc-js 0.8.28](https://github.com/ethereum/solc-js),
   [viem](https://viem.sh), [wagmi](https://wagmi.sh), [TanStack Query](https://tanstack.com/query),
@@ -167,7 +162,8 @@ onto it, but it has not been created, so no L1 bonus is claimed.
   (gateway), [tsx](https://tsx.is), [Playwright](https://playwright.dev) (end-to-end tests and the demo video),
   Fontsource fonts (Funnel Display, Funnel Sans, Spline Sans Mono). No starter kit.
 - **How you used AI:** Claude Code (Anthropic's Claude models) wrote most of the code, tests and documents
-  under the team's direction (145 of the 148 project commits as of 4 Dec 2026 carry the Claude author identity), ran the
+  under the team's direction (145 of the 161 commits up to `c635259` on 5 Dec 2026 carry the Claude author
+  identity), ran the
   internal security review as separate reviewer, skeptic and fixer sessions (`docs/SECURITY-REVIEW.md`), and
   prepared this submission: the template files, this README, `hackathon.json` and the source verification of
   the Fuji contracts.
@@ -231,7 +227,7 @@ face value on completed transfers only; later, measurement SaaS for AI spend and
 
 ## 7. Demo
 
-Screenshots of the product (these show the earlier UI design; the live demo uses the current "Atlas" design):
+Screenshots of the live web app on Fuji (5 Dec 2026, about 12:00 UTC; the activity shown comes from the demo accounts, section 13):
 
 ![Overview](docs/screenshots/overview-desktop.png)
 ![Markets](docs/screenshots/markets-desktop.png)
@@ -239,7 +235,7 @@ Screenshots of the product (these show the earlier UI design; the live demo uses
 
 **How to try it (live, Fuji, about two minutes):**
 
-1. Open https://cagancaliskan.github.io/defi-tne/ and connect Core or MetaMask; the app offers to add Fuji.
+1. Open https://app.exchangeof.ai and connect Core or MetaMask; the app offers to add Fuji.
    Under the index board, **Recent buys** lists the newest primary fills read from the chain (series, lots,
    the price paid, the buyer's short address) with their Snowtrace transactions; the activity is labelled demo.
 2. Get test AVAX for gas from https://core.app/tools/testnet-faucet/ (or https://build.avax.network/console/primary-network/faucet).
@@ -315,7 +311,7 @@ promises are contract code, verified on Snowtrace. The "On Fuji" column says wha
 | Promise | Usual marketplace | Exchange of AI | On Fuji | Test |
 |---|---|---|---|---|
 | The buyer's money is safe until delivery | Paid to the platform, refund by support ticket | Paid into `CapacityExchange` escrow; payment and capacity units change hands in one transaction (DvP), or neither does | ✅ Live (section 3.2) | `test_buy_partialAndFullFills`, `test_buy_reverts` |
-| A seller that does not deliver pays for it | Account ban at best | The seller locks collateral for each fill's full default exposure; undelivered notional plus the price rise is paid to the buyers from it, then from the Delivery Assurance Fund | ✅ Collateral and Fund live; 🧪 settlement local only | `test_F1_tickPriceSelfDeal_needsTheWholeImbalanceAsCollateral`, `test_settle_defaultAfterGrace_asFullDelivery` |
+| A seller that does not deliver pays for it | Account ban at best | The seller locks collateral for each fill's full default exposure; undelivered notional plus the price rise is paid to the buyers from it, then from the Delivery Assurance Fund | ✅ Collateral and Fund live; 🟡 on Fuji sellers settle only by the grace rule so far (section 13) | `test_F1_tickPriceSelfDeal_needsTheWholeImbalanceAsCollateral`, `test_settle_defaultAfterGrace_asFullDelivery` |
 | Nobody can take funds the books do not owe | Trust the operator | Invariant: the exchange's token balance covers everything it owes, checked by invariant fuzzing | ✅ Same code | `invariant_booksBalance` |
 | Delivery is judged by evidence, not by the seller | The platform's own word | The gateway measures tokens itself; a report counts only with M-of-N EIP-712 attestor signatures | 🧪 Local only; one attestor key on Fuji | gateway "F2" and "F3" tests; `test_submitReport_rejectsDuplicateSigner` |
 | The price cannot be pushed by one trader | Set by the platform | Index points need n ≥ 5 prints, ≥ 3 pairs and concentration limits; ±30% outliers and 50% drift are held; no spot DEX price | 🟡 Live; most periods still empty (section 13) | `test_F16_aWalkOf29PercentPerPeriodIsHeld` |
@@ -366,8 +362,8 @@ https://build.avax.network/console/primary-network/faucet. For the e2e journeys 
 Playwright Chromium and ffmpeg.
 
 ```bash
-git clone https://github.com/mbalageyik/defi-tne-submission.git
-cd defi-tne-submission
+git clone https://github.com/cagancaliskan/defi-tne.git
+cd defi-tne
 cp .env.example .env   # optional; every variable has a default for the local stack
 pnpm install
 pnpm build
@@ -418,7 +414,8 @@ gateway, node agent, keeper, web and scripts. `pnpm e2e` runs five browser journ
 | Wallet page (balances, estimates, deposit, withdraw, trade) | ✅ Working | Reads the same contracts as the other pages; a withdrawal is one tUSDC `transfer` from the user's wallet, checked on the local stack. Units of a finalized series are valued at their redemption payout, open ones at the best bid, else the last print, labelled as estimates |
 | Compute Price Index on Fuji | 🟡 Partial | Prints are recorded and every ended period is published by the keeper (40 periods on 5 Dec 11:09 UTC); most are empty (n = 0). The 5 Dec 11:00 UTC period of DGT.G1.USE.D2 and DGT.G2.EUW.D2 holds simulated demo prints (n 5 and 7, SUFFICIENT) and publishes once it ends |
 | Fuji keeper (listing new series, publishing index periods, settling) | 🟡 Partial | GitHub Actions, scheduled at :07 and :37, but GitHub skips many scheduled runs, so it is also run by hand. Its activity step fails on the public Avalanche RPC and runs on publicnode (`rpc_url` input, `docs/DEPLOYMENTS.md`); the 5 Dec 11:16 UTC run made 12 simulated demo trades and placed 16 resting demo orders |
-| Gateway metering, provider node, attestor reports, seller settlement, redemption | 🧪 Local only | Runs end to end on the local stack (`pnpm dev`, `pnpm e2e`); no delivery report or seller settlement exists on Fuji yet |
+| Gateway metering, provider node, attestor reports, settlement on a report, redemption | 🧪 Local only | Runs end to end on the local stack (`pnpm dev`, `pnpm e2e`); no public gateway runs, so no seller on Fuji has settled on a delivery report |
+| Seller settlement on Fuji | 🟡 Partial | 17 seller positions of ended series were settled on Fuji (checked 5 Dec ~12:00 UTC), all by the grace rule: no delivery report arrived, so each counts as full delivery (`defaulted` in `positionOf`). The Overview and Series pages say so |
 | Settlement token | 🧪 Mocked | MockUSDC (tUSDC) with a public faucet stands in for USDC |
 | Market participants on Fuji | 🧪 Mocked | Fictional demo accounts derived from the deployer key; their real transactions were sent by the seed script (simulated activity) |
 | Attestor committee | 🧪 Mocked | One key (threshold 1) on Fuji; M-of-N is implemented and tested |
