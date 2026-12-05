@@ -32,7 +32,7 @@ const usd = (v: number): string => moneyText(BigInt(Math.round(v * 1e6)));
 /** The rule that picked the series, as the dek says it. */
 const RULE_WORDS: Readonly<Record<Story['rule'], string>> = {
   partial: 'The latest series a seller delivered only part of',
-  shortfall: 'The latest series that settled short',
+  shortfall: 'The latest series that settled short or without a delivery report',
   latest: 'The latest series that settled',
 };
 
@@ -129,7 +129,7 @@ function stations(story: Story, protocol: DeployedProtocol, names: ReadonlyMap<s
     detail: (
       <Detail>
         <p>{glueLast(deliveredText(story))}</p>
-        <p className="mt-1 text-fg-3">{glueLast('metered by the gateway')}</p>
+        <p className="mt-1 text-fg-3">{glueLast(story.reports.length > 0 ? 'metered by the gateway' : 'no gateway measured this series')}</p>
       </Detail>
     ),
   });
@@ -192,7 +192,9 @@ export function SeriesStory({ protocol }: { readonly protocol: DeployedProtocol 
 
   const title = s ? storyHeadline(s) : s === null ? 'Nothing has settled yet' : 'One series, start to finish';
   const dek = s
-    ? `${RULE_WORDS[s.rule]}, told at its real block times: who sold it, what was metered, what the attestors signed and where the money went.`
+    ? s.reports.length > 0
+      ? `${RULE_WORDS[s.rule]}, told at its real block times: who sold it, what was metered, what the attestors signed and where the money went.`
+      : `${RULE_WORDS[s.rule]}, told at its real block times: who sold it, that no delivery report arrived, and where the money went.`
     : 'One finalized series told at its real block times: who sold it, what was metered, what the attestors signed and where the money went.';
   const flow = s ? storyFlow(s, names) : null;
 
@@ -232,7 +234,7 @@ export function SeriesStory({ protocol }: { readonly protocol: DeployedProtocol 
               className="mt-14"
               label="Settlement"
               title="Where the money went"
-              caption="Ribbons are tUSDC: paid into escrow by each buyer, delivered as metered by each seller, then paid to the sellers after their fee or back to the buyers. Hatched: undelivered; solid ochre: the imbalance taken from collateral; dashed: Assurance Fund cover."
+              caption={`Ribbons are tUSDC: paid into escrow by each buyer, delivered as metered by each seller${s.sellers.some((x) => x.defaulted) ? ' (a seller without a delivery report counts as full delivery)' : ''}, then paid to the sellers after their fee or back to the buyers. Hatched: undelivered; solid ochre: the imbalance taken from collateral; dashed: Assurance Fund cover.`}
             >
               <SettlementFlow title={`series #${s.id}`} buyers={flow.buyers} sellers={flow.sellers} links={flow.links} moneyText={usd} />
             </Figure>

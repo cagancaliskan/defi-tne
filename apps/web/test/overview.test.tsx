@@ -262,6 +262,13 @@ describe('the series the story follows', () => {
     assert.equal(deliveredText(story), '14.4M dTok metered, 86.50% of what was sold');
   });
 
+  it('says when no delivery report arrived instead of claiming a meter reading', () => {
+    const unreported = { reports: [], sellers: story.sellers.map((x) => ({ ...x, defaulted: true, deliveredBps: 10_000 })) };
+    assert.equal(deliveredText(unreported), 'No delivery report: settled as full delivery once the report grace ended');
+    const mixed = { reports: story.reports, sellers: story.sellers.map((x, i) => (i === 0 ? { ...x, defaulted: true } : x)) };
+    assert.match(deliveredText(mixed), new RegExp(`; 1 of ${story.sellers.length} sellers had no report and count as full delivery$`));
+  });
+
   it('turns the settlement into the flow of money: buyers, sellers with their outcome, who bought from whom', () => {
     const flow = storyFlow(story, names);
     assert.deepEqual(
