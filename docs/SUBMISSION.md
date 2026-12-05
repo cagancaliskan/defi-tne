@@ -11,7 +11,7 @@ for a mistake, contact the organisers before the deadline (Q-016). Items marked 
 - **One sentence:** A non-custodial Avalanche market where GPU and Mac owners and data centers sell graded AI
   inference capacity for USDC, with delivery settled by contract.
 - **Tracks:** `trading`, `rwa`, `infra` (tracks do not change the score, Q-006)
-- **Repository:** https://github.com/mbalageyik/defi-tne-submission
+- **Repository:** https://github.com/cagancaliskan/defi-tne
 - **Live demo:** https://cagancaliskan.github.io/defi-tne/
 - **Demo video (at most 2:30):** ☐ public link
 - **Network:** Avalanche Fuji (43113). L1 bonus: not claimed.
@@ -41,7 +41,8 @@ sufficiency flags, readable as Chainlink-compatible feeds.
 
 **What is live and what is not.** On Fuji, 14 verified contracts: registration, collateral, orders, buys with
 escrow, the Assurance Fund, the full desk lifecycle and index publication, used from the live web app. Delivery
-measurement and seller settlement run on our local stack only; the settlement token is a test token (tUSDC);
+measurement and settlement on a delivery report run on our local stack only (on Fuji, sellers have settled only
+by the grace rule, counted as full delivery); the settlement token is a test token (tUSDC);
 the market participants on Fuji are demo accounts; desk consent is simulated; the planned Avalanche L1 is not
 deployed (README section 13).
 

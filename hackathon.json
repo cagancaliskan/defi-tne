@@ -23,7 +23,7 @@
     }
   ],
   "links": {
-    "repository": "https://github.com/mbalageyik/defi-tne-submission",
+    "repository": "https://github.com/cagancaliskan/defi-tne",
     "demoVideo": "",
     "liveDemo": "https://cagancaliskan.github.io/defi-tne/",
     "pitchDeck": ""
@@ -221,10 +221,10 @@
     "Settlement token: MockUSDC (tUSDC), a mintable test token with a public faucet, stands in for USDC on Fuji.",
     "Market participants on Fuji (providers, buyers, liquidity provider, commitment holders) are fictional demo accounts derived from the deployer key; their transactions are real but were sent by the seed script (simulated activity).",
     "Commitment Desk: provider consent is signed by a simulated consent authority (a demo key); document attestation and KYB clearance come from the demo attestor.",
-    "Delivery measurement (gateway, provider node, attestor reports), seller settlement and redemption run only on the local stack (pnpm dev, pnpm e2e); no public gateway or provider node runs, so no delivery report or seller settlement exists on Fuji yet and the live site's Use page cannot route API calls.",
+    "Delivery measurement (gateway, provider node, attestor reports), settlement on a delivery report and redemption run only on the local stack (pnpm dev, pnpm e2e); no public gateway or provider node runs, so the live site's Use page cannot route API calls, and the sellers settled on Fuji so far were settled by the grace rule (no report arrived, counted as full delivery).",
     "The attestor committee is a single key (threshold 1) on Fuji.",
     "The web app's Demo snapshot mode shows a read-only recording of a seeded local run.",
     "The Avalanche L1 and ICM (USDC bridge, index broadcast to C-Chain) run only on a local two-chain devnet with a mock Teleporter messenger; no L1 is deployed."
   ],
-  "aiTools": "Claude Code (Anthropic's Claude models) wrote most of the code, tests and documents under the team's direction (145 of the 148 project commits carry the Claude author identity), ran the internal security review as separate reviewer, skeptic and fixer sessions, and prepared the submission files (README, hackathon.json, template files) and the source verification of the Fuji contracts."
+  "aiTools": "Claude Code (Anthropic's Claude models) wrote most of the code, tests and documents under the team's direction (145 of the 161 commits up to c635259 on 5 Dec 2026 carry the Claude author identity), ran the internal security review as separate reviewer, skeptic and fixer sessions, and prepared the submission files (README, hackathon.json, template files) and the source verification of the Fuji contracts."
 }
