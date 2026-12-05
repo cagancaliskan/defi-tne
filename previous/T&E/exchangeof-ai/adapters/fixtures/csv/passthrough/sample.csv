@@ -1,5 +1,0 @@
-occurred_on,provider,account_ref,project_ref,model,billing_class,quantity,unit,cost,currency
-2026-08-14,anthropic,org_01abc,platform-api,claude-sonnet-5-20260722,input_uncached,48213904,token,144.64,USD
-2026-08-14,anthropic,org_01abc,platform-api,claude-sonnet-5-20260722,input_cache_read,201884430,token,60.57,USD
-2026-08-14,azure_foundry,3f1a9c2e-northwind-prod,rg-ai-platform,,,24,usd,412.80,USD
-2026-08-15,manual_csv,acme-spreadsheet,,,,1,usd,50.00,USD

@@ -1,7 +1,0 @@
-$ next start -p 3100
-▲ Next.js 16.3.6
-- Local:         http://localhost:3100
-- Network:       http://10.58.200.47:3100
-✓ Ready in 157ms
-✓ Running next.config.ts took 69ms
-[ELIFECYCLE] Command failed with exit code 143.

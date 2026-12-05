@@ -1,2 +1,0 @@
-$ tsx scripts/db-e2e-create.ts
-  db:e2e:create: exchangeof_ai_e2e already exists

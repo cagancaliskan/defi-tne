@@ -1,3 +1,0 @@
-SWEEP · http://localhost:3000 · 1 rows · 8 measurements · 0 with findings
-
-TOTALS: not summed (they need every row, English, 1440 and light)

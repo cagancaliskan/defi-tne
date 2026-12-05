@@ -1,4 +1,0 @@
-usage_start_time,usage_end_time,billing_account_id,project_id,service_description,sku_description,location_region,usage_amount,usage_unit,cost,currency,credit_amount,credit_description
-2026-08-14T00:00:00Z,2026-08-14T23:59:59Z,012345-ABCDEF-GHIJKL,nw-vertex-prod,Vertex AI,Vertex AI Online Prediction,europe-west4,48213904,count,144.64,USD,,
-2026-08-14T00:00:00Z,2026-08-14T23:59:59Z,012345-ABCDEF-GHIJKL,,Vertex AI,Committed Use Discount,europe-west4,0,count,0.00,USD,28.93,Vertex AI CUD
-2026-08-15T00:00:00Z,2026-08-15T23:59:59Z,012345-ABCDEF-GHIJKL,nw-vertex-prod,Vertex AI,Vertex AI Online Prediction,europe-west4,51022018,count,153.07,USD,,

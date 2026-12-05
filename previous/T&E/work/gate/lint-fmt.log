@@ -1,2 +1,0 @@
-$ tsx scripts/lint-fmt.ts
-  lint:fmt: clean — 1448 files

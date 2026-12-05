@@ -1,2 +1,0 @@
-target postgres://***@127.0.0.1:5432/exchangeof_ai_e2e?sslmode=disable
-reset done

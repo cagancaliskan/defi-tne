@@ -395,7 +395,7 @@ names are exactly the `NAV` labels (the demo-video director clicks them by exact
   HashRouter, so `href="#main"` would navigate to a route called "main" (Not found): the link's `onClick`
   calls `preventDefault()` and moves focus to `main#main`; it never sets the hash.
 - *Header* (sticky; 64 px, 56 px below 768; §2.4 sticky stack): lockup (link to `/`, label "Exchange of AI,
-  overview"); the main nav from 1024 px: Markets, Index, Provide, Use, Desk, Assurance, Network (Overview is
+  overview"); the main nav from 1024 px: Markets, Index, Wallet and "More" (revision: a panel in two groups, Buy and sell capacity: Use, Provide, Desk; The protocol: Assurance, Network; each page with its symbol and one line on what it is for; it opens on hover with a mouse, on click or Enter otherwise, and a click right after the hover keeps it open) (Overview is
   the lockup; from 1440 it also shows as the first item); then the account control (AccountControl, or
   ViewAsControl on the Demo snapshot). Nav items: Funnel Sans 500 14 px `fg-2`; current: `fg` with a 2 px ink
   underline 10 px below the text (`aria-current="page"` from NavLink). Below 1024: a Menu button opens a
@@ -788,8 +788,10 @@ are live, §2.2.1).
 
 - Text column: kicker (type-label "Exchange of AI · a market for AI compute on Avalanche"), the headline in
   `text-hero` (two lines at 1440: "Compute from anywhere. Priced in one place."), the lede (three lines; it
-  names the three hubs, US East, EU West and Türkiye, so "anywhere" does not overclaim), the CTAs — "Buy
-  compute" (primary, `/markets`), "Sell capacity" (secondary, `/provide`: data centers sell too), "Read the
+  names the three hubs, US East, EU West and Türkiye, so "anywhere" does not overclaim), the ways in as a pair
+  of tiles (group "Ways in"; revision): "Buy compute" (primary, `/markets`, the lowest official value under
+  it, "from $0.615 /M dTok") and "Sell capacity" (outlined, `/provide`: data centers sell too, "GPU or data
+  center" under it), each with an arrow, then "Read the
   index" (LinkArrow, `/index`) — the network note (the current sentence: local devnet / Demo snapshot / test
   network) and, right after it, the Glossary (dgt, dtok, lot, imbalance) as one closed `<details>` line
   "Terms on this page" whose content stays in the DOM (the hint test reads "DGT" right after the note).
@@ -804,7 +806,7 @@ are live, §2.2.1).
   flow, a flow of an earlier period) and the scale bar.
 - Tablet and laptop below 1280: the headline block on paper first; the map below it, full width, 440 px
   (480 from 1024), with labels and flows ending at its bottom edge; the board below the map.
-- Phone (below 768): headline (44 px), lede, CTAs full width (52 px), the network note and the glossary
+- Phone (below 768): headline (44 px), lede, the two tiles side by side, the network note and the glossary
   line; then **two inset maps**, US East and EU West (Türkiye when it has providers), each with its own
   numbered markers on plates, no name labels, no flows; under them the numbered list (symbol, name, city,
   grade, StatusDot "delivering now" / "idle" / "at risk"); then the board (`compact`).
@@ -854,16 +856,48 @@ PageHeader: kicker "Markets", h1 "Series", lede, Glossary (dgt, lot, price, prim
   select labelled "Key"), Window (`SEGMENT` toggle group named "Window": All H D W M Q), Which series
   (`SEGMENT` toggle group: Open / All). `filterRows` semantics unchanged.
 - ActivityNote, then the series as a **timetable**: rows grouped by delivery start under group rows ("Delivering
-  now" with a live dot; "Starts 11:00 UTC · in 55 min"; "Settling"; "Finalized"); columns: ticker (mono link,
+  now" with a live dot; "Starts 11:00 UTC · in 55 min"; "Settling"; "Finalized"); columns: series (its plain name as the link, SeriesLabel; the code in the tooltip; was a mono ticker link,
   `KeyText`), window, start, end, best bid (`up`), best ask (`down`), last print (ink, Delta against the
   previous print when known), volume (lots · $), state (StatusDot). Dense: 40 px rows.
 - No horizontal overflow at any reference width: today's table is 27 px too wide at 1024. Drop the end
   column below 1280 (the window and start say it), let the ticker wrap at its dots, and keep `min-w-0` on the
   grid children.
-- Phone: `stack2` blocks — ticker (wraps at dots) with its state dot, then start, bid, ask, last, volume in two
+- Phone: `stack2` blocks — the series' plain name with its state dot, then start, bid, ask, last, volume in two
   columns.
 - States: DataTable's reading row; ErrorState "Could not read the series" + Retry; Empty "No series listed"
   (who lists them) or "No series match" with "show all N"; ProtocolGate.
+
+**Markets layout (revision).** The page is laid out like a trading app's market list:
+1. The PageHeader, its h1 still "Series".
+2. One **Highlights** panel (region "Highlights", three parts split by hairlines inside a single panel, not
+   a grid of cards): Most traded (open series by notional traded), Biggest moves (change of the last print
+   against the one before), Starting next.
+3. A compact h2 with the open count.
+4. The filter bar: the Key select in words, the window buttons in words.
+5. The timetable. Its columns: Series (logo, name, the grade and window under it), Last price with its
+   change, Best bid, Best ask, Volume, State and a Trade or View button per row. Start and end are left out
+   because the name's sub line and the group rows say them. On phones each row is a block: the series full
+   width, then the figures two by two, then Trade.
+
+**What a series delivers.** Every series shows its performance where people choose it (rules in
+`lib/performance.ts`, parts in `components/markets/Performance.tsx`):
+- **Markets** has a Performance column (from 1024 px) with two meters. Speed is the grade's floor ("min 60
+  tok/s"), or, while the series delivers and the gateway answers, the median of its sellers' last probes
+  ("84 tok/s measured", live colour); it is on a log scale from 20 to 500 tok/s. Quality is the grade's
+  capability floor ("quality 42+"), against 60. The tooltip gives the full guarantee.
+- **The series page** has the panel "What you get" under the terminal. It lists the grade's guarantees:
+  speed, first token, quality, tool calls, context and availability, from @tne/sdk GRADE_SPECS, the
+  rulebook sellers are qualified and settled against. The gateway's measurement sits beside speed and
+  availability while the series delivers, labelled "measured now".
+
+A floor is a guarantee, and a shortfall is paid back with an imbalance payment. A measurement is the latest
+probes, never a promise.
+
+**Series logos** (`components/atlas/SeriesMark.tsx`). Like a pair's coin mark, a series' logo is a disc in
+its grade's ink (`grade-1` darkest to `grade-4`) with the grade's sky glyph in white: Nova a four-point star,
+Pulsar a core with rings, Comet a head with its tail, Spark a burst. A small tab carries the window's letter.
+The logo is decorative (aria-hidden), because the name beside it says the same. `SeriesLabel mark` sets it
+before the name in Markets, Use, Wallet, and next to the series page's h1.
 
 ### 4.3 Series `/series/:id` (trading group)
 
@@ -883,7 +917,8 @@ puts it at 949 px; the first blueprint put it near 1,050. So the ticket no longe
   the decoded key and rail, StatStrip, ActivityNote, price chart, order book, depth, trades, settlement, what
   settlement would pay. On phones CSS `order` may put the chart after the depth chart.
 - *Header: at most two lines plus one annotation row.* Breadcrumb "Markets / Series #34" (nav "Breadcrumb");
-  the h1 line: KeyDecoder `xl` as the h1 (its text is the plain ticker) with, on the same line where it fits
+  the h1 line: the series' name as the h1 ("Nova Flare · US East", §6.10), then the window, data terms and
+  what the grade is for, and a closed "Contract code" disclosure holding the KeyDecoder; beside the h1, where it fits
   (else right under it), the phase StatusDot and the countdown in chain time ("primary closes in 55 min");
   one annotation row under the ticker (`rows={1}`; the other meanings in the hidden sentence); the TimeRail
   `compact` (at most 56 px): Trading until start · Delivery start–end · Reports by end + grace · Settlement,
@@ -921,6 +956,24 @@ puts it at 949 px; the first blueprint put it near 1,050. So the ticket no longe
 - States: no such series (Empty), not found on this chain (Empty), error (ErrorState + Retry), loading (h1
   "Series #34" + "Reading chain {id}…"), paused (banner, role status, "Paused"), snapshot (read-only reasons).
 
+**Trade screen layout (revision, modelled on a trading terminal, kept quiet).** The page now reads top
+to bottom:
+1. **Top bar** (`SeriesBar`): the series' name as the h1 (§6.10) with grade, window and data terms under
+   it, and the "Contract code" disclosure. Then the last print large, in the up or down colour of its
+   change. Then compact figures in the group "Series figures": best bid, best ask, spread, volume, open
+   interest, and the state with its countdown.
+2. The ActivityNote.
+3. **The terminal**:
+   - from 1280 px three columns: the price chart, the order book in its compact form (price, lots and
+     Buy/Sell; the order id, source and maker in the row's tooltip; the table names "Asks" and "Bids" and
+     the action names stay), and the Trade ticket, sticky;
+   - from 1024 px the chart and the book stacked beside the ticket;
+   - on phones one column, the ticket first.
+4. Then "Recent trades", "Timeline and depth" (the TimeRail and the depth chart), Settlement (region
+   "Settlement", always visible) and the outcomes.
+
+The rules above for the ticket, the book's names and the gate still hold.
+
 ### 4.4 Index `/index` and `/index/:label` (index-network group)
 
 Index — PageHeader "Compute Price Index" (lede = `LEDE`, glossary print, vwap, sample, carried). Data:
@@ -939,6 +992,34 @@ and the "Published points" table (scroll on phones; runs of empty periods folded
 provisional (kv). Sheet Excluded prints ("Excluded prints"). Sheet Feed (address with CopyButton and explorer
 link, description, decimals, latestRoundData or "reverts NoData()", the reader). States as today (No such
 key, error, loading, no feed, no official value yet in words).
+
+**Quick trade on a key page.** A DGT key's page has a "Quick trade" panel beside its header, sticky from
+1024 px.
+- A Buy | Sell toggle (group "Side") and the series to trade: the key's open series, the soonest one with an
+  order on that side first.
+- The best ask or bid with its lots, "Lots to trade" with Max, what you pay or receive, the fee, and your
+  balance or the lots you hold.
+- The action "Buy now" or "Sell now" (or "Approve and …"), with the same rules as the series ticket
+  (`planBuy` / `planSell`).
+- **Advanced**, which opens that series' full trade screen on the same side (`/series/:id?side=buy|sell`).
+
+**Index as a market list (revision).** The page opens with the panel "Index prices" (`IndexMarket`):
+- one row per key, with its logo and its name in the words of its series (§6.10, `@tne/sdk` keyLabelName);
+- the index price (the official value) with its change, the last print, a trend line of the recent periods,
+  the volume behind the value, the state, and the open series of the key;
+- a **Trade** button that opens Markets filtered to the key (`/markets?key=DGT.G1.USE.D2`); slice keys open
+  the Desk.
+
+The detailed night board ("Index keys": n, pairs, flags) follows as sheet 1.
+
+Key names are now one system with series names. `DGT.G1.USE.D2` reads "Nova · US East" with "G1 Frontier ·
+Zero retention" under it, the key of every "Nova …" series in US East. This holds wherever a key appears:
+- the Index board, the Overview board and the key page, which has the name as h1 with the code in an "Index
+  key" disclosure;
+- KeyLink, with the code in its tooltip.
+
+The feed and contract tables keep the code (`KeyLink code`): they are for integrators. A board row's link is
+named by the key's name ("Nova · US East, $4.805 /M dTok, …").
 
 ### 4.5 Network `/network` (index-network group)
 
@@ -981,6 +1062,21 @@ PageHeader "Sell graded throughput" (lede and glossary as today). Data: `useProv
 - States: not connected (ConnectPrompt: Lisbon Homelab, Brightwater DC), reading, error, not registered (form),
   registered, snapshot (View as), wallet on another chain.
 
+**Provide as a seller desk (revision).** For a registered provider the page opens like a trading app's
+account screen:
+1. **"Seller summary" panel.** On the left the name and registry status, its kind, hub and hardware, and
+   "May sell" in the series' own words: the logos and "Pulsar · Comet · Spark series in EU West, data terms
+   up to …". In the middle free collateral as the lead figure, with deposited, backs open sales, open notional
+   and paid to you. On the right the group "Seller actions": Deposit collateral (the page's magenta), Withdraw
+   collateral and Place an ask, which goes to Markets. These buttons are named apart from the form's
+   "Deposit" so the e2e selectors stay unique.
+2. **"Your trading" panel.** Tabs Open orders | Positions over the "Your asks" and "Your positions" tables;
+   both stay in the DOM.
+3. Then Collateral, Registry (the record and the map), Node and Gateway measurement, each under a compact h2.
+   The region names the video uses stay: Registry, Collateral, Gateway measurement.
+
+Before registration the Registry form comes first, as before.
+
 ### 4.7 Use `/use` (provide-use group)
 
 PageHeader "Your capacity". Data: `useHoldings`, `useNames`, `useTokenSymbol`, `useHeldKey`, `keyBinding`,
@@ -999,6 +1095,17 @@ PageHeader "Your capacity". Data: `useHoldings`, `useNames`, `useTokenSymbol`, `
 - Phone: holdings as blocks (ticker wrapping at dots, state dot, units, window, what the holder can do now, a
   full-width Redeem); the API key panel before Quickstart; the key wraps anywhere (`break-code`) with Copy key
   under it; the Try it console full width with the answer in a scrolling box; usage tables stack.
+
+**Use as an account head (revision).** For a connected wallet the page opens with the panel "Capacity
+summary":
+- the throughput its units draw now as the lead figure, with the series in delivery and the API key's
+  state ("active · expires in 29 d", "none signed in this tab");
+- redeemable now, settling, upcoming (with the next start) and units held;
+- a row of actions (group "Capacity actions"): **Redeem all** (ink; one redeem per finalized series with a
+  payout, run in order), and API key, Try it and Buy more.
+
+Holdings (inside a panel), API key, Try it and Usage follow under compact headings (`SectionHead`). Their
+region names stay for the e2e journeys and the video. "Sign an API key" stays the page's one magenta.
 
 ### 4.8 Desk `/desk` and `/desk/:id` (desk-assurance group)
 
@@ -1066,7 +1173,7 @@ found · Exchange of AI".
 | menuitem / menuitemradio | /Browser wallet/; "^{account name}" | the account menu |
 | test id | `account-menu` | the account button (the only test id) |
 | heading | level 1, on every page | PageHeader |
-| row | a table row containing the series ticker | Use, Holdings |
+| row / link | a table row with the link named by the series' full plain name (`seriesName(...).full`) | Use, Holdings, Markets |
 | label | "Lots", "Price", "Ask" (exact); /^Withdraw/, /^Deposit/, /^Entity/, /Execution evidence/, "Name buyers see", "Model id" | Ticket, Provide, Assurance, Slice |
 | text | /served by/, /nothing to redeem/, /metered/, /^tne_…/ (the key as one text node), /^Your exit window opens /, /^Your exit window is open until /, /^Primary prices: at least \$/, /^Exit requested: your window opens /, /Printed/ | Use, Ticket, Assurance, Slice |
 | caption | "Reading chain {id}…" | every loading state and the footer |
@@ -1075,17 +1182,48 @@ found · Exchange of AI".
 | text | "View ·" / "Demo ·" prefix in its own `type-label` element, so `innerText` reads "VIEW ·" | the account button (the snapshot recorder waits for "VIEW ·") |
 | select | "Ask", "Bid" (ticket), "Series", "Model" (Try it) stay native `<select>` elements whose option values are the order id or series id | `selectOption(String(id))` in the buyer journey |
 | link | nav "Main" links named exactly by `NAV` ("Markets", "Index", …) | the demo-video director clicks them by exact name |
+| tablist / region / group | "Assets"; "Estimated total value", "Assets", "Deposit", "Withdraw"; "Wallet actions" | Wallet |
+| link | "Trade {full plain name}" to `/series/:id?side=sell` | Wallet, Assets |
 
-**One DOM per content.** The e2e journeys take `.first()` of `getByText(ticker)` and `getByRole('row')` and
+**One DOM per content.** The e2e journeys take `.first()` of the series link by its plain name and `getByRole('row')` and
 wait for it to be visible, so a responsive layout never renders a hidden duplicate (a desktop table plus a
 phone list, one of them `display: none`): it is one element tree restyled by CSS (DataTable's `stack` and
 `stack2`, grid placement, `order`). The same holds for the account name, the ticket and the order book.
 
 Exports of page modules the tests import (keep them, with their behaviour): `OverviewPage`, `Tile`,
-`shortDemoName`; `MarketsPage`, `filterRows`; `SeriesPage`, `parseSeriesId`, `countdownText`; `ProvidePage`,
-`PROVIDE_DEMO_ACCOUNTS`, `nodeForm`; `UsePage`, `USE_DEMO_ACCOUNTS`; `DeskPage`, `SlicePage`, `sliceCorridor`,
+`shortDemoName`; `MarketsPage`, `filterRows`; `SeriesPage`, `parseSeriesId`, `countdownText`, `initialTicketMode`; `ProvidePage`,
+`PROVIDE_DEMO_ACCOUNTS`, `nodeForm`; `UsePage`, `USE_DEMO_ACCOUNTS`; `WalletPage`, `WALLET_DEMO_ACCOUNTS`; `DeskPage`, `SlicePage`, `sliceCorridor`,
 `DESK_DEMO_ACCOUNTS`; `IndexPage`, `IndexKeyPage`, `sparkPoints`, `safeDecode`; `AssurancePage`,
 `ASSURANCE_DEMO_ACCOUNTS`; `NetworkPage`, `paramsText`; `NotFoundPage`.
+
+### 4.12 Wallet `/wallet` (provide-use group)
+
+Modelled on the assets screen of a crypto trading app, kept quiet: two panels and nothing else. PageHeader kicker
+"Wallet", h1 "Your assets", a one-line lede (no glossary). Data: `useHoldings`, `useVault`,
+`useProviderConsole`, `useMarket` (best bid and last print per series), `useNativeBalance` (not read on the
+Demo snapshot), `useTokenSymbol`, `useChainNow`. Rules in `lib/wallet.ts`, parts in
+`components/wallet/Assets.tsx` and `Transfer.tsx`. The market is non-custodial, so the page never speaks of a
+balance held for the user: Deposit is the wallet's own address, Withdraw an ERC-20 transfer from it.
+- **Total panel** (`PANEL`, region "Estimated total value"): the label, the total in `text-fig-xl` with the
+  token, one caption line of its parts (Available, Capacity units, Assurance Fund, Collateral when non-zero)
+  and the estimate's basis with the time of the read. On the right the group "Wallet actions": **Deposit**
+  (the page's one magenta), Withdraw, Trade (to `/markets`). Deposit and Withdraw open their panel right under
+  it (`aria-expanded`).
+- Deposit panel (region "Deposit"): the address with "Copy address", the network, on test networks the Faucet
+  and the Fuji AVAX faucet; links to Provide (collateral) and Assurance (fund shares).
+- Withdraw panel (region "Withdraw"): "To address" (mono), "Amount · tUSDC" with Max, the reason by the
+  button, TxButton "Withdraw" (ink). `checkSend` refuses a malformed, zero, own or protocol-contract address
+  and an amount of zero, above the balance or with more than 6 decimals.
+- **Assets panel** (`PANEL`, region "Assets"): h2 "Assets" and a link to Markets; a `TAB_LIST` "Assets" with
+  All, Tokens, Capacity units (each with its count; arrow keys move between them); one DataTable: Asset (name
+  and a sub line), Amount, Value · tUSDC (with its basis: "at best bid", "at last print", "redemption payout",
+  "at the share price"; the em dash with its reason otherwise), Status, and a text action (Withdraw, Faucet,
+  Manage or Deposit, **Trade** to `/series/:id?side=sell`, Redeem). Token rows: tUSDC, gas, fund shares,
+  collateral (registered providers or a non-zero deposit). Unit rows: the series' plain name (SeriesLabel), "Delivering · series
+  #12", the units, and as status the time left ("ends in 42 min", a 2 px live bar only while delivering, the
+  dTok left). Finished series with nothing to redeem fold behind "Show N finished series".
+- Not connected: ConnectPrompt with the seed accounts 13, 11, 9, 5, 16. Phone: panels 20 px padding, the
+  actions wrap under the total, the table `stack2`.
 
 ---
 
@@ -1209,6 +1347,33 @@ zoom, and with long real values (the longest ticker, an 11-provider map, a 42-ch
 - Tap targets at least 44 px (`buttonClass` and `FIELD` do it below 768 px).
 - Body text at least 14 px (we use 15); labels at least 11 px at AA contrast.
 
+### 6.10 Series names
+
+People read a series by its name, never by its contract code. The names come from the night sky:
+- **Grade** as a body, brightest first: Nova (G1 Frontier), Pulsar (G2 Workhorse), Comet (G3 Efficient),
+  Spark (G4 Utility).
+- **Window** as an event of its length: Flare (an hour), Orbit (a day), Transit (a week), Eclipse (a
+  month), Epoch (a quarter).
+
+`@tne/sdk` `seriesName(terms)` builds a name from the series' own terms only:
+- the sky name ("Pulsar Flare") and the hub ("EU West");
+- the rulebook grade ("G2 Workhorse");
+- the window in UTC ("6 Dec, 14:00–15:00 UTC");
+- the data terms in words ("Zero retention", "No training", "Open data", "Resident, zero retention").
+
+Its `full` form carries every term, so it is unique per series. It names the links (`aria-label`) and the
+selectors of the e2e journeys and the video. Never a model or vendor name.
+
+`SeriesLabel` (`components/atlas/SeriesLabel.tsx`) sets it:
+- the name on the first line;
+- the grade, the window and the data terms under it;
+- the contract code (`DGT.G2.EUW.D2.H.2026-12-06T14`) and what the grade is for, in the tooltip.
+
+The series page has the name as its h1, the grade's purpose in a caption, and the code in its "Contract
+code" disclosure. Index keys keep their codes on the Index pages. The Markets filter reads them in words
+("Pulsar (G2 Workhorse) · EU West · Zero retention"), and its window buttons say Hour, Day, Week, Month,
+Quarter.
+
 ---
 
 ## 7 · Accessibility (WCAG 2.2 AA)
@@ -1255,7 +1420,9 @@ zoom, and with long real values (the longest ticker, an 11-provider map, a 42-ch
 - Buttons are verbs with their object, in sentence case, and keep the exact words the e2e journeys use (§4.11).
 - Demo accounts are fictional (SPEC §9); simulated activity and the simulated consent authority are labelled
   wherever they appear; tUSDC is a test token with no value.
-- No AI model names in repo files.
+- No AI model names in product copy (the app, captions, pitch and business documents). Exception: the AI tools
+  used to build the project are named in README section 4 and `hackathon.json` → `aiTools`, because the
+  hackathon rules require that disclosure (HACKATHON.md Q-004).
 
 ---
 

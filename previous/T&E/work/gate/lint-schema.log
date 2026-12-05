@@ -1,2 +1,0 @@
-$ tsx scripts/lint-schema.ts
-  lint:schema: clean — 157 migrations

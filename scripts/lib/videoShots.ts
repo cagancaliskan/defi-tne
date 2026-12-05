@@ -4,7 +4,7 @@
  * tokens, simulated parts named as such) and the clicks behind each shot. Every figure in a caption is
  * read from the chain first (DemoPlan): nothing is assumed about the seed.
  */
-import { FUJI_CHAIN_ID, formatUsd } from '@tne/sdk';
+import { FUJI_CHAIN_ID, formatUsd, keyLabelName } from '@tne/sdk';
 import type { Locator } from './videoBrowser.js';
 import type { DemoPlan } from './videoChain.js';
 import type { Director, ShotSpec } from './videoDirector.js';
@@ -115,7 +115,7 @@ export function captions(f: CaptionFacts) {
     ],
     end: {
       title: 'Exchange of AI matches, Avalanche settles.',
-      lines: ['We are building the market for AI compute', 'github.com/cagancaliskan/defi-tne · testnet software, demo data'],
+      lines: ['We are building the market for AI compute', 'github.com/mbalageyik/defi-tne-submission · testnet software, demo data'],
     },
   };
 }
@@ -193,7 +193,9 @@ export async function playShots(d: Director, ctx: ShotContext, shots: readonly T
     await d.step('overview: the index tiles', () => d.scrollTo(tiles, { offset: -6 }));
     await d.say(c.overview[1]!);
     d.still();
-    await mark(tiles.getByRole('link', { name: new RegExp(`^${plan.target.series.key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')},`) }).first(), 3_000);
+    // a board row is named by its key's name ("Nova · US East, $4.805 /M dTok, …")
+    const keyName = keyLabelName(plan.target.series.key)?.title ?? plan.target.series.key;
+    await mark(tiles.getByRole('link', { name: new RegExp(`^${keyName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')},`) }).first(), 3_000);
   });
 
   await d.shot(shot('provide'), async () => {
@@ -218,7 +220,7 @@ export async function playShots(d: Director, ctx: ShotContext, shots: readonly T
     await d.step('buy: act as the buyer', () => d.actAs(plan.buyer.name));
     await d.step('buy: open Markets', () => d.follow(d.nav('Markets')));
     await d.say(c.buy[1]!);
-    const link = page.getByRole('link', { name: t.series.ticker, exact: true }).first();
+    const link = page.getByRole('link', { name: t.series.name, exact: true }).first();
     await d.step(`buy: open ${t.series.ticker}`, () => d.follow(link, () => region(d, 'Trade ticket').waitFor({ state: 'visible', timeout: 30_000 })));
     await d.say(c.buy[2]!);
     await mark(page.getByText(/dTPM = [\d,]+ dTok/).first(), 2_600);
@@ -243,7 +245,7 @@ export async function playShots(d: Director, ctx: ShotContext, shots: readonly T
     const t = plan.target;
     await d.step('use: open Use', () => d.follow(d.nav('Use'), () => region(d, 'Holdings').waitFor({ state: 'visible', timeout: 30_000 })));
     await d.say(c.use[0]!);
-    const row = region(d, 'Holdings').getByRole('row').filter({ hasText: t.series.ticker }).first();
+    const row = region(d, 'Holdings').getByRole('row').filter({ has: page.getByRole('link', { name: t.series.name, exact: true }) }).first();
     await d.step('use: fast-forward into the window', async () => {
       await d.click(d.fastForward(), { highlight: true, after: 300 });
       await row.getByText(/delivering/i).first().waitFor({ state: 'visible', timeout: 60_000 });
@@ -298,7 +300,7 @@ export async function playShots(d: Director, ctx: ShotContext, shots: readonly T
       showing = seriesId;
     };
     await d.step('settle: open the series', () =>
-      d.follow(region(d, 'Holdings').getByRole('link', { name: t.series.ticker, exact: true }).first(), () => settlement().waitFor({ state: 'visible', timeout: 30_000 })),
+      d.follow(region(d, 'Holdings').getByRole('link', { name: t.series.name, exact: true }).first(), () => settlement().waitFor({ state: 'visible', timeout: 30_000 })),
     );
     await d.step('settle: fast-forward past the window', () => d.click(d.fastForward(), { highlight: true, after: 300 }));
     await d.step('settle: settlement', () =>
