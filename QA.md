@@ -15,7 +15,8 @@ Key concentration: on the testnet one Ops key holds the admin and governor roles
 key, so a stolen key could fabricate delivery reports or prints and draw on the Fund. Hard caps on every
 parameter and a per-claim cover cap bound the damage; a multisig, a timelock and an M-of-N attestor set come
 before any mainnet. The worst contract bug the internal review found, a provider self-dealing to drain the Fund,
-is fixed: collateral now holds each fill's full default exposure (review C1, with regression tests).
+is fixed: collateral now holds each fill's full default exposure (review C1, with regression tests). Slither found no
+real issue in the contracts (`docs/STATIC-ANALYSIS.md`).
 
 **3. Who uses this first, and how do they solve the problem today?**
 A buyer that needs reserved inference for a known window at a known price, and a GPU, Mac or data-center owner
