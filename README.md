@@ -305,6 +305,26 @@ committee, since inference cannot be measured on chain.
 Internal review (not an external audit): `docs/SECURITY-REVIEW.md` (29 findings, 27 fixed with a regression
 test, 2 accepted, 0 open) and `docs/THREAT-MODEL.md`. Tests named below are in `contracts/test/`.
 
+**Why a buyer or provider is safer here than on a usual compute marketplace.** On a usual marketplace (a cloud
+reseller, a GPU rental site, a broker) the platform holds the money, decides whether a job was delivered and
+can change its rules or freeze an account; the user's protection is the platform's terms of service. Here those
+promises are contract code, verified on Snowtrace. The "On Fuji" column says what runs live today (section 13).
+
+| Promise | Usual marketplace | Exchange of AI | On Fuji | Test |
+|---|---|---|---|---|
+| The buyer's money is safe until delivery | Paid to the platform, refund by support ticket | Paid into `CapacityExchange` escrow; payment and capacity units change hands in one transaction (DvP), or neither does | ✅ Live (section 3.2) | `test_buy_partialAndFullFills`, `test_buy_reverts` |
+| A seller that does not deliver pays for it | Account ban at best | The seller locks collateral for each fill's full default exposure; undelivered notional plus the price rise is paid to the buyers from it, then from the Delivery Assurance Fund | ✅ Collateral and Fund live; 🧪 settlement local only | `test_F1_tickPriceSelfDeal_needsTheWholeImbalanceAsCollateral`, `test_settle_defaultAfterGrace_asFullDelivery` |
+| Nobody can take funds the books do not owe | Trust the operator | Invariant: the exchange's token balance covers everything it owes, checked by invariant fuzzing | ✅ Same code | `invariant_booksBalance` |
+| Delivery is judged by evidence, not by the seller | The platform's own word | The gateway measures tokens itself; a report counts only with M-of-N EIP-712 attestor signatures | 🧪 Local only; one attestor key on Fuji | gateway "F2" and "F3" tests; `test_submitReport_rejectsDuplicateSigner` |
+| The price cannot be pushed by one trader | Set by the platform | Index points need n ≥ 5 prints, ≥ 3 pairs and concentration limits; ±30% outliers and 50% drift are held; no spot DEX price | 🟡 Live; most periods still empty (section 13) | `test_F16_aWalkOf29PercentPerPeriodIsHeld` |
+| Funds are never frozen | Accounts can be frozen | Pause stops only new risk; cancel, withdrawal of free collateral, settlement, redemption and refunds stay open | ✅ Same code | `test_pause_blocksOnlyNewRisk` |
+| The rules cannot change under you | Terms change at will | No upgradeable proxies; every governance parameter has a hard cap in code | ✅ Verified source | `test_F20_capAbsoluteIsBounded` |
+| A trade cannot be front-run into a worse price | Hidden matching | Orders are taken by id at their own price, bounded by `maxCost`; no on-chain matching engine to sandwich | ✅ Live | `test_buy_reverts` (SlippageExceeded) |
+
+What is still trusted on Fuji, and why: one Ops key holds the admin and governor roles and the attestor is one
+key (review C20, section 13). Hard caps bound what that key can do; a multisig, a timelock and an M-of-N
+attestor set come before any mainnet.
+
 | Risk | Applies? | How it is handled | Test |
 |---|---|---|---|
 | Reentrancy | Yes: ERC-1155/ERC-721 receiver hooks and token transfers | `nonReentrant` on every external entry that moves value, checks-effects-interactions, SafeERC20 | `CapacityExchange.t.sol` `test_reentrancyFromTheMintHookIsBlocked`; `CapacityToken.t.sol` `test_mint_reentryFromReceiverHookIsBlocked`; `AssuranceVault.t.sol` `test_reentrancy_everyTokenPathIsGuarded` |
@@ -316,7 +336,8 @@ test, 2 accepted, 0 open) and `docs/THREAT-MODEL.md`. Tests named below are in `
 | Funds sent to a wrong address from the web app | Yes: Wallet → Withdraw sends tUSDC with an ERC-20 `transfer` from the user's own wallet (no contract of ours holds it) | The form refuses a malformed address, the zero address, the wallet itself and every protocol contract (a plain transfer there is credited to no one), an amount of zero or above the balance, and more than 6 decimals; the wallet shows the transaction for confirmation before it is sent | `apps/web/test/walletPage.test.tsx` "refuses a bad, zero, own or contract address", "refuses no amount, zero, too many decimals and more than the balance", "plans one transfer of the settlement token" |
 | First-depositor / share inflation (vaults) | Yes: `AssuranceVault` is ERC-4626 | OpenZeppelin virtual shares with `_decimalsOffset() = 6` | `AssuranceVault.t.sol` `test_inflationAttackIsUnprofitable` |
 
-**Static analysis:** Slither not run. Tests: 594 contract tests (544 Solidity unit, fuzz and invariant, 50
+**Static analysis:** Slither 0.11.6 on every production contract (`bash contracts/scripts/slither.sh`, 5 Dec
+2026): 76 findings, none a real issue, each triaged in [`docs/STATIC-ANALYSIS.md`](docs/STATIC-ANALYSIS.md). Tests: 594 contract tests (544 Solidity unit, fuzz and invariant, 50
 TypeScript integration), all passing on 4 Dec 2026.
 
 ## 9. Tech stack
@@ -437,7 +458,7 @@ external audit and the L1 (Mar – May 2027). The time the team can give is answ
 
 - More: [Spec](docs/SPEC.md) · [Pitch](docs/PITCH.md) · [Business plan](docs/BUSINESS.md) · [Design](docs/DESIGN.md) ·
   [Deployments and keeper](docs/DEPLOYMENTS.md) · [L1 plan](docs/L1.md) · [Threat model](docs/THREAT-MODEL.md) ·
-  [Security review](docs/SECURITY-REVIEW.md) · [Submission text](docs/SUBMISSION.md)
+  [Security review](docs/SECURITY-REVIEW.md) · [Static analysis](docs/STATIC-ANALYSIS.md) · [Submission text](docs/SUBMISSION.md)
 
 ## 16. License
 
