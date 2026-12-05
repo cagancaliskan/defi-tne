@@ -26,7 +26,7 @@ What the hackathon rules ask of the video (HACKATHON.md, Procedure step 5), and 
 - **At most 2:30**, opening with the problem in one sentence: the Overview shot.
 - **One complete moment, live: a real user action, the transaction, the result on the explorer.** The
   automated recording runs on a local devnet, which has no explorer. Record the Buy shot (0:32–0:55) by hand on
-  the live site instead: https://cagancaliskan.github.io/defi-tne/ with Core on Fuji, **Faucet** for tUSDC,
+  the live site instead: https://app.exchangeof.ai with Core on Fuji, **Faucet** for tUSDC,
   then **Approve and buy** on a series with resting asks, then open the transaction on testnet.snowtrace.io.
   Primary sales close when a series' window starts, so record while a listed series is still upcoming (the Fuji
   keeper lists new ones; README section 13).

@@ -12,7 +12,7 @@ for a mistake, contact the organisers before the deadline (Q-016). Items marked 
   inference capacity for USDC, with delivery settled by contract.
 - **Tracks:** `trading`, `rwa`, `infra` (tracks do not change the score, Q-006)
 - **Repository:** https://github.com/cagancaliskan/defi-tne
-- **Live demo:** https://cagancaliskan.github.io/defi-tne/
+- **Live demo:** https://app.exchangeof.ai (also https://cagancaliskan.github.io/defi-tne/)
 - **Demo video (at most 2:30):** ☐ public link
 - **Network:** Avalanche Fuji (43113). L1 bonus: not claimed.
 - **Contracts:** 14 on Fuji, all source-verified; addresses, deploy transactions and explorer links in README

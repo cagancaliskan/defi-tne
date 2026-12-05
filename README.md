@@ -17,7 +17,7 @@ Company: T&E (Token and Exchange). Testnet software, not audited. Continuing the
 | **Challenge / track** | Trading & Liquidity (`trading`), Real-World Assets (`rwa`), DeFi Infrastructure & Risk (`infra`) |
 | **Short description** | AI compute is bought in advance by contract, with no standard unit, no recourse when a seller under-delivers and no transaction-based price. We built an order-book market for graded inference capacity (ERC-1155) with delivery-versus-payment escrow, seller collateral, an ERC-4626 assurance fund, a consent-gated desk for unused corporate AI commitments and an on-chain compute price index, deployed and source-verified on Avalanche Fuji. |
 | **Repository** | https://github.com/cagancaliskan/defi-tne |
-| **Live demo** | https://cagancaliskan.github.io/defi-tne/ (reads and writes the Fuji contracts below; connect Core or MetaMask on Fuji) |
+| **Live demo** | https://app.exchangeof.ai (reads and writes the Fuji contracts below; connect Core or MetaMask on Fuji). A build of this repository's web app, served by GitHub Pages from [mbalageyik/exchangeof-ai-app](https://github.com/mbalageyik/exchangeof-ai-app); the same app also runs at https://cagancaliskan.github.io/defi-tne/, redeployed on every push to `main` |
 | **Demo video** | Not recorded yet: the team adds the public link here and in `hackathon.json` → `links.demoVideo` before submitting (script: [docs/DEMO-SCRIPT.md](docs/DEMO-SCRIPT.md)) |
 | **Pitch deck** | N/A (the pitch text is [docs/PITCH.md](docs/PITCH.md)) |
 | **Network** | Avalanche Fuji (43113) |
@@ -235,7 +235,7 @@ Screenshots of the live web app on Fuji (5 Dec 2026, about 12:00 UTC; the activi
 
 **How to try it (live, Fuji, about two minutes):**
 
-1. Open https://cagancaliskan.github.io/defi-tne/ and connect Core or MetaMask; the app offers to add Fuji.
+1. Open https://app.exchangeof.ai and connect Core or MetaMask; the app offers to add Fuji.
    Under the index board, **Recent buys** lists the newest primary fills read from the chain (series, lots,
    the price paid, the buyer's short address) with their Snowtrace transactions; the activity is labelled demo.
 2. Get test AVAX for gas from https://core.app/tools/testnet-faucet/ (or https://build.avax.network/console/primary-network/faucet).
