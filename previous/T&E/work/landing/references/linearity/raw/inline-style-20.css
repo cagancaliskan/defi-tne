@@ -1,1 +1,0 @@
-.testimonial-mobile-progress-svg{display:none}.mobile-testi-icon{opacity:.5}.swiper-slide-active .mobile-testi-icon{opacity:1!important}.swiper-slide-active .testimonial-mobile-progress-svg{display:block}.swiper-slide-active .mobile-progress-rect{animation:drawProgressMobile 4s linear forwards}@keyframes drawProgressMobile{0%{stroke-dashoffset:165.2}to{stroke-dashoffset:0}}

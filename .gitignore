@@ -17,3 +17,20 @@ contracts/coverage.json
 .tne/
 test-results/
 playwright-report/
+# from the hackathon template
+*.pem
+*.key
+out/
+.next/
+target/
+__pycache__/
+*.pyc
+.venv/
+venv/
+cache/
+broadcast/*/31337/
+artifacts/
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/mcp.json

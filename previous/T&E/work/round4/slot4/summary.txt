@@ -1,6 +1,0 @@
-01:36:10 auth rerun exit 0
-01:36:10 3100 free
-02:00:50 sweep exit 0
-02:00:50 after-sweep areas: 18
-02:00:50 3100 free
-02:00:50 done

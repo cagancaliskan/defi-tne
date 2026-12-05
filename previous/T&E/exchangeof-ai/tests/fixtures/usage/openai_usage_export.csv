@@ -1,4 +1,0 @@
-date,org_id,project_id,model,input_tokens,input_cached_tokens,output_tokens,input_cost_usd,output_cost_usd
-2026-08-14,org_09xyz,proj_platform,gpt-5.6-2026-06-01,500000000,150000000,90000000,875.00,1350.00
-2026-08-15,org_09xyz,proj_platform,gpt-5.6-2026-06-01,512004112,160220041,91884012,890.11,1377.81
-2026-08-16,org_09xyz,proj_batch,gpt-5.6-mini-2026-06-01,80442018,10004112,12004411,24.13,7.20

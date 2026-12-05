@@ -14,20 +14,7 @@ import { QueryClientProvider, type QueryClient } from '@tanstack/react-query';
 import { WagmiProvider } from 'wagmi';
 import { maxUint256, zeroAddress, zeroHash, type Address, type Hex } from 'viem';
 import { privateKeyToAccount } from 'viem/accounts';
-import {
-  DEFAULT_EXCHANGE_PARAMS,
-  IndexFlag,
-  INDEX_FLAG_INFO,
-  instrumentId,
-  ProviderKind,
-  ProviderStatus,
-  providerEntityId,
-  SaleMode,
-  seriesTicker,
-  SliceState,
-  Source,
-  TNE_L1_CHAIN_ID,
-} from '@tne/sdk';
+import { DEFAULT_EXCHANGE_PARAMS, IndexFlag, INDEX_FLAG_INFO, instrumentId, ProviderKind, ProviderStatus, providerEntityId, SaleMode, seriesTicker, SliceState, Source, TNE_L1_CHAIN_ID, seriesName } from '@tne/sdk';
 import { CoverLog, LevyTable, YourShare } from '../src/components/assurance/Fund.js';
 import { CodeBlock } from '../src/components/CodeBlock.js';
 import { ConnectPrompt } from '../src/components/ConnectPrompt.js';
@@ -119,6 +106,7 @@ const HEAD = { number: 420n, timestamp: START + 1_800n };
 const NAMES: ReadonlyMap<string, string> = new Map([[ADDR.kestrel.toLowerCase(), 'Kestrel DC']]);
 const NO_NAMES: ReadonlyMap<string, string> = new Map();
 const TICKER = seriesTicker(SERIES);
+const NAME = seriesName(SERIES);
 const tx = (n: number): Hex => `0x${n.toString(16).padStart(64, '0')}`;
 const BOOK: SeriesBookData = { primaryLots: 6n, settledLots: 0n, redeemedLots: 0n, sellerCount: 2, settledSellers: 0, escrow: 0n, buyerPool: 0n, redeemedAmount: 0n, finalized: false };
 
@@ -194,12 +182,12 @@ describe('Index keys and the provisional period', () => {
 
   it('headlines the official value in ink with its unit, period, age, n, pairs and volume, then the latest flags as dots with words', () => {
     const out = inApp(<KeysTable protocol={LOCAL} view={VIEW} />);
-    // The key links to its page; its text is the label (so its accessible name is the key).
-    assert.match(out, /<a[^>]*href="\/index\/DGT\.G2\.EUW\.D2"/);
-    assert.equal(keyed(out.slice(out.indexOf('href="/index/DGT.G2.EUW.D2"'), out.indexOf('</a>', out.indexOf('href="/index/DGT.G2.EUW.D2"')))).replace(/^[^>]*>\s*/, ''), 'DGT.G2.EUW.D2');
+    // The key links to its page by its name, in the words of its series; the code is in the link's tooltip.
+    assert.match(out, /<a[^>]*title="Index key DGT\.G2\.EUW\.D2"[^>]*href="\/index\/DGT\.G2\.EUW\.D2"/);
+    assert.equal(keyed(out.slice(out.indexOf('href="/index/DGT.G2.EUW.D2"'), out.indexOf('</a>', out.indexOf('href="/index/DGT.G2.EUW.D2"')))).replace(/^[^>]*>\s*/, ''), 'Pulsar · EU West');
     assert.match(out, /aria-label="Index keys"/);
     const row = rowOf(out, 'DGT.G2.EUW.D2');
-    for (const part of ['G2 Workhorse · EU West · D2 ZDR', '$2.460 /M dTok', span(PERIOD - 1n), '30 min ago', 'n 12', 'Pairs 4', 'Volume 600k dTok', 'the official period Sufficient', '5 published']) {
+    for (const part of ['Pulsar · EU West', 'G2 Workhorse · Zero retention', '$2.460 /M dTok', span(PERIOD - 1n), '30 min ago', 'n 12', 'Pairs 4', 'Volume 600k dTok', 'the official period Sufficient', '5 published']) {
       assert.ok(row.includes(part), `${part} in ${row}`);
     }
     // The flag is a dot and its word, the description as the tooltip.
@@ -219,7 +207,7 @@ describe('Index keys and the provisional period', () => {
 
   it('says in words when a key has no official value, and why', () => {
     const out = inApp(<KeysTable protocol={LOCAL} view={VIEW} />);
-    assert.match(rowOf(out, 'DGT.G3.EUW.D1'), /^DGT\.G3\.EUW\.D1 G3 Efficient · EU West · D1 No-Train none yet/);
+    assert.match(rowOf(out, 'DGT.G3.EUW.D1'), /^Comet · EU West G3 Efficient · No training none yet/);
     assert.ok(out.includes('title="none of 1 published period passed the sufficiency tests">none yet</span>'));
     assert.ok(out.includes('title="no period published yet">none yet</span>'));
     assert.ok(out.includes(missing('no published point yet')));
@@ -855,7 +843,7 @@ describe('collateral, asks and positions', () => {
     assert.match(out, /href="\/series\/7"/);
     assert.match(out, />\$2\.450<\/span>/);
     const t = flat(out);
-    assert.ok(t.includes(`${TICKER} #5 Primary $2.450 2 of 4 — this deployment has no default-exposure rule ${timeCell(START - 2n * HOUR)} Cancel Connect a wallet`), t);
+    assert.ok(t.includes(`${NAME.short} ${NAME.grade} · ${NAME.when} · ${NAME.privacy} #5 Primary $2.450 2 of 4 — this deployment has no default-exposure rule ${timeCell(START - 2n * HOUR)} Cancel Connect a wallet`), t);
     assert.ok(missing(out, 'this deployment has no default-exposure rule'));
     // with the rule: all, part, or none of the ask, and why
     const reference = { price: 2_500_000n, source: 'index' as const, floorBps: 7_000n };
@@ -1307,7 +1295,7 @@ describe('assurance fund', () => {
     assert.match(out, /<a class="[^"]*" href="\/series\/7"[^>]*>/);
     const t = text(out).replace(/ \. /g, '.');
     // five columns: the transaction that paid the claim sits under its time
-    assert.ok(t.includes(`${timeCell(START + 2n * HOUR)} ${tx(30).slice(0, 6)}…${tx(30).slice(-4)} ${TICKER} Kestrel DC $20.00 $20.00`), t);
+    assert.ok(t.includes(`${timeCell(START + 2n * HOUR)} ${tx(30).slice(0, 6)}…${tx(30).slice(-4)} ${NAME.short}, ${NAME.when} Kestrel DC $20.00 $20.00`), t);
     assert.ok(t.startsWith('Time (UTC) Claim Requested · tUSDC Paid · tUSDC Not covered '), t);
     // the token keeps its casing in the label face's caps
     assert.match(out, /Requested\u00a0· <span class="normal-case">tUSDC<\/span>/);
@@ -1445,8 +1433,8 @@ describe('code blocks and the connect prompt', () => {
     const fuji = text(inApp(<ConnectPrompt chainId={43113} purpose="see your units" accounts={[13]} />));
     assert.equal(
       fuji,
-      // (no tUSDC line: this build has no market on Fuji, so no Faucet button to point to; see wallet.test.tsx)
-      'Connect a wallet Connect a browser wallet (Core or MetaMask) on Avalanche Fuji to see your units. No browser wallet found: install Core or MetaMask , then reload. Gas: test AVAX from the Fuji faucet .',
+      // (with the tUSDC line: this build has the market on Fuji, so the Faucet button is there; see wallet.test.tsx)
+      'Connect a wallet Connect a browser wallet (Core or MetaMask) on Avalanche Fuji to see your units. No browser wallet found: install Core or MetaMask , then reload. Gas: test AVAX from the Fuji faucet . Test tUSDC: once a wallet is connected, the Faucet button by the Network selector mints it.',
     );
     assert.ok(!fuji.includes(demoAccountAt(13).name));
     assert.ok(inApp(<ConnectPrompt chainId={43113} purpose="see your units" accounts={[]} />).includes('href="https://core.app/tools/testnet-faucet/"'));

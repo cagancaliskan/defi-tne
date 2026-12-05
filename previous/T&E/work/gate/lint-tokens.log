@@ -1,2 +1,0 @@
-$ tsx scripts/lint-tokens.ts
-  lint:tokens: clean — 398 files in app, components/app, components/charts, components/figure

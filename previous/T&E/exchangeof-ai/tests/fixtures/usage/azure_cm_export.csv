@@ -1,4 +1,0 @@
-Date,SubscriptionId,ResourceGroupName,ResourceId,MeterCategory,MeterSubCategory,MeterName,UnitOfMeasure,Quantity,CostInBillingCurrency,BillingCurrencyCode
-2026-08-14,3f1a9c2e-northwind-prod,rg-ai-platform,/subscriptions/3f1a9c2e-northwind-prod/resourceGroups/rg-ai-platform/providers/Microsoft.CognitiveServices/accounts/nw-foundry-weu,Azure OpenAI,Provisioned Throughput,PTU Reservation Hours,Hour,24,412.80,USD
-2026-08-15,3f1a9c2e-northwind-prod,rg-ai-platform,/subscriptions/3f1a9c2e-northwind-prod/resourceGroups/rg-ai-platform/providers/Microsoft.CognitiveServices/accounts/nw-foundry-weu,Azure OpenAI,Provisioned Throughput,PTU Reservation Hours,Hour,24,412.80,USD
-2026-08-16,3f1a9c2e-northwind-prod,rg-ai-platform,/subscriptions/3f1a9c2e-northwind-prod/resourceGroups/rg-ai-platform/providers/Microsoft.CognitiveServices/accounts/nw-foundry-weu-payg,Azure OpenAI,Pay-As-You-Go,gpt-4o Tokens,Count,1200000,58.44,USD

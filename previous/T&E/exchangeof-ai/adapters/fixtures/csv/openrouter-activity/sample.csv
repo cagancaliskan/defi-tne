@@ -1,7 +1,0 @@
-date,model,model_permaslug,endpoint_id,provider_name,usage,byok_usage_inference,requests,prompt_tokens,completion_tokens,reasoning_tokens,cached_tokens
-2026-08-14,anthropic/claude-sonnet-4.5,anthropic/claude-4.5-sonnet-20250929,ep-anthropic-1,Anthropic,1.2345,0,40,300000,20000,0,120000
-2026-08-14,openai/gpt-4.1,openai/gpt-4.1-2025-04-14,ep-openai-1,OpenAI,0.80,0,25,200000,30000,0,50000
-2026-08-14,openai/gpt-4.1,openai/gpt-4.1-2025-04-14,ep-azure-1,Azure,0.20,0,5,50000,7000,0,0
-2026-08-15,deepseek/deepseek-r1,deepseek/deepseek-r1-0528,ep-deepinfra-1,DeepInfra,0.30,0,10,80000,60000,45000,0
-2026-08-15,anthropic/claude-sonnet-4.5,anthropic/claude-4.5-sonnet-20250929,ep-anthropic-1,Anthropic,0.50,0,12,100000,9000,0,150000
-2026-08-16,google/gemini-2.5-pro,google/gemini-2.5-pro,ep-vertex-1,Google Vertex,0.05,1.75,8,60000,12000,4000,0

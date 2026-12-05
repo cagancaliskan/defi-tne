@@ -4,14 +4,15 @@
  * window and open/all (`filterRows`); the filter bar sticks under the header from 1024 px.
  */
 import { useCallback, useMemo, useState, type CSSProperties } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { keyLabel } from '@tne/sdk';
 import { ActivityNote } from '../components/ActivityNote.js';
 import { buttonClass } from '../components/atlas/classes.js';
-import { SheetHeader } from '../components/atlas/SheetHeader.js';
 import { FilterBar, type WindowFilter } from '../components/markets/FilterBar.js';
+import { Highlights } from '../components/markets/Highlights.js';
 import { Timetable } from '../components/markets/Timetable.js';
 import { captionText } from '../components/series/caption.js';
-import { timetableGroups, timetableHead } from '../components/markets/timetable.js';
+import { timetableGroups, timetableHead } from '../components/markets/timetableModel.js';
 import { Glossary } from '../components/Glossary.js';
 import { Page, PageHeader } from '../components/Page.js';
 import { ProtocolGate } from '../components/ProtocolGate.js';
@@ -22,6 +23,9 @@ import { provenanceText } from '../lib/format.js';
 import type { SeriesRow } from '../lib/market.js';
 import { useProtocol } from '../lib/protocol.js';
 import { useMarket, useTokenSymbol } from '../lib/queries.js';
+import { useGatewayProviders } from '../lib/gatewayQueries.js';
+import { measuredBySeries } from '../lib/performance.js';
+import { useGatewayStatus } from '../lib/services.js';
 import { isSnapshotChain } from '../lib/snapshot.js';
 import { isOpenPhase } from '../lib/seriesState.js';
 
@@ -35,7 +39,7 @@ export function MarketsPage() {
         <PageHeader
           kicker="Markets"
           title="Series"
-          lede="One series per index key and delivery window. Primary trading closes when delivery starts; holders can resell until it ends."
+          lede="Graded AI compute by the hour, day, week or month. Pick a series to trade: primary sales close when its window starts, and holders can resell until it ends."
           aside={
             protocol.status === 'deployed' ? (
               <div className="lg:pt-1 lg:text-left">
@@ -72,9 +76,15 @@ export function filterRows(
 function SeriesTimetable() {
   const protocol = useDeployed();
   const market = useMarket(protocol);
+  // the gateway's probes of the series in delivery (local stack, or a build with a gateway URL)
+  const gateway = useGatewayStatus(protocol.chainId);
+  const gatewayView = useGatewayProviders(protocol.chainId, gateway.state === 'up');
+  const measured = useMemo(() => (gatewayView.data ? measuredBySeries(gatewayView.data) : undefined), [gatewayView.data]);
   const symbol = useTokenSymbol(protocol);
   const clock = useChainNow(protocol.chainId, 5_000);
-  const [key, setKey] = useState('all');
+  // the Index page's Trade opens Markets on one key: /markets?key=DGT.G1.USE.D2
+  const [search] = useSearchParams();
+  const [key, setKey] = useState(() => search.get('key') ?? 'all');
   const [window, setWindow] = useState<WindowFilter>('all');
   const [openOnly, setOpenOnly] = useState(true);
   // the filter bar's height: the column heads stick right under it from 1024 px
@@ -115,14 +125,13 @@ function SeriesTimetable() {
 
   return (
     <section aria-labelledby="timetable-head" className="min-w-0" style={{ '--markets-filter': `${filterH}px` } as CSSProperties}>
-      <SheetHeader
-        sheet={1}
-        label="Timetable"
-        id="timetable-head"
-        title={head.title}
-        dek={captionText(head.dek)}
-        className="mb-3"
-      />
+      {all && all.length > 0 && !market.isError ? <Highlights rows={all} now={now} /> : null}
+      <div className="mb-3 mt-10 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <h2 id="timetable-head" className="type-display text-h3 text-fg">
+          {head.title}
+        </h2>
+        <p className="text-caption text-fg-3">{captionText(head.dek)}</p>
+      </div>
       <FilterBar
         keys={keys}
         keyValue={key}
@@ -135,7 +144,7 @@ function SeriesTimetable() {
         onHeight={onFilterHeight}
       />
       <div className="mt-2 min-w-0">
-        <Timetable groups={groups} symbol={symbol} recorded={isSnapshotChain(protocol.chainId)} state={state} />
+        <Timetable groups={groups} symbol={symbol} recorded={isSnapshotChain(protocol.chainId)} state={state} measured={measured} />
       </div>
       {/* where the figures come from, under the table they describe (the head stays short on phones) */}
       {m ? (

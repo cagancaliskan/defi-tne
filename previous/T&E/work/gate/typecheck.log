@@ -1,8 +1,0 @@
-$ pnpm gen && next typegen && tsc --noEmit
-$ tsx scripts/merge-messages.ts && tsx scripts/gen-barrels.ts
-  merge-messages: en, tr — 7072 keys, 26 namespaces → .generated/messages/
-  gen-barrels: lib/db/schema/index.ts
-  gen-barrels: lib/nav/index.ts
-  gen-barrels: lib/actions/registry.ts
-Generating route types...
-✓ Types generated successfully

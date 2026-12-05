@@ -1,5 +1,0 @@
-15:09:13 budgets S38 EN+TR exit 0
-15:11:23 index.spec EN exit 0
-15:12:35 smoke propose EN+TR exit 0
-15:12:35 3100 free
-15:12:35 done
