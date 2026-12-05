@@ -240,6 +240,8 @@ Screenshots of the product (these show the earlier UI design; the live demo uses
 **How to try it (live, Fuji, about two minutes):**
 
 1. Open https://cagancaliskan.github.io/defi-tne/ and connect Core or MetaMask; the app offers to add Fuji.
+   Under the index board, **Recent buys** lists the newest primary fills read from the chain (series, lots,
+   the price paid, the buyer's short address) with their Snowtrace transactions; the activity is labelled demo.
 2. Get test AVAX for gas from https://core.app/tools/testnet-faucet/ (or https://build.avax.network/console/primary-network/faucet).
 3. Click **Faucet** next to the Network selector: it mints test tUSDC (no value) to your wallet.
 4. **Assurance** → deposit tUSDC into the Delivery Assurance Fund (**Approve and deposit**) → see your shares

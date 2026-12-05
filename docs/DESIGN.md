@@ -784,13 +784,14 @@ five-equal-steps band, no roles grid of cards).
 
 *Hero (no sheet label).* Data: `useProviders` (with `hardware` from the metadata, §10.1), `useIndexTiles`,
 `useHead`, `useGatewayProviders` (which nodes are connected), the current period's prints (which providers
-are live, §2.2.1).
+are live, §2.2.1), `useTrades` and `useMarket` (the recent buys and the open series count).
 
 - Text column: kicker (type-label "Exchange of AI · a market for AI compute on Avalanche"), the headline in
   `text-hero` (two lines at 1440: "Compute from anywhere. Priced in one place."), the lede (three lines; it
   names the three hubs, US East, EU West and Türkiye, so "anywhere" does not overclaim), the ways in as a pair
-  of tiles (group "Ways in"; revision): "Buy compute" (primary, `/markets`, the lowest official value under
-  it, "from $0.615 /M dTok") and "Sell capacity" (outlined, `/provide`: data centers sell too, "GPU or data
+  of tiles (group "Ways in"; revision): "Buy compute" (primary, `/markets`, the open series under it, "20
+  series open"; never an index value there: an official value is a published reference that no seller has to
+  match) and "Sell capacity" (outlined, `/provide`: data centers sell too, "GPU or data
   center" under it), each with an arrow, then "Read the
   index" (LinkArrow, `/index`) — the network note (the current sentence: local devnet / Demo snapshot / test
   network) and, right after it, the Glossary (dgt, dtok, lot, imbalance) as one closed `<details>` line
@@ -804,12 +805,32 @@ are live, §2.2.1).
   snapshot it starts with the Avalanche network and the recorded block, so a judge sees both in the first
   screen); bottom: the legend drawn with `Symbol` SVGs (data center, GPU or Mac at home, approximate, a live
   flow, a flow of an earlier period) and the scale bar.
+- **Recent buys** (revision, `components/overview/RecentBuys.tsx`): the buyer side, right under the board and
+  set apart from it: a paper `PANEL` plate (the board is a night panel), its own h2 "Recent buys" with the
+  caption "Primary sales at the price paid · tUSDC", so a fill price never reads as an index row. Data: the
+  CapacityExchange `Trade` events the hero already reads (`useTrades`; no new chain read), primary fills only
+  (`source` Primary, no resale), newest first, at most three (`recentBuys` in `lib/overview.ts`). A row: the
+  series' short plain name (else "Series #n"), the trade's own price in $/M dTok, the lots, the buyer, and the
+  transaction on the explorer ("Tx", external; the block number where the network has no explorer). The buyer
+  is named only where the name is certain (a registry name, or a seed demo account on a local chain or the
+  Demo snapshot, tagged "Demo"); everywhere else the short address (`0x1234…abcd`, full address in the
+  tooltip). On Fuji the derived demo accounts are not in the deployment record, so no row is tagged; the
+  header carries "Demo activity" (hollow dot, the `activityDisclosure` sentence as its tooltip) wherever the
+  network's activity is simulated. Buyers are never placed on the map: a buyer has no location on chain. Each
+  row has one visually hidden sentence for screen readers. On the desktop map the plate sits 24 px under the
+  board (clear of its corner ticks) in a room the layout keeps for it before the trades arrive
+  (`belowBoard` in `heroLayout`, `RECENT_BUYS_RESERVE`), so labels, flows and the legend keep clear of it
+  and the map never jumps; rows are 44 px and one line each there (truncation with a tooltip). Off the map it
+  follows the board, full column width, and its lines wrap. States: "Reading chain {id}…"; ErrorState "Could
+  not read the trades" with Retry; empty — an inset "No buys yet" with what fills it; not deployed or RPC down
+  — no plate (the notice stands alone).
 - Tablet and laptop below 1280: the headline block on paper first; the map below it, full width, 440 px
-  (480 from 1024), with labels and flows ending at its bottom edge; the board below the map.
+  (480 from 1024), with labels and flows ending at its bottom edge; the board below the map, the recent buys
+  under the board.
 - Phone (below 768): headline (44 px), lede, the two tiles side by side, the network note and the glossary
   line; then **two inset maps**, US East and EU West (Türkiye when it has providers), each with its own
   numbered markers on plates, no name labels, no flows; under them the numbered list (symbol, name, city,
-  grade, StatusDot "delivering now" / "idle" / "at risk"); then the board (`compact`).
+  grade, StatusDot "delivering now" / "idle" / "at risk"); then the board (`compact`) and the recent buys.
 - States: loading — the map draws at once (static land), the provider layer and the board rows show em dashes
   and "Reading chain {id}…"; error — ErrorState in the board's place; not deployed — ProtocolGate's notice in
   place of the board and the providers (the land stays); snapshot — frozen chain time, nothing animates.

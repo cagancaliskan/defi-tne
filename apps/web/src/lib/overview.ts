@@ -629,3 +629,59 @@ export function keyLabels(specs: readonly { readonly label: string; readonly key
   return new Map(specs.map((s) => [s.key.toLowerCase(), s.label] as const));
 }
 
+
+// ── Recent buys (the hero, under the index board) ──────────────────────────────────────────────
+
+/** One primary fill as the hero's "Recent buys" shows it: what was bought, how much, at what price, by whom. */
+export interface RecentBuy {
+  readonly key: string;
+  readonly seriesId: bigint;
+  /** The series' ticker, when the market's series are read (else the plate says "Series #n"). */
+  readonly ticker: string | null;
+  readonly lots: bigint;
+  /** The price the fill traded at ($/M dTok, base units): the trade's own price, never an index value. */
+  readonly price: bigint;
+  readonly buyer: Address;
+  /**
+   * The buyer's name only where it is known for certain: a provider's registry name, or a seed demo
+   * account on a local chain or the Demo snapshot. Null otherwise: the plate shows the short address.
+   */
+  readonly name: string | null;
+  /** The buyer is one of the seed's fictional demo accounts (known only on local chains and the Demo snapshot). */
+  readonly demo: boolean;
+  readonly tx: Hex;
+  readonly blockNumber: bigint;
+}
+
+/** "0x1234…abcd". */
+export const shortAddressText = (address: string): string => `${address.slice(0, 6)}…${address.slice(-4)}`;
+
+/**
+ * The newest primary fills (sold by a provider out of its listing, not a resale between buyers), newest
+ * first, at most `limit`. Names come from `nameOf` (registry metadata, demo accounts on demo chains);
+ * `demoOf` says whether an address is a known fictional demo account on this chain.
+ */
+export function recentBuys(
+  trades: readonly TradeEvent[],
+  tickers: ReadonlyMap<bigint, string>,
+  nameOf: (address: Address) => string | undefined,
+  demoOf: (address: Address) => boolean,
+  limit = 3,
+): RecentBuy[] {
+  return trades
+    .filter((t) => t.source === Source.Primary)
+    .sort((a, b) => (a.blockNumber === b.blockNumber ? b.logIndex - a.logIndex : a.blockNumber > b.blockNumber ? -1 : 1))
+    .slice(0, limit)
+    .map((t) => ({
+      key: `${t.transactionHash}:${t.logIndex}`,
+      seriesId: t.seriesId,
+      ticker: tickers.get(t.seriesId) ?? null,
+      lots: t.lots,
+      price: t.price,
+      buyer: t.buyer,
+      name: nameOf(t.buyer) ?? null,
+      demo: demoOf(t.buyer),
+      tx: t.transactionHash,
+      blockNumber: t.blockNumber,
+    }));
+}
