@@ -37,6 +37,10 @@ on:
         description: Resting demo asks and bids per side on the next hourly series (0 = none)
         required: false
         default: ""
+      rpc_url:
+        description: Fuji RPC for this run (empty = repository variable FUJI_RPC_URL, else the public Avalanche RPC)
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -52,7 +56,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
-      RPC_URL: ${{ vars.FUJI_RPC_URL || 'https://api.avax-test.network/ext/bc/C/rpc' }}
+      RPC_URL: ${{ inputs.rpc_url || vars.FUJI_RPC_URL || 'https://api.avax-test.network/ext/bc/C/rpc' }}
       DEPLOYER_KEY: ${{ secrets.FUJI_DEPLOYER_KEY }}
       KEEPER_ACTIVITY: ${{ vars.FUJI_KEEPER_ACTIVITY || '1' }}
       KEEPER_ACTIVITY_KEYS: ${{ vars.FUJI_KEEPER_ACTIVITY_KEYS || 'DGT.G1.USE.D2,DGT.G2.EUW.D2' }}
